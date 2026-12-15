@@ -66,6 +66,8 @@
  */
 
 import path from 'node:path'
+import { promisify } from 'node:util'
+import { brotliCompress, constants as zlibConstants } from 'node:zlib'
 // Keep this import first among local modules so Sentry is ready when this file
 // is started without `--preload` (preload is still required to catch failures
 // in sibling static imports below).
@@ -84,6 +86,8 @@ import {
   markdownTwinPage,
 } from './src/lib/seo/markdown-twins.ts'
 import { isThreadsRoutePath } from './src/lib/threads/prerender-paths.ts'
+import { hasConsoleSessionCookieFromHeader } from './src/lib/console-session-cookie.ts'
+import { isLocalDevelopmentHost } from './src/lib/sentry/environment-shared.ts'
 import {
   isLegacyConsolePath,
   rewriteLegacyConsolePath,
@@ -141,6 +145,11 @@ import {
 const SERVER_PORT = Number(process.env.PORT ?? 3000)
 const CLIENT_DIRECTORY = './dist/client'
 const SERVER_ENTRY_POINT = './dist/server/server.js'
+const compressBrotli = promisify(brotliCompress)
+const HASHED_CODE_ASSET = /^assets\/.+-[\w-]{8}\.(?:m?js|css)$/
+const BROTLI_MIN_BYTES = 256 * 1024
+const ACCEPTS_BROTLI =
+  /(?:^|,)\s*br\s*(?:;\s*q\s*=\s*(?:1(?:\.0+)?|0\.\d*[1-9]\d*)\s*)?(?:,|$)/i
 
 // Public runtime config, read once from the process env (constant per process)
 // and stamped into every HTML response in place of the build-time placeholder -
@@ -568,12 +577,16 @@ function createResponseHandler(
         : 'public, max-age=3600',
     }
 
+    if (asset.gz) {
+      headers.Vary = 'Accept-Encoding'
+    }
+
     if (ENABLE_ETAG && asset.etag) {
       const ifNone = req.headers.get('if-none-match')
       if (ifNone && ifNone === asset.etag) {
         return new Response(null, {
           status: 304,
-          headers: { ETag: asset.etag },
+          headers: { ...headers, ETag: asset.etag },
         })
       }
       headers.ETag = asset.etag
@@ -703,9 +716,13 @@ async function initializeStaticRoutes(
           loaded.push({ ...metadata, size: bytes.byteLength })
           totalPreloadedBytes += bytes.byteLength
         } else {
-          // Serve large or filtered files on-demand. HTML documents get the
-          // runtime config stamped in (prerendered pages would otherwise carry
-          // build-time config frozen into window.__APP_CONFIG__).
+          // Large hashed bundles stream as-is for other clients. Compute Brotli
+          // once, on demand, so startup and unvisited routes stay inexpensive.
+          const hashedCode = HASHED_CODE_ASSET.test(relativePath)
+          const supportsBrotli =
+            hashedCode && ENABLE_GZIP && file.size >= BROTLI_MIN_BYTES
+          let brotli: Promise<Uint8Array<ArrayBuffer> | undefined> | undefined
+
           routes[route] = async (req: Request) => {
             if (metadata.type.includes('text/html')) {
               // Never cache HTML: it embeds hashed asset URLs. Caching across
@@ -715,15 +732,34 @@ async function initializeStaticRoutes(
                 'Cache-Control': 'no-store',
               })
             }
-            const fileOnDemand = Bun.file(filepath)
+            const headers = new Headers({
+              'Content-Type': metadata.type,
+              'Cache-Control': hashedCode
+                ? 'public, max-age=31536000, immutable'
+                : 'public, max-age=3600',
+            })
+            if (supportsBrotli) {
+              headers.set('Vary', 'Accept-Encoding')
+              const encoding = req.headers.get('accept-encoding') ?? ''
+              if (ACCEPTS_BROTLI.test(encoding)) {
+                brotli ??= Bun.file(filepath).bytes()
+                  .then((bytes) =>
+                    compressBrotli(bytes, {
+                      params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 6 },
+                    }),
+                  )
+                  .then((bytes) => new Uint8Array(bytes))
+                  .catch(() => undefined)
+                const compressed = await brotli
+                if (compressed) {
+                  headers.set('Content-Encoding', 'br')
+                  return new Response(compressed, { headers })
+                }
+              }
+            }
             return withSeoIndexingHeaders(
               req,
-              new Response(fileOnDemand, {
-                headers: {
-                  'Content-Type': metadata.type,
-                  'Cache-Control': 'public, max-age=3600',
-                },
-              }),
+              new Response(Bun.file(filepath), { headers }),
             )
           }
 
@@ -925,8 +961,16 @@ async function initializeStaticRoutes(
 /** Redirect pre-2.0 `/console/...` and typed-resource deep links to vibes routes. */
 function redirectLegacyConsolePath(req: Request): Response {
   const url = new URL(req.url)
-  const location =
-    rewriteLegacyConsolePath(url.pathname, url.search) + url.search
+  const isGuestConsoleEntry =
+    SELF_HOSTED_PROFILE &&
+    !PRE_LAUNCH_ENABLED &&
+    /^\/console\/*$/.test(url.pathname) &&
+    !url.search &&
+    !isLocalDevelopmentHost(url.hostname) &&
+    !hasConsoleSessionCookieFromHeader(req.headers.get('cookie'))
+  const location = isGuestConsoleEntry
+    ? '/sign-in'
+    : rewriteLegacyConsolePath(url.pathname, url.search) + url.search
   return new Response(null, {
     status: 302,
     headers: {
