@@ -1,0 +1,20 @@
+services:
+  whatsapp-web:
+    build: .
+    restart: unless-stopped
+    init: true
+    shm_size: 256mb
+    environment:
+      WHATSAPP_SEND_TOKEN: ${WHATSAPP_SEND_TOKEN:?Set WHATSAPP_SEND_TOKEN}
+    volumes:
+      - whatsapp-session:/session
+    networks:
+      - appwrite
+
+networks:
+  appwrite:
+    external: true
+    name: ${WHATSAPP_APPWRITE_NETWORK:-appwrite}
+
+volumes:
+  whatsapp-session:

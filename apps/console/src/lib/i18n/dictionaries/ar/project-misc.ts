@@ -1,4 +1,20 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  'Check WhatsApp connection': 'تحقّق من اتصال واتساب',
+  'In WhatsApp, open Linked devices and choose Link a device. Scan this code, then check the connection again.':
+    'افتح الأجهزة المرتبطة في واتساب واختر ربط جهاز. امسح هذا الرمز، ثم تحقّق من الاتصال مجددًا.',
+  'WhatsApp linking QR code': 'رمز الاستجابة السريعة لربط واتساب',
+  'WhatsApp is linked.': 'تم ربط واتساب.',
+  'Waiting for a WhatsApp linking code. Check again in a moment.':
+    'بانتظار رمز ربط واتساب. تحقّق مجددًا بعد قليل.',
+  'WhatsApp Web is unavailable. Check the bridge connection.':
+    'واتساب ويب غير متاح. تحقّق من اتصال خدمة الربط.',
+  'Send text messages through a linked personal WhatsApp account.':
+    'أرسل رسائل نصية عبر حساب واتساب شخصي مرتبط.',
+  'WhatsApp Web bridge token': 'رمز خدمة ربط واتساب ويب',
+  'Link your WhatsApp device before enabling this provider.':
+    'اربط جهاز واتساب قبل تفعيل هذا المزوّد.',
+  'Enter a valid WhatsApp Web bridge token.':
+    'أدخل رمزًا صالحًا لخدمة ربط واتساب ويب.',
   'Send email from your personal Gmail account.':
     'أرسل البريد من حساب Gmail الشخصي.',
   'Gmail address': 'عنوان Gmail',

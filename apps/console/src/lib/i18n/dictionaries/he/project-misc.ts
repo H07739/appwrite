@@ -4,6 +4,22 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const heProjectMiscDictionary: Record<string, string> = {
+  'Check WhatsApp connection': 'בדיקת החיבור ל-WhatsApp',
+  'In WhatsApp, open Linked devices and choose Link a device. Scan this code, then check the connection again.':
+    'ב-WhatsApp פותחים את ״מכשירים מקושרים״ ובוחרים ״קישור מכשיר״. סורקים את הקוד ובודקים שוב את החיבור.',
+  'WhatsApp linking QR code': 'קוד QR לקישור WhatsApp',
+  'WhatsApp is linked.': 'WhatsApp מקושר.',
+  'Waiting for a WhatsApp linking code. Check again in a moment.':
+    'ממתינים לקוד קישור של WhatsApp. נסו לבדוק שוב בעוד רגע.',
+  'WhatsApp Web is unavailable. Check the bridge connection.':
+    'WhatsApp Web אינו זמין. יש לבדוק את שירות החיבור.',
+  'Send text messages through a linked personal WhatsApp account.':
+    'שליחת הודעות טקסט מחשבון WhatsApp אישי מקושר.',
+  'WhatsApp Web bridge token': 'אסימון החיבור של WhatsApp Web',
+  'Link your WhatsApp device before enabling this provider.':
+    'יש לקשר מכשיר WhatsApp לפני הפעלת הספק.',
+  'Enter a valid WhatsApp Web bridge token.':
+    'יש להזין אסימון חיבור תקין של WhatsApp Web.',
   'Send email from your personal Gmail account.':
     'שלחו דוא״ל מחשבון Gmail האישי שלכם.',
   'Gmail address': 'כתובת Gmail',

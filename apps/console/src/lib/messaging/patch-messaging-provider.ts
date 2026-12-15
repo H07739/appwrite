@@ -1,5 +1,6 @@
 import { Messaging, SmtpEncryption } from '@appwrite.io/console'
 import type { Models } from '@appwrite.io/console'
+import { whatsappWebProviderRequest } from './whatsapp-web'
 
 function shallowMerge(
   ...objects: Array<Record<string, unknown> | undefined>
@@ -87,6 +88,14 @@ export function patchMessagingProvider(
 ): Promise<Models.Provider> {
   const { providerId, name, enabled } = input
   const identity = pickDefined({ providerId, name, enabled })
+
+  if (provider.provider === 'whatsapp-web') {
+    return whatsappWebProviderRequest(messaging.client, 'patch', providerId, {
+      name,
+      enabled,
+      authToken: optStr(input.credentials?.authToken),
+    })
+  }
 
   const hasConfig =
     input.credentials !== undefined || input.options !== undefined

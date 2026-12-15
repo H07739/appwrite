@@ -3,6 +3,22 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const jaProjectMiscDictionary: Record<string, string> = {
+  'Check WhatsApp connection': 'WhatsApp の接続を確認',
+  'In WhatsApp, open Linked devices and choose Link a device. Scan this code, then check the connection again.':
+    'WhatsApp で「リンク済みデバイス」を開き、「デバイスをリンク」を選択してください。このコードをスキャンして、接続をもう一度確認してください。',
+  'WhatsApp linking QR code': 'WhatsApp をリンクする QR コード',
+  'WhatsApp is linked.': 'WhatsApp はリンク済みです。',
+  'Waiting for a WhatsApp linking code. Check again in a moment.':
+    'WhatsApp のリンクコードを待機しています。少し待ってからもう一度確認してください。',
+  'WhatsApp Web is unavailable. Check the bridge connection.':
+    'WhatsApp Web は利用できません。接続サービスを確認してください。',
+  'Send text messages through a linked personal WhatsApp account.':
+    'リンク済みの個人用 WhatsApp アカウントからテキストメッセージを送信します。',
+  'WhatsApp Web bridge token': 'WhatsApp Web の接続トークン',
+  'Link your WhatsApp device before enabling this provider.':
+    'このプロバイダーを有効にする前に WhatsApp デバイスをリンクしてください。',
+  'Enter a valid WhatsApp Web bridge token.':
+    '有効な WhatsApp Web の接続トークンを入力してください。',
   'Send email from your personal Gmail account.':
     '個人の Gmail アカウントからメールを送信します。',
   'Gmail address': 'Gmail アドレス',

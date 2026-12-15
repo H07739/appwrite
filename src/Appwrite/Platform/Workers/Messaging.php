@@ -6,6 +6,7 @@ use Appwrite\Event\Message\Usage;
 use Appwrite\Event\Publisher\Usage as UsagePublisher;
 use Appwrite\Messaging\Adapter\Mqtt;
 use Appwrite\Messaging\Adapter\Push\Appwrite as AppwritePush;
+use Appwrite\Messaging\Adapter\WhatsAppWeb;
 use Appwrite\Messaging\Provider;
 use Appwrite\Messaging\Status as MessageStatus;
 use Appwrite\Network\Validator\PublicHostname;
@@ -1105,7 +1106,7 @@ class Messaging extends Action
             'delivered' => $delivered,
             'expired' => $expired,
             'errors' => $errors,
-        ] = $this->retrySend($batch, $message, $provider, $providerType, $adapter, $dbForProject, $attachments, $wake);
+        ] = $this->retrySend($batch, $message, $provider, $providerType, $adapter, $dbForProject, $attachments, $wake, $project->getId());
 
         $failed = $recipients - $delivered;
 
@@ -1168,7 +1169,8 @@ class Messaging extends Action
         EmailAdapter|SMSAdapter|PushAdapter $adapter,
         Database $dbForProject,
         array $attachments,
-        bool $wake = false
+        bool $wake,
+        string $projectId,
     ): array {
         $delivered = 0;
         $expired = 0;
@@ -1206,6 +1208,12 @@ class Messaging extends Action
 
             if ($data === null) {
                 break;
+            }
+
+            if ($adapter instanceof WhatsAppWeb && $data instanceof SMS) {
+                $data->setMetadata(['sendId' => hash('sha256', json_encode([
+                    $projectId, $provider->getId(), $message->getId(), $message->getSequence(), $pending[0],
+                ], JSON_THROW_ON_ERROR))]);
             }
 
             // The try/catch wraps ONLY the provider send. A whole-batch throw is retryable when transient,
@@ -1621,7 +1629,7 @@ class Messaging extends Action
     {
         $to = $message['to'];
         $content = $message['data']['content'];
-        $from = $provider['options']['from'];
+        $from = $provider['options']['from'] ?? null;
 
         return new SMS(
             $to,

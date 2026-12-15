@@ -44,6 +44,9 @@ use Appwrite\Platform\Modules\Messaging\Http\Providers\Twilio\Create as CreateTw
 use Appwrite\Platform\Modules\Messaging\Http\Providers\Twilio\Update as UpdateTwilioProvider;
 use Appwrite\Platform\Modules\Messaging\Http\Providers\Vonage\Create as CreateVonageProvider;
 use Appwrite\Platform\Modules\Messaging\Http\Providers\Vonage\Update as UpdateVonageProvider;
+use Appwrite\Platform\Modules\Messaging\Http\Providers\WhatsAppWeb\Create as CreateWhatsAppWebProvider;
+use Appwrite\Platform\Modules\Messaging\Http\Providers\WhatsAppWeb\Pairing\Get as GetWhatsAppWebPairing;
+use Appwrite\Platform\Modules\Messaging\Http\Providers\WhatsAppWeb\Update as UpdateWhatsAppWebProvider;
 use Appwrite\Platform\Modules\Messaging\Http\Providers\XList as ListProviders;
 use Appwrite\Platform\Modules\Messaging\Http\Topics\Create as CreateTopic;
 use Appwrite\Platform\Modules\Messaging\Http\Topics\Delete as DeleteTopic;
@@ -83,6 +86,9 @@ class Http extends Service
         $this->addAction('updateTextmagicProvider', UpdateTextmagicProvider::class);
         $this->addAction('createTwilioProvider', CreateTwilioProvider::class);
         $this->addAction('updateTwilioProvider', UpdateTwilioProvider::class);
+        $this->addAction('createWhatsAppWebProvider', CreateWhatsAppWebProvider::class);
+        $this->addAction('updateWhatsAppWebProvider', UpdateWhatsAppWebProvider::class);
+        $this->addAction('getWhatsAppWebPairing', GetWhatsAppWebPairing::class);
         $this->addAction('createVonageProvider', CreateVonageProvider::class);
         $this->addAction('updateVonageProvider', UpdateVonageProvider::class);
         $this->addAction('createBirdSMSProvider', CreateBirdSMSProvider::class);

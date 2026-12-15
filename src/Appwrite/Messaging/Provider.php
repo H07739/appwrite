@@ -2,6 +2,7 @@
 
 namespace Appwrite\Messaging;
 
+use Appwrite\Messaging\Adapter\WhatsAppWeb;
 use Appwrite\Network\Validator\PublicHostname;
 use Appwrite\SMTP\Validator\Host;
 use Utopia\Database\Document;
@@ -59,6 +60,7 @@ class Provider
 
         $adapter = match ($provider->getAttribute('provider')) {
             'mock' => (new Mock('username', 'password'))->setEndpoint('http://request-catcher-sms:5000/'),
+            'whatsapp-web' => !empty($credentials['authToken']) ? new WhatsAppWeb($credentials['authToken']) : null,
             'twilio' => new Twilio(
                 $credentials['accountSid'] ?? '',
                 $credentials['authToken'] ?? '',

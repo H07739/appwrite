@@ -24,6 +24,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { sdk } from '@/lib/appwrite/sdk'
+import { isWhatsAppWebToken, whatsappWebProviderRequest } from '@/lib/messaging/whatsapp-web'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
 import { toast } from 'sonner'
 import { translate, useT } from '@/lib/i18n/translate'
@@ -460,6 +461,34 @@ const PROVIDERS: ProviderConfig[] = [
         from: optString(v.from),
         enabled: true,
       }),
+  },
+  {
+    id: 'whatsapp-web',
+    name: 'WhatsApp Web',
+    type: 'sms',
+    description: 'Send text messages through a linked personal WhatsApp account.',
+    fields: [
+      COMMON_NAME_FIELD,
+      {
+        key: 'authToken',
+        label: 'WhatsApp Web bridge token',
+        type: 'password',
+        required: true,
+        helper: 'Link your WhatsApp device before enabling this provider.',
+      },
+    ],
+    submit: (projectSdk, providerId, v) => {
+      const authToken = String(v.authToken).trim()
+      if (!isWhatsAppWebToken(authToken)) {
+        throw new Error(translate('Enter a valid WhatsApp Web bridge token.'))
+      }
+      return whatsappWebProviderRequest(projectSdk.client, 'post', '', {
+        providerId,
+        name: String(v.name).trim(),
+        authToken,
+        enabled: false,
+      })
+    },
   },
   {
     id: 'twilio',

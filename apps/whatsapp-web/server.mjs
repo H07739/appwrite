@@ -1,0 +1,162 @@
+import { randomUUID, timingSafeEqual } from 'node:crypto'
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import { chromium } from 'playwright'
+
+const sendToken = process.env.WHATSAPP_SEND_TOKEN ?? ''
+if (!/^[a-f0-9]{64}$/.test(sendToken)) {
+  throw new Error('Configure a 64-character hexadecimal send token')
+}
+
+await mkdir('/session/sends', { mode: 0o700, recursive: true })
+
+const origin = 'https://web.whatsapp.com'
+const qrSelector = '[data-ref] canvas'
+const outgoingSelector = '#main .message-out[data-id], #main [data-id]:has(.message-out)'
+const uncertain = { status: 409, message: 'WhatsApp send could not be confirmed. Check the chat before retrying.' }
+const context = await chromium.launchPersistentContext('/session', {
+  headless: false,
+  locale: 'en-US',
+  acceptDownloads: false,
+})
+context.on('close', () => process.exit(1))
+const page = context.pages()[0]
+
+function matches(actual, expected) {
+  const supplied = Buffer.from(actual ?? '')
+  const required = Buffer.from(expected)
+  return supplied.length === required.length && timingSafeEqual(supplied, required)
+}
+
+function reply(response, status, body) {
+  response.writeHead(status, {
+    'Content-Type': 'application/json',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+  })
+  response.end(JSON.stringify(body))
+}
+
+async function readMessage(request) {
+  let body = ''
+  request.setEncoding('utf8')
+  for await (const chunk of request) {
+    body += chunk
+    if (Buffer.byteLength(body) > 32_768) return null
+  }
+  const message = JSON.parse(body)
+  if (typeof message?.id !== 'string' || !/^[a-f0-9]{64}$/.test(message.id)) return null
+  if (typeof message.to !== 'string' || !/^\+[1-9][0-9]{6,14}$/.test(message.to)) return null
+  if (typeof message.text !== 'string' || !message.text.trim() || [...message.text].length > 4096) return null
+  return message
+}
+
+let pending = 0
+let queue = Promise.resolve()
+
+async function send({ id, to, text }) {
+  const record = '/session/sends/' + id
+  const previous = await readFile(record, 'utf8').catch(error => {
+    if (error.code !== 'ENOENT') throw error
+  })
+  if (previous === 'sent') return { status: 200 }
+  if (previous === 'pending') return uncertain
+
+  // Latch the linked-device state before navigating, so an unpaired request
+  // cannot replace the code displayed on the pairing page.
+  if (!await page.locator('#pane-side').isVisible()) {
+    return { status: 409, message: 'Link the WhatsApp Web session first.' }
+  }
+
+  const url = new URL('/send', origin)
+  url.searchParams.set('phone', to.slice(1))
+  const draftMarker = randomUUID()
+  url.searchParams.set('text', draftMarker)
+  let recorded = false
+  try {
+    await page.goto(url.toString(), { waitUntil: 'domcontentloaded', timeout: 18_000 })
+    // The click-to-chat route fills this unique draft only after the phone
+    // number was accepted. Avoid sending to a chat restored by the browser.
+    const composer = page.locator('#main footer [contenteditable="true"][role="textbox"]')
+    await composer.filter({ hasText: draftMarker }).waitFor({ timeout: 15_000 })
+    await composer.fill(text, { timeout: 4_000 })
+
+    // Observe a new outgoing bubble. A click without this confirmation is
+    // ambiguous and must never be retried by the bridge.
+    const outgoing = page.locator(outgoingSelector)
+    const previousIds = await outgoing.evaluateAll(rows => rows.map(row => row.dataset.id))
+    const sendButton = page.locator('#main footer button').filter({
+      has: page.locator('[data-icon="send"], [data-icon="wds-ic-send-filled"]'),
+    })
+    await sendButton.waitFor({ timeout: 4000 })
+    await writeFile(record, 'pending', { flag: 'wx', mode: 0o600 })
+    recorded = true
+    await sendButton.click({ timeout: 4000 })
+    await page.waitForFunction(
+      ({ selector, previousIds }) => [...document.querySelectorAll(selector)]
+        .some(row => row.dataset.id && !previousIds.includes(row.dataset.id)),
+      { selector: outgoingSelector, previousIds },
+      { timeout: 8000 },
+    )
+    await writeFile(record + '.sent', 'sent', { mode: 0o600 })
+    await rename(record + '.sent', record)
+    return { status: 200 }
+  } catch {
+    return recorded
+      ? uncertain
+      : { status: 422, message: 'WhatsApp could not open this number or prepare the message.' }
+  } finally {
+    // Restore the linked-device screen for the next operation after a
+    // disconnected session or an invalid number.
+    if (!await page.locator('#pane-side').isVisible()) {
+      await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 8_000 }).catch(() => {})
+    }
+  }
+}
+
+async function pairingStatus() {
+  if (await page.locator('#pane-side').isVisible()) return { status: 'linked' }
+  const qr = page.locator(qrSelector).first()
+  if (pending > 0 || !await qr.isVisible()) return { status: 'waiting' }
+  const png = await qr.screenshot({ timeout: 3000 })
+  return { status: 'qr', qr: png.toString('base64') }
+}
+
+const sendServer = createServer(async (request, response) => {
+  if (!matches(request.headers.authorization, 'Bearer ' + sendToken)) return reply(response, 401, {})
+  if (request.method === 'GET' && request.url === '/pairing') {
+    try {
+      return reply(response, 200, await pairingStatus())
+    } catch {
+      return reply(response, 503, {})
+    }
+  }
+  if (request.method !== 'POST' || request.url !== '/send') return reply(response, 404, {})
+  if (pending >= 3) return reply(response, 503, { message: 'WhatsApp Web is busy.' })
+
+  pending++
+  try {
+    const message = await readMessage(request).catch(() => null)
+    if (!message) return reply(response, 400, { message: 'Enter a valid international phone number and message.' })
+
+    const job = queue.then(async () => {
+      if (response.destroyed) return { status: 499 }
+      return send(message)
+    })
+    queue = job.catch(() => {})
+    const { status, message: error } = await job
+    if (!response.destroyed) reply(response, status, error ? { message: error } : {})
+  } catch {
+    if (!response.destroyed) reply(response, 503, { message: 'WhatsApp Web is unavailable.' })
+  } finally {
+    pending--
+  }
+})
+sendServer.requestTimeout = 10_000
+
+await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 30_000 })
+sendServer.listen(9205, '0.0.0.0')
+process.on('SIGTERM', async () => {
+  sendServer.close()
+  await context.close()
+})

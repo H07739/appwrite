@@ -46,6 +46,10 @@ import {
 import { AwsSesRegionSelect } from '../../_components/AwsSesRegionSelect'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
 import type { Models } from '@appwrite.io/console'
+import {
+  getWhatsAppWebPairing,
+  isWhatsAppWebToken,
+} from '@/lib/messaging/whatsapp-web'
 import { ProviderDeliveriesCard } from '../../_components/ProviderDeliveriesCard'
 
 // Provider credentials and options are provider-specific objects in the SDK.
@@ -104,6 +108,7 @@ export function View({
     initialProvider,
   )
   const provider = providerFromHook ?? initialProvider
+  const isWhatsAppWebProvider = provider?.provider === 'whatsapp-web'
   const isGmailProvider =
     provider?.provider === 'smtp' &&
     providerText(provider.credentials, 'host').toLowerCase() === GMAIL_SMTP_HOST
@@ -162,6 +167,7 @@ export function View({
   const [sesSecretKey, setSesSecretKey] = useState('')
   const [sesRegion, setSesRegion] = useState('')
 
+  const [whatsAppWebToken, setWhatsAppWebToken] = useState('')
   const [smsCredentialsJson, setSmsCredentialsJson] = useState('{}')
   const [smsOptionsJson, setSmsOptionsJson] = useState('{}')
 
@@ -174,6 +180,7 @@ export function View({
   const [appwriteExpiry, setAppwriteExpiry] = useState('')
 
   useEffect(() => {
+    setWhatsAppWebToken('')
     setGmailAppPassword('')
   }, [projectId, providerId])
 
@@ -194,7 +201,7 @@ export function View({
         setSesSecretKey(providerText(credentials, 'secretKey'))
         setSesRegion(providerText(credentials, 'region'))
       }
-    } else if (provider.type === 'sms') {
+    } else if (provider.type === 'sms' && provider.provider !== 'whatsapp-web') {
       setSmsCredentialsJson(formatJsonConfig(provider.credentials))
       setSmsOptionsJson(formatJsonConfig(provider.options))
     } else if (provider.type === 'push') {
@@ -232,6 +239,7 @@ export function View({
         sesRegion !== providerText(c, 'region')
       )
     }
+    if (isWhatsAppWebProvider) return whatsAppWebToken.trim() !== ''
     if (provider.type === 'sms') {
       return (
         !jsonStableEqual(
@@ -274,6 +282,8 @@ export function View({
     sesAccessKey,
     sesSecretKey,
     sesRegion,
+    isWhatsAppWebProvider,
+    whatsAppWebToken,
     smsCredentialsJson,
     smsOptionsJson,
     fcmServiceAccountJson,
@@ -310,6 +320,16 @@ export function View({
         replyToEmail: replyToEmail.trim(),
         replyToName: replyToName.trim(),
       })
+      return
+    }
+
+    if (isWhatsAppWebProvider) {
+      const authToken = whatsAppWebToken.trim()
+      if (!isWhatsAppWebToken(authToken)) {
+        toast.error(t('Enter a valid WhatsApp Web bridge token.'))
+        return
+      }
+      updateSettingsMutation.mutate({ credentials: { authToken } })
       return
     }
 
@@ -498,7 +518,8 @@ export function View({
       })
     },
     onSuccess: async () => {
-      setGmailAppPassword('')
+      setWhatsAppWebToken('')
+    setGmailAppPassword('')
       await queryClient.refetchQueries({
         queryKey: ['provider', 'project', projectId, providerId],
       })
@@ -833,7 +854,36 @@ export function View({
                     )}
                   </>
                 )}
-                {provider.type === 'sms' && (
+                {isWhatsAppWebProvider && projectId && providerId && (
+                  <WhatsAppWebPairingPanel
+                    key={`${projectId}/${providerId}`}
+                    projectId={projectId}
+                    providerId={providerId}
+                  />
+                )}
+                {isWhatsAppWebProvider && (
+                  <div>
+                    <Label htmlFor="whatsapp-web-token">
+                      {t('WhatsApp Web bridge token')}
+                    </Label>
+                    <Input
+                      id="whatsapp-web-token"
+                      type="password"
+                      autoComplete="new-password"
+                      value={whatsAppWebToken}
+                      onChange={(event) =>
+                        setWhatsAppWebToken(event.target.value)
+                      }
+                      className="mt-1.5"
+                    />
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {t(
+                        'Link your WhatsApp device before enabling this provider.',
+                      )}
+                    </p>
+                  </div>
+                )}
+                {provider.type === 'sms' && !isWhatsAppWebProvider && (
                   <>
                     <div>
                       <Label
@@ -1172,6 +1222,67 @@ export function View({
           </DialogContent>
         </Dialog>
       </div>
+    </div>
+  )
+}
+
+function WhatsAppWebPairingPanel({
+  projectId,
+  providerId,
+}: {
+  projectId: string
+  providerId: string
+}) {
+  const t = useT()
+  const pairing = useMutation({
+    mutationFn: () =>
+      getWhatsAppWebPairing(sdk.forProject(projectId).client, providerId),
+    gcTime: 0,
+  })
+  const status = pairing.data?.status
+
+  return (
+    <div className="space-y-3">
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        disabled={pairing.isPending}
+        onClick={() => pairing.mutate()}
+      >
+        {t('Check WhatsApp connection')}
+      </Button>
+      {pairing.data?.status === 'qr' && (
+        <>
+          <p className="text-sm text-muted-foreground">
+            {t(
+              'In WhatsApp, open Linked devices and choose Link a device. Scan this code, then check the connection again.',
+            )}
+          </p>
+          <img
+            src={`data:image/png;base64,${pairing.data.qr}`}
+            width={264}
+            height={264}
+            className="rounded-md bg-white p-2"
+            alt={t('WhatsApp linking QR code')}
+          />
+        </>
+      )}
+      {status === 'linked' && (
+        <p role="status" className="text-sm">
+          {t('WhatsApp is linked.')}
+        </p>
+      )}
+      {status === 'waiting' && (
+        <p role="status" className="text-sm">
+          {t('Waiting for a WhatsApp linking code. Check again in a moment.')}
+        </p>
+      )}
+      {(pairing.isError || status === 'unavailable') && (
+        <p role="status" className="text-sm text-destructive">
+          {t('WhatsApp Web is unavailable. Check the bridge connection.')}
+        </p>
+      )}
     </div>
   )
 }
