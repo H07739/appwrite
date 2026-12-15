@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react'
+import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { AppwriteLogo } from '@/components/global/auth/AppwriteLogo'
 import { MarketingSiteLink } from '@/components/global/shared/MarketingSiteLink'
-import { useT } from '@/lib/i18n/translate'
+import { useT, type Translator } from '@/lib/i18n/translate'
 import { cn } from '@/lib/utils'
 
 export type AuthFlowShellWidth = 'narrow' | 'illustration'
@@ -15,7 +15,10 @@ const WIDTH_CLASS: Record<AuthFlowShellWidth, string> = {
   illustration: 'max-w-lg md:max-w-4xl',
 }
 
-type AuthFlowShellProps = {
+type AuthFlowShellProps = Pick<
+  ComponentPropsWithoutRef<'div'>,
+  'lang' | 'dir'
+> & {
   children: ReactNode
   width?: AuthFlowShellWidth
   showLegal?: boolean
@@ -28,6 +31,7 @@ type AuthFlowShellProps = {
   /** Rendered after the footer and before the logo. */
   accountSwitcher?: ReactNode
   className?: string
+  translate?: Translator
 }
 
 export const authFlowShellFooterClassName =
@@ -46,8 +50,12 @@ export function AuthFlowShell({
   footer,
   accountSwitcher,
   className,
+  lang,
+  dir,
+  translate,
 }: AuthFlowShellProps) {
-  const t = useT()
+  const defaultTranslate = useT()
+  const t = translate ?? defaultTranslate
 
   const defaultLegal = (
     <p className={authFlowShellFooterClassName}>
@@ -66,6 +74,8 @@ export function AuthFlowShell({
   return (
     <div
       className={cn('bg-background relative h-full overflow-y-auto', className)}
+      lang={lang}
+      dir={dir}
     >
       <div className="flex min-h-full flex-col items-center p-6 md:p-10">
         <div className={cn('my-auto w-full min-w-0', WIDTH_CLASS[width])}>

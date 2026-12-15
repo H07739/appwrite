@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   createFileRoute,
+  Link,
   redirect,
   useNavigate,
   useRouter,
@@ -33,7 +34,7 @@ import {
   signInWithPasskey,
 } from '@/lib/passkeys'
 import { useConsoleProfile } from '@/hooks/use-console-profile'
-import { useT } from '@/lib/i18n/translate'
+import { translateSignInArabic } from '@/lib/i18n/messages/sign-in-ar'
 import { pageTitle } from '@/lib/utils/page-title'
 import {
   ensureConsoleAccountQueryData,
@@ -52,6 +53,7 @@ import { resolvePostAuthOrganizationId } from '@/lib/ensure-personal-org'
 import { isAddAccountSearch } from '@/lib/console-devices'
 
 const searchSchema = z.object({
+  lang: z.enum(['ar', 'en']).optional().catch(undefined),
   redirect: z
     .string()
     .optional()
@@ -100,7 +102,17 @@ export const Route = createFileRoute('/_auth/sign-in')({
       throw redirect({ to: CONSOLE_ENTRY_PATH, replace: true })
     }
   },
-  head: () => ({ meta: [{ title: pageTitle('Sign in') }] }),
+  head: ({ match }) => ({
+    meta: [
+      {
+        title: pageTitle(
+          match.search.lang === 'en'
+            ? 'Sign in'
+            : translateSignInArabic('Sign in'),
+        ),
+      },
+    ],
+  }),
 })
 
 interface PasskeyRequest {
@@ -113,8 +125,10 @@ interface PasskeyRequest {
 }
 
 function SignInPage() {
-  const t = useT()
   const search = useSearch({ from: '/_auth/sign-in' })
+  const language = search.lang ?? 'ar'
+  const direction = language === 'ar' ? 'rtl' : 'ltr'
+  const t = language === 'ar' ? translateSignInArabic : (text: string) => text
   const navigate = useNavigate()
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -122,6 +136,19 @@ function SignInPage() {
     null,
   )
   const [isOpeningMfa, setIsOpeningMfa] = useState(false)
+
+  const localizeError = (error: unknown, fallback: string) => {
+    if (language === 'en') return getErrorMessage(error, fallback)
+    if (error instanceof AppwriteException) {
+      if (error.type === 'user_invalid_credentials') {
+        return t('The email or password is incorrect.')
+      }
+      if (error.type === 'user_blocked')
+        return t('This account has been blocked.')
+      if (error.code === 429) return t('Too many attempts. Try again later.')
+    }
+    return t(fallback)
+  }
 
   const handleOAuthLogin = async (provider: OAuthLoginMethod) => {
     setOauthLoading(provider)
@@ -131,14 +158,17 @@ function SignInPage() {
       const successUrl = resolvedRedirect
         ? `${window.location.origin}${resolvedRedirect}`
         : `${window.location.origin}${CONSOLE_ENTRY_PATH}`
-      const failureUrl = `${window.location.origin}/sign-in${search.redirect ? `?redirect=${encodeURIComponent(search.redirect)}` : ''}`
+      const failureUrl = new URL('/sign-in', window.location.origin)
+      if (search.redirect)
+        failureUrl.searchParams.set('redirect', search.redirect)
+      if (search.lang) failureUrl.searchParams.set('lang', search.lang)
 
       setLastLoginMethod(provider)
 
       const url = await sdk.forConsole.account.createOAuth2Session({
         provider: CONSOLE_OAUTH_PROVIDERS[provider],
         success: successUrl,
-        failure: failureUrl,
+        failure: failureUrl.href,
       })
 
       if (typeof url === 'string') {
@@ -146,7 +176,7 @@ function SignInPage() {
       }
     } catch (error: unknown) {
       setOauthLoading(null)
-      toast.error(getErrorMessage(error, t(OAUTH_LOGIN_ERROR[provider])))
+      toast.error(localizeError(error, OAUTH_LOGIN_ERROR[provider]))
       console.error(`${provider} OAuth error:`, error)
     }
   }
@@ -182,7 +212,7 @@ function SignInPage() {
     } catch (error: unknown) {
       console.error('Post sign-in navigation error:', error)
       toast.error(
-        getErrorMessage(error, t('Signed in but could not open the console')),
+        localizeError(error, 'Signed in but could not open the console'),
       )
     }
   }
@@ -206,7 +236,7 @@ function SignInPage() {
     } catch (navigationError: unknown) {
       setIsOpeningMfa(false)
       toast.error(
-        getErrorMessage(navigationError, t('Could not open MFA verification')),
+        localizeError(navigationError, 'Could not open MFA verification'),
       )
     }
     return true
@@ -244,7 +274,7 @@ function SignInPage() {
       if (await openMfaIfRequired(error)) return
 
       // Show error for other failures
-      toast.error(getErrorMessage(error, t('Failed to sign in')))
+      toast.error(localizeError(error, 'Failed to sign in'))
       console.error('Sign in error:', error)
     },
   })
@@ -291,7 +321,7 @@ function SignInPage() {
 
       toast.error(
         passkeySignInErrorMessage(error, t) ??
-          getErrorMessage(error, t('Failed to sign in with a passkey')),
+          localizeError(error, 'Failed to sign in with a passkey'),
       )
       console.error('Passkey sign in error:', error)
     },
@@ -358,9 +388,32 @@ function SignInPage() {
   const passkeyBusy = passkeySignInMutation.isPending && passkeySelected
 
   return (
-    <AuthFlowShell width="illustration">
+    <AuthFlowShell
+      width="illustration"
+      lang={language}
+      dir={direction}
+      translate={t}
+    >
+      <div className="mb-3 flex justify-end text-sm">
+        <Link
+          to="/sign-in"
+          search={(previous) => ({
+            ...previous,
+            lang: language === 'ar' ? 'en' : 'ar',
+          })}
+          lang={language === 'ar' ? 'en' : 'ar'}
+          dir={language === 'ar' ? 'ltr' : 'rtl'}
+          className="link-neutral"
+          replace
+          resetScroll={false}
+        >
+          {language === 'ar' ? 'English' : 'العربية'}
+        </Link>
+      </div>
       <SignIn
         mode="sign-in"
+        translate={t}
+        direction={direction}
         onSubmit={(data) => signInMutation.mutate(data)}
         onOAuthLogin={features.accountOAuth ? handleOAuthLogin : undefined}
         onPasskeyAutofill={

@@ -285,6 +285,8 @@ interface SignInProps {
   redirect?: string // Optional redirect URL to preserve when switching between sign-in/sign-up
   /** Debug preview routes: cross-links stay on /debug/*-preview; demo user is fill-only. */
   preview?: boolean
+  translate?: Translator
+  direction?: 'ltr' | 'rtl'
 }
 
 export function SignIn({
@@ -298,8 +300,11 @@ export function SignIn({
   redirect,
   preview = false,
   showSSO = false,
+  translate,
+  direction,
 }: SignInProps) {
-  const t = useT()
+  const defaultTranslate = useT()
+  const t = translate ?? defaultTranslate
   const { isDebugModeOpen } = useDebugMode()
   const schema =
     mode === 'sign-in' ? createLoginSchema(t) : createSignUpSchema(t)
@@ -621,6 +626,8 @@ export function SignIn({
                   <FormControl>
                     <Input
                       type="email"
+                      dir={direction === 'rtl' ? 'ltr' : undefined}
+                      className={direction === 'rtl' ? 'text-right' : undefined}
                       placeholder={t('Your email')}
                       autoComplete={
                         mode === 'sign-in' && onPasskeyAutofill
