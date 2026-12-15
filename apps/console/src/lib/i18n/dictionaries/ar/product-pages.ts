@@ -192,7 +192,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Fast builds with built-in dependency cache':
     'يبني بسرعة مع وجود مخبأ تبعي مدمج في الداخل',
   'File tokens are secrets attached to a file that authorize preview, view, or download without session cookies. Create tokens from the Console or Server SDK, set an optional expiry, and share the URL with anyone. This avoids third-party cookie issues in embedded or cross-domain apps.':
-    'رموز الملفات هي أسرار ملحقة بملف يأذن بمعاينة أو عرض أو تنزيل بدون بسكويت الجلسة. إنشاء رموز من كونسول أو الخادم SDK، تعيين نهاية اختيارية، وتقاسم URL مع أي شخص. هذا يتجنب قضايا الكعكة الطرف الثالث في تطبيقات مضمنة أو شاملة النطاق.',
+    'رموز الملفات هي أسرار ملحقة بملف يأذن بمعاينة أو عرض أو تنزيل بدون ملفات تعريف الارتباط الجلسة. إنشاء رموز من كونسول أو الخادم SDK، تعيين نهاية اختيارية، وتقاسم URL مع أي شخص. هذا يتجنب قضايا الكعكة الطرف الثالث في تطبيقات مضمنة أو شاملة النطاق.',
   'File tokens docs': 'الملف رمزاً للدكتارات',
   'File tokens for expiring public links': 'رموز ملفّ لـ وصلات عامّة منتهية',
   'Fine-tune Auth from the Console Policies and Settings tabs. Set session length and limits, password strength and history, email signup rules, membership privacy, and which auth methods are enabled for your project.':
@@ -314,7 +314,7 @@ export const arProductPagesDictionary: Record<string, string> = {
     'أرسل على كل قناة من خدمة واحدة للمراسلة و SDK. استخدم البريد الإلكتروني المبتكر، و أنشئ Sms، و أنشئ Push لبريد المعاملات، و OTP شفرات، و تنبيهات متنقلة بدون توصيل ثلاثة تكاملات منفصلة للبائع.',
   'Send push notifications': 'أرسل إخطارات الدفع الدفع',
   'Share files with token-based preview, view, and download URLs that work without session cookies. Set an expiry date or keep links open-ended for external viewers.':
-    'شارك الملفات مع رمزي اعرض و تنزيل URLs يعمل بدون جلسة بسكويت تعيين تاريخ انتهاء أو إبقاء روابط مفتوحة للمشاهدين الخارجيين.',
+    'شارك الملفات مع رمزي اعرض و تنزيل URLs يعمل بدون جلسة ملفات تعريف الارتباط تعيين تاريخ انتهاء أو إبقاء روابط مفتوحة للمشاهدين الخارجيين.',
   'Should I use TablesDB or PostgreSQL?':
     'Should I use TablesDB or PostgreSQL?',
   'Show who is online, on the same page, or typing in team chat. Presences sync status and metadata over Realtime so you can add collaboration cues to shared docs, dashboards, and support tools without building sockets.':
@@ -379,7 +379,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Use the preview endpoint to resize, crop, convert format, set quality, add borders, and rotate images on demand. No pre-processing pipeline or duplicate files.':
     'استخدم نقطة نهاية معاينة لإعادة تحجيم، محصول، تحويل الشكل، ضبط الجودة، إضافة الحدود، و تدوير الصور عند الطلب. لا خط أنابيب ما قبل المعالجة أو ملفات مكررة.',
   'Verify sessions from Next.js, Nuxt, SvelteKit, and other server-rendered apps. Issue session cookies from your backend with dedicated guides and tutorials.':
-    'تحقق من الجلسات من Next.js, Nuxt, SvelteKit, وغيرها من التطبيقات التي يقدمها الخادم. إصدار بسكويت الجلسة من طرفك الخلفي مع أدلة ودروس تعليمية مخصصة.',
+    'تحقق من الجلسات من Next.js, Nuxt, SvelteKit, وغيرها من التطبيقات التي يقدمها الخادم. إصدار ملفات تعريف الارتباط الجلسة من طرفك الخلفي مع أدلة ودروس تعليمية مخصصة.',
   'What edge network and security features are included?':
     'ما هي الشبكة الحدية والملامح الأمنية التي تتضمنها؟',
   'What is the difference between static and SSR hosting?':
@@ -398,7 +398,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Yes. Add multiple domain rules on a site: point one hostname to the active production deployment, map another to a specific Git branch for staging, or configure redirects. Branch and commit preview URLs are also generated automatically for Git deployments.':
     'نعم. أضف قواعد مجال متعددة على الموقع: اوجه اسم مضيف واحد إلى نشر الإنتاج النشط، ارسم آخر إلى فرع غيت محدد للإعداد، أو أعد إعادة توجيه. فرع والتزم بمسار معاينة يتم توليدها أيضا تلقائيا لنشرات Get.',
   'Yes. Appwrite Auth is API-first, so you keep full control of the UI in your app and call the Account SDK for sign-up, login, sessions, and MFA. Quick starts cover React, Next.js, Vue, SvelteKit, Flutter, and other platforms. For server-rendered apps, verify sessions on your backend and issue HTTP-only cookies using the SSR guides.':
-    'نعم. Appwrite Auth هو API-First، لذلك تحتفظ بالسيطرة الكاملة على UI في تطبيقك وتستدعي حساب SDK لتوقيع، تسجيل، جلسات، و MFA. يبدأ سريع تغطية React، Next.js، Vue، SvelteKit، Flutter، والمنصات الأخرى. بالنسبة لتطبيقات حاسوب الخدمة، تحقق من الجلسات على الطرف الخلفي وإصدار HTTP فقط بسكويت باستخدام أدلة SSR.',
+    'نعم. Appwrite Auth هو API-First، لذلك تحتفظ بالسيطرة الكاملة على UI في تطبيقك وتستدعي حساب SDK لتوقيع، تسجيل، جلسات، و MFA. يبدأ سريع تغطية React، Next.js، Vue، SvelteKit، Flutter، والمنصات الأخرى. بالنسبة لتطبيقات حاسوب الخدمة، تحقق من الجلسات على الطرف الخلفي وإصدار HTTP فقط ملفات تعريف الارتباط باستخدام أدلة SSR.',
   'Yes. Appwrite Storage exposes a project-scoped HTTPS endpoint with SigV4-compatible signing. Copy the endpoint, access key, and secret from the Connect tab in your project to attach buckets to rclone, Terraform, or other S3 tooling without rebuilding upload pipelines.':
     'نعم. تخزين Appwrite يكشف عن نقطة نهاية منظار مشروع HTTPS مع توقيع متوافق مع SigV4. نسخ نقطة النهاية، مفتاح الوصول، والسر من لسان الاتصال في مشروعك للصق حاوية التخزين إلى rclone أو Terraform أو أدوات أخرى S3 دون إعادة بناء خطوط الأنابيب.',
   'Yes. Appwrite supports OAuth 2.0 with 30+ providers, including GitHub, Google, Apple, Discord, and Microsoft. Enable providers in the Console under Auth > Social providers, add your OAuth credentials and redirect URI, then start the flow from the Account SDK. Each OAuth sign-in creates an identity linked to the user account, so one person can connect multiple providers without duplicate accounts.':

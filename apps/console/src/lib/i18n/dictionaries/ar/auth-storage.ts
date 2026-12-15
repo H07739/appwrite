@@ -220,7 +220,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'المتصفح والعملاء المتنقلون. PKCE مطلوب دائما؛ لا يصدر سر العميل.',
   'Browser completes the flow with PKCE because JavaScript cannot store a client secret.':
     'المتصفح يكمل التدفق مع PKCE لأن JavaScript لا يستطيع تخزين سر عميل.',
-  'Bucket ID': 'Bucket ID',
+  'Bucket ID': 'معرّف حاوية التخزين',
   'Bucket ID:': 'Bucket ID:',
   'Bucket deleted': 'لقد حذفت البكيت',
   'Bucket has been deleted': 'تم حذف البكيت',
@@ -228,7 +228,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Bucket has been enabled': 'تم تمكين البكيت',
   'Bucket is disabled': '(باكيت) معطل',
   'Bucket limit reached for your plan.': 'حدّ (باكيت) وصل لخطّتك.',
-  'Bucket name': 'اسم البكيت',
+  'Bucket name': 'اسم حاوية التخزين',
   'Bucket name has been updated': 'تم تحديث اسم البكيت',
   'Bucket not found': 'لم يعثر على بكيت',
   'Bucket permissions have been updated': 'وتم تحديث تصاريح البكيت',
@@ -540,7 +540,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'File size exceeds plan limit':
     'يتجاوز حجم الملف حدود الخطة المحددة في الخطة',
   'File tokens allow you to share files publicly with anyone without configuring bucket or file permissions. They work around browser restrictions on third-party cookies and can be set to expire on a specific date or work indefinitely.':
-    'الملفات الرمزية تسمح لك بتقاسم الملفات علنا مع أي شخص بدون إعداد حاوية التخزين أو أذون الملفات. يعملون حول قيود المتصفح على بسكويت الطرف الثالث ويمكن تعيينها لانتهاء صلاحيتها في تاريخ محدد أو عمل غير محدد.',
+    'الملفات الرمزية تسمح لك بتقاسم الملفات علنا مع أي شخص بدون إعداد حاوية التخزين أو أذون الملفات. يعملون حول قيود المتصفح على ملفات تعريف الارتباط الطرف الثالث ويمكن تعيينها لانتهاء صلاحيتها في تاريخ محدد أو عمل غير محدد.',
   'File-level permissions only apply when file level security is enabled on the bucket.':
     'لا تنطبق أذون مستوى الملفات إلا عندما يكون مستوى أمن الملف ممكن على حاوية التخزين.',
   Files: 'الملفات',
@@ -735,7 +735,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'No tokens found. Create a token to share this file publicly.':
     'لا توجد أي رموز. إنشاء رمز للمشاركة في هذا الملف علانية.',
   'No users match your filters.': 'لا مستخدمون يطابقون مرشحاتك.',
-  'No users yet': 'لا يوجد مستخدمون حتى الآن',
+  'No users yet': 'لا يوجد مستخدمون بعد',
   'Not compliant': 'عدم الامتثال',
   Note: 'ملاحظة',
   'Null width or height omits that dimension from the preview URL so the API derives sizing (often from the other side). A number is an explicit pixel target.':

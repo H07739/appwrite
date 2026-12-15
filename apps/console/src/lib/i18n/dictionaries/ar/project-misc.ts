@@ -1779,7 +1779,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Terraform needs an API key with scopes for the resources you manage. Never commit secrets to Git.':
     'يحتاج تيرافورم مفتاح API مع نطاقات للموارد التي تديرها. لا تُرسل الأسرار أبداً إلى Git.',
   'never commit secrets to Git.': 'لا تُرتكبْ أسرارَ إلى Git.',
-  'Environment variable': 'متغير البيئة المتغير',
+  'Environment variable': 'متغير البيئة',
   'Terraform maps TF_VAR_<name> to variable "<name>". The name after TF_VAR_ must match exactly (usually lowercase), so for var.appwrite_api_key run:':
     'خرائط التيرافورم TF_VAR_ <name> إلى متغير "> اسم>". الاسم بعد TF_VAR_ يجب أن يتطابق بالضبط (عادة أقل حالة)، لذلك بالنسبة لفار. apكتابة_abi_ key تشغيل:',
   'A .env file is not read by Terraform. Export the variable in your shell (or use direnv) before terraform apply.':

@@ -916,7 +916,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'No databases found': 'لم تجد قواعد بيانات',
   'No databases match your filters':
     'لا توجد قواعد بيانات تطابق المرشحات الخاصة بك',
-  'No databases yet': 'لا توجد قواعد بيانات حتى الآن',
+  'No databases yet': 'لا توجد قواعد بيانات بعد',
   'All types': 'جميع الأنواع',
   Types: 'أنواع الأنواع/ أنواع',
   'No dead tuples found across user tables.':

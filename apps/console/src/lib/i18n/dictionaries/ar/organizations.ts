@@ -206,26 +206,26 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Can modify most resources but not critical backend.':
     'يمكن تعديل معظم الموارد ولكن ليس خلفية حرجة.',
   'Cancel Invitation': 'إلغاء دعوة',
-  'Cancel invitation': 'إلغاء دعوة الدعوة',
+  'Cancel invitation': 'إلغاء الدعوة',
   'Card added': 'البطاقة مُضافة',
   'Card expired': 'بطاقة انتهت صلاحيتها',
   'Cardholder name': 'اسم حامل البطاقة',
   Categories: 'الفئات',
   'Catch up on Init': '(ألحق بـ(إينيت',
-  'Change organization': 'تغيير المنظمة المنظمة',
-  'Change plan': 'خطة التغيير',
+  'Change organization': 'تبديل المؤسسة',
+  'Change plan': 'تغيير الخطة',
   'Changes to projects and services are limited until the outstanding invoice is paid. Complete payment to restore full access.':
     'وتقتصر التغييرات في المشاريع والخدمات إلى حين دفع الفاتورة المستحقة الدفع.',
   Check: 'كِشْ كِشْ كِشْفَ كِشْفَ فِي',
-  'Choose File': 'لا',
+  'Choose File': 'اختر ملفًا',
   'Choose a PNG from the app assets bucket or upload a new one.':
     'اختر PNG من حاوية التخزين الخاص بأصول التطبيق أو ارفع واحدة جديدة.',
-  'Choose domains to keep': 'اختر المجالات لتبقى',
-  'Choose exactly': 'اختر بالضبط بالضبط',
+  'Choose domains to keep': 'اختر النطاقات التي تريد الاحتفاظ بها',
+  'Choose exactly': 'اختر بالعدد المحدّد',
   'Choose existing address': 'اختر العنوان الحالي',
-  'Choose existing card': 'اختر بطاقة بطاقة قائمة',
-  'Choose members to keep': 'اختر الأعضاء للحفاظ على',
-  'Choose projects to keep': 'اختر مشاريع لتبقى',
+  'Choose existing card': 'اختر بطاقة موجودة',
+  'Choose members to keep': 'اختر الأعضاء الذين تريد الاحتفاظ بهم',
+  'Choose projects to keep': 'اختر المشاريع التي تريد الاحتفاظ بها',
   'Choose the plan that best fits your needs.':
     'اختر الخطة التي تناسب احتياجاتك على أفضل وجه.',
   'Choose whether this domain should renew automatically before it expires.':
@@ -246,26 +246,27 @@ export const arOrganizationsDictionary: Record<string, string> = {
     'بريد إلكتروني مع تذكرة ID. عادة في غضون 24 ساعة خلال ساعات الدعم.',
   'Confirming payment': 'تأكيد الدفع',
   'Contact emails': 'أما البريد الإلكتروني فيرجى الاتصال به',
-  'Contact for price': 'مُتّصل بالسعر',
+  'Contact for price': 'تواصل معنا لمعرفة السعر',
   'Continue in the old console': 'استمر في لوحة التحكم القديمة',
-  'Never used': 'لم تستخدم أبداً لم تستخدم أبداً لم تستخدم أبداً',
-  'Copy code': 'نُسخ شفرة الشفرة',
-  'Copy endpoint': 'انسخ نقطة النهاية',
+  'Never used': 'لم يُستخدم بعد',
+  'Copy code': 'نسخ الكود',
+  'Copy endpoint': 'نسخ عنوان نقطة الاتصال',
   'Copy this code and submit it at your new registrar to complete the transfer out.':
     'نسخ هذا الرمز واعرضه على مسجلك الجديد لإكمال النقل للخارج',
   'Copy this value now. For security, the full secret cannot be retrieved after you close this dialog.':
     'انسخ هذه القيمة الآن. للأمن، السر الكامل لا يمكن استرجاعه بعد إغلاق هذا الحوار.',
-  Cost: 'التكلفة التكلفة',
+  Cost: 'التكلفة',
   "Couldn't use this attachment": 'لم أستطع استخدام هذا الملحق',
-  'Coupon applied successfully': 'لقد نجح كوبون في تطبيق هذا الخيار بنجاح',
-  'Coupon code': 'الكوبون رمز',
+  'Coupon applied successfully': 'تم تطبيق رمز الخصم',
+  'Coupon code': 'رمز الخصم',
   'Coupon not found. Please check the code and try again.':
     'كوبون لم يجد، رجاء تحقق من الرمز وحاول مرة أخرى',
-  'Create DNS Record': 'إنشاء DNS سجلّ',
-  'Create Record': 'إنشاء سجل السجلات',
+  'Create DNS Record': 'إنشاء سجل DNS',
+  'Create Record': 'إنشاء سجل',
   'Create a new organization to manage your projects and organization members.':
-    'إنشاء منظمة جديدة لإدارة مشاريعك وأعضاء منظماتك.',
-  'Create a new project in your organization.': 'إنشاء جديد مشروع بوصة منظمتك.',
+    'أنشئ مؤسسة لإدارة مشاريعك وأعضائها.',
+  'Create a new project in your organization.':
+    'أنشئ مشروعًا جديدًا داخل مؤسستك.',
   'Create a project first': 'إنشاء مشروع أولاً',
   'Create a secret for confidential OAuth flows such as authorization code with server-side token exchange.':
     'إنشاء سرّ لـ OAuth مثل تفويض رمز مع خادم جانب رمزي التبادل.',
@@ -661,7 +662,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
     'لا توجد خطط متاحة، رجاء حاول أن تُعيد فتح الصفحة',
   'No projects to review. Confirm your member and domain selections above, then continue.':
     'لا مشاريع لمراجعتها. تأكد من اختيارات عضوك وميدانك أعلاه، ثم تابع.',
-  'No projects yet': 'لا توجد مشاريع حتى الآن',
+  'No projects yet': 'لا توجد مشاريع بعد',
   'No projects, members, domains, or resources will be deleted.':
     'لن تحذف أي مشاريع أو أعضاء أو مجالات أو موارد.',
   'No regions available': 'لا توجد مناطق متاحة',

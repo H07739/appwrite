@@ -111,7 +111,7 @@ export const arSitesDictionary: Record<string, string> = {
     'انتظر حتى تنتهي البناية أو تلغيها أولاً',
   deployments: 'عمليات نشر نشر في البعثات',
   deployment: 'نشر البعثة',
-  'No deployments yet': 'لم يتم بعد نشر أي أفراد',
+  'No deployments yet': 'لا توجد عمليات نشر بعد',
   'Create your first deployment to get started': 'أنشئ أول عملية نشر لك لتبدأ',
   'Delete Deployments': 'تحذف عبارة " عمليات النشر "',
   'Delete deployment': 'تحذف عبارة " النشر "',
@@ -137,7 +137,7 @@ export const arSitesDictionary: Record<string, string> = {
     'السجلات ستظهر هنا عندما يعمل موقعك.',
   log: '(ب) سجل سجل البيانات',
   logs: 'السجلات',
-  'No executions yet': 'لم يتم تنفيذ أي حكم بالإعدام بعد',
+  'No executions yet': 'لا توجد عمليات تنفيذ بعد',
   'Executions will appear here when your site runs.':
     'الإعدامات ستظهر هنا عندما يعمل موقعك',
   'No domains yet': 'لا مجال بعد',
@@ -273,7 +273,7 @@ export const arSitesDictionary: Record<string, string> = {
   'Failed to disconnect repository': 'فشل في فصل المستودع',
   'No changes to save': 'لا تغييرات لحفظها',
   'Please select an installation and repository': 'يرجى اختيار تثبيت ومستودع',
-  'Learn more': 'تعلّم المزيد أكثر',
+  'Learn more': 'معرفة المزيد',
   'Server side rendering':
     'جانب تقديم عرض جانب جانبي في تقديم تقديم عرض عرض جانب عرض جانب عرض جانب',
   'Static site': 'موقع ثابت',

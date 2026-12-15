@@ -970,7 +970,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Share tables, buckets, and functions without building custom RBAC.':
     'تقاسم الطاولات والدلاء والوظائف بدون بناء مخصص RBAC.',
   'Share without session cookies or bucket permissions.':
-    'شارك بدون بسكويت الجلسة أو أذون حاوية التخزين',
+    'شارك بدون ملفات تعريف الارتباط الجلسة أو أذون حاوية التخزين',
   'Share your experience and represent Appwrite in public.':
     'Share your experience and represent Appwrite in public.',
   'Share your name, email, company name, and website using the application form below.':
@@ -1117,7 +1117,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Technology Partner Program': 'برنامج برنامج شركاء برنامج التكنولوجيا',
   'Terms and Conditions': 'الأحكام والشروط',
   Terms: 'الشروط',
-  Cookies: 'كوكيز',
+  Cookies: 'ملفات تعريف الارتباط',
   'Text embeddings (MiniLM)': 'النص يدمج (MiniLM)',
   'Text embeddings (Nomic)': 'النص يدمج (الاسم)',
   'Text verification': 'التحقق من النصوص',
@@ -1728,8 +1728,8 @@ export const arMarketingDictionary: Record<string, string> = {
     'إدارة السجلات في الكونسول، بجانب مشاريعك.',
   'Connect Sites, Functions, or API domains with certificates issued for you.':
     'اتصل بالمواقع، الوظائف، أو مناطق API مع شهادات صادرة لك.',
-  'Your software factory': 'مصنع برامجك',
-  'starts here': 'تبدأ هنا',
+  'Your software factory': 'مصنع برمجياتك',
+  'starts here': 'يبدأ هنا',
   'An animated software factory where every Appwrite service builds apps on one production line':
     'مصنع برامج متحركة حيث كل خدمة Appwrite تبني تطبيقات على خط إنتاج واحد',
   'The Appwrite Console': 'The Appwrite Console',

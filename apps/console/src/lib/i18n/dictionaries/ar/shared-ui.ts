@@ -95,7 +95,8 @@ export const arSharedUiDictionary: Record<string, string> = {
   'Console user': 'مستخدم مُستخدم مُخنث',
   'Contact Support': 'دعم الاتصال دعم الدعم دعم الاتصال',
   'Cookie preferences': 'أفضليات الكعكة',
-  'We use cookies to improve Appwrite.': 'نستخدم البسكويت لتحسين Appwrite.',
+  'We use cookies to improve Appwrite.':
+    'نستخدم ملفات تعريف الارتباط لتحسين Appwrite.',
   'Copied line': 'خط مُقَسَّم',
   'Copy branch name': 'ن نسخ اسم الفرع',
   'Copy commit hash': 'نسخ تنفيذ هاش',
@@ -514,7 +515,7 @@ export const arSharedUiDictionary: Record<string, string> = {
   'View full value': 'عرض كامل القيمة',
   'Waiting for build logs...': '.... تنتظر سجلات البناء',
   'We use essential cookies to keep you signed in, manage site access, and remember your preferences. With your permission, we also use analytics to understand how Appwrite is used and improve it. Read our':
-    'نستخدم البسكويت الأساسي لإبقائكم موقعين، وندير الوصول للموقع، ونتذكر تفضيلاتكم. بعد إذنكم، نستخدم أيضاً التحليل لفهم كيفية استخدام Appwrite وتحسينه. اقرأوا ما لدينا. اقرأوا ما لدينا من تفضيلات',
+    'نستخدم ملفات تعريف الارتباط الأساسي لإبقائكم موقعين، وندير الوصول للموقع، ونتذكر تفضيلاتكم. بعد إذنكم، نستخدم أيضاً التحليل لفهم كيفية استخدام Appwrite وتحسينه. اقرأوا ما لدينا. اقرأوا ما لدينا من تفضيلات',
   'We value your privacy': 'نحن نقدر خصوصيتك',
   'You cannot impersonate your own operator account.':
     'لا يمكنك انتحال شخصية حسابك الخاص بالمشغل',

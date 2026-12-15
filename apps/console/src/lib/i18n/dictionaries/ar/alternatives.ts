@@ -1328,7 +1328,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Users and teams double as email, SMS, and push targets.':
     'المستخدمون و الفرق ضعفوا البريد الإلكتروني SMS، و دفع الأهداف.',
   'Server-side sign-in with secure, HTTP-only session cookies.':
-    'توقيع على جانب الخادم مع تأمين، بسكويت جلسة HTTP فقط.',
+    'توقيع على جانب الخادم مع تأمين، ملفات تعريف الارتباط جلسة HTTP فقط.',
   'Auth0 sells sign-in. Appwrite ships the whole platform behind it.':
     'Auth0 يبيع التوقيع. Appwrite يشحن المنصة كلها خلفه.',
   'Appwrite Auth is one of ten products in the same open-source platform, so users, data, files, functions, and hosting share one Console and one bill.':
