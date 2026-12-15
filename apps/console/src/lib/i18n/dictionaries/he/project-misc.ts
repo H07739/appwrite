@@ -4,6 +4,18 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const heProjectMiscDictionary: Record<string, string> = {
+  'Send email from your personal Gmail account.':
+    'שלחו דוא״ל מחשבון Gmail האישי שלכם.',
+  'Gmail address': 'כתובת Gmail',
+  'Google app password': 'סיסמת אפליקציה של Google',
+  'Turn on 2-Step Verification in your Google Account to create an app password.':
+    'הפעילו אימות דו-שלבי בחשבון Google כדי ליצור סיסמת אפליקציה.',
+  'Create a Google app password': 'יצירת סיסמת אפליקציה של Google',
+  'Enter a valid personal Gmail address.': 'הזינו כתובת Gmail אישית תקינה.',
+  'Enter a 16-character Google app password.':
+    'הזינו סיסמת אפליקציה של Google בת 16 תווים.',
+  'Leave blank to keep the current app password.':
+    'השאירו את השדה ריק כדי לשמור על סיסמת האפליקציה הנוכחית.',
   // Common actions and labels
   Cancel: 'ביטול',
   Delete: 'מחיקה',

@@ -3,6 +3,19 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const jaProjectMiscDictionary: Record<string, string> = {
+  'Send email from your personal Gmail account.':
+    '個人の Gmail アカウントからメールを送信します。',
+  'Gmail address': 'Gmail アドレス',
+  'Google app password': 'Google アプリ パスワード',
+  'Turn on 2-Step Verification in your Google Account to create an app password.':
+    'Google アカウントの 2 段階認証を有効にすると、アプリ パスワードを作成できます。',
+  'Create a Google app password': 'Google アプリ パスワードを作成する',
+  'Enter a valid personal Gmail address.':
+    '有効な個人用 Gmail アドレスを入力してください。',
+  'Enter a 16-character Google app password.':
+    '16 文字の Google アプリ パスワードを入力してください。',
+  'Leave blank to keep the current app password.':
+    '現在のアプリ パスワードを維持するには空欄にしてください。',
   'Copy ID': 'ID をコピー',
   'Copy name': '名前をコピー',
   'Copy as JSON': 'JSON としてコピー',

@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearch } from '@tanstack/react-router'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { ID, SmtpEncryption } from '@appwrite.io/console'
+import { z } from 'zod'
 import { ChevronRight, Mail, Phone, Bell } from 'lucide-react'
 import { WizardLayout } from '@/components/global/shared/WizardLayout'
 import { Button } from '@/components/ui/button'
@@ -30,6 +31,12 @@ import type { AnalyticsActionId } from '@/lib/analytics-actions'
 import { cn } from '@/lib/utils'
 import { PUBLIC_ICON_MUTED_CLASSES } from '@/lib/public-icon-classes'
 import { DEFAULT_AWS_SES_REGION } from '@/lib/messaging/aws-ses-regions'
+import {
+  GMAIL_SMTP_HOST,
+  GOOGLE_APP_PASSWORDS_URL,
+  isGmailAppPassword,
+  normalizeGmailAppPassword,
+} from '@/lib/messaging/gmail-smtp'
 import {
   parseAppwritePushExpiry,
   parseAppwritePushQos,
@@ -76,6 +83,7 @@ interface ProviderField {
   defaultValue?: string | number | boolean
   options?: SelectOption[]
   helper?: string
+  helperLink?: { href: string; label: string }
 }
 
 interface ProviderConfig {
@@ -138,6 +146,65 @@ const PHONE_FROM_FIELD: ProviderField = {
 
 const PROVIDERS: ProviderConfig[] = [
   // Email
+  {
+    id: 'gmail',
+    name: 'Gmail',
+    type: 'email',
+    icon: 'google.svg',
+    description: 'Send email from your personal Gmail account.',
+    fields: [
+      { ...COMMON_NAME_FIELD, defaultValue: 'Gmail' },
+      {
+        key: 'gmailAddress',
+        label: 'Gmail address',
+        type: 'email',
+        required: true,
+        placeholder: 'you@gmail.com',
+      },
+      {
+        key: 'password',
+        label: 'Google app password',
+        type: 'password',
+        required: true,
+        helper:
+          'Turn on 2-Step Verification in your Google Account to create an app password.',
+        helperLink: {
+          href: GOOGLE_APP_PASSWORDS_URL,
+          label: 'Create a Google app password',
+        },
+      },
+      COMMON_FROM_EMAIL_FIELDS[0],
+    ],
+    submit: (projectSdk, providerId, values) => {
+      const address = String(values.gmailAddress).trim()
+      const password = normalizeGmailAppPassword(String(values.password))
+      if (
+        !z
+          .email()
+          .regex(/@(?:gmail|googlemail)\.com$/i)
+          .safeParse(address).success
+      ) {
+        throw new Error(translate('Enter a valid personal Gmail address.'))
+      }
+      if (!isGmailAppPassword(password)) {
+        throw new Error(translate('Enter a 16-character Google app password.'))
+      }
+
+      return projectSdk.messaging.createSMTPProvider({
+        providerId,
+        name: String(values.name).trim(),
+        host: GMAIL_SMTP_HOST,
+        port: 465,
+        encryption: SmtpEncryption.Ssl,
+        autoTLS: true,
+        username: address,
+        password,
+        fromEmail: address,
+        fromName: optString(values.fromName),
+        enabled: true,
+      })
+    },
+  },
   {
     id: 'smtp',
     name: 'SMTP',
@@ -1123,9 +1190,24 @@ function FieldRenderer({
         }
         onChange={(e) => onChange(e.target.value)}
         placeholder={field.placeholder}
+        autoComplete={
+          field.helperLink && field.type === 'password'
+            ? 'new-password'
+            : undefined
+        }
       />
       {field.helper && (
         <p className="text-[12px] text-muted-foreground">{t(field.helper)}</p>
+      )}
+      {field.helperLink && (
+        <a
+          href={field.helperLink.href}
+          target="_blank"
+          rel="noreferrer"
+          className="link-neutral text-xs"
+        >
+          {t(field.helperLink.label)}
+        </a>
       )}
     </div>
   )

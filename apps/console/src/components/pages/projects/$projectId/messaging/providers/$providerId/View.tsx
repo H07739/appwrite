@@ -34,6 +34,11 @@ import { useT } from '@/lib/i18n/translate'
 import { sdk } from '@/lib/appwrite/sdk'
 import { patchMessagingProvider } from '@/lib/messaging/patch-messaging-provider'
 import {
+  GMAIL_SMTP_HOST,
+  isGmailAppPassword,
+  normalizeGmailAppPassword,
+} from '@/lib/messaging/gmail-smtp'
+import {
   parseAppwritePushExpiry,
   parseAppwritePushQos,
   type AppwritePushOptions,
@@ -99,6 +104,9 @@ export function View({
     initialProvider,
   )
   const provider = providerFromHook ?? initialProvider
+  const isGmailProvider =
+    provider?.provider === 'smtp' &&
+    providerText(provider.credentials, 'host').toLowerCase() === GMAIL_SMTP_HOST
 
   const activeTab = useMemo(() => {
     const pathParts = location.pathname.split('/').filter(Boolean)
@@ -149,6 +157,7 @@ export function View({
   const [fromName, setFromName] = useState('')
   const [replyToEmail, setReplyToEmail] = useState('')
   const [replyToName, setReplyToName] = useState('')
+  const [gmailAppPassword, setGmailAppPassword] = useState('')
   const [sesAccessKey, setSesAccessKey] = useState('')
   const [sesSecretKey, setSesSecretKey] = useState('')
   const [sesRegion, setSesRegion] = useState('')
@@ -163,6 +172,10 @@ export function View({
   const [apnsBundleId, setApnsBundleId] = useState('')
   const [appwriteQos, setAppwriteQos] = useState('')
   const [appwriteExpiry, setAppwriteExpiry] = useState('')
+
+  useEffect(() => {
+    setGmailAppPassword('')
+  }, [projectId, providerId])
 
   // Sync local form state when provider loads or refetches
   useEffect(() => {
@@ -209,6 +222,7 @@ export function View({
         fromName.trim() !== providerText(o, 'fromName').trim() ||
         replyToEmail.trim() !== providerText(o, 'replyToEmail').trim() ||
         replyToName.trim() !== providerText(o, 'replyToName').trim()
+      if (isGmailProvider) return emailChanged || gmailAppPassword.trim() !== ''
       if (provider.provider !== 'ses') return emailChanged
       const c = provider.credentials ?? {}
       return (
@@ -255,6 +269,8 @@ export function View({
     fromName,
     replyToEmail,
     replyToName,
+    gmailAppPassword,
+    isGmailProvider,
     sesAccessKey,
     sesSecretKey,
     sesRegion,
@@ -273,6 +289,11 @@ export function View({
     if (!provider || !projectId || !providerId) return
 
     if (provider.type === 'email') {
+      const password = isGmailProvider ? normalizeGmailAppPassword(gmailAppPassword) : ''
+      if (password && !isGmailAppPassword(password)) {
+        toast.error(t('Enter a 16-character Google app password.'))
+        return
+      }
       const credentials =
         provider.provider === 'ses'
           ? {
@@ -281,7 +302,7 @@ export function View({
               secretKey: sesSecretKey.trim() || undefined,
               region: sesRegion.trim() || undefined,
             }
-          : ((provider.credentials ?? {}) as Record<string, unknown>)
+          : { ...(provider.credentials ?? {}), ...(password ? { password } : {}) }
       updateSettingsMutation.mutate({
         credentials,
         fromEmail: fromEmail.trim(),
@@ -477,6 +498,7 @@ export function View({
       })
     },
     onSuccess: async () => {
+      setGmailAppPassword('')
       await queryClient.refetchQueries({
         queryKey: ['provider', 'project', projectId, providerId],
       })
@@ -733,6 +755,28 @@ export function View({
                         placeholder={t('Reply Name')}
                       />
                     </div>
+                    {isGmailProvider && (
+                      <div>
+                        <Label
+                          htmlFor="gmail-app-password"
+                          className="text-[13px] font-medium text-foreground"
+                        >
+                          {t('Google app password')}
+                        </Label>
+                        <Input
+                          id="gmail-app-password"
+                          type="password"
+                          value={gmailAppPassword}
+                          onChange={(event) => setGmailAppPassword(event.target.value)}
+                          className="mt-1.5 h-9 border-border bg-background text-[13px]"
+                          autoComplete="new-password"
+                          disabled={updateSettingsMutation.isPending}
+                        />
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {t('Leave blank to keep the current app password.')}
+                        </p>
+                      </div>
+                    )}
                     {provider.provider === 'ses' && (
                       <>
                         <div>

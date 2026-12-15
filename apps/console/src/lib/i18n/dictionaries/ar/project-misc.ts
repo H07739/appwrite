@@ -1,4 +1,16 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  'Send email from your personal Gmail account.':
+    'أرسل البريد من حساب Gmail الشخصي.',
+  'Gmail address': 'عنوان Gmail',
+  'Google app password': 'كلمة مرور تطبيق Google',
+  'Turn on 2-Step Verification in your Google Account to create an app password.':
+    'فعّل التحقّق بخطوتين في حساب Google لتتمكّن من إنشاء كلمة مرور للتطبيق.',
+  'Create a Google app password': 'إنشاء كلمة مرور تطبيق Google',
+  'Enter a valid personal Gmail address.': 'أدخل عنوان Gmail شخصيًا صالحًا.',
+  'Enter a 16-character Google app password.':
+    'أدخل كلمة مرور تطبيق Google المكوّنة من 16 حرفًا.',
+  'Leave blank to keep the current app password.':
+    'اترك الحقل فارغًا للاحتفاظ بكلمة مرور التطبيق الحالية.',
   'Try a different search term.': 'حاول مختلف ابحث مصطلح.',
   'API key created successfully': 'تم إنشاء مفتاح API بنجاح',
   'Failed to create API key': 'فشل في إنشاء مفتاح API',
