@@ -46,10 +46,8 @@ import {
 import { AwsSesRegionSelect } from '../../_components/AwsSesRegionSelect'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
 import type { Models } from '@appwrite.io/console'
-import {
-  getWhatsAppWebPairing,
-  isWhatsAppWebToken,
-} from '@/lib/messaging/whatsapp-web'
+import { isWhatsAppWebToken } from '@/lib/messaging/whatsapp-web'
+import { WhatsAppWebPairingPanel } from '../_components/WhatsAppWebPairingPanel'
 import { ProviderDeliveriesCard } from '../../_components/ProviderDeliveriesCard'
 
 // Provider credentials and options are provider-specific objects in the SDK.
@@ -1222,67 +1220,6 @@ export function View({
           </DialogContent>
         </Dialog>
       </div>
-    </div>
-  )
-}
-
-function WhatsAppWebPairingPanel({
-  projectId,
-  providerId,
-}: {
-  projectId: string
-  providerId: string
-}) {
-  const t = useT()
-  const pairing = useMutation({
-    mutationFn: () =>
-      getWhatsAppWebPairing(sdk.forProject(projectId).client, providerId),
-    gcTime: 0,
-  })
-  const status = pairing.data?.status
-
-  return (
-    <div className="space-y-3">
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        disabled={pairing.isPending}
-        onClick={() => pairing.mutate()}
-      >
-        {t('Check WhatsApp connection')}
-      </Button>
-      {pairing.data?.status === 'qr' && (
-        <>
-          <p className="text-sm text-muted-foreground">
-            {t(
-              'In WhatsApp, open Linked devices and choose Link a device. Scan this code, then check the connection again.',
-            )}
-          </p>
-          <img
-            src={`data:image/png;base64,${pairing.data.qr}`}
-            width={264}
-            height={264}
-            className="rounded-md bg-white p-2"
-            alt={t('WhatsApp linking QR code')}
-          />
-        </>
-      )}
-      {status === 'linked' && (
-        <p role="status" className="text-sm">
-          {t('WhatsApp is linked.')}
-        </p>
-      )}
-      {status === 'waiting' && (
-        <p role="status" className="text-sm">
-          {t('Waiting for a WhatsApp linking code. Check again in a moment.')}
-        </p>
-      )}
-      {(pairing.isError || status === 'unavailable') && (
-        <p role="status" className="text-sm text-destructive">
-          {t('WhatsApp Web is unavailable. Check the bridge connection.')}
-        </p>
-      )}
     </div>
   )
 }

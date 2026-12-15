@@ -4,9 +4,12 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const heProjectMiscDictionary: Record<string, string> = {
+  'Create another provider': 'יצירת ספק נוסף',
+  'Loading providers…': 'טוען ספקים…',
+  'Failed to load providers': 'טעינת הספקים נכשלה',
   'Check WhatsApp connection': 'בדיקת החיבור ל-WhatsApp',
-  'In WhatsApp, open Linked devices and choose Link a device. Scan this code, then check the connection again.':
-    'ב-WhatsApp פותחים את ״מכשירים מקושרים״ ובוחרים ״קישור מכשיר״. סורקים את הקוד ובודקים שוב את החיבור.',
+  'In WhatsApp, open Linked devices and choose Link a device. Scan this code with your phone.':
+    'ב-WhatsApp פותחים את ״מכשירים מקושרים״ ובוחרים ״קישור מכשיר״. סורקים את הקוד באמצעות הטלפון.',
   'WhatsApp linking QR code': 'קוד QR לקישור WhatsApp',
   'WhatsApp is linked.': 'WhatsApp מקושר.',
   'Waiting for a WhatsApp linking code. Check again in a moment.':

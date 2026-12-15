@@ -6,8 +6,8 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearch } from '@tanstack/react-router'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { ID, SmtpEncryption } from '@appwrite.io/console'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { ID, Query, SmtpEncryption } from '@appwrite.io/console'
 import { z } from 'zod'
 import { ChevronRight, Mail, Phone, Bell } from 'lucide-react'
 import { WizardLayout } from '@/components/global/shared/WizardLayout'
@@ -53,6 +53,7 @@ import {
   type SmtpQuickSetupProviderId,
 } from '@/lib/smtp/providers'
 import { birdRegion } from '@/lib/smtp/bird'
+import { WhatsAppWebPairingPanel } from '../_components/WhatsAppWebPairingPanel'
 import { AwsSesRegionSelect } from '../../_components/AwsSesRegionSelect'
 import {
   OneClickSetup,
@@ -800,6 +801,8 @@ export function CreateProviderWizardView() {
   const [step, setStep] = useState<'pick' | 'configure'>('pick')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [values, setValues] = useState<Record<string, unknown>>({})
+  const [createAnotherWhatsAppProvider, setCreateAnotherWhatsAppProvider] = useState(false)
+  const [whatsAppProviderId, setWhatsAppProviderId] = useState<string>()
 
   const { project } = useProject(pid)
   const search = useSearch({ strict: false })
@@ -815,6 +818,24 @@ export function CreateProviderWizardView() {
     () => PROVIDERS.find((p) => p.id === selectedId) ?? null,
     [selectedId],
   )
+  const configuringWhatsApp = step === 'configure' && selectedId === 'whatsapp-web'
+  const whatsAppProviders = useQuery({
+    queryKey: ['providers', 'project', pid, 'whatsapp-web'],
+    queryFn: () =>
+      sdk.forProject(pid).messaging.listProviders({
+        queries: [Query.equal('provider', 'whatsapp-web')],
+      }),
+    enabled: configuringWhatsApp && !!pid,
+    retry: false,
+  })
+  const existingWhatsAppProviders = whatsAppProviders.data?.providers ?? []
+  const whatsAppProvider = existingWhatsAppProviders.find(
+    (provider) => provider.$id === whatsAppProviderId,
+  ) ?? existingWhatsAppProviders[0]
+  const pairingProviderId = configuringWhatsApp && !createAnotherWhatsAppProvider
+    ? whatsAppProviderId ?? whatsAppProvider?.$id
+    : undefined
+
   const oneClickProvider = selected?.oneClick
     ? getAvailableSmtpQuickSetupProvider(selected.oneClick.provider)
     : undefined
@@ -898,6 +919,12 @@ export function CreateProviderWizardView() {
       toast.success(
         `${t('Provider')} ${selected?.name} ${t('created successfully')}`,
       )
+      if (selectedId === 'whatsapp-web') {
+        setWhatsAppProviderId(provider.$id)
+        setCreateAnotherWhatsAppProvider(false)
+        setValues({})
+        return
+      }
       navigate({
         to: '/projects/$projectId/messaging/providers/$providerId',
         params: { projectId: pid, providerId: provider.$id },
@@ -909,6 +936,8 @@ export function CreateProviderWizardView() {
 
   const handlePickProvider = (p: ProviderConfig) => {
     setSelectedId(p.id)
+    setCreateAnotherWhatsAppProvider(false)
+    setWhatsAppProviderId(undefined)
     setValues(defaultsForProvider(p))
     setStep('configure')
     setAutoStartOneClick(false)
@@ -930,8 +959,12 @@ export function CreateProviderWizardView() {
       ? `${t('Configure')} ${selected.name}`
       : t('Add provider')
 
+  const showProviderForm =
+    !configuringWhatsApp ||
+    (!pairingProviderId && !whatsAppProviders.isPending && !whatsAppProviders.isError)
+
   const footer =
-    step === 'configure' && selected ? (
+    step === 'configure' && selected && showProviderForm ? (
       <div className="flex w-full justify-end">
         <Button
           type="button"
@@ -984,13 +1017,61 @@ export function CreateProviderWizardView() {
               }
             />
           ) : null}
-          <ProviderForm
-            provider={selected}
-            values={values}
-            onChange={(key, value) =>
-              setValues((prev) => ({ ...prev, [key]: value }))
-            }
-          />
+          {pairingProviderId && (
+            <>
+              {existingWhatsAppProviders.length > 1 && (
+                <div className="space-y-2">
+                  <Label htmlFor="whatsapp-web-provider">{t('Provider')}</Label>
+                  <Select value={pairingProviderId} onValueChange={setWhatsAppProviderId}>
+                    <SelectTrigger id="whatsapp-web-provider">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {existingWhatsAppProviders.map((provider) => (
+                        <SelectItem key={provider.$id} value={provider.$id}>
+                          {provider.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+              <WhatsAppWebPairingPanel
+                key={pairingProviderId}
+                projectId={pid}
+                providerId={pairingProviderId}
+                enabled={whatsAppProvider?.$id === pairingProviderId && whatsAppProvider.enabled}
+              />
+              <Button type="button" variant="ghost" onClick={() => {
+                setCreateAnotherWhatsAppProvider(true)
+                setValues(defaultsForProvider(selected))
+              }}>
+                {t('Create another provider')}
+              </Button>
+            </>
+          )}
+          {configuringWhatsApp && !pairingProviderId && whatsAppProviders.isPending && (
+            <p role="status" className="text-sm text-muted-foreground">{t('Loading providers…')}</p>
+          )}
+          {configuringWhatsApp && !pairingProviderId && whatsAppProviders.isError && (
+            <div className="space-y-2">
+              <p role="alert" className="text-sm text-destructive">
+                {getErrorMessage(whatsAppProviders.error) || t('Failed to load providers')}
+              </p>
+              <Button type="button" variant="outline" onClick={() => void whatsAppProviders.refetch()}>
+                {t('Retry')}
+              </Button>
+            </div>
+          )}
+          {showProviderForm && (
+            <ProviderForm
+              provider={selected}
+              values={values}
+              onChange={(key, value) =>
+                setValues((prev) => ({ ...prev, [key]: value }))
+              }
+            />
+          )}
         </div>
       )}
     </WizardLayout>

@@ -9,9 +9,9 @@ docker compose --env-file "$HOME/.config/appwrite-whatsapp-web/bridge.env" \
   -f apps/whatsapp-web/compose.yml up -d --build
 ```
 
-1. In Appwrite, open **Messaging → Providers → Create provider → SMS → WhatsApp Web**. Enter `WHATSAPP_SEND_TOKEN` as the bridge token.
-2. Open the provider's settings and click **Check WhatsApp connection**. On your phone, open WhatsApp and choose **Linked devices → Link a device**. Scan the code shown in Appwrite.
-3. Check the connection again and enable the provider once the account is linked.
+1. In Appwrite, open **Messaging → Providers → Create provider → SMS → WhatsApp Web**. If no provider exists, enter `WHATSAPP_SEND_TOKEN` as the bridge token and create the provider.
+2. Scan the QR code shown in the configuration screen. In WhatsApp on your phone, choose **Linked devices → Link a device**. The provider's settings page also shows the code.
+3. Enable the provider once the configuration screen shows that the account is linked.
 4. Use an SMS target with an international phone number. If multiple SMS providers are enabled, assign WhatsApp Web explicitly to the target. Create your text message through the SMS channel.
 
 Appwrite marks a send successful when WhatsApp Web shows the outgoing message in the chat. If the bridge reports an uncertain send, check the chat before sending another copy. Disconnect the browser from **Linked devices** on your phone.

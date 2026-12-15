@@ -3,9 +3,12 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const jaProjectMiscDictionary: Record<string, string> = {
+  'Create another provider': '別のプロバイダーを作成',
+  'Loading providers…': 'プロバイダーを読み込み中…',
+  'Failed to load providers': 'プロバイダーを読み込めませんでした',
   'Check WhatsApp connection': 'WhatsApp の接続を確認',
-  'In WhatsApp, open Linked devices and choose Link a device. Scan this code, then check the connection again.':
-    'WhatsApp で「リンク済みデバイス」を開き、「デバイスをリンク」を選択してください。このコードをスキャンして、接続をもう一度確認してください。',
+  'In WhatsApp, open Linked devices and choose Link a device. Scan this code with your phone.':
+    'WhatsApp で「リンク済みデバイス」を開き、「デバイスをリンク」を選択してください。スマートフォンでこのコードをスキャンします。',
   'WhatsApp linking QR code': 'WhatsApp をリンクする QR コード',
   'WhatsApp is linked.': 'WhatsApp はリンク済みです。',
   'Waiting for a WhatsApp linking code. Check again in a moment.':

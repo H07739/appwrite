@@ -1,7 +1,10 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  'Create another provider': 'إنشاء مزوّد آخر',
+  'Loading providers…': 'جارٍ تحميل المزوّدين…',
+  'Failed to load providers': 'تعذّر تحميل المزوّدين',
   'Check WhatsApp connection': 'تحقّق من اتصال واتساب',
-  'In WhatsApp, open Linked devices and choose Link a device. Scan this code, then check the connection again.':
-    'افتح الأجهزة المرتبطة في واتساب واختر ربط جهاز. امسح هذا الرمز، ثم تحقّق من الاتصال مجددًا.',
+  'In WhatsApp, open Linked devices and choose Link a device. Scan this code with your phone.':
+    'افتح الأجهزة المرتبطة في واتساب واختر ربط جهاز. امسح هذا الرمز بهاتفك.',
   'WhatsApp linking QR code': 'رمز الاستجابة السريعة لربط واتساب',
   'WhatsApp is linked.': 'تم ربط واتساب.',
   'Waiting for a WhatsApp linking code. Check again in a moment.':
