@@ -1,0 +1,211 @@
+# تثبيت نسخة Appwrite المعدّلة باستخدام Docker
+
+يبني هذا الدليل الخادم ولوحة التحكم من مستودع `H07739/appwrite` حتى تظهر تعديلات هذه النسخة. تشمل الإضافات دعم العربية واتجاه الكتابة من اليمين إلى اليسار في واجهات لوحة التحكم، وإرسال البريد من حساب Gmail شخصي، وإرسال الرسائل النصية عبر جلسة واتساب ويب مرتبطة.
+
+## 1. تجهيز الخادم
+
+استخدم خادم Linux ثبّت عليه Git وOpenSSL وDocker Engine وملحقي Buildx وCompose. تحتاج الأمثلة إلى Docker Compose 2.24.4 أو أحدث، وإلى صلاحية تشغيل أوامر Docker. يستغرق البناء الأول وقتًا لأنه يترجم مكوّنات الخادم ويبني لوحة التحكم. نفّذ الأوامر التالية في Bash. [تثبيت Docker على Ubuntu](https://docs.docker.com/engine/install/ubuntu/) · [دمج ملفات Compose](https://docs.docker.com/reference/compose-file/merge/)
+
+```bash
+docker version
+docker compose version
+docker buildx version
+
+git clone https://github.com/H07739/appwrite.git
+cd appwrite
+```
+
+## 2. إعداد بيئة التثبيت الأول
+
+أنشئ ملف الإعدادات خارج المستودع. عند إعادة البناء أو التحديث، استخدم الملف نفسه حتى تبقى مفاتيح التشفير وكلمات مرور قواعد البيانات متوافقة مع البيانات الموجودة.
+
+```bash
+umask 077
+config_dir="$HOME/.config/appwrite-fork"
+mkdir -p "$config_dir"
+
+if [ ! -e "$config_dir/appwrite.env" ]; then
+  git show HEAD:.env > "$config_dir/appwrite.env"
+  sed -i \
+    -e 's/^_APP_ENV=.*/_APP_ENV=production/' \
+    -e 's/^_APP_DOMAIN=.*/_APP_DOMAIN=localhost/' \
+    -e 's/^_APP_CONSOLE_DOMAIN=.*/_APP_CONSOLE_DOMAIN=localhost/' \
+    -e 's/^_APP_CONSOLE_HOSTNAMES=.*/_APP_CONSOLE_HOSTNAMES=localhost/' \
+    -e 's|^_APP_CONSOLE_URL=.*|_APP_CONSOLE_URL=http://localhost:8080|' \
+    -e 's/^_APP_CONSOLE_WHITELIST_ROOT=.*/_APP_CONSOLE_WHITELIST_ROOT=enabled/' \
+    -e 's/^_APP_SMTP_HOST=.*/_APP_SMTP_HOST=/' \
+    "$config_dir/appwrite.env"
+
+  for name in _APP_OPENSSL_KEY_V1 _APP_EXECUTOR_SECRET _APP_JOBS_SECRET \
+      _APP_NOTIFICATIONS_TRACKING_SECRET _APP_DB_PASS _APP_DB_ROOT_PASS _APP_USAGE_PASS; do
+    value="$(openssl rand -hex 32)"
+    sed -i "s/^${name}=.*/${name}=${value}/" "$config_dir/appwrite.env"
+  done
+
+  printf '\n_APP_IMAGE=appwrite-fork/backend\n_APP_VERSION=local\n' \
+    >> "$config_dir/appwrite.env"
+fi
+```
+
+## 3. بناء الصور وتشغيل Appwrite
+
+من جذر المستودع أنشئ ملف Compose التالي. يستخدم الملف صورًا مبنية من ملفات هذه النسخة للخادم ولوحة التحكم والعمال التابعين لها، ويحتفظ بإعدادات الشبكة والتخزين من [ملف Compose الأساسي](../docker-compose.yml). يبدأ الوصول من جهاز الخادم نفسه عبر المنفذ 8080.
+
+```bash
+cat > compose.fork.yml <<'YAML'
+services:
+  traefik:
+    ports: !override
+      - "127.0.0.1:8080:80"
+
+  appwrite:
+    build:
+      context: .
+      target: production
+      args:
+        VERSION: dev
+
+  appwrite-console:
+    image: appwrite-fork/console:local
+    build:
+      context: ./apps/console
+      args:
+        SITES_PRERENDER_SCOPE: none
+
+  appwrite-task-stats-resources:
+    build:
+      context: .
+      dockerfile: apps/task-stats-resources/Dockerfile
+      target: production
+
+  appwrite-worker-executions:
+    build:
+      context: .
+      dockerfile: apps/worker-executions/Dockerfile
+      target: production
+
+  appwrite-worker-functions:
+    build:
+      context: .
+      dockerfile: apps/worker-functions/Dockerfile
+      target: production
+
+  appwrite-worker-mails:
+    build:
+      context: .
+      dockerfile: apps/worker-mails/Dockerfile
+      target: production
+
+  appwrite-worker-webhooks:
+    build:
+      context: .
+      dockerfile: apps/worker-webhooks/Dockerfile
+      target: production
+YAML
+```
+
+عرّف أمر `aw` في الجلسة الحالية. يستخدم الأمر ملفَي Compose المذكورين لتحميل إعدادات البناء والتشغيل في هذا الدليل.
+
+```bash
+aw() {
+  docker compose --env-file "$HOME/.config/appwrite-fork/appwrite.env" \
+    -p appwrite -f docker-compose.yml -f compose.fork.yml "$@"
+}
+
+aw config --quiet
+
+aw --parallel 1 build appwrite appwrite-console appwrite-task-stats-resources \
+  appwrite-worker-executions appwrite-worker-functions appwrite-worker-mails \
+  appwrite-worker-webhooks
+```
+
+بعد نجاح بناء كل الصور، شغّل الخدمات وتحقّق من جاهزية الخادم.
+
+```bash
+aw up -d --wait --wait-timeout 300
+aw ps
+curl -fsS http://localhost:8080/v1/health/version
+```
+
+افتح `http://localhost:8080/console` وأنشئ حساب الإدارة الأول ثم مشروعًا جديدًا. لتغيير لغة الواجهة اختر **Language ← العربية** من قائمة الحساب. إذا كان Docker يعمل على خادم بعيد وتريد الوصول إليه من جهازك عبر SSH، افتح النفق التالي واتركه يعمل، ثم استخدم عنوان `http://localhost:8080/console` نفسه في متصفحك. يحتاج النفق إلى منفذ 8080 شاغر على جهازك. [توجيه المنافذ عبر SSH](https://man.openbsd.org/ssh#L)
+
+```bash
+ssh -N -L 8080:127.0.0.1:8080 ubuntu@SERVER_IP
+```
+
+### الوصول المباشر إلى لوحة التحكم عبر IP عام
+
+جهّز شهادة TLS موثوقة تشمل عنوان IP العام نفسه. إذا استخدمت Let's Encrypt، رتّب تجديد الشهادة القصيرة الصلاحية وتحديث الملفات التي يقرأها Traefik. [إصدار شهادات IP باستخدام Certbot](https://letsencrypt.org/2026/03/11/shorter-certs-certbot)
+
+1. اضبط `_APP_DOMAIN` و`_APP_CONSOLE_DOMAIN` و`_APP_CONSOLE_HOSTNAMES` في ملف البيئة على عنوان IP. اضبط أيضًا `_APP_CONSOLE_URL=https://SERVER_IP` و`_APP_OPTIONS_FORCE_HTTPS=enabled`، مع استبدال `SERVER_IP` بعنوان خادمك.
+2. ضع `fullchain.pem` و`privkey.pem` داخل `$HOME/.config/appwrite-fork/tls`، وأنشئ بجانب مجلد `tls` ملفًا اسمه `ip-tls.yml` بالمحتوى التالي. تستخدم Traefik الشهادة الافتراضية أيضًا عندما لا يرسل العميل اسم مضيف أثناء الاتصال. [إعداد TLS في Traefik](https://doc.traefik.io/traefik/reference/dynamic-configuration/file/)
+
+   ```yaml
+   tls:
+     stores:
+       default:
+         defaultCertificate:
+           certFile: /run/appwrite-ip-tls/fullchain.pem
+           keyFile: /run/appwrite-ip-tls/privkey.pem
+   ```
+
+3. استبدل قسم `traefik` في `compose.fork.yml` بالمقطع التالي، واترك بقية الخدمات كما هي.
+
+   ```yaml
+   traefik:
+     ports: !override
+       - "443:443"
+     volumes:
+       - "${HOME}/.config/appwrite-fork/tls:/run/appwrite-ip-tls:ro"
+       - "${HOME}/.config/appwrite-fork/ip-tls.yml:/storage/config/ip-tls.yml:ro"
+   ```
+
+4. افتح TCP 443 في جدار الحماية أو قواعد مزوّد الخادم، ثم نفّذ `aw up -d` وافتح `https://SERVER_IP/console`. أبقِ قواعد البيانات وخدمة واتساب على شبكة Docker الداخلية.
+
+## 4. إرسال البريد من Gmail الشخصي
+
+1. فعّل التحقّق بخطوتين في حساب Google وأنشئ [كلمة مرور للتطبيق](https://myaccount.google.com/apppasswords).
+2. في مشروعك افتح **المراسلة ← المزوّدون ← إضافة مزوّد ← البريد الإلكتروني ← Gmail**.
+3. أدخل عنوان Gmail وكلمة مرور التطبيق ثم احفظ. يجهّز الخيار SMTP على `smtp.gmail.com:465` باستخدام TLS ويستخدم عنوان Gmail نفسه في حقل المرسل. يحتاج الخادم إلى اتصال صادر بالمنفذ 465. [كلمات مرور التطبيقات في Google](https://support.google.com/accounts/answer/185833) · [إعداد SMTP في Gmail](https://developers.google.com/workspace/gmail/imap/imap-smtp)
+4. أضف مستلمًا لديه عنوان بريد، وأنشئ رسالة من **المراسلة ← الرسائل** عبر قناة البريد الإلكتروني. راقب حالة الرسالة بعد إرسالها.
+
+## 5. ربط واتساب الشخصي
+
+شغّل خدمة واتساب ويب على خادم Docker نفسه بعد تشغيل Appwrite. تنضم الخدمة إلى شبكة `appwrite` وتحفظ جلسة الجهاز المرتبط في وحدة تخزين Docker. رمز خدمة الربط مخصّص لهذا الخادم.
+
+```bash
+umask 077
+config_dir="$HOME/.config/appwrite-fork"
+
+if [ ! -e "$config_dir/whatsapp.env" ]; then
+  printf 'WHATSAPP_SEND_TOKEN=%s\n' "$(openssl rand -hex 32)" \
+    > "$config_dir/whatsapp.env"
+fi
+
+docker compose --env-file "$config_dir/whatsapp.env" \
+  -f apps/whatsapp-web/compose.yml up -d --build
+```
+
+1. افتح **المراسلة ← المزوّدون ← إضافة مزوّد ← SMS ← WhatsApp Web**. أدخل قيمة `WHATSAPP_SEND_TOKEN` من الملف الخاص بالخادم واحفظ.
+2. افتح إعدادات المزوّد واضغط **تحقّق من اتصال واتساب**. في تطبيق واتساب على هاتفك اختر **الأجهزة المرتبطة ← ربط جهاز** وامسح الرمز من شاشة لوحة التحكم. [الأجهزة المرتبطة في واتساب](https://faq.whatsapp.com/378279804439436/)
+3. تحقّق من الاتصال مرة أخرى. عند ظهور **تم ربط واتساب**، فعّل المزوّد واحفظ.
+4. أنشئ هدفًا من نوع SMS للمستخدم برقم دولي يبدأ بـ `+` واختر مزوّد WhatsApp Web للهدف. بعدها أنشئ رسالة عبر قناة SMS داخل Appwrite. تصل الرسالة إلى محادثة واتساب. يدعم هذا المسار الرسائل النصية.
+
+يعمل هذا الربط عبر واجهة واتساب ويب، وقد يحتاج إلى إعادة الربط أو إلى تحديث الخدمة إذا تغيّرت الواجهة. عند ظهور حالة إرسال غير مؤكدة، راجع المحادثة قبل إرسال نسخة ثانية. [تفاصيل خدمة الربط](../apps/whatsapp-web/README.md)
+
+## 6. تحديث الكود وتشخيص المشاكل
+
+بعد تعديل ملفات الخادم أو لوحة التحكم، أعد بناء الصور ثم أعد تشغيل الخدمات. تحتفظ Compose بوحدات التخزين الموجودة عند إعادة إنشاء الحاويات.
+
+```bash
+aw build appwrite appwrite-console
+aw up -d --wait --wait-timeout 300
+aw logs --tail 100 appwrite appwrite-console appwrite-worker
+```
+
+| المشكلة | ما تتحقّق منه |
+| --- | --- |
+| تظهر صفحة فارغة أو تختفي الإضافات | نفّذ `aw images` وتحقّق أن صورتي الخادم والواجهة تحملان اسم `appwrite-fork`. افتح اللوحة من نفس عنوان API وأعد تحميل الصفحة. |
+| Gmail يرفض تسجيل الدخول | راجع عنوان Gmail وكلمة مرور التطبيق والاتصال الصادر بالمنفذ 465. |
+| رمز واتساب غائب | تحقّق من تشغيل خدمة `whatsapp-web` واتصالها بشبكة `appwrite`، ثم افتح إعدادات المزوّد واضغط زر التحقّق. |
+| رسالة واتساب لا تصل | تحقّق من حالة ربط الهاتف، وتفعيل المزوّد، ورقم الهدف بالصيغة الدولية. راجع تفاصيل الرسالة وسجل العامل `appwrite-worker`. |
