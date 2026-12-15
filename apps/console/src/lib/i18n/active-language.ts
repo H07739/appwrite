@@ -3,7 +3,14 @@ import {
   type DebugLanguageOverride,
 } from '@/lib/debug-overrides'
 
-export type SupportedLanguage = 'en' | 'he' | 'ja'
+export type SupportedLanguage = DebugLanguageOverride
+
+export const UI_LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
+  en: 'English',
+  ar: 'العربية',
+  he: 'עברית',
+  ja: '日本語',
+}
 
 /**
  * Resolve a stored language preference to a concrete language.
@@ -12,7 +19,12 @@ export type SupportedLanguage = 'en' | 'he' | 'ja'
 export function resolveLanguagePreference(
   preference: DebugLanguageOverride | string,
 ): SupportedLanguage {
-  if (preference === 'en' || preference === 'he' || preference === 'ja') {
+  if (
+    preference === 'en' ||
+    preference === 'he' ||
+    preference === 'ja' ||
+    preference === 'ar'
+  ) {
     return preference
   }
   return 'en'

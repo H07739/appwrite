@@ -58,6 +58,10 @@ export function formatRelativeDuration(
   unit: RelativeTimeUnit,
   options: { isFuture?: boolean; t?: Translator } = {},
 ): string {
+  if (getActiveLanguage() === 'ar') {
+    const formatter = new Intl.RelativeTimeFormat(getIntlLocale('ar'))
+    return formatter.format(options.isFuture ? count : -count, unit)
+  }
   const t = options.t ?? translate
   const duration = `${count} ${getUnitLabel(count, unit, t)}`
   return formatDurationPhrase(duration, options.isFuture ?? false, t)
@@ -71,6 +75,14 @@ export function formatRelativeDurationBreakdown(
   options: { isFuture?: boolean; t?: Translator } = {},
 ): string {
   if (parts.length === 0) return ''
+
+  if (getActiveLanguage() === 'ar') {
+    return new Intl.ListFormat(getIntlLocale('ar')).format(
+      parts.map(({ count, unit }) =>
+        formatRelativeDuration(count, unit, options),
+      ),
+    )
+  }
 
   const t = options.t ?? translate
   const duration = parts
@@ -103,7 +115,7 @@ export function formatShortRelativeTime(
   if (diffMinutes < 1) return t('Just now')
 
   const language = getActiveLanguage()
-  if (language === 'he' || language === 'ja') {
+  if (language !== 'en') {
     if (diffMinutes < 60) {
       return formatRelativeDuration(diffMinutes, 'minute', { t })
     }

@@ -1,9 +1,11 @@
 import { format } from 'date-fns'
 import type { Locale } from 'date-fns'
 import { enUS } from 'date-fns/locale/en-US'
+import { ar as arDateFns } from 'date-fns/locale/ar'
 import { he as heDateFns } from 'date-fns/locale/he'
 import { ja as jaDateFns } from 'date-fns/locale/ja'
 import { enUS as enDayPickerLocale } from 'react-day-picker/locale/en-US'
+import { ar as arDayPickerLocale } from 'react-day-picker/locale/ar'
 import { he as heDayPickerLocale } from 'react-day-picker/locale/he'
 import { ja as jaDayPickerLocale } from 'react-day-picker/locale/ja'
 import {
@@ -15,18 +17,21 @@ type DayPickerLocale = typeof enDayPickerLocale
 
 const DATE_FNS_LOCALES: Record<SupportedLanguage, Locale> = {
   en: enUS,
+  ar: arDateFns,
   he: heDateFns,
   ja: jaDateFns,
 }
 
 const INTL_LOCALES: Record<SupportedLanguage, string> = {
   en: 'en-US',
+  ar: 'ar-u-ca-gregory',
   he: 'he-IL',
   ja: 'ja-JP',
 }
 
 const DAY_PICKER_LOCALES: Record<SupportedLanguage, DayPickerLocale> = {
   en: enDayPickerLocale,
+  ar: arDayPickerLocale,
   he: heDayPickerLocale,
   ja: jaDayPickerLocale,
 }

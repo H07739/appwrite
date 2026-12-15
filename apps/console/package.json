@@ -67,6 +67,7 @@
     "generate:routes": "tsr generate",
     "generate:sitemap": "bun run scripts/generate-sitemap.ts",
     "generate:specs": "bun run scripts/generate-specs.ts",
+    "i18n:audit:ar": "bun run scripts/i18n-audit-ar.ts",
     "i18n:audit:he": "bun run scripts/i18n-audit-he.ts",
     "i18n:audit:ja": "bun run scripts/i18n-audit-ja.ts",
     "agent-recommendation-qa": "bun run scripts/agent-recommendation-qa.ts",

@@ -13,17 +13,17 @@ function emit() {
   }
 }
 
-const loaders: Partial<
-  Record<SupportedLanguage, () => Promise<Dictionary>>
-> = {
+const loaders: Partial<Record<SupportedLanguage, () => Promise<Dictionary>>> = {
   he: () =>
     import('@/lib/i18n/dictionaries/he').then((module) => module.heDictionary),
   ja: () =>
     import('@/lib/i18n/dictionaries/ja').then((module) => module.jaDictionary),
+  ar: () =>
+    import('@/lib/i18n/dictionaries/ar').then((module) => module.arDictionary),
 }
 
 /**
- * he/ja dictionaries are ~3MB of source. Keep them out of the English
+ * Keep non-English dictionaries out of the English
  * first-load graph so public pages do not parse unused translations (INP/LCP).
  */
 export function subscribeLanguageDictionaries(onStoreChange: () => void) {

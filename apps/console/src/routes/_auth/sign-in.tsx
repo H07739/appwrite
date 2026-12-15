@@ -35,6 +35,10 @@ import {
 } from '@/lib/passkeys'
 import { useConsoleProfile } from '@/hooks/use-console-profile'
 import { translateSignInArabic } from '@/lib/i18n/messages/sign-in-ar'
+import { DEBUG_OVERRIDE_KEYS, setDebugOverride } from '@/lib/debug-overrides'
+import { useI18n } from '@/lib/i18n'
+import { useT } from '@/lib/i18n/translate'
+import { resolveEffectivePageDirection } from '@/lib/layout/page-direction'
 import { pageTitle } from '@/lib/utils/page-title'
 import {
   ensureConsoleAccountQueryData,
@@ -126,9 +130,15 @@ interface PasskeyRequest {
 
 function SignInPage() {
   const search = useSearch({ from: '/_auth/sign-in' })
-  const language = search.lang ?? 'ar'
-  const direction = language === 'ar' ? 'rtl' : 'ltr'
-  const t = language === 'ar' ? translateSignInArabic : (text: string) => text
+  const { language: preferredLanguage } = useI18n()
+  const translate = useT()
+  const hasLanguagePreference =
+    typeof window !== 'undefined' &&
+    window.localStorage.getItem(DEBUG_OVERRIDE_KEYS.language) !== null
+  const language =
+    search.lang ?? (hasLanguagePreference ? preferredLanguage : 'ar')
+  const direction = resolveEffectivePageDirection(language)
+  const t = language === 'ar' ? translateSignInArabic : translate
   const navigate = useNavigate()
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -137,8 +147,17 @@ function SignInPage() {
   )
   const [isOpeningMfa, setIsOpeningMfa] = useState(false)
 
+  useEffect(() => {
+    if (
+      !hasLanguagePreference ||
+      (search.lang && search.lang !== preferredLanguage)
+    ) {
+      setDebugOverride('language', language)
+    }
+  }, [hasLanguagePreference, language, preferredLanguage, search.lang])
+
   const localizeError = (error: unknown, fallback: string) => {
-    if (language === 'en') return getErrorMessage(error, fallback)
+    if (language !== 'ar') return getErrorMessage(error, t(fallback))
     if (error instanceof AppwriteException) {
       if (error.type === 'user_invalid_credentials') {
         return t('The email or password is incorrect.')

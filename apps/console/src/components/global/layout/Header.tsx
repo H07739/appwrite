@@ -96,7 +96,12 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import {
@@ -169,6 +174,11 @@ import {
 import { MarketingGitHubStarsLink } from '@/components/pages/marketing/MarketingGitHubStarsLink'
 import { useI18n } from '@/lib/i18n'
 import { useT } from '@/lib/i18n/translate'
+import { setDebugOverride } from '@/lib/debug-overrides'
+import {
+  resolveLanguagePreference,
+  UI_LANGUAGE_LABELS,
+} from '@/lib/i18n/active-language'
 
 // The header data bridge and project selector are code-split away from the
 // marketing bundles. Project routes preload them (preloadConsoleHeaderData) and
@@ -630,7 +640,7 @@ export function ConsoleHeader({
   const organizationPlan = activeConsoleData.organizationPlan
   const isPlanFetched = activeConsoleData.isPlanFetched
   const { features, isCloud } = useConsoleProfile()
-  const { catalog } = useI18n()
+  const { catalog, language } = useI18n()
   const headerCopy = catalog.app.header
   const resolvedCenterSearchPlaceholder =
     centerSearchPlaceholder ?? headerCopy.centerSearchPlaceholder
@@ -2021,6 +2031,38 @@ export function ConsoleHeader({
                   )}
 
                   <DropdownMenuSeparator className="my-1 bg-border" />
+
+                  <DropdownMenuSub>
+                        <DropdownMenuSubTrigger
+                          className={ACCOUNT_MENU_ITEM_CLASS}
+                        >
+                          <Globe className="h-4 w-4" />
+                          {t('Language')}
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent>
+                          <DropdownMenuRadioGroup
+                            value={language}
+                            onValueChange={(value) =>
+                              setDebugOverride(
+                                'language',
+                                resolveLanguagePreference(value),
+                              )
+                            }
+                          >
+                            {Object.entries(UI_LANGUAGE_LABELS).map(
+                              ([code, label]) => (
+                                <DropdownMenuRadioItem
+                                  key={code}
+                                  value={code}
+                                  lang={code}
+                                >
+                                  <bdi>{label}</bdi>
+                                </DropdownMenuRadioItem>
+                              ),
+                            )}
+                          </DropdownMenuRadioGroup>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
 
                   {/* Console pages already link the organization in the breadcrumb. */}
                   {showMarketingNav && (

@@ -1660,6 +1660,13 @@ English is not translated; it IS the source. Rules for writing it:
 | Credentials (DB, API) | ログイン情報                               | アクセス資格情報                  |
 | Scale (plan name)     | スケールプラン                             | Scale (Latin)                     |
 
+### Language: Arabic (`ar`)
+
+- Use Modern Standard Arabic and concise action labels. Use RTL for Arabic copy and retain LTR for code, IDs, URLs, and email addresses.
+- Translate Database as `قاعدة بيانات`, Bucket as `حاوية تخزين`, Function as `دالة`, and Logs as `السجلات`. Avoid literal translations such as `دلو` for Bucket.
+- Keep product names and technical abbreviations such as Appwrite, OAuth, SDK, and API in Latin script. Preserve interpolation placeholders and identifier spelling.
+- Use Arabic locale formatting with the Gregorian calendar for dates. Run `bun run i18n:audit:ar` to check dictionary coverage and interpolation.
+
 ### Adding a new language
 
 1. **Catalog**: create `src/lib/i18n/messages/<lang>.ts` exporting a catalog typed as `EnCatalog`, spreading `enCatalog` and overriding translated sections. <!-- pragma: allowlist secret -->

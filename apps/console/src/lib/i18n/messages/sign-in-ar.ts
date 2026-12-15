@@ -1,4 +1,4 @@
-const messages: Readonly<Record<string, string>> = {
+export const signInArabicMessages: Readonly<Record<string, string>> = {
   'Sign in': 'تسجيل الدخول',
   'Welcome back': 'مرحبًا بعودتك',
   'Login to your account': 'سجّل الدخول إلى حسابك',
@@ -58,5 +58,7 @@ const messages: Readonly<Record<string, string>> = {
 }
 
 export function translateSignInArabic(text: string): string {
-  return Object.hasOwn(messages, text) ? messages[text] : text
+  return Object.hasOwn(signInArabicMessages, text)
+    ? signInArabicMessages[text]
+    : text
 }

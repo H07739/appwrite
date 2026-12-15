@@ -162,8 +162,9 @@ const THEME_SCRIPT = `(function(){
       var langPref = localStorage.getItem('debug:language');
       var resolvedLang = 'en';
       var dir = 'ltr';
-      if (langPref === 'he') {
-        resolvedLang = 'he';
+      if (!langPref && /^ar(?:-|$)/i.test(navigator.language)) langPref = 'ar';
+      if (langPref === 'he' || langPref === 'ar') {
+        resolvedLang = langPref;
         dir = 'rtl';
       } else if (langPref === 'ja') {
         resolvedLang = 'ja';

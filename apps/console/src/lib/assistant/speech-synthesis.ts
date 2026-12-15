@@ -8,6 +8,7 @@ export type SpeakTextOptions = {
 
 const SPEECH_SYNTHESIS_LANG: Record<SupportedLanguage, string> = {
   en: 'en-US',
+  ar: 'ar-SA',
   he: 'he-IL',
   ja: 'ja-JP',
 }

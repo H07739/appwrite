@@ -6,7 +6,10 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { useDebugOverrides, type DebugLanguageOverride } from '@/lib/debug-overrides'
+import {
+  useDebugOverrides,
+  type DebugLanguageOverride,
+} from '@/lib/debug-overrides'
 import { enCatalog, type EnCatalog } from '@/lib/i18n/messages/en' // pragma: allowlist secret
 import {
   resolveLanguagePreference,
@@ -36,6 +39,12 @@ async function loadLanguageCatalog(
     const mod = await import('@/lib/i18n/messages/ja')
     loadedCatalogs.ja = mod.jaCatalog
     return mod.jaCatalog
+  }
+
+  if (language === 'ar') {
+    const { arCatalog } = await import('@/lib/i18n/messages/ar')
+    loadedCatalogs.ar = arCatalog
+    return arCatalog
   }
 
   return enCatalog

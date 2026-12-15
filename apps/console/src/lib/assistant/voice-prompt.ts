@@ -47,6 +47,7 @@ export type StartVoicePromptOptions = {
 
 const SPEECH_RECOGNITION_LANG: Record<SupportedLanguage, string> = {
   en: 'en-US',
+  ar: 'ar-SA',
   he: 'he-IL',
   ja: 'ja-JP',
 }
@@ -59,6 +60,7 @@ const SPEECH_RECOGNITION_LANG: Record<SupportedLanguage, string> = {
  */
 export const VOICE_SUBMIT_TRIGGER_BY_LANG: Record<SupportedLanguage, string> = {
   en: 'submit now',
+  ar: 'أرسل الآن',
   he: 'שלח עכשיו',
   ja: '今すぐ送信',
 }

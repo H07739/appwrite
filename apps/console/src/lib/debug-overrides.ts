@@ -66,7 +66,7 @@ export type InitLowPowerAnimationsOverride = 'auto' | 'on' | 'off'
 export type KeyboardLayoutOverride = UserOsOverride
 
 export type PageDirectionOverride = 'ltr' | 'rtl'
-export type DebugLanguageOverride = 'en' | 'he' | 'ja'
+export type DebugLanguageOverride = 'en' | 'he' | 'ja' | 'ar'
 
 export type DebugOverrides = {
   showNativeAppBar: boolean
@@ -321,8 +321,11 @@ export function loadDebugOverrides(): DebugOverrides {
     ),
     language: readStringFromStorage(
       DEBUG_OVERRIDE_KEYS.language,
-      ['en', 'he', 'ja'] as const,
-      'en',
+      ['en', 'he', 'ja', 'ar'] as const,
+      typeof window !== 'undefined' &&
+        /^ar(?:-|$)/i.test(window.navigator.language)
+        ? 'ar'
+        : 'en',
     ),
     mockLocaleCountry: readNullableCountryCodeFromStorage(
       DEBUG_OVERRIDE_KEYS.mockLocaleCountry,
@@ -500,10 +503,7 @@ export function getDefaultDebugOverrides(): DebugOverrides {
   }
 }
 
-function areDebugOverridesEqual(
-  a: DebugOverrides,
-  b: DebugOverrides,
-): boolean {
+function areDebugOverridesEqual(a: DebugOverrides, b: DebugOverrides): boolean {
   return (
     a.showNativeAppBar === b.showNativeAppBar &&
     a.showActivityChart === b.showActivityChart &&

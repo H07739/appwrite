@@ -13,7 +13,7 @@ import type { SupportedLanguage } from '@/lib/i18n/active-language'
 export function resolveEffectivePageDirection(
   language: SupportedLanguage,
 ): PageDirectionOverride {
-  return language === 'he' ? 'rtl' : 'ltr'
+  return language === 'he' || language === 'ar' ? 'rtl' : 'ltr'
 }
 
 export function usePageDirection(): PageDirectionOverride {
@@ -27,16 +27,18 @@ export function PageDirectionProvider({ children }: { children: ReactNode }) {
   const effectiveDirection = resolveEffectivePageDirection(language)
 
   useEffect(() => {
-    if (language === 'he' && pageDirection !== 'rtl') {
+    if (effectiveDirection === 'rtl' && pageDirection !== 'rtl') {
       setDebugOverride('pageDirection', 'rtl')
     } else if (language === 'en' && pageDirection !== 'ltr') {
       setDebugOverride('pageDirection', 'ltr')
     }
-  }, [language, pageDirection])
+  }, [effectiveDirection, language, pageDirection])
 
   useEffect(() => {
     document.documentElement.dir = effectiveDirection
   }, [effectiveDirection])
 
-  return <DirectionProvider dir={effectiveDirection}>{children}</DirectionProvider>
+  return (
+    <DirectionProvider dir={effectiveDirection}>{children}</DirectionProvider>
+  )
 }

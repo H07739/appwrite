@@ -5,6 +5,11 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { setDebugOverride } from '@/lib/debug-overrides'
+import {
+  resolveLanguagePreference,
+  UI_LANGUAGE_LABELS,
+} from '@/lib/i18n/active-language'
 import {
   Accordion,
   AccordionContent,
@@ -747,7 +752,7 @@ export function ConsoleFooter({
   const { isCloud, features } = useConsoleProfile()
   const preLaunch = isPreLaunchModeEnabled()
   const localMarketing = features.marketing && !preLaunch
-  const { catalog } = useI18n()
+  const { catalog, language } = useI18n()
   const footerCopy = catalog.app.footer
   const newLabel = catalog.website.products.navigation.newLabel
   const cookieConsent = useOptionalCookieConsent()
@@ -1031,6 +1036,25 @@ export function ConsoleFooter({
             className={cn('h-4 w-px shrink-0 bg-border', footerShowSeparatorMd)}
           />
 
+          {expanded && (
+            <select
+              aria-label={t('Language')}
+              value={language}
+              onChange={(event) =>
+                setDebugOverride(
+                  'language',
+                  resolveLanguagePreference(event.target.value),
+                )
+              }
+              className="rounded-md border border-border bg-background px-2 py-1 text-[13px] text-foreground"
+            >
+              {Object.entries(UI_LANGUAGE_LABELS).map(([code, label]) => (
+                <option key={code} value={code} lang={code}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          )}
           <span className="whitespace-nowrap py-1.5 pe-0 ps-2.5 text-[13px] text-muted-foreground">
             © {currentYear} {footerCopy.links.copyrightBrand}
           </span>
