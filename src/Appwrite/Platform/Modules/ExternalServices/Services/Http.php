@@ -7,6 +7,7 @@ use Appwrite\Platform\Modules\ExternalServices\Http\Endpoints\Metrics;
 use Appwrite\Platform\Modules\ExternalServices\Http\Endpoints\Update;
 use Appwrite\Platform\Modules\ExternalServices\Http\Endpoints\XList;
 use Appwrite\Platform\Modules\ExternalServices\Http\Executions\Create;
+use Appwrite\Platform\Modules\ExternalServices\Http\Variables;
 use Utopia\Platform\Service;
 
 class Http extends Service
@@ -19,5 +20,8 @@ class Http extends Service
         $this->addAction(Delete::getName(), Delete::class);
         $this->addAction(Metrics::getName(), Metrics::class);
         $this->addAction(Create::getName(), Create::class);
+        $this->addAction(Variables\XList::getName(), Variables\XList::class);
+        $this->addAction(Variables\Update::getName(), Variables\Update::class);
+        $this->addAction(Variables\Delete::getName(), Variables\Delete::class);
     }
 }

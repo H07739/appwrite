@@ -12,7 +12,7 @@ final class Pipeline
 
     private const MAX_ENTRIES = 500;
 
-    private const MAX_BYTES = 1048576;
+    public const MAX_BYTES = 1048576;
 
     /** @param callable(string, string, int): ?Document $execute */
     public function run(string $endpointId, string $environment, stdClass $input, stdClass $configuration, callable $execute, ?RunMetrics $metrics = null): array

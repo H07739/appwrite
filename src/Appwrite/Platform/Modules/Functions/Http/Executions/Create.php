@@ -185,6 +185,10 @@ class Create extends Base
             throw new Exception(Exception::FUNCTION_NOT_FOUND);
         }
 
+        if ($capture?->functionSequence !== null && $capture->functionSequence !== (string) $function->getSequence()) {
+            throw new Exception(Exception::FUNCTION_NOT_FOUND);
+        }
+
         $version = $function->getAttribute('version', 'v2');
         $runtimes = Config::getParam($version === 'v2' ? 'runtimes-v2' : 'runtimes', []);
 
@@ -457,7 +461,7 @@ class Create extends Base
                 $executionResponse = $executor->createExecution(
                     projectId: $project->getId(),
                     deploymentId: $deployment->getId(),
-                    body: \strlen($body) > 0 ? $body : null,
+                    body: $capture?->runtimeBody ?? (\strlen($body) > 0 ? $body : null),
                     variables: $vars,
                     timeout: $capture === null ? $function->getAttribute('timeout', 0) : min($capture->timeout, max(1, $function->getAttribute('timeout', 0))),
                     image: $runtime['image'],

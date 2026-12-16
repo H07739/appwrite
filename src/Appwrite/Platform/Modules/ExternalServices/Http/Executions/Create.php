@@ -15,6 +15,7 @@ use Appwrite\Platform\Modules\ExternalServices\MetricsStore;
 use Appwrite\Platform\Modules\ExternalServices\Pipeline;
 use Appwrite\Platform\Modules\ExternalServices\PipelineFailure;
 use Appwrite\Platform\Modules\ExternalServices\RunMetrics;
+use Appwrite\Platform\Modules\ExternalServices\VariableStore;
 use Appwrite\Platform\Modules\Functions\Http\Executions\Create as CreateExecution;
 use Appwrite\Utopia\Database\Documents\User;
 use Appwrite\Utopia\Response;
@@ -33,6 +34,7 @@ use Utopia\Http\Adapter\Swoole\Request;
 use Utopia\Platform\Action;
 use Utopia\Platform\Scope\HTTP;
 use Utopia\Validator\JSON\ObjectValidator;
+use Utopia\Validator\Nullable;
 use Utopia\Validator\WhiteList;
 
 class Create extends Action
@@ -48,6 +50,7 @@ class Create extends Action
     {
         $this->setHttpMethod(self::HTTP_REQUEST_METHOD_POST)
             ->setHttpPath('/v1/external-services/:endpointId/:environment')
+            ->httpAlias('/v1/external-services/:parentId/operations/:endpointId/:environment')
             ->desc('Run configured providers and the optional result filter')
             ->groups(['api', 'external-services'])
             ->label('scope', ['executions.write', 'execution.write'])
@@ -55,6 +58,7 @@ class Create extends Action
             ->label('abuse', [Limit::attempts(['projectId', 'url', 'ip'], 60, seconds: 60, everyone: true)])
             ->param('endpointId', '', new UID, 'Endpoint ID.')
             ->param('environment', '', new WhiteList(['test', 'production'], true), 'Endpoint environment.')
+            ->param('parentId', null, new Nullable(new UID), 'Main service ID for an operation.', true)
             ->param('input', [], new ObjectValidator(65536), 'JSON object passed to each provider.', true)
             ->inject('response')
             ->inject('request')
@@ -80,6 +84,7 @@ class Create extends Action
     public function action(
         string $endpointId,
         string $environment,
+        ?string $parentId,
         mixed $input,
         Response $response,
         Request $request,
@@ -110,6 +115,16 @@ class Create extends Action
         $projectSequence = (string) $project->getSequence();
         $endpoints = new EndpointStore($dbForPlatform, $projectSequence);
         $endpoint = $endpoints->get($endpointId, includeSequence: true);
+        if ($parentId !== ($endpoint['parentId'] ?? null)) {
+            throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service endpoint not found at this URL.');
+        }
+        if ($parentId !== null) {
+            $path = rtrim((string) parse_url($request->getURI(), PHP_URL_PATH), '/');
+            if (! str_ends_with($path, '/'.$parentId.'/operations/'.$endpointId.'/'.$environment)
+                || $endpoints->get($parentId, includeSequence: true)['sequence'] !== $endpoint['parentSequence']) {
+                throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service endpoint not found at this URL.');
+            }
+        }
         // JSON object validators can represent an empty object as an empty PHP array.
         $input = is_string($input) ? json_decode($input, depth: 32) : $input;
         if (is_array($input) && ($input === [] || ! array_is_list($input))) {
@@ -129,6 +144,7 @@ class Create extends Action
         }
 
         $functionIds = [...$profile->providers, ...($profile->filter === '' ? [] : [$profile->filter])];
+        $providerSequences = [];
         foreach ($functionIds as $id) {
             $function = $authorization->skip(fn () => $dbForProject->getDocument('functions', $id));
             if ($function->isEmpty() || ! $function->getAttribute('enabled')) {
@@ -137,13 +153,28 @@ class Create extends Action
             if (! $authorization->isValid(new Input('execute', $function->getAttribute('execute', [])))) {
                 throw new Exception(Exception::USER_UNAUTHORIZED);
             }
+            if ($id !== $profile->filter) {
+                $providerSequences[$id] = (string) $function->getSequence();
+            }
         }
 
+        $variables = (new VariableStore($dbForPlatform, $projectSequence, $endpoint['parentSequence'] ?? $endpoint['sequence']))
+            ->forProviders($endpoint['sequence'], $environment, $providerSequences);
         $execute = function (string $functionId, string $body, int $timeout) use (
             $response, $request, $project, $dbForProject, $dbForPlatform, $user, $queueForEvents, $publisherForFunctions,
-            $geo, $store, $proofForToken, $executor, $platform, $authorization, $publisherForDeletes, $executionsRetentionCount, $bus
+            $geo, $store, $proofForToken, $executor, $platform, $authorization, $publisherForDeletes, $executionsRetentionCount, $bus,
+            $variables, $providerSequences
         ): ?Document {
-            $capture = new SynchronousExecution($timeout);
+            $runtimeBody = null;
+            if (isset($variables[$functionId])) {
+                $event = json_decode($body, flags: JSON_THROW_ON_ERROR);
+                $event->variables = (object) $variables[$functionId];
+                $runtimeBody = json_encode($event, JSON_THROW_ON_ERROR);
+                if (strlen($runtimeBody) > Pipeline::MAX_BYTES) {
+                    return null;
+                }
+            }
+            $capture = new SynchronousExecution($timeout, $runtimeBody, $runtimeBody === null ? null : $providerSequences[$functionId]);
             try {
                 (new CreateExecution)->action(
                     functionId: $functionId, body: $body, async: false, path: '/', method: 'POST',

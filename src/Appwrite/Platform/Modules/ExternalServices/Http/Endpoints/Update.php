@@ -14,6 +14,7 @@ use Utopia\Database\Document;
 use Utopia\Database\Validator\UID;
 use Utopia\Validator\Boolean;
 use Utopia\Validator\JSON\ObjectValidator;
+use Utopia\Validator\Nullable;
 use Utopia\Validator\Text;
 
 class Update extends Admin
@@ -33,6 +34,7 @@ class Update extends Admin
             ->param('endpointId', '', new UID, 'Endpoint ID.')
             ->param('name', '', new Text(128), 'Endpoint display name.')
             ->param('configuration', null, new ObjectValidator(24576), 'Provider and filter functions for each environment and the input and item contracts.')
+            ->param('parentId', null, new Nullable(new UID), 'Main endpoint under which the new operation is grouped.', true)
             ->param('createOnly', false, new Boolean, 'Refuse to overwrite an existing endpoint.', true)
             ->inject('project')
             ->inject('user')
@@ -44,7 +46,7 @@ class Update extends Admin
         $this->adminRoute();
     }
 
-    public function action(string $endpointId, string $name, mixed $configuration, bool $createOnly, Document $project, User $user, string $mode, Database $db, Database $dbForProject, Response $response): void
+    public function action(string $endpointId, string $name, mixed $configuration, ?string $parentId, bool $createOnly, Document $project, User $user, string $mode, Database $db, Database $dbForProject, Response $response): void
     {
         $this->authorize($project, $user, $mode, $db);
         $name = trim($name);
@@ -108,6 +110,6 @@ class Update extends Admin
             'inputSchema' => $inputSchema,
         ], JSON_THROW_ON_ERROR);
         $store = new EndpointStore($db, (string) $project->getSequence());
-        $response->addHeader('Cache-Control', 'private, no-store')->json($store->save($endpointId, $name, $stored, $createOnly));
+        $response->addHeader('Cache-Control', 'private, no-store')->json($store->save($endpointId, $name, $stored, $createOnly, $parentId ?? ''));
     }
 }

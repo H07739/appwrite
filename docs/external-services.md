@@ -78,3 +78,15 @@ Providers execute in the configured order and share a 24-second request deadline
 Open an endpoint in the Console and switch between **Test** and **Production** to see each environment’s request counts, success rate, average duration and recent performance. Each provider and filter has its own counts and timings. **Latest test timing** shows the total pipeline time and how long each attempted stage took, including failures. The total includes the time spent combining and validating results.
 
 Metrics accumulate from the time this feature is enabled. A provider skipped after an earlier failure is never counted as an attempted call. Endpoint metrics cover requests that reach the pipeline. Project owners and administrators can also read the counters at `GET /v1/external-services/:endpointId/metrics/:environment`. Test responses include the timing breakdown in `metrics`, while the production response keeps its existing shape.
+
+## Group related operations
+
+Open a main service and select **Service operations → New operation**. For example, use a main service for hotel search, then add operations for hotel details and booking. Give each operation its own input schema, providers, filter, and result schema. The parent does not run automatically when you call an operation.
+
+The main service keeps its existing URL, such as `/external-services/hotels/production`. An operation's URL includes both endpoint IDs, such as `/external-services/hotels/operations/hotel-details/production`. Use the editor's **API URL** field to copy it. You can test each operation and inspect its performance separately. Remove a service's operations before deleting the main service.
+
+## Grant access to service variables
+
+In the main service, open **Service variables → Add variable**. Enter a name and a value of up to 4096 bytes, then select the provider functions allowed to read it. Each selection applies to one operation and one environment. You can also grant access to a provider on the main service itself. Use the group checkbox to select all the operation’s current providers in both environments together. Providers added later need their own grants. An empty selection grants no access. When editing a variable, leave the value blank to keep it and change only the access selections.
+
+Appwrite encrypts the value in storage and sends it only to an authorized provider for that invocation. The value is write-only in the management API and Console. For Node.js providers, read it from `req.bodyJson.variables?.PARTNER_KEY`; other runtimes can read the same field from the JSON request body. Code running the provider can use the value to authenticate with its partner. Keep variable values out of provider logs and returned data.

@@ -50,9 +50,15 @@ import {
   failedTestMetrics,
 } from './ExternalServiceMetrics'
 import type { EndpointMetrics, RunMetrics } from './ExternalServiceMetrics'
+import { ExternalServiceVariables } from './ExternalServiceVariables'
 
 type Environment = 'test' | 'production'
-type ServiceView = 'try' | 'performance' | 'settings'
+type ServiceView =
+  | 'try'
+  | 'performance'
+  | 'settings'
+  | 'operations'
+  | 'variables'
 const environments: Environment[] = ['test', 'production']
 type Profile = { providers: string[]; filter: string }
 type Configuration = Record<Environment, Profile> & {
@@ -60,7 +66,26 @@ type Configuration = Record<Environment, Profile> & {
   providerSchema: object | null
   resultSchema: ResultSchema
 }
-type Endpoint = { id: string; name: string; configuration: Configuration }
+export type ExternalServiceEndpoint = {
+  id: string
+  name: string
+  parentId?: string
+  configuration: Configuration
+}
+type Endpoint = ExternalServiceEndpoint
+
+function executionUrl(
+  apiBase: string,
+  endpoint: Endpoint,
+  environment: Environment,
+) {
+  const parent = endpoint.parentId
+    ? '/' + encodeURIComponent(endpoint.parentId) + '/operations'
+    : ''
+  return (
+    apiBase + parent + '/' + encodeURIComponent(endpoint.id) + '/' + environment
+  )
+}
 type FunctionOption = { $id: string; name: string }
 type Draft = {
   id: string
@@ -132,12 +157,19 @@ export function ExternalServices({ projectId }: { projectId: string }) {
   const [environment, setEnvironment] = useState<Environment>('test')
   const [revision, setRevision] = useState(0)
   const [selection, setSelection] = useState<Endpoint | 'new' | null>(null)
+  const [newParent, setNewParent] = useState<Endpoint>()
   const [view, setView] = useState<ServiceView>('try')
   const endpoints = useQuery<{ endpoints: Endpoint[] }>({
     queryKey,
     queryFn: () => client.call('get', new URL(apiBase)),
   })
-  const active = selection ?? endpoints.data?.endpoints[0]
+  const items = endpoints.data?.endpoints ?? []
+  const services = items.filter((item) => !item.parentId)
+  const active = selection ?? services[0]
+  const parent =
+    active === 'new'
+      ? newParent
+      : items.find((item) => item.id === active?.parentId)
   const endpointId = active && active !== 'new' ? active.id : ''
   const metricsKey = [...queryKey, 'metrics', endpointId, environment]
   const metrics = useQuery<EndpointMetrics>({
@@ -175,13 +207,14 @@ export function ExternalServices({ projectId }: { projectId: string }) {
       id,
       name,
       configuration,
+      parentId,
       createOnly,
     }: Endpoint & { createOnly: boolean }): Promise<Endpoint> =>
       client.call(
         'put',
         new URL(apiBase + '/' + encodeURIComponent(id)),
         { 'content-type': 'application/json' },
-        { name, configuration, createOnly },
+        { name, configuration, parentId, createOnly },
       ),
     onSuccess: (endpoint, { createOnly }) => {
       updateList(endpoint)
@@ -200,9 +233,9 @@ export function ExternalServices({ projectId }: { projectId: string }) {
       client.call('delete', new URL(apiBase + '/' + encodeURIComponent(id))),
     onSuccess: (_, id) => {
       updateList(undefined, id)
-      setSelection(null)
+      setSelection(parent ?? null)
       setEnvironment('test')
-      setView('try')
+      setView(parent ? 'operations' : 'try')
       setRevision((current) => current + 1)
       test.reset()
       void queryClient.invalidateQueries({ queryKey })
@@ -212,33 +245,53 @@ export function ExternalServices({ projectId }: { projectId: string }) {
   })
   const test = useMutation({
     mutationFn: ({
-      id,
+      endpoint,
       input,
     }: {
-      id: string
+      endpoint: Endpoint
       input: object
     }): Promise<TestResponse> =>
       client.call(
         'post',
-        new URL(apiBase + '/' + encodeURIComponent(id) + '/test'),
+        new URL(executionUrl(apiBase, endpoint, 'test')),
         { 'content-type': 'application/json' },
         { input },
       ),
-    onSettled: (_, __, { id }) => {
+    onSettled: (_, __, { endpoint: { id } }) => {
       void queryClient.invalidateQueries({
         queryKey: [...queryKey, 'metrics', id, 'test'],
       })
     },
   })
 
-  function select(next: Endpoint | 'new') {
+  function select(next: Endpoint | 'new', mainService?: Endpoint) {
     if (next !== 'new' && next.id === endpointId) return
+    setNewParent(next === 'new' ? mainService : undefined)
     save.reset()
     test.reset()
     setSelection(next)
     setEnvironment('test')
     setView(next === 'new' ? 'settings' : 'try')
     setRevision((current) => current + 1)
+  }
+
+  const busy = save.isPending || remove.isPending || test.isPending
+
+  function endpointButton(endpoint: Endpoint) {
+    return (
+      <button
+        key={endpoint.id}
+        type="button"
+        className="block w-full rounded-lg px-3 py-2 text-start hover:bg-muted aria-pressed:bg-muted"
+        aria-pressed={endpoint.id === endpointId}
+        disabled={busy}
+        onClick={() => select(endpoint)}
+      >
+        <span className="block truncate text-sm font-medium">
+          {endpoint.name}
+        </span>
+      </button>
+    )
   }
 
   return (
@@ -286,19 +339,15 @@ export function ExternalServices({ projectId }: { projectId: string }) {
               {t('No external service endpoints yet.')}
             </p>
           )}
-          {endpoints.data?.endpoints.map((endpoint) => (
-            <button
-              key={endpoint.id}
-              type="button"
-              className="block w-full rounded-lg px-3 py-2 text-start hover:bg-muted aria-pressed:bg-muted"
-              aria-pressed={endpoint.id === endpointId}
-              disabled={save.isPending || remove.isPending || test.isPending}
-              onClick={() => select(endpoint)}
-            >
-              <span className="block truncate text-sm font-medium">
-                {endpoint.name}
-              </span>
-            </button>
+          {services.map((service) => (
+            <div key={service.id}>
+              {endpointButton(service)}
+              <div className="ms-3 border-s ps-2">
+                {items
+                  .filter((item) => item.parentId === service.id)
+                  .map(endpointButton)}
+              </div>
+            </div>
           ))}
         </nav>
 
@@ -312,6 +361,10 @@ export function ExternalServices({ projectId }: { projectId: string }) {
             projectId={projectId}
             apiBase={apiBase}
             endpoint={active === 'new' ? undefined : active}
+            parent={parent}
+            operations={items.filter((item) => item.parentId === endpointId)}
+            onSelect={select}
+            onAddOperation={(service) => select('new', service)}
             functions={functions.data?.functions ?? []}
             metrics={metrics.data}
             metricsError={metrics.error}
@@ -319,17 +372,21 @@ export function ExternalServices({ projectId }: { projectId: string }) {
             metricsRefreshing={metrics.isFetching}
             onRefreshMetrics={() => void metrics.refetch()}
             testRun={test.data?.metrics ?? failedTestMetrics(test.error)}
-            busy={save.isPending || remove.isPending || test.isPending}
+            busy={busy}
             saving={save.isPending}
             error={save.error}
             result={test.data}
             testError={test.error}
             testing={test.isPending}
             onSave={(value) =>
-              save.mutate({ ...value, createOnly: active === 'new' })
+              save.mutate({
+                ...value,
+                parentId: parent?.id,
+                createOnly: active === 'new',
+              })
             }
             onDelete={(id) => remove.mutate(id)}
-            onTest={(id, input) => test.mutate({ id, input })}
+            onTest={(endpoint, input) => test.mutate({ endpoint, input })}
           />
         )}
       </div>
@@ -340,6 +397,10 @@ export function ExternalServices({ projectId }: { projectId: string }) {
 function EndpointEditor({
   projectId,
   endpoint,
+  parent,
+  operations,
+  onSelect,
+  onAddOperation,
   view,
   onViewChange,
   apiBase,
@@ -364,6 +425,10 @@ function EndpointEditor({
 }: {
   projectId: string
   endpoint?: Endpoint
+  parent?: Endpoint
+  operations: Endpoint[]
+  onSelect: (endpoint: Endpoint) => void
+  onAddOperation: (service: Endpoint) => void
   view: ServiceView
   onViewChange: (view: ServiceView) => void
   apiBase: string
@@ -384,7 +449,7 @@ function EndpointEditor({
   testing: boolean
   onSave: (endpoint: Endpoint) => void
   onDelete: (id: string) => void
-  onTest: (id: string, input: object) => void
+  onTest: (endpoint: Endpoint, input: object) => void
 }) {
   const t = useT()
   const [draft, setDraft] = useState(() => makeDraft(endpoint))
@@ -392,7 +457,7 @@ function EndpointEditor({
   const [deleteOpen, setDeleteOpen] = useState(false)
   const profile = draft.profiles[environment]
   const endpointUrl = endpoint
-    ? apiBase + '/' + encodeURIComponent(endpoint.id) + '/' + environment
+    ? executionUrl(apiBase, endpoint, environment)
     : ''
   const unsaved = JSON.stringify(draft) !== JSON.stringify(makeDraft(endpoint))
   function changeProfile(profile: Profile) {
@@ -466,8 +531,18 @@ function EndpointEditor({
           <Network aria-hidden className="size-5" />
         </div>
         <h2 className="min-w-0 break-words text-lg font-semibold">
-          {endpoint?.name ?? t('New service')}
+          {endpoint?.name ?? (parent ? t('New operation') : t('New service'))}
         </h2>
+        {parent && (
+          <Button
+            type="button"
+            variant="link"
+            disabled={busy}
+            onClick={() => onSelect(parent)}
+          >
+            {t('Main service')} <bdi>{parent.name}</bdi>
+          </Button>
+        )}
         {unsaved && (
           <Button
             type="button"
@@ -482,7 +557,13 @@ function EndpointEditor({
       <Tabs
         value={view}
         onValueChange={(next) => {
-          if (next === 'try' || next === 'performance' || next === 'settings')
+          if (
+            next === 'try' ||
+            next === 'performance' ||
+            next === 'settings' ||
+            next === 'operations' ||
+            next === 'variables'
+          )
             onViewChange(next)
         }}
       >
@@ -497,6 +578,16 @@ function EndpointEditor({
                 <TabsTrigger value="performance">
                   <ChartColumn aria-hidden className="size-4" />{' '}
                   {t('Performance')}
+                </TabsTrigger>
+              </>
+            )}
+            {endpoint && !parent && (
+              <>
+                <TabsTrigger value="operations">
+                  {t('Service operations')}
+                </TabsTrigger>
+                <TabsTrigger value="variables">
+                  {t('Service variables')}
                 </TabsTrigger>
               </>
             )}
@@ -520,7 +611,7 @@ function EndpointEditor({
                   testing={testing}
                   result={result}
                   error={testError}
-                  onTest={(input) => onTest(endpoint.id, input)}
+                  onTest={(input) => onTest(endpoint, input)}
                 />
               ) : (
                 <div className="space-y-3 rounded-lg border border-border p-4">
@@ -574,6 +665,70 @@ function EndpointEditor({
             </TabsContent>
           </>
         )}
+        {endpoint && !parent && (
+          <>
+            <TabsContent value="operations" className="space-y-4 p-4 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm text-muted-foreground">
+                  {t(
+                    'Add related operations such as hotel details or booking.',
+                  )}
+                </p>
+                <Button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => onAddOperation(endpoint)}
+                >
+                  <Plus aria-hidden className="size-4" />
+                  {t('New operation')}
+                </Button>
+              </div>
+              {operations.length === 0 ? (
+                <p className="rounded-lg border p-4 text-sm text-muted-foreground">
+                  {t('No service operations yet.')}
+                </p>
+              ) : (
+                <ul className="divide-y rounded-lg border">
+                  {operations.map((operation) => (
+                    <li
+                      key={operation.id}
+                      className="flex flex-wrap items-center justify-between gap-3 p-3"
+                    >
+                      <div className="min-w-0">
+                        <p className="break-words font-medium">
+                          {operation.name}
+                        </p>
+                        <code
+                          dir="ltr"
+                          className="break-all text-xs text-muted-foreground"
+                        >
+                          {operation.id}
+                        </code>
+                      </div>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        disabled={busy}
+                        onClick={() => onSelect(operation)}
+                      >
+                        {t('Open operation')}
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </TabsContent>
+            <TabsContent value="variables" className="p-4 sm:p-6">
+              <ExternalServiceVariables
+                projectId={projectId}
+                apiBase={apiBase}
+                service={endpoint}
+                operations={operations}
+                functions={functions}
+              />
+            </TabsContent>
+          </>
+        )}
         <TabsContent value="settings" className="p-4 sm:p-6">
           <form
             id="external-endpoint-editor"
@@ -585,7 +740,7 @@ function EndpointEditor({
           >
             <div className="space-y-2">
               <Label htmlFor="external-endpoint-name">
-                {t('Service name')}
+                {parent ? t('Operation name') : t('Service name')}
               </Label>
               <Input
                 id="external-endpoint-name"
@@ -901,7 +1056,9 @@ function EndpointEditor({
                   ? t('Saving…')
                   : endpoint
                     ? t('Save changes')
-                    : t('Create service')}
+                    : parent
+                      ? t('Create operation')
+                      : t('Create service')}
               </Button>
               {endpoint && (
                 <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>

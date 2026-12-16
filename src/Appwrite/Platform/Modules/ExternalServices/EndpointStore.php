@@ -54,9 +54,9 @@ final class EndpointStore
         }
     }
 
-    public function list(): array
+    public function list(bool $includeSequence = false): array
     {
-        return $this->db->getAuthorization()->skip(function () {
+        return $this->db->getAuthorization()->skip(function () use ($includeSequence) {
             if (! self::exists($this->db)) {
                 return [];
             }
@@ -66,7 +66,7 @@ final class EndpointStore
             $page = $this->db->find(self::COLLECTION, $queries);
             while ($page !== []) {
                 foreach ($page as $document) {
-                    $items[] = $this->present($document);
+                    $items[] = $this->present($document, $includeSequence);
                 }
                 $page = count($page) === 50
                     ? $this->db->find(self::COLLECTION, [...$queries, Query::cursorAfter($page[49])])
@@ -85,44 +85,63 @@ final class EndpointStore
                 throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service endpoint not found.');
             }
 
-            $endpoint = $this->present($document);
-            if ($includeSequence) {
-                $endpoint['sequence'] = (string) $document->getSequence();
-            }
-
-            return $endpoint;
+            return $this->present($document, $includeSequence);
         });
     }
 
     /** Serialize counter updates for the current generation of an endpoint. */
     public function withCurrentEndpoint(string $endpointId, string $sequence, callable $callback): void
     {
-        $this->db->withTransaction(function () use ($endpointId, $sequence, $callback) {
+        $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($endpointId, $sequence, $callback) {
             $document = $this->db->getDocument(self::COLLECTION, $this->id($endpointId), forUpdate: true);
             if (! $document->isEmpty() && (string) $document->getSequence() === $sequence) {
                 $callback();
             }
-        });
+        }));
     }
 
-    public function save(string $endpointId, string $name, string $configuration, bool $createOnly): array
+    public function save(string $endpointId, string $name, string $configuration, bool $createOnly, string $parentId = ''): array
     {
-        return $this->db->getAuthorization()->skip(function () use ($endpointId, $name, $configuration, $createOnly) {
+        return $this->db->getAuthorization()->skip(function () use ($endpointId, $name, $configuration, $createOnly, $parentId) {
             $this->prepare();
 
-            $id = $this->id($endpointId);
-            $data = new Document([
-                '$id' => $id, 'project' => $this->project, 'endpointId' => $endpointId, 'name' => $name, 'configuration' => $configuration,
-            ]);
             try {
-                $document = $createOnly
-                    ? $this->db->createDocument(self::COLLECTION, $data)
-                    : $this->db->upsertDocument(self::COLLECTION, $data);
+                return $this->db->withTransaction(function () use ($endpointId, $name, $configuration, $createOnly, $parentId) {
+                    $id = $this->id($endpointId);
+                    $current = $this->db->getDocument(self::COLLECTION, $id, forUpdate: true);
+                    if ($createOnly && ! $current->isEmpty()) {
+                        throw new Duplicate;
+                    }
+
+                    $stored = json_decode($configuration, flags: JSON_THROW_ON_ERROR);
+                    if (! $current->isEmpty()) {
+                        $previous = $this->present($current, true);
+                        if ($parentId !== '' && $parentId !== ($previous['parentId'] ?? '')) {
+                            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'The parent service cannot change after creation.');
+                        }
+                        $stored->parentId = $previous['parentId'] ?? null;
+                        $stored->parentSequence = $previous['parentSequence'];
+                    } elseif ($parentId !== '') {
+                        $parent = $this->db->getDocument(self::COLLECTION, $this->id($parentId), forUpdate: true);
+                        if ($parentId === $endpointId || $parent->isEmpty() || isset($this->present($parent)['parentId'])) {
+                            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Choose an existing main service as the parent.');
+                        }
+                        $stored->parentId = $parentId;
+                        $stored->parentSequence = (string) $parent->getSequence();
+                    }
+                    $data = new Document([
+                        '$id' => $id, 'project' => $this->project, 'endpointId' => $endpointId, 'name' => $name,
+                        'configuration' => json_encode($stored, JSON_THROW_ON_ERROR),
+                    ]);
+                    $document = $current->isEmpty()
+                        ? $this->db->createDocument(self::COLLECTION, $data)
+                        : $this->db->updateDocument(self::COLLECTION, $id, $data);
+
+                    return $this->present($document);
+                });
             } catch (Duplicate) {
                 throw new Exception(Exception::DOCUMENT_ALREADY_EXISTS, 'An endpoint already uses this ID.');
             }
-
-            return $this->present($document);
         });
     }
 
@@ -134,7 +153,17 @@ final class EndpointStore
                     $id = $this->id($endpointId);
                     $document = $this->db->getDocument(self::COLLECTION, $id, forUpdate: true);
                     if (! $document->isEmpty()) {
-                        MetricsStore::deleteFor($this->db, $this->project, (string) $document->getSequence());
+                        $sequence = (string) $document->getSequence();
+                        $endpoint = $this->present($document);
+                        if (! isset($endpoint['parentId'])) {
+                            foreach ($this->list(true) as $candidate) {
+                                if ($candidate['parentSequence'] === $sequence) {
+                                    throw new Exception(Exception::GENERAL_RESOURCE_LOCKED, 'Delete this service’s operations before deleting the service.');
+                                }
+                            }
+                            VariableStore::deleteFor($this->db, $this->project, $sequence);
+                        }
+                        MetricsStore::deleteFor($this->db, $this->project, $sequence);
                         $this->db->deleteDocument(self::COLLECTION, $id);
                     }
                 });
@@ -148,16 +177,27 @@ final class EndpointStore
             if (self::exists($db)) {
                 $db->deleteDocuments(self::COLLECTION, [Query::equal('project', [$project])]);
             }
+            VariableStore::deleteFor($db, $project);
             MetricsStore::deleteFor($db, $project);
         });
     }
 
-    private function present(Document $document): array
+    private function present(Document $document, bool $includeSequence = false): array
     {
+        $configuration = json_decode($document->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR);
+        $parentId = $configuration->parentId ?? null;
+        $parentSequence = $configuration->parentSequence ?? null;
+        unset($configuration->parentId, $configuration->parentSequence);
+
         return [
             'id' => $document->getAttribute('endpointId'),
             'name' => $document->getAttribute('name'),
-            'configuration' => json_decode($document->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR),
+            'configuration' => $configuration,
+            ...($parentId === null ? [] : ['parentId' => $parentId]),
+            ...($includeSequence ? [
+                'sequence' => (string) $document->getSequence(),
+                'parentSequence' => $parentSequence,
+            ] : []),
         ];
     }
 }
