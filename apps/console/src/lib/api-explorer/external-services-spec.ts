@@ -147,7 +147,7 @@ function method({
   }
 }
 
-const paths = {
+const paths: NonNullable<OpenApiSpec['paths']> = {
   [base]: {
     get: method({
       name: 'listEndpoints',
@@ -311,7 +311,7 @@ const paths = {
       noContent: true,
     }),
   },
-} satisfies NonNullable<OpenApiSpec['paths']>
+}
 
 export function addExternalServicesToSpec(spec: OpenApiSpec): OpenApiSpec {
   // Keep the fork’s routes beside the upstream spec without editing the installed package.
