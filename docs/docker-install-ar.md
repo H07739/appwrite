@@ -207,6 +207,31 @@ aw up -d --wait appwrite
 
 يعمل هذا الربط عبر واجهة واتساب ويب، وقد يحتاج إلى إعادة الربط أو إلى تحديث الخدمة إذا تغيّرت الواجهة. عند ظهور حالة إرسال غير مؤكدة، راجع المحادثة قبل إرسال نسخة ثانية. [تفاصيل خدمة الربط](../apps/whatsapp-web/README.md)
 
+### استخدام واتساب لرمز الدخول OTP
+
+اضبط `_APP_WHATSAPP_WEB_PHONE_AUTH=enabled` في ملف بيئة Appwrite، ثم أعد تشغيل حاويتَي API وعامل المراسلة حتى يقرآ الإعداد. في تثبيت هذا الدليل استخدم `aw up -d --wait appwrite appwrite-worker`. إذا كنت تستخدم عمّالًا منفصلين، أعد تشغيل `appwrite-worker-messaging` أيضًا.
+
+في المشروع المحدد بـ `_APP_WHATSAPP_WEB_PROJECT_ID`، فعّل تسجيل الدخول بالهاتف من إعدادات **Auth**، واربط واتساب ويب وتحقّق أن المزوّد **مفعّل**. يستخدم التطبيق مسار Appwrite المعتاد لإرسال الرمز والتحقق منه.
+
+```ts
+import { Account, Client, ID } from 'appwrite'
+
+const client = new Client()
+  .setEndpoint('https://SERVER_IP/v1')
+  .setProject('PROJECT_ID')
+const account = new Account(client)
+
+const token = await account.createPhoneToken({
+  userId: ID.unique(),
+  phone: phoneNumber,
+})
+
+// Submit the code received on WhatsApp from your login form.
+await account.createSession({ tokenId: token.$id, secret: codeFromTheUser })
+```
+
+أدخل رقم الهاتف بالصيغة الدولية. تُنشأ الجلسة بعد قبول الرمز، وتبقى أرقام الاختبار في إعدادات Auth محاكاةً محلية لهذا المسار. [توثيق تسجيل الدخول بالهاتف](https://appwrite.io/docs/products/auth/phone-sms)
+
 ## 6. تحديث الكود وتشخيص المشاكل
 
 بعد تعديل ملفات الخادم أو لوحة التحكم، أعد بناء الصور ثم أعد تشغيل الخدمات. تحتفظ Compose بوحدات التخزين الموجودة عند إعادة إنشاء الحاويات.

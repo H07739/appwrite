@@ -18,6 +18,7 @@ use Appwrite\Extend\Exception as AppwriteException;
 use Appwrite\Functions\EventProcessor;
 use Appwrite\Locking\Lock;
 use Appwrite\Messaging\Adapter\Mqtt;
+use Appwrite\Messaging\WhatsAppPhoneLogin;
 use Appwrite\Platform\Modules\Storage\Config\CacheControl;
 use Appwrite\Platform\Modules\Storage\Config\StorageCacheControl;
 use Appwrite\Platform\Modules\Videos\Base as VideosBase;
@@ -635,7 +636,8 @@ Http::init()
         $request->setUser($user);
 
         $roles = $authorization->getRoles();
-        $abuseEnabled = System::getEnv('_APP_OPTIONS_ABUSE', 'enabled') !== 'disabled';
+        $abuseEnabled = System::getEnv('_APP_OPTIONS_ABUSE', 'enabled') !== 'disabled'
+            || ($route->getLabel('auth.whatsappPhoneLogin', false) && WhatsAppPhoneLogin::isConfigured($project));
         // A key or a privileged console caller is trusted with throughput, so the limits that only pace legitimate
         // work are read for its headers and never counted. A limit declared for everyone still counts for it:
         // being trusted to call an endpoint is not the same as being trusted to guess the secret it takes.
@@ -1120,7 +1122,9 @@ Http::shutdown()
     ->action(function (Route $route, Request $request, Document $project, User $user, callable $timelimit, Authorization $authorization, array $pathParams) {
         // Shutdown hooks run only when the request did not throw, so it is not a failure: give back the hits its
         // failure limits reserved on arrival. A request that failed never gets here and keeps them.
-        if (System::getEnv('_APP_OPTIONS_ABUSE', 'enabled') === 'disabled') {
+        if (System::getEnv('_APP_OPTIONS_ABUSE', 'enabled') === 'disabled'
+            && !($route->getLabel('auth.whatsappPhoneLogin', false) && WhatsAppPhoneLogin::isConfigured($project))
+        ) {
             return;
         }
 

@@ -47,6 +47,7 @@ class Create extends Base
             ->label('event', 'users.[userId].sessions.[sessionId].create')
             ->groups(['api', 'account', 'session'])
             ->label('scope', 'sessions.write')
+            ->label('auth.whatsappPhoneLogin', true)
             ->label('audits.event', 'session.create')
             ->label('audits.resource', 'user/{response.userId}')
             ->label('audits.userId', '{response.userId}')

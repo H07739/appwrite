@@ -10,6 +10,7 @@ use Appwrite\Event\Event;
 use Appwrite\Event\Message\Messaging as MessagingMessage;
 use Appwrite\Event\Publisher\Messaging as MessagingPublisher;
 use Appwrite\Extend\Exception;
+use Appwrite\Messaging\WhatsAppPhoneLogin;
 use Appwrite\Platform\Action;
 use Appwrite\SDK\AuthType;
 use Appwrite\SDK\ContentType;
@@ -55,6 +56,7 @@ class Create extends Action
             ->groups(['api', 'account', 'auth'])
             ->label('scope', 'sessions.write')
             ->label('auth.type', 'phone')
+            ->label('auth.whatsappPhoneLogin', true)
             ->label('audits.event', 'session.create')
             ->label('sdk', new Method(
                 namespace: 'account',
@@ -113,8 +115,24 @@ class Create extends Action
         ?Key $apiKey,
         AuditContext $auditContext,
     ): void {
-        if (empty(System::getEnv('_APP_SMS_PROVIDER'))) {
+        $useWhatsApp = WhatsAppPhoneLogin::isConfigured($project);
+        if (!$useWhatsApp && empty(System::getEnv('_APP_SMS_PROVIDER'))) {
             throw new Exception(Exception::GENERAL_PHONE_DISABLED, 'Phone provider not configured');
+        }
+
+        $secret = null;
+        $sendSMS = true;
+        $mockNumbers = $project->getAttribute('auths', [])['mockNumbers'] ?? [];
+        foreach ($mockNumbers as $mockNumber) {
+            if ($mockNumber['phone'] === $phone) {
+                $secret = $mockNumber['otp'];
+                $sendSMS = false;
+                break;
+            }
+        }
+
+        if ($sendSMS && $useWhatsApp && WhatsAppPhoneLogin::provider($project, $dbForProject) === null) {
+            throw new Exception(Exception::GENERAL_PHONE_DISABLED, 'Link and enable WhatsApp Web before using phone login.');
         }
 
         $userId = $userId === 'unique()' ? Id::unique() : $userId;
@@ -189,17 +207,6 @@ class Create extends Action
             $dbForProject->purgeCachedDocument('users', $recipient->getId());
         }
 
-        $secret = null;
-        $sendSMS = true;
-        $mockNumbers = $project->getAttribute('auths', [])['mockNumbers'] ?? [];
-        foreach ($mockNumbers as $mockNumber) {
-            if ($mockNumber['phone'] === $phone) {
-                $secret = $mockNumber['otp'];
-                $sendSMS = false;
-                break;
-            }
-        }
-
         $secret ??= $proofForCode->generate();
         $expire = DateTime::addSeconds(new \DateTime(), TOKEN_EXPIRATION_OTP);
 
@@ -242,6 +249,7 @@ class Create extends Action
                 '$id' => $token->getId(),
                 'data' => [
                     'content' => $message,
+                    ...($useWhatsApp ? ['phoneLoginTransport' => 'whatsapp-web'] : []),
                 ],
             ]);
 

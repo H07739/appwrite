@@ -18,3 +18,7 @@ Recreate the Appwrite API container after setting its two environment variables.
 Appwrite marks a send successful when WhatsApp Web shows the outgoing message in the chat. If the bridge reports an uncertain send, check the chat before sending another copy. Disconnect the browser from **Linked devices** on your phone.
 
 Keep the token and the browser session volume private. Changes to WhatsApp Web can require updates to the bridge.
+
+## Phone login OTP
+
+Set `_APP_WHATSAPP_WEB_PHONE_AUTH=enabled` in the Appwrite environment and recreate the API and Messaging worker containers. In the configured project, enable Phone authentication and link and enable the provider in Messaging. The regular phone login APIs then deliver the code through WhatsApp Web. Redeem the returned token ID with `account.createSession({ tokenId, secret })`. Phone verification and SMS MFA keep their existing delivery settings.

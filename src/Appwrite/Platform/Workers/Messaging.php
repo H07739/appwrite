@@ -9,6 +9,7 @@ use Appwrite\Messaging\Adapter\Push\Appwrite as AppwritePush;
 use Appwrite\Messaging\Adapter\WhatsAppWeb;
 use Appwrite\Messaging\Provider;
 use Appwrite\Messaging\Status as MessageStatus;
+use Appwrite\Messaging\WhatsAppPhoneLogin;
 use Appwrite\Network\Validator\PublicHostname;
 use Appwrite\PubSub\Adapter\Pool as PubSubPool;
 use Appwrite\Storage\Encryption;
@@ -136,7 +137,7 @@ class Messaging extends Action
                 $message = new Document($payload['message'] ?? []);
                 $recipients = $payload['recipients'] ?? [];
 
-                $this->sendInternalSMSMessage($message, $project, $recipients, $adapterForSMS);
+                $this->sendInternalSMSMessage($message, $project, $recipients, $adapterForSMS, $dbForProject);
                 break;
             case MESSAGE_SEND_TYPE_EXTERNAL:
                 // The project was deleted after the job was queued; dbForProject would be the platform database.
@@ -1390,11 +1391,13 @@ class Messaging extends Action
         return $data;
     }
 
-    private function sendInternalSMSMessage(Document $message, Document $project, array $recipients, ?SMSAdapter $adapterForSMS): void
-    {
-        if ($adapterForSMS === null) {
-            throw new \Exception('SMS adapter is not set.');
-        }
+    private function sendInternalSMSMessage(
+        Document $message,
+        Document $project,
+        array $recipients,
+        ?SMSAdapter $adapterForSMS,
+        Database $dbForProject,
+    ): void {
 
         if ($project->isEmpty()) {
             throw new \Exception('Project not set in payload');
@@ -1407,6 +1410,28 @@ class Messaging extends Action
             return;
         }
 
+        $data = $message->getAttribute('data', []);
+        $useWhatsApp = ($data['phoneLoginTransport'] ?? '') === 'whatsapp-web';
+        if ($useWhatsApp) {
+            $token = $dbForProject->getAuthorization()->skip(
+                fn () => $dbForProject->getDocument('tokens', $message->getId()),
+            );
+            if ($token->getAttribute('type') !== TOKEN_TYPE_PHONE || \strtotime($token->getAttribute('expire', '')) <= \time()) {
+                Span::add('message.skipped', 'phone_token_expired');
+                return;
+            }
+
+            $provider = WhatsAppPhoneLogin::provider($project, $dbForProject);
+            $adapterForSMS = $provider === null ? null : $this->provider->sms($provider);
+            if (!$adapterForSMS instanceof WhatsAppWeb || \count($recipients) !== 1) {
+                throw new \RuntimeException('WhatsApp phone login transport is unavailable.');
+            }
+        }
+
+        if ($adapterForSMS === null) {
+            throw new \Exception('SMS adapter is not set.');
+        }
+
         $from = System::getEnv('_APP_SMS_FROM', '');
         Span::add('message.from', $from);
 
@@ -1414,16 +1439,24 @@ class Messaging extends Action
 
         $sms = new SMS(
             $recipients,
-            $message->getAttribute('data')['content'],
+            $data['content'],
             $from
         );
         $sms->setOrigin(MESSAGE_SEND_TYPE_INTERNAL);
 
         // Attach the project ID so the SMS provider's delivery logs and
         // webhooks can be attributed back to the originating project.
-        $sms->setMetadata([MetadataParameter::UUID->value => $project->getId()]);
+        $sms->setMetadata([
+            MetadataParameter::UUID->value => $project->getId(),
+            ...($useWhatsApp ? [
+                'sendId' => \hash('sha256', "phone-login:{$project->getId()}:{$token->getId()}:{$recipients[0]}"),
+            ] : []),
+        ]);
 
-        $adapterForSMS->send($sms);
+        $result = $adapterForSMS->send($sms);
+        if ($useWhatsApp && $result['deliveredTo'] !== 1) {
+            throw new \RuntimeException('WhatsApp phone login code delivery was not confirmed.');
+        }
     }
 
 
