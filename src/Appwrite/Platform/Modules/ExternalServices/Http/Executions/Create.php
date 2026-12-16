@@ -9,6 +9,7 @@ use Appwrite\Event\Publisher\Func as FunctionPublisher;
 use Appwrite\Extend\Exception;
 use Appwrite\Functions\SynchronousExecution;
 use Appwrite\Geo\Geo;
+use Appwrite\Platform\Modules\ExternalServices\ContractOperation;
 use Appwrite\Platform\Modules\ExternalServices\EndpointStore;
 use Appwrite\Platform\Modules\ExternalServices\ItemContract;
 use Appwrite\Platform\Modules\ExternalServices\MetricsStore;
@@ -41,6 +42,7 @@ use Utopia\Platform\Scope\HTTP;
 use Utopia\Validator\Boolean;
 use Utopia\Validator\JSON\ObjectValidator;
 use Utopia\Validator\Nullable;
+use Utopia\Validator\Text;
 use Utopia\Validator\WhiteList;
 
 class Create extends Action
@@ -67,6 +69,8 @@ class Create extends Action
             ->param('parentId', null, new Nullable(new UID), 'Main service ID for an operation.', true)
             ->param('input', [], new ObjectValidator(65536), 'JSON object passed to each provider.', true)
             ->param('stream', false, new Boolean, 'Deliver provider outcomes as newline-delimited JSON.', true)
+            ->param('providerId', null, new Nullable(new UID), 'Target provider ID for a direct contract operation.', true)
+            ->param('offerId', null, new Nullable(new Text(4096)), 'Provider-specific offer reference for a direct operation.', true)
             ->inject('response')
             ->inject('request')
             ->inject('project')
@@ -94,6 +98,8 @@ class Create extends Action
         ?string $parentId,
         mixed $input,
         bool $stream,
+        ?string $providerId,
+        ?string $offerId,
         Response $response,
         Request $request,
         Document $project,
@@ -146,18 +152,35 @@ class Create extends Action
             throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Request input does not match this endpoint’s input schema.');
         }
 
-        $profile = $endpoint['configuration']->{$environment};
-        if ($profile->providers === []) {
+        $configuration = $endpoint['configuration'];
+        $profile = $configuration->{$environment};
+        $contract = ContractOperation::fromConfiguration($configuration);
+        $providers = $contract?->providers($profile) ?? [];
+        if ($contract?->mode === 'direct') {
+            if ($providerId === null || ($contract->requireOfferId && $offerId === null)) {
+                throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'This operation requires a provider ID and its configured offer reference.');
+            }
+            $providers = $contract->target($providers, $providerId, $offerId);
+            if ($providers === []) {
+                throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'The requested provider is unavailable for this operation.');
+            }
+        } elseif ($providerId !== null || $offerId !== null) {
+            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Provider and offer selection requires a direct contract operation.');
+        }
+        $stream = $contract === null ? $stream : $contract->mode === 'stream';
+        $functionProviders = $contract === null ? $profile->providers : array_column($providers, 'functionId');
+        if ($functionProviders === []) {
             throw new Exception(Exception::GENERAL_RESOURCE_LOCKED, 'Configure providers for this environment before calling the endpoint.');
         }
 
-        $functionIds = [...$profile->providers, ...($profile->filter === '' ? [] : [$profile->filter])];
+        $functionIds = [...$functionProviders, ...($profile->filter === '' ? [] : [$profile->filter])];
         $providerSequences = [];
+        $functionSequences = [];
         $unavailable = [];
         foreach ($functionIds as $id) {
             $function = $authorization->skip(fn () => $dbForProject->getDocument('functions', $id));
             if ($function->isEmpty() || ! $function->getAttribute('enabled')) {
-                if ($stream) {
+                if ($stream || $contract !== null) {
                     $unavailable[$id] = true;
 
                     continue;
@@ -167,6 +190,7 @@ class Create extends Action
             if (! $authorization->isValid(new Input('execute', $function->getAttribute('execute', [])))) {
                 throw new Exception(Exception::USER_UNAUTHORIZED);
             }
+            $functionSequences[$id] = (string) $function->getSequence();
             if ($id !== $profile->filter) {
                 $providerSequences[$id] = (string) $function->getSequence();
             }
@@ -187,12 +211,16 @@ class Create extends Action
                 $gate->pop();
             }
         };
-        $execute = function (string $functionId, string $body, int $timeout) use (
+        $execute = function (string $functionId, string $body, int $timeout, ?float $deadline = null) use (
             $response, $request, $project, $dbForProject, $dbForPlatform, $user, $queueForEvents, $publisherForFunctions,
             $geo, $store, $proofForToken, $executor, $platform, $authorization, $publisherForDeletes, $executionsRetentionCount, $bus,
-            $variables, $providerSequences, $gate, $remoteRunner, $unavailable, $requestCoroutine
+            $variables, $providerSequences, $functionSequences, $gate, $remoteRunner, $unavailable, $requestCoroutine
         ): ?Document {
             if (isset($unavailable[$functionId])) {
+                if ($deadline !== null) {
+                    throw new PipelineFailure('provider', reason: 'unavailable');
+                }
+
                 return null;
             }
             $runtimeBody = null;
@@ -204,7 +232,10 @@ class Create extends Action
                     return null;
                 }
             }
-            $capture = new SynchronousExecution($timeout, $runtimeBody, $runtimeBody === null ? null : $providerSequences[$functionId], $remoteRunner);
+            $sequence = $deadline === null
+                ? ($runtimeBody === null ? null : $providerSequences[$functionId])
+                : $functionSequences[$functionId];
+            $capture = new SynchronousExecution($timeout, $runtimeBody, $sequence, $remoteRunner, $deadline);
             if ($requestCoroutine !== null) {
                 Server::inheritRequestContext($requestCoroutine);
             }
@@ -223,9 +254,24 @@ class Create extends Action
                     throw $error;
                 }
 
+                if ($deadline !== null) {
+                    throw new PipelineFailure('provider', reason: $error->getType() === Exception::FUNCTION_SYNCHRONOUS_TIMEOUT ? 'timeout' : 'execution_failed');
+                }
+
                 return null;
             } finally {
                 $gate?->push(true);
+            }
+
+            if ($deadline !== null && $capture->result !== null) {
+                $body = $capture->result->getAttribute('responseBody', '');
+                if (is_string($body) && strlen($body) <= Pipeline::MAX_BYTES) {
+                    $credentials = array_filter([...array_values($variables[$functionId] ?? []), ...$capture->protectedValues], static fn (string $value): bool => $value !== '');
+                    $payload = json_decode($body, depth: 32);
+                    if (self::containsCredential($payload, $credentials)) {
+                        throw new PipelineFailure('provider', reason: 'invalid_output');
+                    }
+                }
             }
 
             return $capture->result;
@@ -241,6 +287,12 @@ class Create extends Action
                 error_log('External service metrics write failed: '.$error::class);
             }
         };
+        $correlationId = $contract === null ? null : bin2hex(random_bytes(16));
+        $log = static function (array $event) use ($project, $endpointId, $environment): void {
+            unset($event['data'], $event['normalizedData']);
+            error_log(json_encode(['component' => 'external_services', 'projectId' => $project->getId(), 'endpointId' => $endpointId, 'environment' => $environment, ...$event], JSON_THROW_ON_ERROR));
+        };
+
         if ($stream) {
             $response->setContentType('application/x-ndjson', Response::CHARSET_UTF8)
                 ->addHeader('X-Accel-Buffering', 'no');
@@ -256,6 +308,24 @@ class Create extends Action
                 }
             };
 
+            if ($contract !== null) {
+                $completed = $pipeline->runContract(
+                    $endpointId, $environment, $input, null, $configuration, $contract, $providers, $correlationId, $execute,
+                    static function (array $event) use ($send, $log, $metrics, $environment): void {
+                        $log($event);
+                        $done = $event['type'] === 'done';
+                        if ($done && $environment === 'test') {
+                            $event['metrics'] = $metrics->finish($event['status'] === 'failed' ? null : count($event['data']), $event['status'] === 'complete');
+                        }
+                        $send($event, $done);
+                    },
+                    $metrics,
+                );
+                $record($metrics->finish($completed['status'] === 'failed' ? null : count($completed['data']), $completed['status'] === 'complete'));
+
+                return;
+            }
+
             $completed = $pipeline->runStream($endpointId, $environment, $input, $endpoint['configuration'], $execute, $send, $metrics);
             $run = $metrics->finish(
                 $completed['status'] === 'failed' ? null : count($completed['data']),
@@ -266,6 +336,23 @@ class Create extends Action
                 $completed['metrics'] = $run;
             }
             $send($completed, true);
+
+            return;
+        }
+
+        if ($contract !== null) {
+            $result = $pipeline->runContract($endpointId, $environment, $input, $offerId, $configuration, $contract, $providers, $correlationId, $execute, $log, $metrics);
+            $run = $metrics->finish($result['status'] === 'failed' ? null : count($result['data']), $result['status'] !== 'failed');
+            $record($run);
+            $details = $environment === 'test' ? ['metrics' => $run] : [];
+            if ($result['status'] === 'failed') {
+                $response->setStatusCode(Response::STATUS_CODE_BAD_GATEWAY)->json([
+                    'type' => 'external_service_failed', 'message' => (new PipelineFailure('provider'))->getMessage(),
+                    'providerId' => $providerId, 'correlationId' => $correlationId, ...$details,
+                ]);
+            } else {
+                $response->json(['data' => $result['data'], 'providerId' => $result['providerId'], 'correlationId' => $correlationId, ...$details]);
+            }
 
             return;
         }
@@ -293,5 +380,23 @@ class Create extends Action
         }
 
         $response->json(['data' => $items, ...$details]);
+    }
+
+    private static function containsCredential(mixed $value, array $credentials): bool
+    {
+        if ($credentials === []) {
+            return false;
+        }
+        if (is_array($value) || $value instanceof stdClass) {
+            foreach ($value as $key => $item) {
+                if ((is_string($key) && self::containsCredential($key, $credentials)) || self::containsCredential($item, $credentials)) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        return is_scalar($value) && array_any($credentials, static fn (string $secret): bool => (string) $value === $secret || (strlen($secret) >= 8 && str_contains((string) $value, $secret)));
     }
 }

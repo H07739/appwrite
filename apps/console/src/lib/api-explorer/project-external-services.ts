@@ -13,6 +13,11 @@ export type ExternalServiceDocumentation = {
   name: string
   parentId?: string
   configuration: {
+    contract?: {
+      mode: 'stream' | 'direct'
+      requireOfferId?: boolean
+      fallback?: boolean
+    }
     inputSchema?: OpenApiSchema | null
     resultSchema: OpenApiSchema & {
       'x-operations'?: { endpointId: string; field: string }[]
@@ -58,6 +63,13 @@ export function withProjectExternalServices(
         encodeURIComponent(endpoint.id)
       : '/external-services/' + encodeURIComponent(endpoint.id)
 
+    const contract = endpoint.configuration.contract
+    const contractDescription =
+      contract?.mode === 'stream'
+        ? 'This operation streams NDJSON. Read each provider_result as it arrives. A provider_error only affects that provider. The final done event summarizes the request.'
+        : contract?.mode === 'direct'
+          ? 'Send the provider ID from the search stream and the selected offer ID when required. This operation returns one JSON response.'
+          : undefined
     const input = endpoint.configuration.inputSchema ?? { type: 'object' }
     const action = parent
       ? byId
@@ -105,14 +117,32 @@ export function withProjectExternalServices(
                 type: 'object',
                 properties: {
                   input,
-                  stream: { type: 'boolean', default: false },
+                  ...(!contract && {
+                    stream: { type: 'boolean', default: false },
+                  }),
+                  ...(contract?.mode === 'direct' && {
+                    providerId: {
+                      type: 'string',
+                      description: 'Provider ID returned in the search stream.',
+                    },
+                    offerId: {
+                      type: 'string',
+                      description: 'Reference issued for this provider.',
+                    },
+                  }),
                 },
+                ...(contract?.mode === 'direct' && {
+                  required: [
+                    'providerId',
+                    ...(contract.requireOfferId ? ['offerId'] : []),
+                  ],
+                }),
               },
             },
           },
         },
         description: [
-          template.description,
+          contractDescription ?? template.description,
           ...(endpoint.configuration.inputSchema
             ? [jsonSection('Request input schema', input)]
             : []),
@@ -134,7 +164,12 @@ export function withProjectExternalServices(
                 ),
               ]
             : []),
-          jsonSection('Response data schema', result),
+          jsonSection(
+            contract?.mode === 'stream'
+              ? 'Final data and normalized provider items'
+              : 'Response data schema',
+            result,
+          ),
         ]
           .filter(Boolean)
           .join('\n\n'),

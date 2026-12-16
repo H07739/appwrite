@@ -3,9 +3,10 @@ import type { TestResponse } from './ExternalServiceTestResult'
 type StreamEvent =
   | { type: 'started'; totalProviders: number; filtered: boolean }
   | { type: 'provider'; provider: number; data?: TestResponse['data'] }
-  | { type: 'provider_error'; provider: number }
+  | { type: 'provider_result'; normalizedData: TestResponse['data'] }
+  | { type: 'provider_error'; provider?: number; providerId?: string }
   | (TestResponse & {
-      type: 'complete'
+      type: 'complete' | 'done'
       status: 'complete' | 'partial' | 'failed'
       failedProviders: number
       message?: string
@@ -61,15 +62,19 @@ export async function readExternalServiceTest(
             }
             break
           case 'provider':
+          case 'provider_result': {
             if (!progress) throw new Error()
+            const batch =
+              event.type === 'provider_result'
+                ? event.normalizedData
+                : event.data
             progress = {
               ...progress,
               finished: progress.finished + 1,
-              data: event.data
-                ? [...progress.data, ...event.data]
-                : progress.data,
+              data: batch ? [...progress.data, ...batch] : progress.data,
             }
             break
+          }
           case 'provider_error':
             if (!progress) throw new Error()
             progress = {
@@ -79,6 +84,7 @@ export async function readExternalServiceTest(
             }
             break
           case 'complete':
+          case 'done':
             return {
               data: event.data,
               metrics: event.metrics,

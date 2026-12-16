@@ -113,3 +113,46 @@ curl -N -X POST "$APPWRITE_ENDPOINT/external-services/hotel-search/production" \
 - `complete` is the last line. It gives the final `data`, `failedProviders`, and a `status` of `complete`, `partial`, or `failed`. Use the final array to reconcile earlier batches. An interrupted connection without this line does not confirm completion.
 
 If a result filter is configured, provider events report progress only. The filter runs once on successful batches in configured provider order, and the final line carries its validated output. Raw provider rows stay inside the service. In test mode the final line also includes `metrics`. HTTP errors still apply to requests rejected before streaming begins. Omit `stream` to keep the existing single JSON response.
+
+## Run a Section contract
+
+A main service is the Section. Save a separate operation for each logical endpoint, such as search, details, booking or cancellation. Set **Operation mode** to **Stream provider results** or **Target one provider** in the operation's Setup. The same operation contract applies to Test and Production. Each environment keeps its own adapter Functions, provider bindings and optional filter.
+
+Provide both `inputSchema` and `resultSchema`. Every object in these schemas must set `additionalProperties: false`, including nested objects. Use `required` to require fields and scalar `enum` constraints for values such as supported currencies. Adapter code maps supplier IDs, prices and currency codes into these fields before returning `{"data":[...]}`. Set an optional `providerSchema` if a filter expects a different intermediate shape. A contract filter runs on each successful provider batch within that provider's deadline. Only a batch that passes the final schema is sent to the caller.
+
+In the management API, place `contract` alongside the schemas and `providerOptions` inside each profile. An operation can give the same provider a consistent public ID across its adapters and environments. Lower priority numbers get the first available execution slots. Provider completion determines delivery order. The timeout applies to both the adapter and its filter and is capped by the 24-second request deadline.
+
+```json
+{
+  "contract": {"mode": "stream"},
+  "production": {
+    "providers": ["supplier-hotel-search"],
+    "filter": "",
+    "providerOptions": {
+      "supplier-hotel-search": {"id": "supplier-a", "enabled": true, "priority": 0, "timeoutSeconds": 5}
+    }
+  }
+}
+```
+
+Grant credentials via **Service variables** using the adapter Function, operation and environment. Keep credentials and raw supplier data inside the adapter. Contract execution rejects outputs containing known scoped or secret credentials. Adapter and filter Functions remain trusted project code.
+
+### Streaming search
+
+POST to the normal operation URL with `{"input":{...}}` and read NDJSON. The response begins with `started`. Every provider that succeeds emits `provider_result` with `providerId`, `latencyMs`, and `normalizedData`. Individual failures emit `provider_error` with the provider ID, latency, and an error code such as `timeout`, `unavailable`, `invalid_output`, or `result_limit`. The last event is `done`. It includes `totalProviders`, `queriedProviders`, `succeededProviders`, `failedProviders`, and the combined `data`. `queriedProviders` counts adapters dispatched before the request deadline. Every event shares a server-generated `correlationId`, also present in structured API logs. An interrupted stream without `done` leaves completion unconfirmed.
+
+### Targeted details or booking
+
+Set `contract.mode` to `direct`. Send the selected provider ID and its opaque offer reference alongside the operation's validated input.
+
+```json
+{
+  "providerId": "supplier-a",
+  "offerId": "selected-offer-reference",
+  "input": {}
+}
+```
+
+Set `contract.requireOfferId` when selecting a provider-specific offer is required. The success response includes `data`, `providerId`, and `correlationId`. A failed direct execution returns HTTP 502. To allow ordered fallback for a read-only lookup, explicitly set both `contract.readOnly` and `contract.fallback` to `true`. Requests carrying an offer ID always stay with the selected provider. Keep fallback off for booking and cancellation.
+
+The Playground generates the request schema and transport instructions from the saved configuration. Existing endpoints without a contract mode keep their original execution and event format.

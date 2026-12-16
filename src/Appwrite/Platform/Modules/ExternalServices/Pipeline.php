@@ -138,6 +138,198 @@ final class Pipeline
         return ['type' => 'complete', 'status' => $failed === 0 ? 'complete' : 'partial', 'failedProviders' => $failed, 'data' => $items];
     }
 
+    /**
+     * @param  list<array{id: string, functionId: string, priority: int, timeout: int}>  $providers
+     * @param  callable(string, string, int, float): ?Document  $execute
+     * @param  callable(array): void  $emit
+     */
+    public function runContract(
+        string $endpointId,
+        string $environment,
+        stdClass $input,
+        ?string $offerId,
+        stdClass $configuration,
+        ContractOperation $contract,
+        array $providers,
+        string $correlationId,
+        callable $execute,
+        callable $emit,
+        RunMetrics $metrics,
+    ): array {
+        $filter = $configuration->{$environment}->filter;
+        $resultContract = new ItemContract($configuration->resultSchema, strict: true);
+        $providerContract = isset($configuration->providerSchema)
+            ? new ItemContract($configuration->providerSchema)
+            : $resultContract;
+        $deadline = microtime(true) + ContractOperation::MAX_TIMEOUT;
+        $base = ['endpointId' => $endpointId, 'environment' => $environment, 'input' => $input, 'correlationId' => $correlationId];
+        if ($offerId !== null) {
+            $base['offerId'] = $offerId;
+        }
+        $invoke = function (array $provider, float $expires) use ($base, $filter, $execute, $providerContract, $resultContract): array {
+            $event = $base + ['providerId' => $provider['id']];
+            $items = $this->invoke($execute, $provider['functionId'], $event, $expires, 'provider', null, null, enforceDeadline: true);
+            if (! array_all($items, $providerContract->matches(...))) {
+                throw new PipelineFailure('provider');
+            }
+
+            if ($filter !== '') {
+                $items = $this->invoke($execute, $filter, $event + ['data' => $items], $expires, 'filter', null, null, enforceDeadline: true);
+            }
+            if (! array_all($items, $resultContract->matches(...))) {
+                throw new PipelineFailure('result');
+            }
+
+            return $items;
+        };
+
+        $items = [];
+        $bytes = 2;
+        $queried = 0;
+        $succeeded = 0;
+        $failed = 0;
+        $selected = null;
+        $report = static function (array $provider, int $duration, ?array $batch, string $reason) use (
+            &$items, &$bytes, &$succeeded, &$failed, &$selected, $correlationId, $emit, $metrics
+        ): void {
+            $event = ['providerId' => $provider['id'], 'latencyMs' => $duration, 'correlationId' => $correlationId];
+            if ($batch !== null) {
+                $encoded = json_encode($batch);
+                $added = $batch === [] || $encoded === false ? 0 : strlen($encoded) - 2 + ($items === [] ? 0 : 1);
+                if ($encoded === false || $bytes + $added > self::MAX_BYTES || count($items) + count($batch) > self::MAX_ENTRIES) {
+                    $batch = null;
+                    $reason = 'result_limit';
+                } else {
+                    $bytes += $added;
+                }
+            }
+
+            $metrics->record('provider', $provider['functionId'], $duration, $batch === null ? null : count($batch));
+            if ($batch === null) {
+                $failed++;
+                $emit(['type' => 'provider_error', ...$event, 'code' => $reason]);
+
+                return;
+            }
+
+            $succeeded++;
+            $selected = $provider['id'];
+            array_push($items, ...$batch);
+            $emit(['type' => 'provider_result', ...$event, 'normalizedData' => $batch]);
+        };
+        $done = static function () use (&$queried, &$succeeded, &$failed, &$selected, &$items, $contract, $providers, $correlationId, $emit): array {
+            $result = [
+                'type' => 'done', 'correlationId' => $correlationId, 'totalProviders' => count($providers),
+                'queriedProviders' => $queried, 'succeededProviders' => $succeeded, 'failedProviders' => $failed,
+                'status' => $succeeded === 0 ? 'failed' : ($failed > 0 ? 'partial' : 'complete'), 'data' => $items,
+                ...($contract->mode === 'direct' ? ['providerId' => $selected] : []),
+            ];
+            $emit($result);
+
+            return $result;
+        };
+
+        if ($contract->mode === 'direct') {
+            foreach ($providers as $provider) {
+                $started = microtime(true);
+                if ($deadline - $started < 1) {
+                    break;
+                }
+                $queried++;
+                [$batch, $reason] = self::attempt($invoke, $provider, min($deadline, $started + $provider['timeout']));
+                $report($provider, (int) round((microtime(true) - $started) * 1000), $batch, $reason);
+                if ($succeeded > 0) {
+                    break;
+                }
+            }
+
+            return $done();
+        }
+
+        $emit(['type' => 'started', 'correlationId' => $correlationId, 'filtered' => false, 'totalProviders' => count($providers)]);
+        $channel = new Channel(self::STREAM_CONCURRENCY);
+        $active = [];
+        $next = 0;
+        $pending = 0;
+        try {
+            while ($next < count($providers) || $pending > 0) {
+                while ($next < count($providers) && count($active) < self::STREAM_CONCURRENCY) {
+                    $index = $next++;
+                    $provider = $providers[$index];
+                    $start = microtime(true);
+                    if ($deadline - $start < 1) {
+                        $report($provider, 0, null, 'timeout');
+
+                        continue;
+                    }
+                    $expires = min($deadline, $start + $provider['timeout']);
+                    $active[$index] = ['start' => $start, 'expires' => $expires];
+                    $pending++;
+                    $worker = Coroutine::create(static function () use ($channel, $index, $invoke, $provider, $expires): void {
+                        [$batch, $reason] = self::attempt($invoke, $provider, $expires);
+                        $channel->push([$index, $batch, $reason, microtime(true)]);
+                    });
+                    if ($worker === false) {
+                        $channel->push([$index, null, 'execution_failed', microtime(true)]);
+                    } else {
+                        $queried++;
+                    }
+                }
+
+                if ($pending === 0 && ($next === count($providers) || microtime(true) >= $deadline)) {
+                    break;
+                }
+
+                // Expired workers can still unwind executor bookkeeping. Keep their
+                // slots until they exit and retain the request context through cleanup.
+                $nearest = $deadline;
+                foreach ($active as $slot) {
+                    $nearest = min($nearest, $slot['expires'] ?? $deadline);
+                }
+                $completion = $channel->pop(max(0.001, $nearest - microtime(true)));
+                if ($completion !== false) {
+                    [$index, $batch, $reason, $finished] = $completion;
+                    $slot = $active[$index];
+                    unset($active[$index]);
+                    if (isset($slot['expires'])) {
+                        $pending--;
+                        $report($providers[$index], (int) round((min($finished, $slot['expires']) - $slot['start']) * 1000), $batch, $reason);
+                    }
+                }
+                $now = microtime(true);
+                foreach ($active as $index => $slot) {
+                    if (isset($slot['expires']) && $slot['expires'] <= $now) {
+                        unset($active[$index]['expires']);
+                        $pending--;
+                        $report($providers[$index], (int) round(($slot['expires'] - $slot['start']) * 1000), null, 'timeout');
+                    }
+                }
+                if ($deadline - $now < 1) {
+                    while ($next < count($providers)) {
+                        $report($providers[$next++], 0, null, 'timeout');
+                    }
+                }
+            }
+
+            return $done();
+        } finally {
+            foreach ($active as $_) {
+                $channel->pop();
+            }
+        }
+    }
+
+    private static function attempt(callable $invoke, array $provider, float $deadline): array
+    {
+        try {
+            $items = $invoke($provider, $deadline);
+
+            return microtime(true) < $deadline ? [$items, ''] : [null, 'timeout'];
+        } catch (Throwable $error) {
+            return [null, microtime(true) >= $deadline ? 'timeout' : ($error instanceof PipelineFailure ? $error->reason : 'execution_failed')];
+        }
+    }
+
     private function finish(string $filter, array $event, array $items, ItemContract $contract, float $deadline, callable $execute, ?RunMetrics $metrics): array
     {
         $validateResult = static function (array $items) use ($contract): void {
@@ -160,16 +352,22 @@ final class Pipeline
      * @param  callable(string, string, int): ?Document  $execute
      * @param  (callable(array): void)|null  $validate
      */
-    private function invoke(callable $execute, string $functionId, array $event, float $deadline, string $stage, ?int $index, ?callable $validate, ?RunMetrics $metrics = null): array
+    private function invoke(callable $execute, string $functionId, array $event, float $deadline, string $stage, ?int $index, ?callable $validate, ?RunMetrics $metrics = null, bool $enforceDeadline = false): array
     {
         $timeout = (int) floor($deadline - microtime(true));
         $body = json_encode($event);
+        if ($enforceDeadline && $deadline > microtime(true)) {
+            $timeout = max(1, $timeout);
+        }
         if ($timeout < 1 || $body === false || strlen($body) > self::MAX_BYTES) {
-            throw new PipelineFailure($stage, $index);
+            throw new PipelineFailure($stage, $index, $timeout < 1 ? 'timeout' : 'invalid_output');
         }
 
-        $run = function () use ($execute, $functionId, $body, $timeout, $stage, $index, $validate): array {
-            $items = $this->readOutput($execute($functionId, $body, $timeout), $stage, $index);
+        $run = function () use ($execute, $functionId, $body, $timeout, $stage, $index, $validate, $enforceDeadline, $deadline): array {
+            $execution = $enforceDeadline
+                ? $execute($functionId, $body, $timeout, $deadline)
+                : $execute($functionId, $body, $timeout);
+            $items = $this->readOutput($execution, $stage, $index);
             if ($validate !== null) {
                 $validate($items);
             }
@@ -184,7 +382,10 @@ final class Pipeline
     {
         $status = $execution?->getAttribute('responseStatusCode', 0);
         $body = $execution?->getAttribute('responseBody', '');
-        if (! is_int($status) || $status < 200 || $status >= 300 || ! is_string($body) || strlen($body) > self::MAX_BYTES) {
+        if (! is_int($status) || $status < 200 || $status >= 300) {
+            throw new PipelineFailure($stage, $index, 'execution_failed');
+        }
+        if (! is_string($body) || strlen($body) > self::MAX_BYTES) {
             throw new PipelineFailure($stage, $index);
         }
 

@@ -445,6 +445,20 @@ class Create extends Base
             'APPWRITE_VCS_ROOT_DIRECTORY' => $deployment->getAttribute('providerRootDirectory', ''),
         ]);
 
+        if ($capture?->deadline !== null) {
+            foreach ([...$function->getAttribute('varsProject', []), ...$function->getAttribute('vars', [])] as $variable) {
+                $value = $variable->getAttribute('value', '');
+                if ($variable->getAttribute('secret', false) && is_string($value) && $value !== '') {
+                    $capture->protectedValues[] = $value;
+                }
+            }
+            foreach (['x-appwrite-key', 'x-appwrite-user-jwt'] as $name) {
+                if (isset($headers[$name]) && is_string($headers[$name]) && $headers[$name] !== '') {
+                    $capture->protectedValues[] = $headers[$name];
+                }
+            }
+        }
+
         /** Execute function */
         $executionResponse = [
             'headers' => [],
@@ -458,25 +472,29 @@ class Create extends Base
             $source = $deployment->getAttribute('buildPath', '');
             $command = $version === 'v2' ? '' : "nohup helpers/start.sh \"$command\"";
             try {
-                $runRemote = fn () => $executor->createExecution(
-                    projectId: $project->getId(),
-                    deploymentId: $deployment->getId(),
-                    body: $capture?->runtimeBody ?? (\strlen($body) > 0 ? $body : null),
-                    variables: $vars,
-                    timeout: $capture === null ? $function->getAttribute('timeout', 0) : min($capture->timeout, max(1, $function->getAttribute('timeout', 0))),
-                    image: $runtime['image'],
-                    source: $source,
-                    entrypoint: $deployment->getAttribute('entrypoint', ''),
-                    version: $version,
-                    path: $path,
-                    method: $method,
-                    headers: $headers,
-                    runtimeEntrypoint: $command,
-                    cpus: $spec['cpus'] ?? APP_COMPUTE_CPUS_DEFAULT,
-                    memory: $spec['memory'] ?? APP_COMPUTE_MEMORY_DEFAULT,
-                    logging: $function->getAttribute('logging', true),
-                    requestTimeout: $capture?->timeout ?? 30
-                );
+                $runRemote = function () use ($executor, $project, $deployment, $body, $vars, $capture, $function, $runtime, $source, $version, $path, $method, $headers, $command, $spec): array {
+                    $timeout = $capture?->remainingTimeout();
+
+                    return $executor->createExecution(
+                        projectId: $project->getId(),
+                        deploymentId: $deployment->getId(),
+                        body: $capture?->runtimeBody ?? (\strlen($body) > 0 ? $body : null),
+                        variables: $vars,
+                        timeout: $capture === null ? $function->getAttribute('timeout', 0) : min($timeout, max(1, $function->getAttribute('timeout', 0))),
+                        image: $runtime['image'],
+                        source: $source,
+                        entrypoint: $deployment->getAttribute('entrypoint', ''),
+                        version: $version,
+                        path: $path,
+                        method: $method,
+                        headers: $headers,
+                        runtimeEntrypoint: $command,
+                        cpus: $spec['cpus'] ?? APP_COMPUTE_CPUS_DEFAULT,
+                        memory: $spec['memory'] ?? APP_COMPUTE_MEMORY_DEFAULT,
+                        logging: $function->getAttribute('logging', true),
+                        requestTimeout: $timeout ?? 30
+                    );
+                };
                 $executionResponse = $capture === null ? $runRemote() : $capture->runRemote($runRemote);
             } catch (ExecutorTimeout $th) {
                 throw new AppwriteException(AppwriteException::FUNCTION_SYNCHRONOUS_TIMEOUT, previous: $th);

@@ -78,8 +78,26 @@ type ServiceView =
   | 'operations'
   | 'variables'
 const environments: Environment[] = ['test', 'production']
-type Profile = { providers: string[]; filter: string }
+type ProviderOptions = {
+  id?: string
+  enabled?: boolean
+  priority?: number
+  timeoutSeconds?: number
+}
+type Profile = {
+  providers: string[]
+  filter: string
+  providerOptions?: Record<string, ProviderOptions>
+}
+type OperationContract = {
+  mode: 'stream' | 'direct'
+  readOnly?: boolean
+  fallback?: boolean
+  requireOfferId?: boolean
+}
+type DirectTarget = { providerId: string; offerId?: string }
 type Configuration = Record<Environment, Profile> & {
+  contract?: OperationContract
   inputSchema?: InputSchema | null
   providerSchema: object | null
   resultSchema: ResultSchema
@@ -109,6 +127,7 @@ type Draft = {
   id: string
   name: string
   profiles: Record<Environment, Profile>
+  contract?: OperationContract
   inputSchema: string
   providerSchema: string
   resultSchema: string
@@ -116,6 +135,7 @@ type Draft = {
 
 const exampleInputSchema = {
   type: 'object',
+  additionalProperties: false,
   properties: {
     city: { type: 'string' },
     limit: { type: 'integer', minimum: 1, default: 10 },
@@ -125,6 +145,7 @@ const exampleInputSchema = {
 
 const exampleSchema = {
   type: 'object',
+  additionalProperties: false,
   properties: {
     id: { type: 'string' },
     name: { type: 'string' },
@@ -139,6 +160,7 @@ function makeDraft(endpoint?: Endpoint): Draft {
   return {
     id: endpoint?.id ?? '',
     name: endpoint?.name ?? '',
+    contract: config?.contract,
     profiles: {
       test: config?.test ?? { providers: [], filter: '' },
       production: config?.production ?? { providers: [], filter: '' },
@@ -268,9 +290,11 @@ export function ExternalServices({ projectId }: { projectId: string }) {
     mutationFn: async ({
       endpoint,
       input,
+      target,
     }: {
       endpoint: Endpoint
       input: object
+      target?: DirectTarget
     }): Promise<TestResponse> => {
       const controller = new AbortController()
       testAbort.current = controller
@@ -278,7 +302,7 @@ export function ExternalServices({ projectId }: { projectId: string }) {
         'post',
         new URL(executionUrl(apiBase, endpoint, 'test')),
         { 'content-type': 'application/json' },
-        { input, stream: true },
+        { input, stream: true, ...target },
       )
       try {
         const response = await fetch(uri, {
@@ -438,9 +462,9 @@ export function ExternalServices({ projectId }: { projectId: string }) {
               })
             }
             onDelete={(id) => remove.mutate(id)}
-            onTest={(endpoint, input) => {
+            onTest={(endpoint, input, target) => {
               setTestProgress(undefined)
-              test.mutate({ endpoint, input })
+              test.mutate({ endpoint, input, target })
             }}
           />
         )}
@@ -506,12 +530,30 @@ function EndpointEditor({
   testing: boolean
   onSave: (endpoint: Endpoint) => void
   onDelete: (id: string) => void
-  onTest: (endpoint: Endpoint, input: object) => void
+  onTest: (endpoint: Endpoint, input: object, target?: DirectTarget) => void
 }) {
   const t = useT()
   const [draft, setDraft] = useState(() => makeDraft(endpoint))
   const [localError, setLocalError] = useState('')
   const [deleteOpen, setDeleteOpen] = useState(false)
+  const [testProvider, setTestProvider] = useState('')
+  const [testOfferId, setTestOfferId] = useState('')
+  const testContract = endpoint?.configuration.contract
+  const testProfile = endpoint?.configuration.test
+  const testProviders =
+    testProfile?.providers.filter(
+      (id) => testProfile.providerOptions?.[id]?.enabled !== false,
+    ) ?? []
+  const selectedProvider = testProvider || testProviders[0] || ''
+  const directTarget =
+    testContract?.mode === 'direct'
+      ? {
+          providerId:
+            testProfile?.providerOptions?.[selectedProvider]?.id ||
+            selectedProvider,
+          ...(testOfferId.trim() && { offerId: testOfferId.trim() }),
+        }
+      : undefined
   const [openedOperation, setOpenedOperation] = useState<{
     endpoint: Endpoint
     label: string
@@ -545,6 +587,7 @@ function EndpointEditor({
     operations.some(
       (operation) =>
         operation.id === action.endpointId &&
+        operation.configuration.contract?.mode !== 'direct' &&
         operation.configuration.test.providers.length > 0 &&
         operation.configuration.inputSchema?.properties?.[action.field]
           ?.type === 'string',
@@ -595,7 +638,26 @@ function EndpointEditor({
         id: draft.id.trim() || createEndpointId(draft.name),
         name: draft.name.trim(),
         configuration: {
-          ...draft.profiles,
+          ...(Object.fromEntries(
+            environments.map((item) => {
+              const profile = draft.profiles[item]
+              return [
+                item,
+                {
+                  providers: profile.providers,
+                  filter: profile.filter,
+                  ...(draft.contract && {
+                    providerOptions: Object.fromEntries(
+                      Object.entries(profile.providerOptions ?? {}).filter(
+                        ([id]) => profile.providers.includes(id),
+                      ),
+                    ),
+                  }),
+                },
+              ]
+            }),
+          ) as Record<Environment, Profile>),
+          ...(draft.contract && { contract: draft.contract }),
           inputSchema,
           resultSchema,
           providerSchema,
@@ -606,7 +668,7 @@ function EndpointEditor({
     }
   }
 
-  const readyToTest = !!endpoint?.configuration.test.providers.length
+  const readyToTest = testProviders.length > 0
   const environmentTabs = (
     <div
       role="group"
@@ -707,18 +769,57 @@ function EndpointEditor({
               forceMount
               className="space-y-4 p-4 data-[state=inactive]:hidden sm:p-6"
             >
+              {readyToTest && directTarget && testContract && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="external-test-provider">
+                      {t('Target provider')}
+                    </Label>
+                    <Select
+                      value={selectedProvider}
+                      onValueChange={setTestProvider}
+                      disabled={testing}
+                    >
+                      <SelectTrigger id="external-test-provider">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {testProviders.map((id) => (
+                          <SelectItem key={id} value={id}>
+                            {testProfile?.providerOptions?.[id]?.id || id}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="external-test-offer">{t('Offer ID')}</Label>
+                    <Input
+                      id="external-test-offer"
+                      value={testOfferId}
+                      disabled={testing}
+                      required={testContract.requireOfferId}
+                      onChange={(event) => setTestOfferId(event.target.value)}
+                    />
+                  </div>
+                </div>
+              )}
               {readyToTest ? (
                 <ExternalServiceTestPanel
                   schema={endpoint.configuration.inputSchema}
                   resultSchema={endpoint.configuration.resultSchema}
-                  disabled={busy || unsaved}
+                  disabled={
+                    busy ||
+                    unsaved ||
+                    (!!testContract?.requireOfferId && !testOfferId.trim())
+                  }
                   testing={testing}
                   result={result}
                   error={testError}
                   progress={testProgress}
                   operations={resultOperations}
                   onOpen={openOperation}
-                  onTest={(input) => onTest(endpoint, input)}
+                  onTest={(input) => onTest(endpoint, input, directTarget)}
                 />
               ) : (
                 <div className="space-y-3 rounded-lg border border-border p-4">
@@ -874,44 +975,135 @@ function EndpointEditor({
                       'These functions run when your app calls the production URL.',
                     )}
               </p>
-              {profile.providers.map((provider, index) => (
-                <div
-                  className="flex items-start gap-2"
-                  key={environment + ':' + index}
+              <div className="space-y-2">
+                <Label htmlFor="external-contract-mode">
+                  {t('Operation mode')}
+                </Label>
+                <Select
+                  value={draft.contract?.mode ?? 'legacy'}
+                  onValueChange={(mode) =>
+                    setDraft({
+                      ...draft,
+                      contract:
+                        mode === 'legacy'
+                          ? undefined
+                          : { mode: mode === 'direct' ? 'direct' : 'stream' },
+                    })
+                  }
                 >
-                  <FunctionPicker
-                    label={t('Provider function')}
-                    value={provider}
-                    functions={functions}
-                    unavailable={profile.providers
-                      .filter((_, item) => item !== index)
-                      .concat(profile.filter)}
-                    onChange={(id) =>
-                      changeProfile({
-                        ...profile,
-                        providers: profile.providers.map((current, item) =>
-                          item === index ? id : current,
-                        ),
-                      })
-                    }
-                  />
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="ghost"
-                    aria-label={t('Remove provider function')}
-                    className="mt-6"
-                    onClick={() =>
-                      changeProfile({
-                        ...profile,
-                        providers: profile.providers.filter(
-                          (_, item) => item !== index,
-                        ),
-                      })
-                    }
-                  >
-                    <X className="size-4" aria-hidden />
-                  </Button>
+                  <SelectTrigger id="external-contract-mode">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="legacy">
+                      {t('Existing endpoint')}
+                    </SelectItem>
+                    <SelectItem value="stream">
+                      {t('Stream provider results')}
+                    </SelectItem>
+                    <SelectItem value="direct">
+                      {t('Target one provider')}
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              {draft.contract?.mode === 'direct' && (
+                <fieldset className="flex flex-wrap gap-4 text-sm">
+                  <Label>
+                    <input
+                      type="checkbox"
+                      checked={draft.contract.requireOfferId ?? false}
+                      onChange={(event) => {
+                        const requireOfferId = event.target.checked
+                        setDraft({
+                          ...draft,
+                          contract: {
+                            mode: 'direct',
+                            ...draft.contract,
+                            requireOfferId,
+                            ...(requireOfferId && {
+                              fallback: false,
+                              readOnly: false,
+                            }),
+                          },
+                        })
+                      }}
+                    />
+                    {t('Require an offer ID')}
+                  </Label>
+                  <Label>
+                    <input
+                      type="checkbox"
+                      disabled={draft.contract.requireOfferId}
+                      checked={draft.contract.fallback ?? false}
+                      onChange={(event) => {
+                        const fallback = event.target.checked
+                        setDraft({
+                          ...draft,
+                          contract: {
+                            mode: 'direct',
+                            ...draft.contract,
+                            readOnly: fallback,
+                            fallback,
+                          },
+                        })
+                      }}
+                    />
+                    {t('Allow fallback for read-only requests')}
+                  </Label>
+                </fieldset>
+              )}
+              {profile.providers.map((provider, index) => (
+                <div className="space-y-3" key={environment + ':' + index}>
+                  <div className="flex items-start gap-2">
+                    <FunctionPicker
+                      label={t('Provider function')}
+                      value={provider}
+                      functions={functions}
+                      unavailable={profile.providers
+                        .filter((_, item) => item !== index)
+                        .concat(profile.filter)}
+                      onChange={(id) =>
+                        changeProfile({
+                          ...profile,
+                          providers: profile.providers.map((current, item) =>
+                            item === index ? id : current,
+                          ),
+                        })
+                      }
+                    />
+                    <Button
+                      type="button"
+                      size="icon"
+                      variant="ghost"
+                      aria-label={t('Remove provider function')}
+                      className="mt-6"
+                      onClick={() =>
+                        changeProfile({
+                          ...profile,
+                          providers: profile.providers.filter(
+                            (_, item) => item !== index,
+                          ),
+                        })
+                      }
+                    >
+                      <X className="size-4" aria-hidden />
+                    </Button>
+                  </div>
+                  {draft.contract && provider && (
+                    <ProviderBinding
+                      value={profile.providerOptions?.[provider] ?? {}}
+                      onChange={(options) =>
+                        changeProfile({
+                          ...profile,
+                          providerOptions: {
+                            ...profile.providerOptions,
+                            [provider]: options,
+                          },
+                        })
+                      }
+                    />
+                  )}
                 </div>
               ))}
               <div className="flex flex-wrap gap-2">
@@ -1091,7 +1283,9 @@ function EndpointEditor({
                 </summary>
                 <p className="mt-3 text-muted-foreground">
                   {t(
-                    'Providers receive input, environment and endpointId. The filter also receives the combined data array.',
+                    draft.contract
+                      ? 'Contract adapters receive the provider ID and correlation ID. The filter runs separately for each provider batch.'
+                      : 'Providers receive input, environment and endpointId. The filter also receives the combined data array.',
                   )}
                 </p>
                 <p className="mt-2 text-muted-foreground">
@@ -1303,6 +1497,82 @@ function FunctionPicker({
           onChange={(event) => onChange(event.target.value)}
         />
       )}
+    </div>
+  )
+}
+
+function ProviderBinding({
+  value,
+  onChange,
+}: {
+  value: ProviderOptions
+  onChange: (value: ProviderOptions) => void
+}) {
+  const t = useT()
+  const id = useId()
+  return (
+    <div className="grid items-end gap-2 rounded-md border border-border p-3 sm:grid-cols-3">
+      <div className="space-y-1">
+        <Label htmlFor={id + '-name'}>{t('Provider ID')}</Label>
+        <Input
+          id={id + '-name'}
+          placeholder={t('Function ID by default')}
+          value={value.id ?? ''}
+          onChange={(event) =>
+            onChange({ ...value, id: event.target.value.trim() || undefined })
+          }
+        />
+      </div>
+      <div className="space-y-1">
+        <Label htmlFor={id + '-priority'}>{t('Priority')}</Label>
+        <Input
+          id={id + '-priority'}
+          type="number"
+          min={0}
+          max={10000}
+          value={value.priority ?? ''}
+          placeholder="0"
+          onChange={(event) =>
+            onChange({
+              ...value,
+              priority:
+                event.target.value === ''
+                  ? undefined
+                  : Number(event.target.value),
+            })
+          }
+        />
+      </div>
+      <div className="space-y-1">
+        <Label htmlFor={id + '-timeout'}>{t('Timeout (seconds)')}</Label>
+        <Input
+          id={id + '-timeout'}
+          type="number"
+          min={1}
+          max={24}
+          value={value.timeoutSeconds ?? ''}
+          placeholder="24"
+          onChange={(event) =>
+            onChange({
+              ...value,
+              timeoutSeconds:
+                event.target.value === ''
+                  ? undefined
+                  : Number(event.target.value),
+            })
+          }
+        />
+      </div>
+      <Label>
+        <input
+          type="checkbox"
+          checked={value.enabled ?? true}
+          onChange={(event) =>
+            onChange({ ...value, enabled: event.target.checked })
+          }
+        />
+        {t('Enabled')}
+      </Label>
     </div>
   )
 }

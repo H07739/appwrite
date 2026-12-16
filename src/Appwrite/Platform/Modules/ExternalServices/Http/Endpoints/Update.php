@@ -3,6 +3,7 @@
 namespace Appwrite\Platform\Modules\ExternalServices\Http\Endpoints;
 
 use Appwrite\Extend\Exception;
+use Appwrite\Platform\Modules\ExternalServices\ContractOperation;
 use Appwrite\Platform\Modules\ExternalServices\EndpointStore;
 use Appwrite\Platform\Modules\ExternalServices\ItemContract;
 use Appwrite\Utopia\Database\Documents\User;
@@ -69,6 +70,7 @@ class Update extends Admin
             throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'The input schema must be an object.');
         }
         try {
+            $contract = ContractOperation::fromConfiguration($configuration);
             new ItemContract($resultSchema);
             new ItemContract($providerSchema);
             if ($inputSchema !== null) {
@@ -92,6 +94,19 @@ class Update extends Admin
                 throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, "Select distinct {$environment} providers and a separate optional filter.");
             }
             $profiles[$environment] = ['providers' => $providers, 'filter' => $filter];
+            if ($contract !== null) {
+                try {
+                    $options = ContractOperation::options(
+                        property_exists($profile, 'providerOptions') ? $profile->providerOptions : new stdClass,
+                        $providers,
+                    );
+                } catch (UnexpectedValueException $error) {
+                    throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, $error->getMessage());
+                }
+                $profiles[$environment]['providerOptions'] = $options;
+            } elseif (property_exists($profile, 'providerOptions')) {
+                throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Provider options require a contract operation.');
+            }
             $functionIds = [...$functionIds, ...$providers, ...($filter === '' ? [] : [$filter])];
         }
 
@@ -105,6 +120,7 @@ class Update extends Admin
 
         $stored = json_encode([
             ...$profiles,
+            ...($contract === null ? [] : ['contract' => $configuration->contract]),
             'providerSchema' => $configuration->providerSchema ?? null,
             'resultSchema' => $resultSchema,
             'inputSchema' => $inputSchema,

@@ -56,6 +56,14 @@ const input = requestBody({
       'Enable progressive provider outcomes as newline-delimited JSON. Leave false for one JSON response.',
     default: false,
   },
+  providerId: {
+    type: 'string',
+    description: 'The target for a direct contract operation.',
+  },
+  offerId: {
+    type: 'string',
+    description: 'Provider-specific reference for direct execution.',
+  },
   input: {
     type: 'object',
     description:
@@ -77,10 +85,10 @@ const adminDescription =
 const runnableDescription =
   'The caller must have execution access on each configured provider and the optional filter. Pass the request fields inside `input`. The endpoint returns a JSON object with a `data` array. A provider or filter failure returns HTTP 502 with the failing stage.\n\nExample response: `{\"data\":[{\"id\":\"hotel-1\"}]}`.'
 const testDescription =
-  'Uses the providers and filter configured for Test. The result includes `data` and `metrics`. Test metrics include overall duration and the duration, result count, and success status of each attempted stage.'
+  'Uses the providers and filter configured for Test. The result includes `data` and `metrics`. A configured contract determines whether the response is JSON or NDJSON. Test metrics include overall duration and the duration, result count, and success status of each attempted stage.'
 
 const streamingDescription =
-  'To receive results as providers finish, set `stream` to `true`. The response uses `application/x-ndjson`. Read one JSON object per line. `started` gives the provider count. Each `provider` gives a 1-based provider number, item count, and available data. `provider_error` reports a failed provider while the others continue. The last `complete` line carries the final `data`, `failedProviders`, and a status of `complete`, `partial`, or `failed`. If the endpoint has a result filter, provider events report progress only and the last line carries the filtered results. Use a streaming client such as `curl -N`, or open **Try service** in the Console to watch results arrive.'
+  'To receive results as providers finish, set `stream` to `true`. The response uses `application/x-ndjson`. Read one JSON object per line. `started` gives the provider count. Each `provider` gives a 1-based provider number, item count, and available data. `provider_error` reports a failed provider while the others continue. The last `complete` line carries the final `data`, `failedProviders`, and a status of `complete`, `partial`, or `failed`. If the endpoint has a result filter, provider events report progress only and the last line carries the filtered results. Use a streaming client such as `curl -N`, or open **Try service** in the Console to watch results arrive.\n\nFor a configured streaming contract, NDJSON is automatic. Events use `provider_result` with `providerId`, `latencyMs`, and `normalizedData`, or `provider_error` with a stable error code. The final `done` contains `queriedProviders`, `succeededProviders`, and `failedProviders`. Events share a `correlationId`. For direct contracts, provide `providerId` and the `offerId` required by the operation.'
 
 function method({
   name,
@@ -174,7 +182,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
       name: 'saveEndpoint',
       summary: 'Save a service endpoint',
       description:
-        'Creates or updates an endpoint. Supply `parentId` when creating an operation under an existing main service. Its parent stays fixed after creation. Use `createOnly` to refuse overwriting an existing endpoint. Test and Production may use distinct provider functions and filters. Set `inputSchema` to validate request parameters and `resultSchema` to validate each final item. An optional `providerSchema` validates results before the filter. Use `resultSchema["x-operations"]` to map a returned string field to a related operation in the Console results.',
+        'Creates or updates an endpoint. Supply `parentId` when creating an operation under an existing main service. Its parent stays fixed after creation. Use `createOnly` to refuse overwriting an existing endpoint. Test and Production may use distinct provider functions and filters. Set `inputSchema` to validate request parameters and `resultSchema` to validate each final item. An optional `providerSchema` validates results before the filter. Use `resultSchema["x-operations"]` to map a returned string field to a related operation in the Console results. Set `contract.mode` to `stream` or `direct` to enable contract execution. Use `providerOptions` in each profile to configure adapter IDs, enablement, priority, and per-provider timeout.',
       group: 'Endpoints',
       parameters: [endpointId],
       body: requestBody(

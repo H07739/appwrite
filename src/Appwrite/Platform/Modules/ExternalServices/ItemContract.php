@@ -10,7 +10,7 @@ final class ItemContract
 {
     private const TYPES = ['object', 'array', 'string', 'integer', 'number', 'boolean', 'null'];
 
-    public function __construct(private readonly stdClass $schema, private readonly bool $input = false)
+    public function __construct(private readonly stdClass $schema, private readonly bool $input = false, private readonly bool $strict = false)
     {
         if (($schema->type ?? null) !== 'object') {
             throw new UnexpectedValueException('The schema must have type object.');
@@ -32,6 +32,9 @@ final class ItemContract
             default => ['type'],
         };
         $allowed = [...$allowed, 'title', 'description'];
+        if (in_array($type, ['string', 'integer', 'number', 'boolean', 'null'], true)) {
+            $allowed[] = 'enum';
+        }
         if ($this->input) {
             $allowed = [...$allowed, 'default', ...match ($type) {
                 'string' => ['format', 'minLength', 'maxLength'],
@@ -59,7 +62,16 @@ final class ItemContract
             throw new UnexpectedValueException('The x-hidden column setting must be a boolean.');
         }
 
+        if (property_exists($schema, 'enum')
+            && (! is_array($schema->enum) || ! array_is_list($schema->enum) || $schema->enum === []
+                || ! array_all($schema->enum, fn (mixed $value) => $this->matchesType($schema, $value)))) {
+            throw new UnexpectedValueException('Schema enum values must match the declared type.');
+        }
+
         if ($type === 'object') {
+            if ($this->strict && ($schema->additionalProperties ?? true) !== false) {
+                throw new UnexpectedValueException('Every contract object must set additionalProperties to false.');
+            }
             $properties = property_exists($schema, 'properties') ? $schema->properties : new stdClass;
             $required = property_exists($schema, 'required') ? $schema->required : [];
             if (! $properties instanceof stdClass || ! is_array($required) || ! array_is_list($required)
@@ -146,6 +158,12 @@ final class ItemContract
     }
 
     private function accepts(stdClass $schema, mixed $value): bool
+    {
+        return (! isset($schema->enum) || in_array($value, $schema->enum, true))
+            && $this->matchesType($schema, $value);
+    }
+
+    private function matchesType(stdClass $schema, mixed $value): bool
     {
         return match ($schema->type) {
             'object' => $value instanceof stdClass && $this->matchesObject($schema, $value),
