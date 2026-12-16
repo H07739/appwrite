@@ -42,6 +42,28 @@ function destinationKey(value) {
   )
 }
 
+function readSettings(value) {
+  if (value === undefined || value === null) return {}
+  if (typeof value !== 'object' || Array.isArray(value) ||
+      Object.keys(value).some(key => !['operation', 'destinations', 'defaultDestination', 'maxResults'].includes(key))) {
+    throw new TourError('invalid_tour_provider_settings', 422)
+  }
+
+  const { operation, destinations: allowed, defaultDestination, maxResults } = value
+  if ((operation !== undefined && operation !== 'search' && operation !== 'details') ||
+      (maxResults !== undefined && (!Number.isInteger(maxResults) || maxResults < 1 || maxResults > 15)) ||
+      (allowed !== undefined && (!Array.isArray(allowed) || !allowed.length ||
+        allowed.length > Object.keys(destinations).length || allowed.some(item => !destinationKey(item))))) {
+    throw new TourError('invalid_tour_provider_settings', 422)
+  }
+  const destinationList = allowed?.map(destinationKey)
+  const fallback = destinationKey(defaultDestination)
+  if (defaultDestination !== undefined && (!fallback || (destinationList && !destinationList.includes(fallback)))) {
+    throw new TourError('invalid_tour_provider_settings', 422)
+  }
+  return { operation, destinations: destinationList, defaultDestination: fallback, maxResults }
+}
+
 function tourPath(provider, href) {
   if (typeof href !== 'string' || href.length > 250) return null
   try {
@@ -192,8 +214,9 @@ function collectListing(provider, destination, html) {
   return [...items.values()]
 }
 
-async function listTours(provider, input) {
-  const destination = destinationKey(input.destination)
+async function listTours(provider, input, settings = {}) {
+  const destination = destinationKey(input.destination ?? settings.defaultDestination)
+  if (destination && settings.destinations && !settings.destinations.includes(destination)) return []
   if (!destination) throw new TourError('unsupported_tour_destination', 422)
   const [, gRegion, exRegion] = destinations[destination]
   const path = {
@@ -217,8 +240,9 @@ async function listTours(provider, input) {
   }
   if (!items.length) throw new TourError('tour_catalog_unavailable')
   const keyword = clean(input.keyword, 80).toLowerCase()
+  const requested = Number.isInteger(input.limit) ? Math.max(1, Math.min(input.limit, 15)) : 6
   return items.filter(item => !keyword || item.name.toLowerCase().includes(keyword))
-    .slice(0, Number.isInteger(input.limit) ? Math.max(1, Math.min(input.limit, 15)) : 6)
+    .slice(0, Math.min(requested, settings.maxResults ?? 15))
 }
 
 function normalizeDetails(provider, path, html) {
@@ -282,8 +306,11 @@ module.exports = async ({ req, res, error }) => {
   try {
     const request = req.bodyJson ?? {}
     const input = request.input ?? {}
-    if (request.endpointId === 'group-tours') return res.json({ data: await listTours(provider, input) })
-    if (request.endpointId === 'group-tour-details') return res.json({ data: [await getDetails(provider, input, request.offerId)] })
+    const settings = readSettings(request.providerSettings)
+    const defaultOperation = { 'group-tours': 'search', 'group-tour-details': 'details' }[request.endpointId]
+    const operation = settings.operation ?? defaultOperation
+    if (operation === 'search') return res.json({ data: await listTours(provider, input, settings) })
+    if (operation === 'details') return res.json({ data: [await getDetails(provider, input, request.offerId)] })
     return res.json({ type: 'unknown_tour_operation' }, 400)
   } catch (cause) {
     const code = cause instanceof TourError ? cause.message : 'tour_source_unavailable'

@@ -10,6 +10,16 @@ Run `bun install` in this directory and bundle the Function entry point with `bu
 
 Create the `group-tours` service in streaming contract mode and the child `group-tour-details` operation in direct contract mode with **Require an offer ID** enabled. Add the three Functions to both operations and set each binding's **Provider ID** to the matching variable value. Use the supplied `search-input.json`, `search-result.json`, `details-input.json`, and `details-result.json` contracts.
 
+## Adjust an adapter after deployment
+
+Open **Provider settings** under a Function binding in the operation's Setup. Saved settings apply independently in Test and Production. For example, limit one provider to two destinations and three results per request.
+
+```json
+{"operation":"search","destinations":["morocco","jordan"],"defaultDestination":"morocco","maxResults":3}
+```
+
+Use `{"operation":"details"}` on a direct details operation. The explicit operation lets the same Function serve a custom endpoint ID. The default destination applies when the request omits that input and the endpoint schema permits omission. A restricted provider returns an empty list for destinations outside its configured list.
+
 ## Search and select a tour
 
 Send `POST /v1/external-services/group-tours/production` with this JSON body. Read each `provider_result` event as the operators return their batches.

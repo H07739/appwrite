@@ -69,3 +69,30 @@ test('rejects external or mismatched references before making a request', async 
     /invalid_tour_reference/
   )
 })
+
+test('saved adapter settings select an operation and restrict its catalog', async (context) => {
+  context.mock.method(global, 'fetch', async url => new Response(listings[url] ?? '', { status: listings[url] ? 200 : 404 }))
+  const previous = process.env.GROUP_TOUR_PROVIDER
+  process.env.GROUP_TOUR_PROVIDER = 'intrepid'
+  try {
+    const run = body => tours({
+      req: { bodyJson: { endpointId: 'custom-user-endpoint', ...body } },
+      error() {},
+      res: { json: (value, status = 200) => ({ value, status }) },
+    })
+    const settings = { operation: 'search', destinations: ['المغرب'], defaultDestination: 'morocco', maxResults: 1 }
+    const result = await run({ input: {}, providerSettings: settings })
+    assert.equal(result.status, 200)
+    assert.equal(result.value.data[0]?.destination, 'morocco')
+    assert.equal(result.value.data.length, 1)
+    assert.deepEqual(await run({ input: { destination: 'egypt' }, providerSettings: settings }), {
+      status: 200, value: { data: [] },
+    })
+    assert.equal((await run({ providerSettings: { ...settings, defaultDestination: 'egypt' } })).status, 422)
+    const detail = await run({ providerSettings: { operation: 'details' }, offerId: result.value.data[0].reference })
+    assert.equal(detail.value.data[0]?.itinerary[0]?.title, 'Meeting')
+  } finally {
+    if (previous === undefined) delete process.env.GROUP_TOUR_PROVIDER
+    else process.env.GROUP_TOUR_PROVIDER = previous
+  }
+})

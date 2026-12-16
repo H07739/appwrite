@@ -139,6 +139,12 @@ In the management API, place `contract` alongside the schemas and `providerOptio
 
 Grant credentials via **Service variables** using the adapter Function, operation and environment. Keep credentials and raw supplier data inside the adapter. Contract execution rejects outputs containing known scoped or secret credentials. Adapter and filter Functions remain trusted project code.
 
+### Configure provider settings
+
+In an operation's **Setup**, pick **Test** or **Production** and open **Provider settings** under the adapter. Save a JSON object accepted by that Function. A Function can read it as `req.bodyJson.providerSettings`. The setting is attached only to that adapter's invocation. To remove it, clear the field and save the operation.
+
+Settings are visible to administrators who can edit the operation. Store API keys and other credentials in **Service variables**. Use the input schema's `enum` to offer fixed choices in **Try service**. The form sends each choice with its declared JSON type.
+
 ### Streaming search
 
 POST to the normal operation URL with `{"input":{...}}` and read NDJSON. The response begins with `started`. Every provider that succeeds emits `provider_result` with `providerId`, `latencyMs`, and `normalizedData`. Individual failures emit `provider_error` with the provider ID, latency, and an error code such as `timeout`, `unavailable`, `invalid_output`, or `result_limit`. The last event is `done`. It includes `totalProviders`, `queriedProviders`, `succeededProviders`, `failedProviders`, and the combined `data`. `queriedProviders` counts adapters dispatched before the request deadline. Every event shares a server-generated `correlationId`, also present in structured API logs. An interrupted stream without `done` leaves completion unconfirmed.

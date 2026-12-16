@@ -26,6 +26,7 @@ type FieldSchema = {
   title?: string
   description?: string
   default?: unknown
+  enum?: (string | number | boolean | null)[]
   format?: 'date'
   minLength?: number
   maxLength?: number
@@ -47,14 +48,31 @@ export function parseObject(text: string): object {
   return value
 }
 
-function initialValue(field: FieldSchema): string {
+export function initialValue(field: FieldSchema): string {
   if (field.default === undefined) return ''
+  if (field.enum?.length) {
+    const index = field.enum.findIndex((option) => option === field.default)
+    return index < 0 ? '' : String(index)
+  }
   return typeof field.default === 'string'
     ? field.default
     : JSON.stringify(field.default)
 }
 
-function fieldValue(field: FieldSchema, value: string): unknown {
+export function fieldValue(field: FieldSchema, value: string): unknown {
+  if (field.enum?.length) {
+    const index = Number(value)
+    if (
+      String(index) !== value ||
+      !Number.isInteger(index) ||
+      index < 0 ||
+      index >= field.enum.length
+    ) {
+      throw new Error()
+    }
+    return field.enum[index]
+  }
+
   switch (field.type) {
     case 'string':
       return value
@@ -107,7 +125,24 @@ function TestField({
   return (
     <div className="space-y-1.5">
       <Label htmlFor={id}>{field.title ? t(field.title) : name}</Label>
-      {field.type === 'boolean' || field.type === 'null' ? (
+      {field.enum?.length ? (
+        <select
+          {...props}
+          dir="auto"
+          className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-ring"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+        >
+          <option value="">
+            {required ? t('Select a value') : t('Omit field')}
+          </option>
+          {field.enum.map((option, index) => (
+            <option key={index} value={String(index)}>
+              {option === '' ? t('Empty string') : String(option)}
+            </option>
+          ))}
+        </select>
+      ) : field.type === 'boolean' || field.type === 'null' ? (
         <select
           {...props}
           className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-ring"

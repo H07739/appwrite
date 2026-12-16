@@ -198,6 +198,7 @@ class Create extends Action
 
         $variables = (new VariableStore($dbForPlatform, $projectSequence, $endpoint['parentSequence'] ?? $endpoint['sequence']))
             ->forProviders($endpoint['sequence'], $environment, $providerSequences);
+        $providerSettings = $contract === null ? [] : ContractOperation::settingsForProviders($profile, $providerSequences);
         // The request shares its database and authorization state. Serialize
         // preparation and bookkeeping, releasing the lock around executor I/O.
         $requestCoroutine = $stream ? Coroutine::getCid() : null;
@@ -214,7 +215,7 @@ class Create extends Action
         $execute = function (string $functionId, string $body, int $timeout, ?float $deadline = null) use (
             $response, $request, $project, $dbForProject, $dbForPlatform, $user, $queueForEvents, $publisherForFunctions,
             $geo, $store, $proofForToken, $executor, $platform, $authorization, $publisherForDeletes, $executionsRetentionCount, $bus,
-            $variables, $providerSequences, $functionSequences, $gate, $remoteRunner, $unavailable, $requestCoroutine
+            $variables, $providerSettings, $providerSequences, $functionSequences, $gate, $remoteRunner, $unavailable, $requestCoroutine
         ): ?Document {
             if (isset($unavailable[$functionId])) {
                 if ($deadline !== null) {
@@ -224,9 +225,14 @@ class Create extends Action
                 return null;
             }
             $runtimeBody = null;
-            if (isset($variables[$functionId])) {
+            if (isset($variables[$functionId]) || isset($providerSettings[$functionId])) {
                 $event = json_decode($body, flags: JSON_THROW_ON_ERROR);
-                $event->variables = (object) $variables[$functionId];
+                if (isset($variables[$functionId])) {
+                    $event->variables = (object) $variables[$functionId];
+                }
+                if (isset($providerSettings[$functionId])) {
+                    $event->providerSettings = $providerSettings[$functionId];
+                }
                 $runtimeBody = json_encode($event, JSON_THROW_ON_ERROR);
                 if (strlen($runtimeBody) > Pipeline::MAX_BYTES) {
                     return null;

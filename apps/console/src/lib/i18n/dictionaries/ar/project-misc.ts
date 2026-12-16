@@ -5071,4 +5071,8 @@ export const arProjectMiscDictionary: Record<string, string> = {
   "Trip reference": "مرجع الرحلة",
   "Available destinations: Morocco, Egypt, Jordan, Turkey, Italy, Japan and Thailand. You can also enter the Arabic country name.": "الوجهات المتاحة المغرب ومصر والأردن وتركيا وإيطاليا واليابان وتايلاند. اكتب اسم الدولة بالعربي أو بالإنجليزي.",
   "Use the selected result's reference as offerId. The reference input field is optional.": "استخدم مرجع الرحلة المحددة في offerId. حقل المرجع اختياري.",
+  "Provider settings": "إعدادات المزوّد",
+  "Provider settings must be a valid JSON object.": "إعدادات المزوّد لازم تكون كائن JSON صالح.",
+  "Enter the settings your provider Function accepts. Store credentials in Service variables.": "أدخل الإعدادات التي تدعمها دالة المزوّد. احفظ بيانات الاعتماد في متغيّرات الخدمة.",
+  "Empty string": "نص فارغ",
 }

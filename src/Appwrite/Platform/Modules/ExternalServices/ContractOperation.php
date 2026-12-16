@@ -2,6 +2,7 @@
 
 namespace Appwrite\Platform\Modules\ExternalServices;
 
+use JsonException;
 use stdClass;
 use UnexpectedValueException;
 use Utopia\Database\Validator\UID;
@@ -9,6 +10,10 @@ use Utopia\Database\Validator\UID;
 final class ContractOperation
 {
     public const MAX_TIMEOUT = 24;
+
+    private const MAX_SETTINGS_BYTES = 4096;
+
+    private const MAX_SETTINGS_DEPTH = 16;
 
     public function __construct(public readonly string $mode, public readonly bool $fallback = false, public readonly bool $requireOfferId = false) {}
 
@@ -52,8 +57,11 @@ final class ContractOperation
         $seen = [];
         foreach ($functions as $function) {
             $entry = property_exists($options, $function) ? $options->{$function} : new stdClass;
-            if (! $entry instanceof stdClass || array_diff(array_keys((array) $entry), ['id', 'enabled', 'priority', 'timeoutSeconds']) !== []) {
+            if (! $entry instanceof stdClass || array_diff(array_keys((array) $entry), ['id', 'enabled', 'priority', 'timeoutSeconds', 'settings']) !== []) {
                 throw new UnexpectedValueException('Invalid provider binding options.');
+            }
+            if (property_exists($entry, 'settings')) {
+                self::validateSettings($entry->settings);
             }
             $id = property_exists($entry, 'id') ? $entry->id : $function;
             $enabled = property_exists($entry, 'enabled') ? $entry->enabled : true;
@@ -68,6 +76,35 @@ final class ContractOperation
         }
 
         return $options;
+    }
+
+    private static function validateSettings(mixed $settings): void
+    {
+        if (! $settings instanceof stdClass) {
+            throw new UnexpectedValueException('Provider settings must be a JSON object.');
+        }
+        try {
+            $json = json_encode($settings, JSON_THROW_ON_ERROR, self::MAX_SETTINGS_DEPTH);
+        } catch (JsonException $exception) {
+            throw new UnexpectedValueException('Provider settings cannot exceed 16 levels of JSON nesting.', previous: $exception);
+        }
+        if (strlen($json) > self::MAX_SETTINGS_BYTES) {
+            throw new UnexpectedValueException('Provider settings cannot exceed 4 KiB of JSON.');
+        }
+    }
+
+    /** @param array<string, string> $providerSequences Authorized adapter function IDs and their sequences. */
+    public static function settingsForProviders(stdClass $profile, array $providerSequences): array
+    {
+        $settings = [];
+        foreach (array_keys($providerSequences) as $functionId) {
+            $binding = $profile->providerOptions->{$functionId} ?? null;
+            if (isset($binding->settings)) {
+                $settings[$functionId] = $binding->settings;
+            }
+        }
+
+        return $settings;
     }
 
     /** @return list<array{id: string, functionId: string, priority: int, timeout: int}> */

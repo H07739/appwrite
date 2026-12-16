@@ -83,6 +83,7 @@ type ProviderOptions = {
   enabled?: boolean
   priority?: number
   timeoutSeconds?: number
+  settings?: object
 }
 type Profile = {
   providers: string[]
@@ -127,6 +128,7 @@ type Draft = {
   id: string
   name: string
   profiles: Record<Environment, Profile>
+  providerSettings: Record<Environment, Record<string, string>>
   contract?: OperationContract
   inputSchema: string
   providerSchema: string
@@ -165,6 +167,19 @@ function makeDraft(endpoint?: Endpoint): Draft {
       test: config?.test ?? { providers: [], filter: '' },
       production: config?.production ?? { providers: [], filter: '' },
     },
+    providerSettings: Object.fromEntries(
+      environments.map((environment) => [
+        environment,
+        Object.fromEntries(
+          Object.entries(config?.[environment].providerOptions ?? {})
+            .filter(([, options]) => options.settings !== undefined)
+            .map(([id, options]) => [
+              id,
+              JSON.stringify(options.settings, null, 2),
+            ]),
+        ),
+      ]),
+    ) as Draft['providerSettings'],
     inputSchema: config?.inputSchema
       ? JSON.stringify(config.inputSchema, null, 2)
       : '',
@@ -644,6 +659,38 @@ function EndpointEditor({
       )
       return
     }
+    const savedOptions: Partial<
+      Record<Environment, Record<string, ProviderOptions>>
+    > = {}
+    if (draft.contract) {
+      for (const item of environments) {
+        const profile = draft.profiles[item]
+        try {
+          savedOptions[item] = Object.fromEntries(
+            profile.providers.flatMap((id) => {
+              const { settings: _oldSettings, ...options } =
+                profile.providerOptions?.[id] ?? {}
+              const settings = draft.providerSettings[item]
+              const raw = Object.hasOwn(settings, id) ? settings[id].trim() : ''
+              if (!raw && !Object.keys(options).length) return []
+              return [
+                [
+                  id,
+                  {
+                    ...options,
+                    ...(raw ? { settings: parseObject(raw) } : {}),
+                  },
+                ],
+              ]
+            }),
+          )
+        } catch {
+          onEnvironmentChange(item)
+          setLocalError(t('Provider settings must be a valid JSON object.'))
+          return
+        }
+      }
+    }
     try {
       const resultSchema = parseObject(draft.resultSchema) as ResultSchema
       const inputSchema = draft.inputSchema.trim()
@@ -665,11 +712,7 @@ function EndpointEditor({
                   providers: profile.providers,
                   filter: profile.filter,
                   ...(draft.contract && {
-                    providerOptions: Object.fromEntries(
-                      Object.entries(profile.providerOptions ?? {}).filter(
-                        ([id]) => profile.providers.includes(id),
-                      ),
-                    ),
+                    providerOptions: savedOptions[item],
                   }),
                 },
               ]
@@ -1111,6 +1154,26 @@ function EndpointEditor({
                   {draft.contract && provider && (
                     <ProviderBinding
                       value={profile.providerOptions?.[provider] ?? {}}
+                      settings={
+                        Object.hasOwn(
+                          draft.providerSettings[environment],
+                          provider,
+                        )
+                          ? draft.providerSettings[environment][provider]
+                          : ''
+                      }
+                      onSettingsChange={(settings) =>
+                        setDraft((previous) => ({
+                          ...previous,
+                          providerSettings: {
+                            ...previous.providerSettings,
+                            [environment]: {
+                              ...previous.providerSettings[environment],
+                              [provider]: settings,
+                            },
+                          },
+                        }))
+                      }
                       onChange={(options) =>
                         changeProfile({
                           ...profile,
@@ -1521,9 +1584,13 @@ function FunctionPicker({
 
 function ProviderBinding({
   value,
+  settings,
+  onSettingsChange,
   onChange,
 }: {
   value: ProviderOptions
+  settings: string
+  onSettingsChange: (settings: string) => void
   onChange: (value: ProviderOptions) => void
 }) {
   const t = useT()
@@ -1591,6 +1658,30 @@ function ProviderBinding({
         />
         {t('Enabled')}
       </Label>
+      <details className="space-y-2 sm:col-span-3">
+        <summary className="cursor-pointer text-sm font-medium">
+          {t('Provider settings')}
+        </summary>
+        <Label htmlFor={id + '-settings'} className="sr-only">
+          {t('Provider settings')}
+        </Label>
+        <Textarea
+          id={id + '-settings'}
+          dir="ltr"
+          rows={4}
+          spellCheck={false}
+          placeholder="{}"
+          value={settings}
+          onChange={(event) => onSettingsChange(event.target.value)}
+          aria-describedby={id + '-settings-help'}
+          className="font-mono text-xs"
+        />
+        <p id={id + '-settings-help'} className="text-xs text-muted-foreground">
+          {t(
+            'Enter the settings your provider Function accepts. Store credentials in Service variables.',
+          )}
+        </p>
+      </details>
     </div>
   )
 }
