@@ -172,6 +172,8 @@ ssh -N -L 8080:127.0.0.1:8080 ubuntu@SERVER_IP
 
 عند استخدام Let's Encrypt، اضبط `_APP_DOMAIN_TARGET_CAA=letsencrypt.org` حتى تعرض لوحة التحكم الجهة الصحيحة. إذا كان DNS يقيّد جهات الإصدار بسجلات CAA، أضف `0 issue "letsencrypt.org"` إلى السجل الأقرب الذي يطبَّق على النطاق. يمكن إضافة سجل عند `@` للسماح بإصدار شهادات للنطاق الأساسي ونطاقاته الفرعية التي ترثه، أو إضافة سجل باسم النطاق الفرعي لتخصيص الإذن له. [إعداد CAA في Let’s Encrypt](https://letsencrypt.org/docs/caa/)
 
+إذا كان Nginx وCertbot على مضيف Docker يديران شهادة نطاق المشروع، مرّر `/v1` إلى خدمة Appwrite و`/v1/realtime` إلى خدمة Realtime مع الاحتفاظ باسم المضيف. بعد إصدار الشهادة، شغّل `sudo sh docker/console-domain/sync-project-certificate.sh api.example.com` لنقل الشهادة العامة إلى Appwrite وتحديث حالة التحقق من شاشة نطاقات المشروع. شغّل السكربت من `deploy-hook` الخاص بالنطاق بعد كل تجديد، وأعد تحميل Nginx ليقرأ الشهادة الجديدة. [خطافات تجديد Certbot](https://eff-certbot.readthedocs.io/en/stable/using.html#renewing-certificates)
+
 ### فتح لوحة التحكم عبر نطاق مع Nginx خارجي
 
 1. وجّه سجل `A` للنطاق إلى عنوان الخادم العام. أضف في Nginx مضيفًا باسم النطاق على المنفذ 80، ووجّه المسار `/.well-known/acme-challenge/` إلى مجلد التحقق إذا كنت تستخدم Certbot بوضع `webroot`. [التحقق عبر Webroot في Certbot](https://eff-certbot.readthedocs.io/en/stable/using.html#webroot)
