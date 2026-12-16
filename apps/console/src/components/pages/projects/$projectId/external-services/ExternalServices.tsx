@@ -397,7 +397,6 @@ function EndpointEditor({
                 type="button"
                 size="sm"
                 variant="outline"
-                disabled={profile.providers.length >= 4}
                 onClick={() =>
                   changeProfile({
                     ...profile,

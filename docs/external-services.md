@@ -1,6 +1,6 @@
 # External service providers
 
-In your project, open **Build → External service providers** and create an endpoint such as `hotel-search`. Assign provider Functions to **Test** and **Production** separately. You can add up to four providers to each environment and select one optional result filter. Each Function runs its active deployment in its configured Appwrite runtime. Keep provider credentials in the Function's environment variables.
+In your project, open **Build → External service providers** and create an endpoint such as `hotel-search`. Assign provider Functions to **Test** and **Production** separately. Add the provider Functions for each environment and select an optional result filter. Each Function runs its active deployment in its configured Appwrite runtime. Keep provider credentials in the Function's environment variables.
 
 ## Make a request
 

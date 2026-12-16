@@ -76,11 +76,11 @@ class Update extends Admin
             $profile = $configuration->{$environment} ?? new stdClass;
             $providers = $profile->providers ?? [];
             $filter = $profile->filter ?? '';
-            if (! $profile instanceof stdClass || ! is_array($providers) || ! array_is_list($providers) || count($providers) > 4
+            if (! $profile instanceof stdClass || ! is_array($providers) || ! array_is_list($providers)
                 || ! array_all($providers, fn (mixed $id) => is_string($id) && $functionIdValidator->isValid($id))
                 || count(array_unique($providers)) !== count($providers)
                 || ! is_string($filter) || ($filter !== '' && (! $functionIdValidator->isValid($filter) || in_array($filter, $providers, true)))) {
-                throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, "Select up to four distinct {$environment} providers and a separate optional filter.");
+                throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, "Select distinct {$environment} providers and a separate optional filter.");
             }
             $profiles[$environment] = ['providers' => $providers, 'filter' => $filter];
             $functionIds = [...$functionIds, ...$providers, ...($filter === '' ? [] : [$filter])];

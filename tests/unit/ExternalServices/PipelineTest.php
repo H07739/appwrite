@@ -102,6 +102,25 @@ final class PipelineTest extends TestCase
         }
     }
 
+    public function test_configurations_can_execute_more_than_four_providers(): void
+    {
+        $providers = array_map(fn (int $number) => 'provider-'.$number, range(1, 12));
+        $configuration = $this->configuration();
+        $configuration->production->providers = $providers;
+        $configuration->production->filter = '';
+        $configuration->resultSchema = $configuration->providerSchema;
+
+        $items = (new Pipeline)->run(
+            'hotels',
+            'production',
+            new stdClass,
+            $configuration,
+            fn (string $id) => $this->executionResult([['id' => $id, 'netPrice' => 100]]),
+        );
+
+        $this->assertSame($providers, array_column($items, 'id'));
+    }
+
     public function test_unsupported_schema_keywords_are_rejected(): void
     {
         $this->expectException(UnexpectedValueException::class);
