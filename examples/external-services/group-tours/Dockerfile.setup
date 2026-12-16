@@ -1,0 +1,13 @@
+FROM oven/bun:1.4 AS bundle
+WORKDIR /src
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
+COPY index.js ./
+RUN bun build index.js --target=node --format=cjs --outfile=/bundle/index.js \
+    && tar -C /bundle -czf /group-tours.tar.gz index.js
+
+FROM oven/bun:1.4
+WORKDIR /setup
+COPY --from=bundle /group-tours.tar.gz ./
+COPY setup.mjs search-input.json search-result.json details-input.json details-result.json ./
+ENTRYPOINT ["bun", "/setup/setup.mjs"]

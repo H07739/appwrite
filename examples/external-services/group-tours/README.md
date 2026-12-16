@@ -6,6 +6,8 @@ The supported destinations are Morocco, Egypt, Jordan, Turkey, Italy, Japan and 
 
 ## Deploy the adapters
 
+On a Docker deployment, [run the project setup command](../../../docs/docker-install-ar.md#تهيئة-مثال-الكروبات-السياحية) to deploy all three adapters and register both operations. To configure the example manually, use the steps below.
+
 Run `bun install` in this directory and bundle the Function entry point with `bun build index.js --target=node --format=cjs --outfile=/tmp/group-tours/index.js`. Deploy the resulting `index.js` into three Appwrite Node.js 22 Functions. Set `GROUP_TOUR_PROVIDER` to `intrepid`, `g-adventures`, or `exodus` respectively.
 
 Create the `group-tours` service in streaming contract mode and the child `group-tour-details` operation in direct contract mode with **Require an offer ID** enabled. Add the three Functions to both operations and set each binding's **Provider ID** to the matching variable value. Use the supplied `search-input.json`, `search-result.json`, `details-input.json`, and `details-result.json` contracts.

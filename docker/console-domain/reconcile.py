@@ -88,6 +88,10 @@ server {{
     proxy_set_header Connection $appwrite_managed_connection;
     proxy_read_timeout 120s;
     location = /v1/realtime {{ proxy_pass http://127.0.0.1:{args.realtime_port}; }}
+    location ^~ /v1/external-services/ {{
+        proxy_buffering off;
+        proxy_pass http://127.0.0.1:{args.api_port};
+    }}
     location ~ ^/v1(/|$) {{ proxy_pass http://127.0.0.1:{args.api_port}; }}
     location / {{ proxy_pass http://127.0.0.1:{args.console_port}; }}
 }}

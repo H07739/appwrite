@@ -2,6 +2,8 @@ app/db/SQL
 node_modules
 storage
 .git
+.env
+.env.*
 .idea
 .cd .babelrc
 .DS_Store

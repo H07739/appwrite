@@ -1,0 +1,7 @@
+services:
+  traefik:
+    ports: !override
+      - "${APPWRITE_FORK_BIND:-127.0.0.1}:${APPWRITE_FORK_HTTPS_PORT:-8443}:443"
+    volumes:
+      - ${APPWRITE_FORK_TLS_DIR:?Set APPWRITE_FORK_TLS_DIR}:/run/fork-tls:ro
+      - ./docker/fork/tls.yml:/storage/config/fork-tls.yml:ro

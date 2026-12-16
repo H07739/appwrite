@@ -1,0 +1,192 @@
+x-fork-backend: &fork-backend
+  image: appwrite-fork/backend:${APPWRITE_FORK_TAG:-local}
+  pull_policy: never
+
+services:
+  traefik:
+    restart: unless-stopped
+    ports: !override
+      - "${APPWRITE_FORK_BIND:-127.0.0.1}:${APPWRITE_FORK_HTTP_PORT:-8080}:80"
+      - "${APPWRITE_FORK_BIND:-127.0.0.1}:${APPWRITE_FORK_HTTPS_PORT:-8443}:443"
+
+  appwrite:
+    <<: *fork-backend
+    build:
+      context: .
+      target: production
+
+  appwrite-console:
+    image: appwrite-fork/console:${APPWRITE_FORK_TAG:-local}
+    pull_policy: never
+    build:
+      context: ./apps/console
+      args:
+        SITES_PRERENDER_SCOPE: none
+
+  appwrite-realtime:
+    <<: *fork-backend
+
+  appwrite-mqtt:
+    <<: *fork-backend
+
+  appwrite-worker:
+    <<: *fork-backend
+
+  appwrite-worker-stats-usage:
+    <<: *fork-backend
+
+  appwrite-worker-stats-resources:
+    <<: *fork-backend
+
+  appwrite-worker-alerts:
+    <<: *fork-backend
+
+  appwrite-task-scheduler:
+    <<: *fork-backend
+
+  appwrite-task-scheduler-alerts:
+    <<: *fork-backend
+
+  appwrite-task-scheduler-maintenance:
+    <<: *fork-backend
+
+  appwrite-worker-maintenance:
+    <<: *fork-backend
+
+  appwrite-worker-deletes:
+    <<: *fork-backend
+
+  appwrite-worker-databases:
+    <<: *fork-backend
+
+  appwrite-worker-builds:
+    <<: *fork-backend
+
+  appwrite-worker-jobs:
+    <<: *fork-backend
+
+  appwrite-worker-screenshots:
+    <<: *fork-backend
+
+  appwrite-worker-videos:
+    <<: *fork-backend
+
+  appwrite-worker-certificates:
+    <<: *fork-backend
+
+  appwrite-worker-notifications:
+    <<: *fork-backend
+
+  appwrite-worker-messaging:
+    <<: *fork-backend
+
+  appwrite-worker-migrations:
+    <<: *fork-backend
+
+  appwrite-task-maintenance:
+    <<: *fork-backend
+
+  appwrite-task-interval:
+    <<: *fork-backend
+
+  appwrite-task-scheduler-functions:
+    <<: *fork-backend
+
+  appwrite-task-scheduler-executions:
+    <<: *fork-backend
+
+  appwrite-task-scheduler-messages:
+    <<: *fork-backend
+
+  appwrite-task-stats-resources:
+    image: appwrite-fork/task-stats-resources:${APPWRITE_FORK_TAG:-local}
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: apps/task-stats-resources/Dockerfile
+      target: production
+
+  appwrite-worker-webhooks:
+    image: appwrite-fork/worker-webhooks:${APPWRITE_FORK_TAG:-local}
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: apps/worker-webhooks/Dockerfile
+      target: production
+
+  appwrite-worker-executions:
+    image: appwrite-fork/worker-executions:${APPWRITE_FORK_TAG:-local}
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: apps/worker-executions/Dockerfile
+      target: production
+
+  appwrite-worker-functions:
+    image: appwrite-fork/worker-functions:${APPWRITE_FORK_TAG:-local}
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: apps/worker-functions/Dockerfile
+      target: production
+
+  appwrite-worker-mails:
+    image: appwrite-fork/worker-mails:${APPWRITE_FORK_TAG:-local}
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: apps/worker-mails/Dockerfile
+      target: production
+
+  mariadb:
+    profiles:
+      - mariadb
+
+  postgresql:
+    restart: unless-stopped
+
+  redis:
+    restart: unless-stopped
+
+  whatsapp-web:
+    profiles:
+      - whatsapp
+    image: appwrite-fork/whatsapp-web:${APPWRITE_FORK_TAG:-local}
+    pull_policy: never
+    build: ./apps/whatsapp-web
+    restart: unless-stopped
+    init: true
+    shm_size: 256mb
+    environment:
+      WHATSAPP_SEND_TOKEN: ${_APP_WHATSAPP_WEB_TOKEN:-}
+    volumes:
+      - whatsapp-session:/session
+    networks:
+      - appwrite
+
+  fly4all-web:
+    profiles:
+      - fly4all
+    image: appwrite-fork/fly4all-web:${APPWRITE_FORK_TAG:-local}
+    pull_policy: never
+    build: ./apps/fly4all-web
+    restart: unless-stopped
+    init: true
+    shm_size: 256mb
+    environment:
+      FLY4ALL_BRIDGE_TOKEN: ${FLY4ALL_BRIDGE_TOKEN:-}
+    networks:
+      - runtimes
+
+  fork-group-tours:
+    profiles:
+      - setup
+    image: appwrite-fork/group-tours-setup:${APPWRITE_FORK_TAG:-local}
+    pull_policy: never
+    build:
+      context: ./examples/external-services/group-tours
+      dockerfile: Dockerfile.setup
+    network_mode: host
+
+volumes:
+  whatsapp-session:

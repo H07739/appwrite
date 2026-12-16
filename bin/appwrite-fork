@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+config="${APPWRITE_FORK_ENV_FILE:-${XDG_CONFIG_HOME:-$HOME/.config}/appwrite-fork/appwrite.env}"
+
+if [[ "${1:-}" == init ]]; then
+    if [[ -e "$config" ]]; then
+        printf 'Using existing configuration at %s\n' "$config"
+        exit 0
+    fi
+
+    umask 077
+    mkdir -p -- "$(dirname -- "$config")"
+    temporary="$(mktemp "${config}.XXXXXX")"
+    trap 'rm -f -- "$temporary"' EXIT
+
+    git -C "$root" show HEAD:.env > "$temporary"
+    sed -i \
+        -e 's/^_APP_ENV=.*/_APP_ENV=production/' \
+        -e 's/^_APP_DOMAIN=.*/_APP_DOMAIN=localhost/' \
+        -e 's/^_APP_CONSOLE_DOMAIN=.*/_APP_CONSOLE_DOMAIN=localhost/' \
+        -e 's/^_APP_CONSOLE_HOSTNAMES=.*/_APP_CONSOLE_HOSTNAMES=localhost/' \
+        -e 's|^_APP_CONSOLE_URL=.*|_APP_CONSOLE_URL=http://localhost:8080|' \
+        -e 's/^_APP_CONSOLE_WHITELIST_ROOT=.*/_APP_CONSOLE_WHITELIST_ROOT=enabled/' \
+        -e 's/^_APP_DNS=.*/_APP_DNS=1.1.1.1,8.8.8.8/' \
+        -e 's/^_APP_DNS_EXTERNAL=.*/_APP_DNS_EXTERNAL=1.1.1.1,8.8.8.8/' \
+        -e 's/^_APP_SMTP_HOST=.*/_APP_SMTP_HOST=/' \
+        -e '/^_APP_CONNECTIONS_DB_USAGE=/d' \
+        -e '/^_APP_CONNECTIONS_DB_EXECUTIONS=/d' \
+        -e '/^_APP_DOCUMENTSDB=/d' \
+        -e '/^COMPOSE_PROFILES=/d' \
+        "$temporary"
+
+    for name in _APP_OPENSSL_KEY_V1 _APP_EXECUTOR_SECRET _APP_JOBS_SECRET \
+        _APP_NOTIFICATIONS_TRACKING_SECRET _APP_DB_PASS _APP_DB_ROOT_PASS _APP_USAGE_PASS; do
+        value="$(openssl rand -hex 32)"
+        sed -i "/^${name}=/d" "$temporary"
+        printf '%s=%s\n' "$name" "$value" >> "$temporary"
+    done
+    cat "$root/docker/fork/settings.env.example" >> "$temporary"
+
+    # Publish without replacing configuration if another initializer finished first.
+    if ! ln -- "$temporary" "$config" && [[ ! -f "$config" ]]; then
+        exit 1
+    fi
+    printf 'Configuration at %s\n' "$config"
+    exit 0
+fi
+
+if [[ ! -r "$config" ]]; then
+    printf 'Configuration missing. Run %s init or set APPWRITE_FORK_ENV_FILE.\n' "$0" >&2
+    exit 1
+fi
+
+compose=(docker compose --project-name appwrite --env-file "$config"
+    -f "$root/docker-compose.yml" -f "$root/docker/fork/compose.yml")
+proxy_settings="$("${compose[@]}" config --environment |
+    awk -F= '$1 == "APPWRITE_FORK_TLS" || $1 == "APPWRITE_FORK_PROXY"')"
+if grep -Fx 'APPWRITE_FORK_TLS=enabled' <<< "$proxy_settings" >/dev/null; then
+    compose+=(-f "$root/docker/fork/compose.tls.yml")
+fi
+if grep -Fx 'APPWRITE_FORK_PROXY=nginx' <<< "$proxy_settings" >/dev/null; then
+    compose+=(-f "$root/docker/fork/compose.nginx.yml")
+fi
+
+case "${1:-}" in
+    deploy)
+        for service in appwrite appwrite-console appwrite-task-stats-resources \
+            appwrite-worker-executions appwrite-worker-functions appwrite-worker-mails appwrite-worker-webhooks; do
+            "${compose[@]}" build "$service"
+        done
+        # Build optional services only when their profile is enabled.
+        for service in whatsapp-web fly4all-web; do
+            if "${compose[@]}" config --services | grep -Fx "$service" >/dev/null; then
+                "${compose[@]}" build "$service"
+            fi
+        done
+        "${compose[@]}" up -d --no-build --wait --wait-timeout 300
+        ;;
+    group-tours)
+        if [[ "$#" != 3 ]]; then
+            printf 'Usage: %s group-tours APPWRITE_V1_URL PROJECT_ID\n' "$0" >&2
+            exit 1
+        fi
+        "${compose[@]}" build fork-group-tours
+        read -rsp 'Appwrite Console administrator session cookie (name=value): ' session_cookie
+        printf '\n' >&2
+        printf '%s\n' "$session_cookie" | "${compose[@]}" run --rm -T --no-deps fork-group-tours "$2" "$3"
+        ;;
+    *)
+        exec "${compose[@]}" "$@"
+        ;;
+esac

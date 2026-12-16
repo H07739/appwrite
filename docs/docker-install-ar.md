@@ -1,6 +1,6 @@
 # تثبيت نسخة Appwrite المعدّلة باستخدام Docker
 
-يبني هذا الدليل الخادم ولوحة التحكم من مستودع `H07739/appwrite` حتى تظهر تعديلات هذه النسخة. تشمل الإضافات دعم العربية واتجاه الكتابة من اليمين إلى اليسار في واجهات لوحة التحكم، وإرسال البريد من حساب Gmail شخصي، وإرسال الرسائل النصية عبر جلسة واتساب ويب مرتبطة.
+يبني أمر النشر خادم Appwrite ولوحة التحكم والعمّال من نفس نسخة مستودع `H07739/appwrite`. تتوفّر تعديلات العربية والمراسلة والمصادقة ودعم العملاء والنطاقات ومزوّدي الخدمات الخارجية في الصور الناتجة. تُفعّل كل ميزة من لوحة التحكم أو من ملف إعدادات الخادم حسب الجدول أدناه.
 
 ## 1. تجهيز الخادم
 
@@ -17,113 +17,20 @@ cd appwrite
 
 ## 2. إعداد بيئة التثبيت الأول
 
-أنشئ ملف الإعدادات خارج المستودع. عند إعادة البناء أو التحديث، استخدم الملف نفسه حتى تبقى مفاتيح التشفير وكلمات مرور قواعد البيانات متوافقة مع البيانات الموجودة.
+نفّذ الأمر من جذر المستودع. ينشئ ملفًا خاصًا خارج المستودع في `~/.config/appwrite-fork/appwrite.env` ويولّد مفاتيح التشفير وكلمات المرور عند التثبيت الأول فقط. استخدم `APPWRITE_FORK_ENV_FILE` لاختيار مسار مختلف أو لإعادة استخدام إعدادات تثبيت قائم.
 
 ```bash
-umask 077
-config_dir="$HOME/.config/appwrite-fork"
-mkdir -p "$config_dir"
-
-if [ ! -e "$config_dir/appwrite.env" ]; then
-  git show HEAD:.env > "$config_dir/appwrite.env"
-  sed -i \
-    -e 's/^_APP_ENV=.*/_APP_ENV=production/' \
-    -e 's/^_APP_DOMAIN=.*/_APP_DOMAIN=localhost/' \
-    -e 's/^_APP_CONSOLE_DOMAIN=.*/_APP_CONSOLE_DOMAIN=localhost/' \
-    -e 's/^_APP_CONSOLE_HOSTNAMES=.*/_APP_CONSOLE_HOSTNAMES=localhost/' \
-    -e 's|^_APP_CONSOLE_URL=.*|_APP_CONSOLE_URL=http://localhost:8080|' \
-    -e 's/^_APP_CONSOLE_WHITELIST_ROOT=.*/_APP_CONSOLE_WHITELIST_ROOT=enabled/' \
-    -e 's/^_APP_SMTP_HOST=.*/_APP_SMTP_HOST=/' \
-    "$config_dir/appwrite.env"
-
-  for name in _APP_OPENSSL_KEY_V1 _APP_EXECUTOR_SECRET _APP_JOBS_SECRET \
-      _APP_NOTIFICATIONS_TRACKING_SECRET _APP_DB_PASS _APP_DB_ROOT_PASS _APP_USAGE_PASS; do
-    value="$(openssl rand -hex 32)"
-    sed -i "s/^${name}=.*/${name}=${value}/" "$config_dir/appwrite.env"
-  done
-
-  printf '\n_APP_IMAGE=appwrite-fork/backend\n_APP_VERSION=local\n' \
-    >> "$config_dir/appwrite.env"
-fi
+./bin/appwrite-fork init
 ```
 
 ## 3. بناء الصور وتشغيل Appwrite
 
-من جذر المستودع أنشئ ملف Compose التالي. يستخدم الملف صورًا مبنية من ملفات هذه النسخة للخادم ولوحة التحكم والعمال التابعين لها، ويحتفظ بإعدادات الشبكة والتخزين من [ملف Compose الأساسي](../docker-compose.yml). يبدأ الوصول من جهاز الخادم نفسه عبر المنفذ 8080.
+يستخدم أمر النشر [إعداد Docker المحفوظ مع المشروع](../docker/fork/compose.yml). يبني الصور ثم يشغّل الخدمات ويتحقق من جاهزيتها. يبدأ الوصول عبر المنفذ المحلي 8080.
 
 ```bash
-cat > compose.fork.yml <<'YAML'
-services:
-  traefik:
-    ports: !override
-      - "127.0.0.1:8080:80"
-
-  appwrite:
-    build:
-      context: .
-      target: production
-      args:
-        VERSION: dev
-
-  appwrite-console:
-    image: appwrite-fork/console:local
-    build:
-      context: ./apps/console
-      args:
-        SITES_PRERENDER_SCOPE: none
-
-  appwrite-task-stats-resources:
-    build:
-      context: .
-      dockerfile: apps/task-stats-resources/Dockerfile
-      target: production
-
-  appwrite-worker-executions:
-    build:
-      context: .
-      dockerfile: apps/worker-executions/Dockerfile
-      target: production
-
-  appwrite-worker-functions:
-    build:
-      context: .
-      dockerfile: apps/worker-functions/Dockerfile
-      target: production
-
-  appwrite-worker-mails:
-    build:
-      context: .
-      dockerfile: apps/worker-mails/Dockerfile
-      target: production
-
-  appwrite-worker-webhooks:
-    build:
-      context: .
-      dockerfile: apps/worker-webhooks/Dockerfile
-      target: production
-YAML
-```
-
-عرّف أمر `aw` في الجلسة الحالية. يستخدم الأمر ملفَي Compose المذكورين لتحميل إعدادات البناء والتشغيل في هذا الدليل.
-
-```bash
-aw() {
-  docker compose --env-file "$HOME/.config/appwrite-fork/appwrite.env" \
-    -p appwrite -f docker-compose.yml -f compose.fork.yml "$@"
-}
-
-aw config --quiet
-
-aw --parallel 1 build appwrite appwrite-console appwrite-task-stats-resources \
-  appwrite-worker-executions appwrite-worker-functions appwrite-worker-mails \
-  appwrite-worker-webhooks
-```
-
-بعد نجاح بناء كل الصور، شغّل الخدمات وتحقّق من جاهزية الخادم.
-
-```bash
-aw up -d --wait --wait-timeout 300
-aw ps
+./bin/appwrite-fork config --quiet
+./bin/appwrite-fork deploy
+./bin/appwrite-fork ps
 curl -fsS http://localhost:8080/v1/health/version
 ```
 
@@ -137,30 +44,15 @@ ssh -N -L 8080:127.0.0.1:8080 ubuntu@SERVER_IP
 
 جهّز شهادة TLS موثوقة تشمل عنوان IP العام نفسه. إذا استخدمت Let's Encrypt، رتّب تجديد الشهادة القصيرة الصلاحية وتحديث الملفات التي يقرأها Traefik. [إصدار شهادات IP باستخدام Certbot](https://letsencrypt.org/2026/03/11/shorter-certs-certbot)
 
-1. اضبط `_APP_DOMAIN` و`_APP_CONSOLE_DOMAIN` و`_APP_CONSOLE_HOSTNAMES` في ملف البيئة على عنوان IP. اضبط أيضًا `_APP_CONSOLE_URL=https://SERVER_IP` و`_APP_OPTIONS_FORCE_HTTPS=enabled`، مع استبدال `SERVER_IP` بعنوان خادمك.
-2. ضع `fullchain.pem` و`privkey.pem` داخل `$HOME/.config/appwrite-fork/tls`، وأنشئ بجانب مجلد `tls` ملفًا اسمه `ip-tls.yml` بالمحتوى التالي. تستخدم Traefik الشهادة الافتراضية أيضًا عندما لا يرسل العميل اسم مضيف أثناء الاتصال. [إعداد TLS في Traefik](https://doc.traefik.io/traefik/reference/dynamic-configuration/file/)
+1. اضبط `_APP_DOMAIN` و`_APP_CONSOLE_DOMAIN` و`_APP_CONSOLE_HOSTNAMES` على عنوان خادمك العام. اضبط `_APP_CONSOLE_URL=https://SERVER_IP` و`_APP_OPTIONS_FORCE_HTTPS=enabled` في نفس ملف البيئة.
+2. ضع `fullchain.pem` و`privkey.pem` في مجلد على الخادم. في ملف البيئة اضبط `APPWRITE_FORK_TLS_DIR` على مساره المطلق، و`APPWRITE_FORK_TLS=enabled` و`APPWRITE_FORK_BIND=0.0.0.0` و`APPWRITE_FORK_HTTPS_PORT=443`. عند التجديد حدّث الملفين وأعد تحميل Traefik بإعادة تشغيل الخدمة.
+3. افتح TCP 443 في جدار الحماية. فعّل إعداد TLS عند تشغيل أو تحديث النسخة، ثم افتح `https://SERVER_IP/console`.
 
-   ```yaml
-   tls:
-     stores:
-       default:
-         defaultCertificate:
-           certFile: /run/appwrite-ip-tls/fullchain.pem
-           keyFile: /run/appwrite-ip-tls/privkey.pem
+   ```bash
+   ./bin/appwrite-fork deploy
    ```
 
-3. استبدل قسم `traefik` في `compose.fork.yml` بالمقطع التالي، واترك بقية الخدمات كما هي.
-
-   ```yaml
-   traefik:
-     ports: !override
-       - "443:443"
-     volumes:
-       - "${HOME}/.config/appwrite-fork/tls:/run/appwrite-ip-tls:ro"
-       - "${HOME}/.config/appwrite-fork/ip-tls.yml:/storage/config/ip-tls.yml:ro"
-   ```
-
-4. افتح TCP 443 في جدار الحماية أو قواعد مزوّد الخادم، ثم نفّذ `aw up -d` وافتح `https://SERVER_IP/console`. أبقِ قواعد البيانات وخدمة واتساب على شبكة Docker الداخلية.
+   يحمل ملف النشر شهادة IP إلى Traefik وينشر منفذ HTTPS.
 
 ### نطاق المؤسسة ونطاقات المشاريع
 
@@ -178,14 +70,14 @@ ssh -N -L 8080:127.0.0.1:8080 ubuntu@SERVER_IP
 
 1. وجّه سجل `A` للنطاق إلى عنوان الخادم العام. أضف في Nginx مضيفًا باسم النطاق على المنفذ 80، ووجّه المسار `/.well-known/acme-challenge/` إلى مجلد التحقق إذا كنت تستخدم Certbot بوضع `webroot`. [التحقق عبر Webroot في Certbot](https://eff-certbot.readthedocs.io/en/stable/using.html#webroot)
 2. أصدر شهادة للنطاق واستخدمها في مضيف HTTPS على المنفذ 443. مرّر المسار `/v1/realtime` إلى خدمة Realtime مع ترويسات ترقية WebSocket، ومرّر باقي `/v1` إلى Appwrite ومسارات الويب إلى لوحة التحكم. مرّر اسم المضيف وبروتوكول الطلب الأصلي إلى الخدمات.
-3. اضبط `_APP_CONSOLE_URL=https://console.example.com` في خدمتي Appwrite وRealtime على عنوان اللوحة الفعلي. تستخدمه الخدمتان لقبول طلبات المتصفح من النطاق عند تسجيل الدخول والوصول إلى المشروع.
+3. اضبط `_APP_CONSOLE_URL=https://console.example.com` في ملف بيئة النشر على عنوان اللوحة الفعلي. تستخدمه الخدمتان لقبول طلبات المتصفح من النطاق عند تسجيل الدخول والوصول إلى المشروع.
 4. وجّه طلبات HTTP إلى HTTPS مع إبقاء مسار التحقق متاحًا على المنفذ 80. اضبط التجديد الدوري للشهادة وإعادة تحميل Nginx بعد التجديد، ثم جرّب فتح اللوحة وتسجيل الدخول من النطاق.
 
-إذا أردت فتح مشروع محدّد من نطاقه الفرعي، اضبط `_APP_CONSOLE_WEB_ALIASES` في خدمتي Appwrite وRealtime على اسم النطاق الكامل، مثل `project.example.com`. استخدم فقط أسماء المضيفين التي تخدم لوحة التحكم فعلاً. في مضيف Nginx الخاص بالنطاق، وجّه `/` و`/console` إلى المسار النسبي `/projects/PROJECT_ID/overview`، ومرّر بقية مسارات اللوحة إلى واجهة Appwrite. أبقِ توجيه `/v1` و`/v1/realtime` إلى خدمتيهما حتى تعمل اللوحة وواجهات API على النطاق الفرعي نفسه.
+إذا أردت فتح مشروع محدّد من نطاقه الفرعي، اضبط `_APP_CONSOLE_WEB_ALIASES` في ملف بيئة النشر على اسم النطاق الكامل، مثل `project.example.com`. استخدم فقط أسماء المضيفين التي تخدم لوحة التحكم فعلاً. في مضيف Nginx الخاص بالنطاق، وجّه `/` و`/console` إلى المسار النسبي `/projects/PROJECT_ID/overview`، ومرّر بقية مسارات اللوحة إلى واجهة Appwrite. أبقِ توجيه `/v1` و`/v1/realtime` إلى خدمتيهما حتى تعمل اللوحة وواجهات API على النطاق الفرعي نفسه.
 
 ### إدارة HTTPS من إعدادات نطاق المؤسسة
 
-جهّز Nginx وCertbot على مضيف Docker مرة واحدة، واترك منفذي 80 و443 لـ Nginx. احتفظ بعنوان تثبيت اللوحة الأولي للوصول إلى الإعدادات عند تبديل النطاق. إذا كان العنوان الأولي هو IP عام بشهادة مخصصة، عيّن مضيف HTTPS الخاص به كمضيف Nginx الافتراضي باستخدام `listen 443 ssl default_server`. اربط منافذ الخدمات على loopback فقط، مثلاً `127.0.0.1:3001:3000` للوحة، و`127.0.0.1:9501:80` لخادم Appwrite، و`127.0.0.1:9502:80` لـ Realtime. إذا استخدمت Traefik للتهيئة الأولية، انشره على منفذ محلي مختلف عن منافذ Nginx العامة.
+جهّز Nginx وCertbot على مضيف Docker مرة واحدة، واترك منفذي 80 و443 لـ Nginx. احتفظ بعنوان تثبيت اللوحة الأولي للوصول إلى الإعدادات عند تبديل النطاق. إذا كان العنوان الأولي هو IP عام بشهادة مخصصة، عيّن مضيف HTTPS الخاص به كمضيف Nginx الافتراضي باستخدام `listen 443 ssl default_server`. اضبط `APPWRITE_FORK_PROXY=nginx` في ملف البيئة وشغّل أمر النشر لربط منافذ الخدمات محليًا. يفتح هذا الإعداد `3001` للوحة و`9501` لخادم Appwrite و`9502` لخدمة Realtime على `127.0.0.1`. وجّه Nginx لهذه المنافذ واضبط `proxy_buffering off` لمسارات مزوّدي الخدمات الخارجية حتى تصل أجزاء الاستجابة تدريجيًا.
 
 1. ضع `_APP_CONSOLE_DOMAIN_TEAM` في ملف البيئة على معرّف المؤسسة التي تدير عنوان اللوحة، ثم أعد إنشاء خدمتي `appwrite` و`appwrite-realtime` من ملفات Compose المحدّثة. يتحكّم مالك هذه المؤسسة في عنوان اللوحة.
 2. ثبّت `docker/console-domain/reconcile.py` تحت `/usr/local/lib/appwrite-console-domain/` وثبّت ملفي الخدمة والموقت من المجلد نفسه تحت `/etc/systemd/system/`. عرّف مسار تخزين الإعدادات الفعلي من `docker inspect appwrite` عبر السطر التالي.
@@ -234,29 +126,20 @@ ssh -N -L 8080:127.0.0.1:8080 ubuntu@SERVER_IP
 
 ## 5. ربط واتساب الشخصي
 
-شغّل خدمة واتساب ويب على خادم Docker نفسه بعد تشغيل Appwrite. تنضم إلى شبكة `appwrite` وتحفظ جلسة الجهاز المرتبط في وحدة تخزين Docker. يحدد مدير الخادم المشروع الذي يستخدم جلسة واتساب.
+أضف القيم التالية في ملف إعدادات النشر الخاص. ولّد رمز الربط الداخلي على الخادم باستخدام `openssl rand -hex 32`، وضع ناتج الأمر في `_APP_WHATSAPP_WEB_TOKEN`. عند استخدام أكثر من خيار في `COMPOSE_PROFILES` افصل بينها بفارزة.
+
+```dotenv
+COMPOSE_PROFILES=whatsapp
+_APP_WHATSAPP_WEB_PROJECT_ID=PROJECT_ID
+_APP_WHATSAPP_WEB_TOKEN=GENERATED_TOKEN
+_APP_WHATSAPP_WEB_PHONE_AUTH=enabled
+```
 
 ```bash
-umask 077
-config_dir="$HOME/.config/appwrite-fork"
-
-if [ ! -e "$config_dir/whatsapp.env" ]; then
-  printf 'WHATSAPP_SEND_TOKEN=%s\n' "$(openssl rand -hex 32)" \
-    > "$config_dir/whatsapp.env"
-fi
-
-read -r -p 'Appwrite project ID: ' whatsapp_project_id
-whatsapp_token="$(sed -n 's/^WHATSAPP_SEND_TOKEN=//p' "$config_dir/whatsapp.env")"
-
-# Run once per installation. If both settings already exist, edit them in place.
-printf '\n_APP_WHATSAPP_WEB_PROJECT_ID=%s\n_APP_WHATSAPP_WEB_TOKEN=%s\n' \
-  "$whatsapp_project_id" "$whatsapp_token" >> "$config_dir/appwrite.env"
-unset whatsapp_token
-
-docker compose --env-file "$config_dir/whatsapp.env" \
-  -f apps/whatsapp-web/compose.yml up -d --build
-aw up -d --wait appwrite
+./bin/appwrite-fork deploy
 ```
+
+تعمل خدمة واتساب على شبكة Docker الداخلية، وتحفظ جلسة الربط في وحدة التخزين `appwrite_whatsapp-session`. عند ترحيل تثبيت يستخدم خدمة واتساب المنفصلة، استعد بيانات وحدة الجلسة من نسختك الاحتياطية أو اربط الهاتف من جديد بعد إيقاف الخدمة المنفصلة.
 
 1. في المشروع المحدد افتح **المراسلة ← المزوّدون ← إضافة مزوّد ← SMS ← WhatsApp Web** واضغط **إنشاء QR**.
 2. في واتساب على هاتفك اختر **الأجهزة المرتبطة ← ربط جهاز** وامسح الرمز. يفعّل Appwrite المزوّد بعد تأكيد الربط. [الأجهزة المرتبطة في واتساب](https://faq.whatsapp.com/378279804439436/)
@@ -266,7 +149,7 @@ aw up -d --wait appwrite
 
 ### استخدام واتساب لرمز الدخول OTP
 
-اضبط `_APP_WHATSAPP_WEB_PHONE_AUTH=enabled` في ملف بيئة Appwrite، ثم أعد تشغيل حاويتَي API وعامل المراسلة حتى يقرآ الإعداد. في تثبيت هذا الدليل استخدم `aw up -d --wait appwrite appwrite-worker`. إذا كنت تستخدم عمّالًا منفصلين، أعد تشغيل `appwrite-worker-messaging` أيضًا.
+تأكد من ضبط `_APP_WHATSAPP_WEB_PHONE_AUTH=enabled` ثم نفّذ `./bin/appwrite-fork deploy` لتطبيق الإعداد على الخادم والعمّال.
 
 في المشروع المحدد بـ `_APP_WHATSAPP_WEB_PROJECT_ID`، فعّل تسجيل الدخول بالهاتف من إعدادات **Auth**، واربط واتساب ويب وتحقّق أن المزوّد **مفعّل**. يستخدم التطبيق مسار Appwrite المعتاد لإرسال الرمز والتحقق منه.
 
@@ -295,28 +178,51 @@ await account.createSession({ tokenId: token.$id, secret: codeFromTheUser })
 
 اترك `{{otp}}` داخل نص الرسالة حتى يستبدله Appwrite بالرمز. وتقدر تستخدم `{{project}}` لإضافة اسم المشروع، مثل «رمز تسجيل الدخول إلى {{project}} هو {{otp}}». لتعديل قالب البريد فعّل SMTP للمشروع أو عيّن مزوّد بريد افتراضيًّا في المراسلة.
 
-## 6. تحديث الكود وتشخيص المشاكل
+## 6. تفعيل بقية الإضافات
 
-بعد تعديل ملفات الخادم أو لوحة التحكم، أعد بناء الصور ثم أعد تشغيل الخدمات. تحتفظ Compose بوحدات التخزين الموجودة عند إعادة إنشاء الحاويات.
+| الإضافة | مكان تفعيلها أو ضبطها |
+| --- | --- |
+| العربية واتجاه الكتابة | اختر العربية من قائمة لغة لوحة التحكم. |
+| Gmail الشخصي والمرسل الافتراضي | **المراسلة ← المزوّدون**. أدخل كلمة مرور تطبيق Gmail وحدده مرسلًا افتراضيًا عند الحاجة. |
+| قوالب OTP وحد الطلبات | افتح **Auth** في المشروع. اختر قناة البريد أو الهاتف لقالب الرمز، واضبط حدود المحاولات من إعدادات المصادقة. |
+| دعم العملاء والكول سنتر | **Build ← دعم العملاء**. أنشئ حسابات الموظفين وشارك رابط دخول الفريق. اضبط HTTPS وTURN للمكالمات عند الحاجة. |
+| نطاقات المؤسسة والمشاريع | **المؤسسة ← النطاقات** و**المشروع ← الإعدادات ← النطاقات**. جهّز DNS وTLS حسب طريقة النشر أعلاه. |
+| مزوّدو الخدمات الخارجية | **Build ← مزوّدو الخدمات الخارجية**. اربط الدوال واضبط العقود وخيارات المزوّدين للبيئتين التجريبية والإنتاجية من الواجهة. يولّد **Playground** توثيق المسارات من العقد المحفوظ. |
+| MongoDB بجانب PostgreSQL | يفعّل التثبيت الجديد `_APP_DOCUMENTSDB=enabled`. عند استخدام ملف بيئة قائم، أضف القيمة نفسها لتفعيل DocumentsDB. افتح **Databases** في المشروع واختر **DocumentsDB** عند إنشاء قاعدة مستندات. تستخدم **TablesDB** قاعدة PostgreSQL. |
+| خدمة الفنادق القديمة | يبقى جسر Fly4all اختياريًا. شغّله عند الحاجة عبر `COMPOSE_PROFILES=fly4all` و`FLY4ALL_BRIDGE_TOKEN`، ثم اضبط الدوال والعقود المطلوبة في المشروع. |
+
+### تهيئة مثال الكروبات السياحية
+
+أنشئ المشروع أولًا، ثم شغّل أمر التهيئة بمعرّف المشروع وعنوان Appwrite. عند تسجيل الدخول بمالك المشروع، افتح أدوات المطوّر في المتصفح وانسخ قيمة Cookie الخاصة باللوحة تحت **Storage → Cookies**. أدخل `a_session_console=VALUE` في طلب الطرفية المخفي. ينشئ الأمر الدوال الثلاث وعقد البحث وعملية تفاصيل الرحلة، ويمكن تكراره لاستكمال التهيئة مع الحفاظ على المسارات الموجودة.
 
 ```bash
-aw build appwrite appwrite-console
-aw up -d --wait --wait-timeout 300
-aw logs --tail 100 appwrite appwrite-console appwrite-worker
+./bin/appwrite-fork group-tours http://localhost:8080/v1 PROJECT_ID
+```
+
+تظهر المسارات تلقائيًا في **Playground ← مزوّدو الخدمات الخارجية ← خدمات المشروع**. [عقود الكروبات السياحية وطريقة اختبارها](../examples/external-services/group-tours/README.md)
+
+## 7. تحديث الكود وتشخيص المشاكل
+
+بعد تعديل ملفات الخادم أو لوحة التحكم، أعد بناء الصور ثم أعد تشغيل الخدمات. تحتفظ Compose بوحدات التخزين عند إعادة إنشاء الحاويات. عند النقل إلى خادم جديد، استعد نسخة متوافقة من وحدات تخزين Appwrite وقواعد البيانات وملف البيئة الخاص بما فيه مفاتيح التشفير. تحفظ هذه البيانات حسابات المستخدمين والموظفين والمشاريع وإعدادات المزوّدين والنطاقات. عند البدء ببيئة فارغة، اضبط حسابات Gmail واربط واتساب وأضف نطاقات الخادم من جديد.
+
+```bash
+git pull --ff-only
+./bin/appwrite-fork deploy
+./bin/appwrite-fork logs --tail 100 appwrite appwrite-console appwrite-worker
 ```
 
 | المشكلة | ما تتحقّق منه |
 | --- | --- |
-| تظهر صفحة فارغة أو تختفي الإضافات | نفّذ `aw images` وتحقّق أن صورتي الخادم والواجهة تحملان اسم `appwrite-fork`. افتح اللوحة من نفس عنوان API وأعد تحميل الصفحة. |
+| تظهر صفحة فارغة أو تختفي الإضافات | نفّذ `./bin/appwrite-fork images` وتحقّق أن صورتي الخادم والواجهة تحملان اسم `appwrite-fork`. افتح اللوحة من نفس عنوان API وأعد تحميل الصفحة. |
 | Gmail يرفض تسجيل الدخول | راجع عنوان Gmail وكلمة مرور التطبيق والاتصال الصادر بالمنفذ 465. |
 | رمز واتساب غائب | تحقّق من تشغيل خدمة `whatsapp-web` واتصالها بشبكة `appwrite`، ثم افتح إعدادات المزوّد واضغط زر التحقّق. |
 | رسالة واتساب لا تصل | تحقّق من حالة ربط الهاتف، وتفعيل المزوّد، ورقم الهدف بالصيغة الدولية. راجع تفاصيل الرسالة وسجل العامل `appwrite-worker`. |
 
 ## دعم العملاء تحت Build
 
-من **Build ← دعم العملاء** أنشئ مراكز بأسماء مثل الدعم الفني والفوترة. شارك رابط **فتح صفحة دعم العملاء** من موقعك. المستخدم يسجّل دخوله بحساب المشروع بكلمة المرور أو برمز البريد أو الهاتف، حسب الطرق المفعّلة في Auth، ثم يختار المركز ويرسل رسالته. إذا تستخدم واجهة خاصة في موقعك، تقدر تستدعي واجهات `/v1/support` من جلسة Appwrite للمستخدم أو من JWT مرتبط بها بعد تسجيل موقعك ضمن منصّات المشروع.
+من **Build ← دعم العملاء** شارك رابط **فتح صفحة دعم العملاء** من موقعك. المستخدم يسجّل دخوله بحساب المشروع بكلمة المرور أو برمز البريد أو الهاتف، حسب الطرق المفعّلة في Auth، ثم يرسل رسالته. إذا تستخدم واجهة خاصة في موقعك، تقدر تستدعي واجهات `/v1/support` من جلسة Appwrite للمستخدم أو من JWT مرتبط بها بعد تسجيل موقعك ضمن منصّات المشروع.
 
-من **دعم العملاء ← حسابات الكول سنتر** ينشئ مالك المشروع أو أدمن المؤسسة حساب الموظف ويحدد اسمه ومركزه وبريده أو رقم هاتفه. استخدم بريدًا أو رقمًا غير مرتبط بحساب سابق في المشروع. شارك رابط **فتح رابط دخول الموظفين** مع فريقك. الموظف يدخل برمز لمرة واحدة عن طريق البريد أو الهاتف حسب الإعدادات المفعّلة في Auth. يقدر يشوف محادثات مركزه، يرد باسمه، ويبدأ مكالمة صوتية أو فيديو بعد موافقة العميل. إذا عطّلت الموظف، تنتهي جلساته وتعود محادثاته للطابور.
+من **دعم العملاء ← حسابات الكول سنتر** ينشئ مالك المشروع أو أدمن المؤسسة حساب الموظف ويحدد اسمه وبريده أو رقم هاتفه. استخدم بريدًا أو رقمًا غير مرتبط بحساب سابق في المشروع. شارك رابط **فتح رابط دخول الموظفين** مع فريقك. الموظف يدخل برمز لمرة واحدة عن طريق البريد أو الهاتف حسب الإعدادات المفعّلة في Auth. يقدر يشوف محادثات العملاء، يرد باسمه، ويبدأ مكالمة صوتية أو فيديو بعد موافقة العميل. إذا عطّلت الموظف، تنتهي جلساته وتعود محادثاته للطابور.
 
 تحتاج صفحة الدعم إلى HTTPS لاستخدام أجهزة الصوت والفيديو. يستخدم WebRTC الاتصال المباشر عندما تسمح الشبكة بذلك. لتمرير المكالمات عبر الشبكات التي تحجب الاتصال المباشر، اضبط القيم التالية في ملف بيئة Appwrite وأعد إنشاء حاوية API. يستخدم خادم coturn الخيار `use-auth-secret` بنفس السر، وتُصدر واجهة الدعم بيانات TURN مؤقتة لحسابات المشروع.
 

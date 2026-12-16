@@ -1,0 +1,10 @@
+services:
+  appwrite-console:
+    ports:
+      - "127.0.0.1:${APPWRITE_DOMAIN_CONSOLE_PORT:-3001}:3000"
+  appwrite:
+    ports:
+      - "127.0.0.1:${APPWRITE_DOMAIN_API_PORT:-9501}:80"
+  appwrite-realtime:
+    ports:
+      - "127.0.0.1:${APPWRITE_DOMAIN_REALTIME_PORT:-9502}:80"
