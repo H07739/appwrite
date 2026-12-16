@@ -637,7 +637,8 @@ Http::init()
 
         $roles = $authorization->getRoles();
         $abuseEnabled = System::getEnv('_APP_OPTIONS_ABUSE', 'enabled') !== 'disabled'
-            || ($route->getLabel('auth.whatsappPhoneLogin', false) && WhatsAppPhoneLogin::isConfigured($project));
+            || ($route->getLabel('auth.whatsappPhoneLogin', false) && WhatsAppPhoneLogin::isConfigured($project))
+            || ($route->getLabel('auth.projectSMTPLogin', false) && ($project->getAttribute('smtp', [])['enabled'] ?? false));
         // A key or a privileged console caller is trusted with throughput, so the limits that only pace legitimate
         // work are read for its headers and never counted. A limit declared for everyone still counts for it:
         // being trusted to call an endpoint is not the same as being trusted to guess the secret it takes.
@@ -1124,6 +1125,7 @@ Http::shutdown()
         // failure limits reserved on arrival. A request that failed never gets here and keeps them.
         if (System::getEnv('_APP_OPTIONS_ABUSE', 'enabled') === 'disabled'
             && !($route->getLabel('auth.whatsappPhoneLogin', false) && WhatsAppPhoneLogin::isConfigured($project))
+            && !($route->getLabel('auth.projectSMTPLogin', false) && ($project->getAttribute('smtp', [])['enabled'] ?? false))
         ) {
             return;
         }

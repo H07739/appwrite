@@ -59,6 +59,7 @@ class Create extends Action
             ->groups(['api', 'account', 'auth'])
             ->label('scope', 'sessions.write')
             ->label('auth.type', 'email-otp')
+            ->label('auth.projectSMTPLogin', true)
             ->label('audits.event', 'session.create')
             ->label('sdk', new Method(
                 namespace: 'account',
@@ -117,7 +118,10 @@ class Create extends Action
         ?Key $apiKey,
         AuditContext $auditContext,
     ): void {
-        if (empty(System::getEnv('_APP_SMTP_HOST'))) {
+        $smtp = $project->getAttribute('smtp', []);
+        $smtpEnabled = $smtp['enabled'] ?? false;
+
+        if (!$smtpEnabled && empty(System::getEnv('_APP_SMTP_HOST'))) {
             throw new Exception(Exception::GENERAL_SMTP_DISABLED, 'SMTP disabled');
         }
 
@@ -333,9 +337,6 @@ class Create extends Action
         }
 
         $body = $message->render();
-
-        $smtp = $project->getAttribute('smtp', []);
-        $smtpEnabled = $smtp['enabled'] ?? false;
 
         $senderEmail = System::getEnv('_APP_SYSTEM_EMAIL_ADDRESS', APP_EMAIL_TEAM);
         $senderName = System::getEnv('_APP_SYSTEM_EMAIL_NAME', APP_NAME . ' Server');
