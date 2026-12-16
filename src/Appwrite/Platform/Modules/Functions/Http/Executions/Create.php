@@ -15,6 +15,7 @@ use Appwrite\Event\Publisher\Delete as DeletePublisher;
 use Appwrite\Event\Publisher\Func as FunctionPublisher;
 use Appwrite\Extend\Exception;
 use Appwrite\Extend\Exception as AppwriteException;
+use Appwrite\Functions\SynchronousExecution;
 use Appwrite\Functions\Validator\Headers;
 use Appwrite\Geo\Geo;
 use Appwrite\Platform\Modules\Compute\Base;
@@ -140,6 +141,7 @@ class Create extends Base
         DeletePublisher $publisherForDeletes,
         int $executionsRetentionCount,
         Bus $bus,
+        ?SynchronousExecution $capture = null,
     ) {
         $path ??= '/';
         $async = \strval($async) === 'true' || \strval($async) === '1';
@@ -457,7 +459,7 @@ class Create extends Base
                     deploymentId: $deployment->getId(),
                     body: \strlen($body) > 0 ? $body : null,
                     variables: $vars,
-                    timeout: $function->getAttribute('timeout', 0),
+                    timeout: $capture === null ? $function->getAttribute('timeout', 0) : min($capture->timeout, max(1, $function->getAttribute('timeout', 0))),
                     image: $runtime['image'],
                     source: $source,
                     entrypoint: $deployment->getAttribute('entrypoint', ''),
@@ -469,7 +471,7 @@ class Create extends Base
                     cpus: $spec['cpus'] ?? APP_COMPUTE_CPUS_DEFAULT,
                     memory: $spec['memory'] ?? APP_COMPUTE_MEMORY_DEFAULT,
                     logging: $function->getAttribute('logging', true),
-                    requestTimeout: 30
+                    requestTimeout: $capture?->timeout ?? 30
                 );
             } catch (ExecutorTimeout $th) {
                 throw new AppwriteException(AppwriteException::FUNCTION_SYNCHRONOUS_TIMEOUT, previous: $th);
@@ -541,14 +543,16 @@ class Create extends Base
         $execution->setAttribute('responseBody', $executionResponse['body'] ?? '');
         $execution->setAttribute('responseHeaders', $headers);
 
-        $acceptTypes = \explode(', ', $request->getHeaderLine('accept'));
-        foreach ($acceptTypes as $acceptType) {
-            if (\str_starts_with($acceptType, 'application/json') || \str_starts_with($acceptType, 'application/*')) {
-                $response->setContentType(Response::CONTENT_TYPE_JSON);
-                break;
-            } elseif (\str_starts_with($acceptType, 'multipart/form-data') || \str_starts_with($acceptType, 'multipart/*')) {
-                $response->setContentType(Response::CONTENT_TYPE_MULTIPART);
-                break;
+        if ($capture === null) {
+            $acceptTypes = \explode(', ', $request->getHeaderLine('accept'));
+            foreach ($acceptTypes as $acceptType) {
+                if (\str_starts_with($acceptType, 'application/json') || \str_starts_with($acceptType, 'application/*')) {
+                    $response->setContentType(Response::CONTENT_TYPE_JSON);
+                    break;
+                } elseif (\str_starts_with($acceptType, 'multipart/form-data') || \str_starts_with($acceptType, 'multipart/*')) {
+                    $response->setContentType(Response::CONTENT_TYPE_MULTIPART);
+                    break;
+                }
             }
         }
 
@@ -559,6 +563,11 @@ class Create extends Base
                 resource: (string) $function->getSequence(),
                 resourceType: RESOURCE_TYPE_FUNCTIONS,
             ));
+        }
+
+        if ($capture !== null) {
+            $capture->result = $execution;
+            return;
         }
 
         $response

@@ -350,6 +350,7 @@ export function canSeeProjectNavItem(
 ): boolean {
   if (!features.orgRoles) return true
   switch (itemId) {
+    case 'external-services':
     case 'support':
     case 'apps':
     case 'api-keys':

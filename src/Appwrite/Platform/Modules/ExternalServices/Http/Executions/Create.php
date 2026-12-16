@@ -1,0 +1,170 @@
+<?php
+
+namespace Appwrite\Platform\Modules\ExternalServices\Http\Executions;
+
+use Appwrite\Abuse\Limit;
+use Appwrite\Event\Event;
+use Appwrite\Event\Publisher\Delete as DeletePublisher;
+use Appwrite\Event\Publisher\Func as FunctionPublisher;
+use Appwrite\Extend\Exception;
+use Appwrite\Functions\SynchronousExecution;
+use Appwrite\Geo\Geo;
+use Appwrite\Platform\Modules\ExternalServices\EndpointStore;
+use Appwrite\Platform\Modules\ExternalServices\Pipeline;
+use Appwrite\Platform\Modules\ExternalServices\PipelineFailure;
+use Appwrite\Platform\Modules\Functions\Http\Executions\Create as CreateExecution;
+use Appwrite\Utopia\Database\Documents\User;
+use Appwrite\Utopia\Response;
+use Executor\Executor;
+use stdClass;
+use Utopia\Auth\Proofs\Token;
+use Utopia\Auth\Store;
+use Utopia\Bus\Bus;
+use Utopia\Database\Database;
+use Utopia\Database\Document;
+use Utopia\Database\Validator\Authorization;
+use Utopia\Database\Validator\Authorization\Input;
+use Utopia\Database\Validator\UID;
+use Utopia\Http\Adapter\Swoole\Request;
+use Utopia\Platform\Action;
+use Utopia\Platform\Scope\HTTP;
+use Utopia\Validator\JSON\ObjectValidator;
+use Utopia\Validator\WhiteList;
+
+class Create extends Action
+{
+    use HTTP;
+
+    public static function getName(): string
+    {
+        return 'createExternalServiceExecution';
+    }
+
+    public function __construct()
+    {
+        $this->setHttpMethod(self::HTTP_REQUEST_METHOD_POST)
+            ->setHttpPath('/v1/external-services/:endpointId/:environment')
+            ->desc('Run configured providers and the optional result filter')
+            ->groups(['api', 'external-services'])
+            ->label('scope', ['executions.write', 'execution.write'])
+            ->label('abuse.enforce', true)
+            ->label('abuse', [Limit::attempts(['projectId', 'url', 'ip'], 60, seconds: 60, everyone: true)])
+            ->param('endpointId', '', new UID, 'Endpoint ID.')
+            ->param('environment', '', new WhiteList(['test', 'production'], true), 'Endpoint environment.')
+            ->param('input', [], new ObjectValidator(65536), 'JSON object passed to each provider.', true)
+            ->inject('response')
+            ->inject('request')
+            ->inject('project')
+            ->inject('dbForProject')
+            ->inject('dbForPlatform')
+            ->inject('user')
+            ->inject('mode')
+            ->inject('queueForEvents')
+            ->inject('publisherForFunctions')
+            ->inject('geo')
+            ->inject('store')
+            ->inject('proofForToken')
+            ->inject('executor')
+            ->inject('platform')
+            ->inject('authorization')
+            ->inject('publisherForDeletes')
+            ->inject('executionsRetentionCount')
+            ->inject('bus')
+            ->callback($this->action(...));
+    }
+
+    public function action(
+        string $endpointId,
+        string $environment,
+        mixed $input,
+        Response $response,
+        Request $request,
+        Document $project,
+        Database $dbForProject,
+        Database $dbForPlatform,
+        User $user,
+        string $mode,
+        Event $queueForEvents,
+        FunctionPublisher $publisherForFunctions,
+        Geo $geo,
+        Store $store,
+        Token $proofForToken,
+        Executor $executor,
+        array $platform,
+        Authorization $authorization,
+        DeletePublisher $publisherForDeletes,
+        int $executionsRetentionCount,
+        Bus $bus,
+    ): void {
+        $roles = $authorization->getRoles();
+        if ($project->isEmpty() || $project->getId() === 'console' || ($user->isEmpty() && ! $user->isKey($roles))
+            || ($environment === 'test' && ($mode !== APP_MODE_ADMIN
+                || ! (in_array(User::ROLE_OWNER, $roles, true) || in_array(User::ROLE_ADMIN, $roles, true))))) {
+            throw new Exception(Exception::USER_UNAUTHORIZED);
+        }
+
+        $endpoint = (new EndpointStore($dbForPlatform, (string) $project->getSequence()))->get($endpointId);
+        $profile = $endpoint['configuration']->{$environment};
+        if ($profile->providers === []) {
+            throw new Exception(Exception::GENERAL_RESOURCE_LOCKED, 'Configure providers for this environment before calling the endpoint.');
+        }
+
+        $functionIds = [...$profile->providers, ...($profile->filter === '' ? [] : [$profile->filter])];
+        foreach ($functionIds as $id) {
+            $function = $authorization->skip(fn () => $dbForProject->getDocument('functions', $id));
+            if ($function->isEmpty() || ! $function->getAttribute('enabled')) {
+                throw new Exception(Exception::FUNCTION_NOT_FOUND, 'A configured function is unavailable.');
+            }
+            if (! $authorization->isValid(new Input('execute', $function->getAttribute('execute', [])))) {
+                throw new Exception(Exception::USER_UNAUTHORIZED);
+            }
+        }
+
+        $execute = function (string $functionId, string $body, int $timeout) use (
+            $response, $request, $project, $dbForProject, $dbForPlatform, $user, $queueForEvents, $publisherForFunctions,
+            $geo, $store, $proofForToken, $executor, $platform, $authorization, $publisherForDeletes, $executionsRetentionCount, $bus
+        ): ?Document {
+            $capture = new SynchronousExecution($timeout);
+            try {
+                (new CreateExecution)->action(
+                    functionId: $functionId, body: $body, async: false, path: '/', method: 'POST',
+                    headers: ['content-type' => 'application/json'], scheduledAt: null, response: $response, request: $request,
+                    project: $project, dbForProject: $dbForProject, dbForPlatform: $dbForPlatform, user: $user,
+                    queueForEvents: clone $queueForEvents, publisherForFunctions: $publisherForFunctions, geo: $geo, store: $store,
+                    proofForToken: $proofForToken, executor: $executor, platform: $platform, authorization: $authorization,
+                    publisherForDeletes: $publisherForDeletes, executionsRetentionCount: $executionsRetentionCount, bus: $bus, capture: $capture,
+                );
+            } catch (Exception $error) {
+                if ($error->getType() === Exception::USER_UNAUTHORIZED) {
+                    throw $error;
+                }
+
+                return null;
+            }
+
+            return $capture->result;
+        };
+
+        $response->addHeader('Cache-Control', 'private, no-store');
+        // JSON object validators can represent an empty object as an empty PHP array.
+        $input = is_string($input) ? json_decode($input, depth: 32) : $input;
+        if (is_array($input) && ($input === [] || ! array_is_list($input))) {
+            $input = (object) $input;
+        }
+        if (! $input instanceof stdClass) {
+            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Input must be a JSON object.');
+        }
+        try {
+            $items = (new Pipeline)->run($endpointId, $environment, $input, $endpoint['configuration'], $execute);
+        } catch (PipelineFailure $error) {
+            $response->setStatusCode(Response::STATUS_CODE_BAD_GATEWAY)->json([
+                'type' => 'external_service_failed', 'message' => $error->getMessage(),
+                'stage' => $error->stage, 'provider' => $error->provider,
+            ]);
+
+            return;
+        }
+
+        $response->json(['data' => $items]);
+    }
+}

@@ -220,6 +220,7 @@ import { Route as PublicProjectsProjectIdAppsRouteImport } from './routes/_publi
 import { Route as PublicProjectsProjectIdAuthRouteImport } from './routes/_public/projects.$projectId.auth'
 import { Route as PublicProjectsProjectIdDatabasesRouteImport } from './routes/_public/projects.$projectId.databases'
 import { Route as PublicProjectsProjectIdExplorerRouteImport } from './routes/_public/projects.$projectId.explorer'
+import { Route as PublicProjectsProjectIdExternalServicesRouteImport } from './routes/_public/projects.$projectId.external-services'
 import { Route as PublicProjectsProjectIdFirewallRouteImport } from './routes/_public/projects.$projectId.firewall'
 import { Route as PublicProjectsProjectIdFunctionsRouteImport } from './routes/_public/projects.$projectId.functions'
 import { Route as PublicProjectsProjectIdImagineRouteImport } from './routes/_public/projects.$projectId.imagine'
@@ -1675,6 +1676,12 @@ const PublicProjectsProjectIdExplorerRoute =
   PublicProjectsProjectIdExplorerRouteImport.update({
     id: '/explorer',
     path: '/explorer',
+    getParentRoute: () => PublicProjectsProjectIdRoute,
+  } as any)
+const PublicProjectsProjectIdExternalServicesRoute =
+  PublicProjectsProjectIdExternalServicesRouteImport.update({
+    id: '/external-services',
+    path: '/external-services',
     getParentRoute: () => PublicProjectsProjectIdRoute,
   } as any)
 const PublicProjectsProjectIdFirewallRoute =
@@ -4144,6 +4151,7 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/auth': typeof PublicProjectsProjectIdAuthRouteWithChildren
   '/projects/$projectId/databases': typeof PublicProjectsProjectIdDatabasesRouteWithChildren
   '/projects/$projectId/explorer': typeof PublicProjectsProjectIdExplorerRoute
+  '/projects/$projectId/external-services': typeof PublicProjectsProjectIdExternalServicesRoute
   '/projects/$projectId/firewall': typeof PublicProjectsProjectIdFirewallRouteWithChildren
   '/projects/$projectId/functions': typeof PublicProjectsProjectIdFunctionsRouteWithChildren
   '/projects/$projectId/imagine': typeof PublicProjectsProjectIdImagineRoute
@@ -4677,6 +4685,7 @@ export interface FileRoutesByTo {
   '/projects/$projectId/api-keys': typeof PublicProjectsProjectIdApiKeysRoute
   '/projects/$projectId/apps': typeof PublicProjectsProjectIdAppsRouteWithChildren
   '/projects/$projectId/explorer': typeof PublicProjectsProjectIdExplorerRoute
+  '/projects/$projectId/external-services': typeof PublicProjectsProjectIdExternalServicesRoute
   '/projects/$projectId/imagine': typeof PublicProjectsProjectIdImagineRoute
   '/projects/$projectId/logs': typeof PublicProjectsProjectIdLogsRoute
   '/projects/$projectId/onboarding': typeof PublicProjectsProjectIdOnboardingRoute
@@ -5184,6 +5193,7 @@ export interface FileRoutesById {
   '/_public/projects/$projectId/auth': typeof PublicProjectsProjectIdAuthRouteWithChildren
   '/_public/projects/$projectId/databases': typeof PublicProjectsProjectIdDatabasesRouteWithChildren
   '/_public/projects/$projectId/explorer': typeof PublicProjectsProjectIdExplorerRoute
+  '/_public/projects/$projectId/external-services': typeof PublicProjectsProjectIdExternalServicesRoute
   '/_public/projects/$projectId/firewall': typeof PublicProjectsProjectIdFirewallRouteWithChildren
   '/_public/projects/$projectId/functions': typeof PublicProjectsProjectIdFunctionsRouteWithChildren
   '/_public/projects/$projectId/imagine': typeof PublicProjectsProjectIdImagineRoute
@@ -5733,6 +5743,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/auth'
     | '/projects/$projectId/databases'
     | '/projects/$projectId/explorer'
+    | '/projects/$projectId/external-services'
     | '/projects/$projectId/firewall'
     | '/projects/$projectId/functions'
     | '/projects/$projectId/imagine'
@@ -6266,6 +6277,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/api-keys'
     | '/projects/$projectId/apps'
     | '/projects/$projectId/explorer'
+    | '/projects/$projectId/external-services'
     | '/projects/$projectId/imagine'
     | '/projects/$projectId/logs'
     | '/projects/$projectId/onboarding'
@@ -6772,6 +6784,7 @@ export interface FileRouteTypes {
     | '/_public/projects/$projectId/auth'
     | '/_public/projects/$projectId/databases'
     | '/_public/projects/$projectId/explorer'
+    | '/_public/projects/$projectId/external-services'
     | '/_public/projects/$projectId/firewall'
     | '/_public/projects/$projectId/functions'
     | '/_public/projects/$projectId/imagine'
@@ -8655,6 +8668,13 @@ declare module '@tanstack/react-router' {
       path: '/explorer'
       fullPath: '/projects/$projectId/explorer'
       preLoaderRoute: typeof PublicProjectsProjectIdExplorerRouteImport
+      parentRoute: typeof PublicProjectsProjectIdRoute
+    }
+    '/_public/projects/$projectId/external-services': {
+      id: '/_public/projects/$projectId/external-services'
+      path: '/external-services'
+      fullPath: '/projects/$projectId/external-services'
+      preLoaderRoute: typeof PublicProjectsProjectIdExternalServicesRouteImport
       parentRoute: typeof PublicProjectsProjectIdRoute
     }
     '/_public/projects/$projectId/firewall': {
@@ -13072,6 +13092,7 @@ interface PublicProjectsProjectIdRouteChildren {
   PublicProjectsProjectIdAuthRoute: typeof PublicProjectsProjectIdAuthRouteWithChildren
   PublicProjectsProjectIdDatabasesRoute: typeof PublicProjectsProjectIdDatabasesRouteWithChildren
   PublicProjectsProjectIdExplorerRoute: typeof PublicProjectsProjectIdExplorerRoute
+  PublicProjectsProjectIdExternalServicesRoute: typeof PublicProjectsProjectIdExternalServicesRoute
   PublicProjectsProjectIdFirewallRoute: typeof PublicProjectsProjectIdFirewallRouteWithChildren
   PublicProjectsProjectIdFunctionsRoute: typeof PublicProjectsProjectIdFunctionsRouteWithChildren
   PublicProjectsProjectIdImagineRoute: typeof PublicProjectsProjectIdImagineRoute
@@ -13113,6 +13134,8 @@ const PublicProjectsProjectIdRouteChildren: PublicProjectsProjectIdRouteChildren
     PublicProjectsProjectIdDatabasesRoute:
       PublicProjectsProjectIdDatabasesRouteWithChildren,
     PublicProjectsProjectIdExplorerRoute: PublicProjectsProjectIdExplorerRoute,
+    PublicProjectsProjectIdExternalServicesRoute:
+      PublicProjectsProjectIdExternalServicesRoute,
     PublicProjectsProjectIdFirewallRoute:
       PublicProjectsProjectIdFirewallRouteWithChildren,
     PublicProjectsProjectIdFunctionsRoute:
@@ -13358,3 +13381,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

@@ -1,0 +1,21 @@
+<?php
+
+namespace Appwrite\Platform\Modules\ExternalServices\Services;
+
+use Appwrite\Platform\Modules\ExternalServices\Http\Endpoints\Delete;
+use Appwrite\Platform\Modules\ExternalServices\Http\Endpoints\Update;
+use Appwrite\Platform\Modules\ExternalServices\Http\Endpoints\XList;
+use Appwrite\Platform\Modules\ExternalServices\Http\Executions\Create;
+use Utopia\Platform\Service;
+
+class Http extends Service
+{
+    public function __construct()
+    {
+        $this->type = self::TYPE_HTTP;
+        $this->addAction(XList::getName(), XList::class);
+        $this->addAction(Update::getName(), Update::class);
+        $this->addAction(Delete::getName(), Delete::class);
+        $this->addAction(Create::getName(), Create::class);
+    }
+}

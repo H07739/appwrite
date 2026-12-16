@@ -47,6 +47,7 @@ import {
   Zap,
   MessageSquare,
   Headset,
+  Workflow,
   Settings,
   BarChart3,
   Gauge,
@@ -172,7 +173,7 @@ interface SidebarCopy {
   }
 }
 
-const getNavItems = (projectId: string, sidebarCopy: SidebarCopy, supportLabel: string) => {
+const getNavItems = (projectId: string, sidebarCopy: SidebarCopy, supportLabel: string, externalServicesLabel: string) => {
   const overviewItem: NavItem = {
     id: 'overview',
     label: sidebarCopy.items.overview,
@@ -248,6 +249,12 @@ const getNavItems = (projectId: string, sidebarCopy: SidebarCopy, supportLabel: 
           label: sidebarCopy.items.messaging,
           icon: MessageSquare,
           path: `/projects/${projectId}/messaging`,
+        },
+        {
+          id: 'external-services',
+          label: externalServicesLabel,
+          icon: Workflow,
+          path: `/projects/${projectId}/external-services`,
         },
         {
           id: 'support',
@@ -384,6 +391,7 @@ export function ConsoleSidebar({
   const t = useT()
   const sidebarCopy = catalog.app.sidebar
   const supportLabel = t('Customer support')
+  const externalServicesLabel = t('External service providers')
   const accountWithPrefs = account as
     | { prefs?: Record<string, unknown> }
     | undefined
@@ -397,10 +405,10 @@ export function ConsoleSidebar({
     project?.teamId,
   )
 
-  const { overviewItem, settingsItem } = getNavItems(projectId, sidebarCopy, supportLabel)
+  const { overviewItem, settingsItem } = getNavItems(projectId, sidebarCopy, supportLabel, externalServicesLabel)
 
   const visibleCategories = useMemo(() => {
-    const { navCategories: categories } = getNavItems(projectId, sidebarCopy, supportLabel)
+    const { navCategories: categories } = getNavItems(projectId, sidebarCopy, supportLabel, externalServicesLabel)
     // Logs leaves "Soon" once runtime logs are on. Cloud only: self-hosted
     // doesn't serve `/v1/logs`.
     const logsReady = isCloudProfile() && features.runtimeLogs
@@ -457,6 +465,7 @@ export function ConsoleSidebar({
     access,
     sidebarCopy,
     supportLabel,
+    externalServicesLabel,
     reviewsEnabled,
     projectData?.parentId,
   ])

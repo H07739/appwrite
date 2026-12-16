@@ -1,4 +1,74 @@
 /**
+  "External service providers":
+    "外部サービスプロバイダー",
+  "Combine several functions behind one API endpoint.":
+    "複数の関数を1つの API エンドポイントにまとめます。",
+  "New endpoint":
+    "新規エンドポイント",
+  "Could not load external services.":
+    "外部サービスを読み込めませんでした。",
+  "No external service endpoints yet.":
+    "外部サービスのエンドポイントはまだありません。",
+  "External service endpoint saved":
+    "外部サービスのエンドポイントを保存しました",
+  "Could not delete the endpoint.":
+    "エンドポイントを削除できませんでした。",
+  "Endpoint name":
+    "エンドポイント名",
+  "Endpoint ID":
+    "エンドポイント ID",
+  "Provider functions":
+    "プロバイダー関数",
+  "Add provider function":
+    "プロバイダー関数を追加",
+  "Provider function ID":
+    "プロバイダー関数 ID",
+  "Remove provider function":
+    "プロバイダー関数を削除",
+  "Result filter function":
+    "結果フィルター関数",
+  "Open Functions":
+    "Functions を開く",
+  "Result item schema":
+    "結果項目のスキーマ",
+  "Provider item schema":
+    "プロバイダー項目のスキーマ",
+  "Leave blank to use the result schema for provider items.":
+    "空欄の場合、プロバイダー項目にも結果スキーマが適用されます。",
+  "Function payload and response":
+    "関数の入力とレスポンス",
+  "Providers receive input, environment and endpointId. The filter also receives the combined data array.":
+    "プロバイダーは input、environment、endpointId を受け取ります。フィルターには結合済みの data 配列も渡されます。",
+  "Each function returns a JSON object with a data array. The endpoint validates every item against its schema.":
+    "各関数は data 配列を含む JSON オブジェクトを返します。エンドポイントは各項目をスキーマで検証します。",
+  "Delete endpoint":
+    "エンドポイントを削除",
+  "Delete this endpoint?":
+    "このエンドポイントを削除しますか？",
+  "Deleting this endpoint disables its API URL.":
+    "削除すると、この API URL は使えなくなります。",
+  "Could not save the endpoint.":
+    "エンドポイントを保存できませんでした。",
+  "Copy API URL":
+    "API URL をコピー",
+  "Could not copy the URL.":
+    "URL をコピーできませんでした。",
+  "Test request input":
+    "テストリクエストの入力",
+  "Running test…":
+    "テストを実行中…",
+  "The test request failed.":
+    "テストリクエストに失敗しました。",
+  "Enter a valid JSON object for the test input.":
+    "テストの入力に有効な JSON オブジェクトを入力してください。",
+  "Enter valid JSON objects for the item schemas.":
+    "項目スキーマに有効な JSON オブジェクトを入力してください。",
+  "API URL":
+    "API URL",
+  "Test":
+    "テスト",
+  "Saving…":
+    "保存中…",
   'Save changes': '変更を保存',
   'Phone code request limits': '電話認証コードのリクエスト上限',
   'Set hourly limits for sign-in code requests by SMS or WhatsApp.': 'SMS または WhatsApp でのログインコードの時間あたりのリクエスト上限を設定します。',

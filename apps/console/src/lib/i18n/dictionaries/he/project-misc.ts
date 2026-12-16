@@ -1,4 +1,74 @@
 /**
+  "External service providers":
+    "ספקי שירות חיצוניים",
+  "Combine several functions behind one API endpoint.":
+    "איחוד תוצאות של כמה פונקציות בנקודת API אחת.",
+  "New endpoint":
+    "נקודת קצה חדשה",
+  "Could not load external services.":
+    "טעינת השירותים החיצוניים נכשלה.",
+  "No external service endpoints yet.":
+    "עדיין אין נקודות קצה לשירותים חיצוניים.",
+  "External service endpoint saved":
+    "נקודת הקצה של השירות החיצוני נשמרה",
+  "Could not delete the endpoint.":
+    "מחיקת נקודת הקצה נכשלה.",
+  "Endpoint name":
+    "שם נקודת הקצה",
+  "Endpoint ID":
+    "מזהה נקודת הקצה",
+  "Provider functions":
+    "פונקציות הספקים",
+  "Add provider function":
+    "הוספת פונקציית ספק",
+  "Provider function ID":
+    "מזהה פונקציית הספק",
+  "Remove provider function":
+    "הסרת פונקציית ספק",
+  "Result filter function":
+    "פונקציית סינון תוצאות",
+  "Open Functions":
+    "פתיחת הפונקציות",
+  "Result item schema":
+    "סכמת פריט תוצאה",
+  "Provider item schema":
+    "סכמת פריט ספק",
+  "Leave blank to use the result schema for provider items.":
+    "השאירו ריק כדי להשתמש בסכמת התוצאה גם לפריטי הספק.",
+  "Function payload and response":
+    "קלט ותגובה של פונקציה",
+  "Providers receive input, environment and endpointId. The filter also receives the combined data array.":
+    "הספקים מקבלים input, environment ו-endpointId. המסנן מקבל גם את מערך data המאוחד.",
+  "Each function returns a JSON object with a data array. The endpoint validates every item against its schema.":
+    "כל פונקציה מחזירה אובייקט JSON עם מערך data. נקודת הקצה בודקת כל פריט לפי הסכמה שלו.",
+  "Delete endpoint":
+    "מחיקת נקודת הקצה",
+  "Delete this endpoint?":
+    "למחוק את נקודת הקצה?",
+  "Deleting this endpoint disables its API URL.":
+    "מחיקת נקודת הקצה משביתה את כתובת ה-API שלה.",
+  "Could not save the endpoint.":
+    "שמירת נקודת הקצה נכשלה.",
+  "Copy API URL":
+    "העתקת כתובת API",
+  "Could not copy the URL.":
+    "העתקת הכתובת נכשלה.",
+  "Test request input":
+    "קלט בקשת הבדיקה",
+  "Running test…":
+    "הבדיקה פועלת…",
+  "The test request failed.":
+    "בקשת הבדיקה נכשלה.",
+  "Enter a valid JSON object for the test input.":
+    "הזינו אובייקט JSON תקין לקלט הבדיקה.",
+  "Enter valid JSON objects for the item schemas.":
+    "הזינו אובייקטי JSON תקינים לסכמות הפריטים.",
+  "API URL":
+    "כתובת API",
+  "Test":
+    "בדיקה",
+  "Saving…":
+    "שומר…",
   'Save changes': 'שמירת השינויים',
   'Phone code request limits': 'מגבלות בקשת קוד לטלפון',
   'Set hourly limits for sign-in code requests by SMS or WhatsApp.': 'הגדרת מספר הבקשות השעתי לקודי כניסה ב-SMS או ב-WhatsApp.',

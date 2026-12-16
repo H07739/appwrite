@@ -1,4 +1,74 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  "External service providers":
+    "مزودو الخدمات الخارجية",
+  "Combine several functions behind one API endpoint.":
+    "اجمع نتائج عدة وظائف من خلال نقطة API واحدة.",
+  "New endpoint":
+    "نقطة نهاية جديدة",
+  "Could not load external services.":
+    "تعذّر تحميل الخدمات الخارجية.",
+  "No external service endpoints yet.":
+    "ماكو نقاط نهاية للخدمات الخارجية بعد.",
+  "External service endpoint saved":
+    "تم حفظ نقطة نهاية الخدمة الخارجية",
+  "Could not delete the endpoint.":
+    "تعذّر حذف نقطة النهاية.",
+  "Endpoint name":
+    "اسم نقطة النهاية",
+  "Endpoint ID":
+    "معرّف نقطة النهاية",
+  "Provider functions":
+    "وظائف المزودين",
+  "Add provider function":
+    "إضافة وظيفة مزوّد",
+  "Provider function ID":
+    "معرّف وظيفة المزوّد",
+  "Remove provider function":
+    "إزالة وظيفة المزوّد",
+  "Result filter function":
+    "وظيفة فلترة النتائج",
+  "Open Functions":
+    "فتح قسم الوظائف",
+  "Result item schema":
+    "عقد عنصر النتيجة",
+  "Provider item schema":
+    "عقد عنصر المزوّد",
+  "Leave blank to use the result schema for provider items.":
+    "اتركه فارغًا لاستخدام عقد النتيجة مع عناصر المزودين.",
+  "Function payload and response":
+    "مدخلات الوظائف ومخرجاتها",
+  "Providers receive input, environment and endpointId. The filter also receives the combined data array.":
+    "تستلم وظائف المزودين input وenvironment وendpointId. ويستلم الفلتر أيضًا مصفوفة data المجمّعة.",
+  "Each function returns a JSON object with a data array. The endpoint validates every item against its schema.":
+    "ترجع كل وظيفة كائن JSON يحتوي مصفوفة data. تتحقق نقطة النهاية من كل عنصر حسب عقده.",
+  "Delete endpoint":
+    "حذف نقطة النهاية",
+  "Delete this endpoint?":
+    "حذف نقطة النهاية؟",
+  "Deleting this endpoint disables its API URL.":
+    "حذف نقطة النهاية يوقف رابط API الخاص بها.",
+  "Could not save the endpoint.":
+    "تعذّر حفظ نقطة النهاية.",
+  "Copy API URL":
+    "نسخ رابط API",
+  "Could not copy the URL.":
+    "تعذّر نسخ الرابط.",
+  "Test request input":
+    "مدخلات طلب الاختبار",
+  "Running test…":
+    "جارٍ تشغيل الاختبار…",
+  "The test request failed.":
+    "فشل طلب الاختبار.",
+  "Enter a valid JSON object for the test input.":
+    "أدخل كائن JSON صالح لطلب الاختبار.",
+  "Enter valid JSON objects for the item schemas.":
+    "أدخل كائنات JSON صالحة لعقود العناصر.",
+  "API URL":
+    "رابط API",
+  "Test":
+    "تجريبي",
+  "Saving…":
+    "جارٍ الحفظ…",
   'Save changes': 'حفظ التغييرات',
   'Phone code request limits': 'حدود طلب رمز الهاتف',
   'Set hourly limits for sign-in code requests by SMS or WhatsApp.': 'حدّد عدد طلبات رمز الدخول المسموح بها كل ساعة عبر الرسائل النصية أو واتساب.',
