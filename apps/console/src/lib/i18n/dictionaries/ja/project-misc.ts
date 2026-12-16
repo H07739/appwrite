@@ -1,4 +1,12 @@
 /**
+  'Save changes': '変更を保存',
+  'Phone code request limits': '電話認証コードのリクエスト上限',
+  'Set hourly limits for sign-in code requests by SMS or WhatsApp.': 'SMS または WhatsApp でのログインコードの時間あたりのリクエスト上限を設定します。',
+  'Requests per phone number': '電話番号ごとのリクエスト数',
+  'Requests per IP address': 'IP アドレスごとのリクエスト数',
+  'Phone code request limits saved': '電話認証コードのリクエスト上限を保存しました',
+  'Could not save phone code request limits.': '電話認証コードのリクエスト上限を保存できませんでした。',
+  'Could not load phone code request limits.': '電話認証コードのリクエスト上限を読み込めませんでした。',
   'Delete call center employee': 'コールセンター担当者を削除',
   'Delete call center employee?': 'コールセンター担当者のアカウントを削除しますか？',
   'This removes the sign-in account and returns its conversations to the shared queue.': 'ログイン用アカウントが削除され、担当していた会話は共有キューに戻ります。',

@@ -3,6 +3,7 @@
 use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\Abuse\Limit;
 use Appwrite\Auth\Key;
+use Appwrite\Auth\PhoneOtpRateLimits;
 use Appwrite\Bus\Events\RequestCompleted;
 use Appwrite\Event\Context\Audit as AuditContext;
 use Appwrite\Event\Event;
@@ -653,8 +654,10 @@ Http::init()
         $request->setUser($user);
 
         $roles = $authorization->getRoles();
+        $phoneOtpLimits = $route->getLabel('auth.phoneOtpRequest', false) ? PhoneOtpRateLimits::configured($project) : null;
         $abuseEnabled = System::getEnv('_APP_OPTIONS_ABUSE', 'enabled') !== 'disabled'
             || $route->getLabel('abuse.enforce', false)
+            || $phoneOtpLimits !== null
             || ($route->getLabel('auth.supportAgent', false) && $request->getParam('supportAgent', false) === true)
             || ($route->getLabel('auth.whatsappPhoneLogin', false) && (WhatsAppPhoneLogin::isConfigured($project) || ProviderDefaults::selection($project, MESSAGE_TYPE_SMS) !== []))
             || ($route->getLabel('auth.projectSMTPLogin', false) && (($project->getAttribute('smtp', [])['enabled'] ?? false) || ProviderDefaults::selection($project, MESSAGE_TYPE_EMAIL) !== []));
@@ -663,11 +666,10 @@ Http::init()
         // being trusted to call an endpoint is not the same as being trusted to guess the secret it takes.
         $trusted = $user->isKey($roles) || $user->isPrivileged($roles);
 
-        $increasedLimitProjects = \array_filter(\array_map('trim', \explode(',', System::getEnv('_APP_OPTIONS_ABUSE_INCREASED_LIMIT_PROJECTS', ''))));
-        $multiplier = \in_array($project->getId(), $increasedLimitProjects, true) ? 100 : 1;
+        $multiplier = $phoneOtpLimits === null ? Limit::projectMultiplier($project) : 1;
 
         /** @var list<Limit> $limits */
-        $limits = $route->getLabel('abuse', []);
+        $limits = $phoneOtpLimits === null ? $route->getLabel('abuse', []) : PhoneOtpRateLimits::attempts($phoneOtpLimits);
         $values = $limits === [] ? [] : Limit::values($route, $request, $project, $user, $pathParams);
         $closestLimit = null;
         $reserved = [];

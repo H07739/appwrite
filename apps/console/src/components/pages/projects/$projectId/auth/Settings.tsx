@@ -37,6 +37,7 @@ import { useT } from '@/lib/i18n/translate'
 import { RESOURCE_CARD_GRID_CLASSNAME } from '@/components/pages/projects/$projectId/shared/ResourceCard'
 import { MockPhoneNumbersCard, useAuthSecuritySnapshot } from './Security'
 import { EnablePasskeys } from './EnablePasskeys'
+import { PhoneOtpRateLimitsCard } from './_components/PhoneOtpRateLimitsCard'
 import { SecurityActionsCard } from './_components/SecurityActionsCard'
 
 interface AuthSettingsProps {
@@ -359,6 +360,8 @@ export function AuthSettings({ projectId }: AuthSettingsProps) {
           </div>
         </div>
       </div>
+
+      <PhoneOtpRateLimitsCard key={projectId} projectId={projectId} />
 
       <MockPhoneNumbersCard
         projectId={projectId}

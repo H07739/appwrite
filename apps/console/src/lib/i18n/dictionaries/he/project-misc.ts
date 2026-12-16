@@ -1,4 +1,12 @@
 /**
+  'Save changes': 'שמירת השינויים',
+  'Phone code request limits': 'מגבלות בקשת קוד לטלפון',
+  'Set hourly limits for sign-in code requests by SMS or WhatsApp.': 'הגדרת מספר הבקשות השעתי לקודי כניסה ב-SMS או ב-WhatsApp.',
+  'Requests per phone number': 'בקשות לכל מספר טלפון',
+  'Requests per IP address': 'בקשות לכל כתובת IP',
+  'Phone code request limits saved': 'מגבלות בקשת הקוד לטלפון נשמרו',
+  'Could not save phone code request limits.': 'שמירת מגבלות בקשת הקוד לטלפון נכשלה.',
+  'Could not load phone code request limits.': 'טעינת מגבלות בקשת הקוד לטלפון נכשלה.',
   'Delete call center employee': 'מחיקת עובד מוקד',
   'Delete call center employee?': 'למחוק את חשבון עובד המוקד?',
   'This removes the sign-in account and returns its conversations to the shared queue.': 'חשבון הכניסה יימחק והשיחות שלו יחזרו לתור המשותף.',
@@ -33,11 +41,11 @@ export const heProjectMiscDictionary: Record<string, string> = {
     'WhatsApp Web אינו זמין. יש לבדוק את שירות החיבור.',
   'Send text messages through a linked personal WhatsApp account.':
     'שליחת הודעות טקסט מחשבון WhatsApp אישי מקושר.',
-  'WhatsApp Web bridge token': 'אסימון החיבור של WhatsApp Web',
+  'WhatsApp Web bridge token': 'טוקן החיבור של WhatsApp Web',
   'Link your WhatsApp device before enabling this provider.':
     'יש לקשר מכשיר WhatsApp לפני הפעלת הספק.',
   'Enter a valid WhatsApp Web bridge token.':
-    'יש להזין אסימון חיבור תקין של WhatsApp Web.',
+    'יש להזין טוקן חיבור תקין של WhatsApp Web.',
   'Send email from your personal Gmail account.':
     'שלחו דוא״ל מחשבון Gmail האישי שלכם.',
   'Gmail address': 'כתובת Gmail',

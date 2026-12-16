@@ -5,6 +5,7 @@ namespace Appwrite\Abuse;
 use Appwrite\Utopia\Request;
 use Utopia\Database\Document;
 use Utopia\Http\Route;
+use Utopia\System\System;
 
 /**
  * One rate limit a route declares in its `abuse` label: what the count is kept per, how many hits it may take in a
@@ -55,6 +56,13 @@ final readonly class Limit
         if ($perCaller !== [] && ! \in_array('projectId', $by, true) && ! \in_array('ip', $by, true)) {
             throw new \InvalidArgumentException("An abuse limit kept per '" . \implode("', '", $perCaller) . "' must also be kept per 'projectId' or per 'ip'.");
         }
+    }
+
+    public static function projectMultiplier(Document $project): int
+    {
+        $projects = \array_filter(\array_map('trim', \explode(',', System::getEnv('_APP_OPTIONS_ABUSE_INCREASED_LIMIT_PROJECTS', ''))));
+
+        return \in_array($project->getId(), $projects, true) ? 100 : 1;
     }
 
     /**

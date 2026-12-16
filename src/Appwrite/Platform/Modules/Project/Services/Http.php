@@ -121,6 +121,8 @@ use Appwrite\Platform\Modules\Project\Http\Project\Policies\PasswordStrength\Upd
 use Appwrite\Platform\Modules\Project\Http\Project\Policies\SessionAlert\Update as UpdateSessionAlertPolicy;
 use Appwrite\Platform\Modules\Project\Http\Project\Policies\SessionDuration\Update as UpdateSessionDurationPolicy;
 use Appwrite\Platform\Modules\Project\Http\Project\Policies\SessionInvalidation\Update as UpdateSessionInvalidationPolicy;
+use Appwrite\Platform\Modules\Project\Http\Project\Policies\PhoneOtpRateLimit\Get as GetPhoneOtpRateLimit;
+use Appwrite\Platform\Modules\Project\Http\Project\Policies\PhoneOtpRateLimit\Update as UpdatePhoneOtpRateLimit;
 use Appwrite\Platform\Modules\Project\Http\Project\Policies\SessionLimit\Update as UpdateSessionLimitPolicy;
 use Appwrite\Platform\Modules\Project\Http\Project\Policies\UserLimit\Update as UpdateUserLimitPolicy;
 use Appwrite\Platform\Modules\Project\Http\Project\Policies\XList as ListPolicies;
@@ -238,6 +240,8 @@ class Http extends Service
         $this->addAction('updateProjectSessionAlertPolicy', UpdateSessionAlertPolicy::class);
         $this->addAction('updateProjectSessionDurationPolicy', UpdateSessionDurationPolicy::class);
         $this->addAction('updateProjectSessionInvalidationPolicy', UpdateSessionInvalidationPolicy::class);
+        $this->addAction('getProjectPhoneOtpRateLimit', GetPhoneOtpRateLimit::class);
+        $this->addAction('updateProjectPhoneOtpRateLimit', UpdatePhoneOtpRateLimit::class);
         $this->addAction('updateProjectSessionLimitPolicy', UpdateSessionLimitPolicy::class);
         $this->addAction('updateProjectUserLimitPolicy', UpdateUserLimitPolicy::class);
         $this->addAction('updateProjectDenyAliasedEmailPolicy', UpdateDenyAliasedEmailPolicy::class);
