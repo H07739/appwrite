@@ -99,7 +99,7 @@ function MethodsSheet({
               >
                 {selectedMethod.httpMethod}
               </Badge>
-              <span className="min-w-0 truncate">{selectedMethod.summary}</span>
+              <span className="min-w-0 truncate">{t(selectedMethod.summary)}</span>
             </>
           ) : (
             <>

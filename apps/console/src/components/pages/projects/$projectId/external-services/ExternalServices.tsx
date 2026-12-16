@@ -307,12 +307,23 @@ export function ExternalServices({ projectId }: { projectId: string }) {
             )}
           </p>
         </div>
-        <Button
-          onClick={() => select('new')}
-          disabled={save.isPending || remove.isPending || test.isPending}
-        >
-          <Plus aria-hidden className="size-4" /> {t('New service')}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline">
+            <Link
+              to="/projects/$projectId/playground"
+              params={{ projectId }}
+              search={{ service: 'externalServices', operation: 'runService' }}
+            >
+              {t('Playground')}
+            </Link>
+          </Button>
+          <Button
+            onClick={() => select('new')}
+            disabled={save.isPending || remove.isPending || test.isPending}
+          >
+            <Plus aria-hidden className="size-4" /> {t('New service')}
+          </Button>
+        </div>
       </header>
 
       {endpoints.isError && (

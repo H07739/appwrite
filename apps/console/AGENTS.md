@@ -1449,6 +1449,10 @@ Console uses **team** (organization) and **user** (account) preferences to store
 
 ---
 
+## Playground documentation
+
+For project-facing feature changes, update their documentation in the Console Playground using the existing Services, Methods, and Request panels. Add or update the OpenAPI descriptions, parameters, request examples, responses, and authentication details. Put fork-specific routes beside the existing API explorer specification and verify the Playground deep links. For features managed through the Console, document the workflow alongside the applicable methods and point readers to the corresponding editor.
+
 ## Internationalization (i18n)
 
 All user-facing copy in the app and website is translatable. **English is the only source of truth**; other languages are translated from English. Blog content, changelog content, docs content, and legal document bodies are **not** translated.

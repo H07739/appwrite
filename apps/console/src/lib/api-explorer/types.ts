@@ -29,6 +29,7 @@ export type AppwriteOpenApiExtension = {
   group?: string
   weight?: number
   type?: string
+  documentationOnly?: boolean
   demo?: string
   'rate-limit'?: number
   'rate-time'?: number
@@ -172,6 +173,8 @@ export type OpenApiSpec = {
       string,
       {
         type?: string
+        in?: 'header' | 'query' | 'cookie'
+        name?: string
         'x-appwrite'?: { platforms?: string[] }
       }
     >

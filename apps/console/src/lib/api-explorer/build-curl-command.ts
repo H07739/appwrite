@@ -113,10 +113,18 @@ export function buildCurlCommand(input: BuildCurlCommandInput): string {
         : undefined,
   })
 
+  if (method.xAppwrite?.documentationOnly && method.xAppwrite.auth?.Admin) {
+    headers['X-Appwrite-Mode'] = 'admin'
+  }
+
   const lines: string[] = [`curl -X ${methodUpper} ${shellQuote(url)} \\`]
 
   for (const [key, value] of Object.entries(headers)) {
     lines.push(`  -H ${shellQuote(`${key}: ${value}`)} \\`)
+  }
+
+  if (headers['X-Appwrite-Mode'] === 'admin') {
+    lines.push('  --cookie "$APPWRITE_CONSOLE_COOKIE" \\')
   }
 
   if (formData) {

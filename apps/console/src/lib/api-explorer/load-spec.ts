@@ -1,5 +1,6 @@
 import type { ApiSpecPlatform, OpenApiSpec, ParsedApiSpec } from './types'
 import { parseOpenApiSpec } from './parse-spec'
+import { addExternalServicesToSpec } from './external-services-spec'
 
 const specLoaders: Record<
   ApiSpecPlatform,
@@ -22,8 +23,9 @@ export async function loadRawApiSpec(
 
   const loader = specLoaders[platform]
   const module = await loader()
-  rawSpecCache.set(platform, module.default)
-  return module.default
+  const spec = addExternalServicesToSpec(module.default)
+  rawSpecCache.set(platform, spec)
+  return spec
 }
 
 export async function loadParsedApiSpec(

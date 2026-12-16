@@ -8,6 +8,7 @@ import {
   isCloudProfile,
   type ConsoleProfileFeatures,
 } from '@/lib/console-profiles'
+import { EXTERNAL_SERVICES_API_ID } from './external-services-spec'
 
 /**
  * Canonical Appwrite API services and display labels.
@@ -22,6 +23,7 @@ export const API_SERVICE_ORDER = [
   'sites',
   'storage',
   'functions',
+  EXTERNAL_SERVICES_API_ID,
   'messaging',
   'tokens',
   'locale',
@@ -114,7 +116,7 @@ export const API_EXPLORER_PRODUCT_GROUPS: ApiExplorerProductGroupDefinition[] =
     {
       id: 'functions',
       label: 'Functions',
-      services: ['functions'],
+      services: ['functions', EXTERNAL_SERVICES_API_ID],
     },
     {
       id: 'messaging',
@@ -145,6 +147,7 @@ export const PROJECT_API_EXPLORER_BASE_ALLOWED_SERVICES: readonly string[] = [
   'tablesDB',
   'storage',
   'functions',
+  EXTERNAL_SERVICES_API_ID,
   'messaging',
   'sites',
   'avatars',
@@ -203,6 +206,7 @@ export const API_SERVICE_LABELS: Record<string, string> = {
   databases: 'Databases',
   tablesDB: 'TablesDB',
   functions: 'Functions',
+  [EXTERNAL_SERVICES_API_ID]: 'External service providers',
   messaging: 'Messaging',
   health: 'Health',
   locale: 'Locale',
