@@ -1,6 +1,11 @@
 import { expect, test } from 'bun:test'
 import { buildCurlCommand } from '@/lib/api-explorer/build-curl-command'
 import { loadParsedApiSpec } from '@/lib/api-explorer/load-spec'
+import {
+  projectExternalOperationId,
+  withProjectExternalServices,
+  type ExternalServiceDocumentation,
+} from '@/lib/api-explorer/project-external-services'
 import { filterAllowedServices } from '@/lib/api-explorer/services'
 
 test('Playground documents nested operations and their scoped variables', async () => {
@@ -45,10 +50,8 @@ test('Playground documents nested operations and their scoped variables', async 
 })
 
 test('Playground generates project-specific methods from saved contracts', async () => {
-  const { projectExternalOperationId, withProjectExternalServices } =
-    await import('@/lib/api-explorer/project-external-services')
   const parsed = await loadParsedApiSpec('server')
-  const endpoints = [
+  const endpoints: ExternalServiceDocumentation[] = [
     {
       id: 'inventory',
       name: 'Inventory',
@@ -67,7 +70,9 @@ test('Playground generates project-specific methods from saved contracts', async
       configuration: {
         inputSchema: {
           type: 'object',
-          properties: { ref: { type: 'string', minLength: 2 } },
+          properties: {
+            ref: { type: 'string', description: 'Selection reference' },
+          },
           required: ['ref'],
         },
         resultSchema: {
