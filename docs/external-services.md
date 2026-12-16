@@ -2,6 +2,8 @@
 
 In your project, open **Build → External service providers** and create an endpoint such as `hotel-search`. Assign provider Functions to **Test** and **Production** separately. Add the provider Functions for each environment and select an optional result filter. Each Function runs its active deployment in its configured Appwrite runtime. Keep provider credentials in the Function's environment variables.
 
+Use **New service** to name the service and choose a Function by name. The Console generates the endpoint ID when you save. Open **Try service** to send a test request, **Performance** to check timings, and **Setup** to change providers. The API URL, custom endpoint ID and schemas are under **Advanced settings** in Setup.
+
 ## Make a request
 
 Send a POST request to the URL shown in the endpoint editor. Production calls use an Appwrite user session, a user JWT, or a project API key with execution access. Each linked Function must grant its usual execution permissions to the caller. Use **Run test** in the Console as a project administrator to try the Test environment.

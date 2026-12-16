@@ -1,6 +1,16 @@
 import { useId, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowUpRight, Copy, Plus, Trash2, X } from 'lucide-react'
+import {
+  ArrowUpRight,
+  ChartColumn,
+  Copy,
+  FlaskConical,
+  Network,
+  Plus,
+  Settings2,
+  Trash2,
+  X,
+} from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -8,6 +18,13 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -35,6 +52,8 @@ import {
 import type { EndpointMetrics, RunMetrics } from './ExternalServiceMetrics'
 
 type Environment = 'test' | 'production'
+type ServiceView = 'try' | 'performance' | 'settings'
+const environments: Environment[] = ['test', 'production']
 type Profile = { providers: string[]; filter: string }
 type Configuration = Record<Environment, Profile> & {
   inputSchema?: InputSchema | null
@@ -88,11 +107,20 @@ function makeDraft(endpoint?: Endpoint): Draft {
       ? JSON.stringify(config.providerSchema, null, 2)
       : '',
     resultSchema: JSON.stringify(
-      config?.resultSchema ?? exampleSchema,
+      config?.resultSchema ?? { type: 'object' },
       null,
       2,
     ),
   }
+}
+
+function createEndpointId(name: string): string {
+  const slug = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .slice(0, 28)
+    .replace(/^-+|-+$/g, '')
+  return (slug || 'service') + '-' + crypto.randomUUID().slice(0, 7)
 }
 
 export function ExternalServices({ projectId }: { projectId: string }) {
@@ -104,11 +132,13 @@ export function ExternalServices({ projectId }: { projectId: string }) {
   const [environment, setEnvironment] = useState<Environment>('test')
   const [revision, setRevision] = useState(0)
   const [selection, setSelection] = useState<Endpoint | 'new' | null>(null)
+  const [view, setView] = useState<ServiceView>('try')
   const endpoints = useQuery<{ endpoints: Endpoint[] }>({
     queryKey,
     queryFn: () => client.call('get', new URL(apiBase)),
   })
-  const endpointId = selection && selection !== 'new' ? selection.id : ''
+  const active = selection ?? endpoints.data?.endpoints[0]
+  const endpointId = active && active !== 'new' ? active.id : ''
   const metricsKey = [...queryKey, 'metrics', endpointId, environment]
   const metrics = useQuery<EndpointMetrics>({
     queryKey: metricsKey,
@@ -123,12 +153,12 @@ export function ExternalServices({ projectId }: { projectId: string }) {
             environment,
         ),
       ),
-    enabled: !!endpointId,
+    enabled: !!endpointId && view === 'performance',
     refetchInterval: 15000,
   })
   const functions = useQuery({
     ...functionsQueryOptions(projectId, 0, 100),
-    enabled: selection !== null,
+    enabled: !!active,
   })
 
   function updateList(endpoint?: Endpoint, removedId?: string) {
@@ -153,11 +183,14 @@ export function ExternalServices({ projectId }: { projectId: string }) {
         { 'content-type': 'application/json' },
         { name, configuration, createOnly },
       ),
-    onSuccess: (endpoint) => {
+    onSuccess: (endpoint, { createOnly }) => {
       updateList(endpoint)
       setSelection(endpoint)
       setRevision((current) => current + 1)
       test.reset()
+      if (createOnly && endpoint.configuration.test.providers.length > 0) {
+        setView('try')
+      }
       void queryClient.invalidateQueries({ queryKey })
       toast.success(t('External service endpoint saved'))
     },
@@ -168,6 +201,10 @@ export function ExternalServices({ projectId }: { projectId: string }) {
     onSuccess: (_, id) => {
       updateList(undefined, id)
       setSelection(null)
+      setEnvironment('test')
+      setView('try')
+      setRevision((current) => current + 1)
+      test.reset()
       void queryClient.invalidateQueries({ queryKey })
     },
     onError: (error) =>
@@ -195,10 +232,12 @@ export function ExternalServices({ projectId }: { projectId: string }) {
   })
 
   function select(next: Endpoint | 'new') {
+    if (next !== 'new' && next.id === endpointId) return
     save.reset()
     test.reset()
     setSelection(next)
     setEnvironment('test')
+    setView(next === 'new' ? 'settings' : 'try')
     setRevision((current) => current + 1)
   }
 
@@ -210,14 +249,16 @@ export function ExternalServices({ projectId }: { projectId: string }) {
             {t('External service providers')}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {t('Combine several functions behind one API endpoint.')}
+            {t(
+              'Set up a service, run a test, and see how each provider performs.',
+            )}
           </p>
         </div>
         <Button
           onClick={() => select('new')}
           disabled={save.isPending || remove.isPending || test.isPending}
         >
-          <Plus aria-hidden className="size-4" /> {t('New endpoint')}
+          <Plus aria-hidden className="size-4" /> {t('New service')}
         </Button>
       </header>
 
@@ -233,7 +274,7 @@ export function ExternalServices({ projectId }: { projectId: string }) {
       <div className="grid gap-5 lg:grid-cols-[15rem_minmax(0,1fr)]">
         <nav
           aria-label={t('External service providers')}
-          className="h-fit space-y-1 rounded-xl border border-border bg-card p-2"
+          className="h-fit max-h-56 space-y-1 overflow-y-auto rounded-xl border border-border bg-card p-2 lg:max-h-[70vh]"
         >
           {endpoints.isPending && (
             <p className="p-2 text-sm text-muted-foreground" role="status">
@@ -250,33 +291,27 @@ export function ExternalServices({ projectId }: { projectId: string }) {
               key={endpoint.id}
               type="button"
               className="block w-full rounded-lg px-3 py-2 text-start hover:bg-muted aria-pressed:bg-muted"
-              aria-pressed={
-                typeof selection === 'object' && selection?.id === endpoint.id
-              }
+              aria-pressed={endpoint.id === endpointId}
               disabled={save.isPending || remove.isPending || test.isPending}
               onClick={() => select(endpoint)}
             >
               <span className="block truncate text-sm font-medium">
                 {endpoint.name}
               </span>
-              <span
-                className="block truncate text-xs text-muted-foreground"
-                dir="ltr"
-              >
-                {endpoint.id}
-              </span>
             </button>
           ))}
         </nav>
 
-        {selection && (
+        {active && (
           <EndpointEditor
-            key={revision}
+            key={endpointId + ':' + revision}
+            view={view}
+            onViewChange={setView}
             environment={environment}
             onEnvironmentChange={setEnvironment}
             projectId={projectId}
             apiBase={apiBase}
-            endpoint={selection === 'new' ? undefined : selection}
+            endpoint={active === 'new' ? undefined : active}
             functions={functions.data?.functions ?? []}
             metrics={metrics.data}
             metricsError={metrics.error}
@@ -291,7 +326,7 @@ export function ExternalServices({ projectId }: { projectId: string }) {
             testError={test.error}
             testing={test.isPending}
             onSave={(value) =>
-              save.mutate({ ...value, createOnly: selection === 'new' })
+              save.mutate({ ...value, createOnly: active === 'new' })
             }
             onDelete={(id) => remove.mutate(id)}
             onTest={(id, input) => test.mutate({ id, input })}
@@ -305,6 +340,8 @@ export function ExternalServices({ projectId }: { projectId: string }) {
 function EndpointEditor({
   projectId,
   endpoint,
+  view,
+  onViewChange,
   apiBase,
   functions,
   metrics,
@@ -327,6 +364,8 @@ function EndpointEditor({
 }: {
   projectId: string
   endpoint?: Endpoint
+  view: ServiceView
+  onViewChange: (view: ServiceView) => void
   apiBase: string
   functions: FunctionOption[]
   metrics?: EndpointMetrics
@@ -351,7 +390,6 @@ function EndpointEditor({
   const [draft, setDraft] = useState(() => makeDraft(endpoint))
   const [localError, setLocalError] = useState('')
   const [deleteOpen, setDeleteOpen] = useState(false)
-  const listId = useId()
   const profile = draft.profiles[environment]
   const endpointUrl = endpoint
     ? apiBase + '/' + encodeURIComponent(endpoint.id) + '/' + environment
@@ -366,6 +404,16 @@ function EndpointEditor({
 
   function submit() {
     setLocalError('')
+    const invalidEnvironment = environments.find((item) =>
+      draft.profiles[item].providers.some((provider) => !provider.trim()),
+    )
+    if (invalidEnvironment) {
+      onEnvironmentChange(invalidEnvironment)
+      setLocalError(
+        t('Choose a function for each provider or remove the empty row.'),
+      )
+      return
+    }
     try {
       const resultSchema = parseObject(draft.resultSchema) as ResultSchema
       const inputSchema = draft.inputSchema.trim()
@@ -375,7 +423,7 @@ function EndpointEditor({
         ? parseObject(draft.providerSchema)
         : null
       onSave({
-        id: draft.id.trim(),
+        id: draft.id.trim() || createEndpointId(draft.name),
         name: draft.name.trim(),
         configuration: {
           ...draft.profiles,
@@ -389,375 +437,576 @@ function EndpointEditor({
     }
   }
 
-  return (
-    <section className="min-w-0 space-y-6 rounded-xl border border-border bg-card p-4 sm:p-6">
-      {endpoint && environment === 'test' && (
-        <ExternalServiceTestPanel
-          schema={endpoint.configuration.inputSchema}
-          resultSchema={endpoint.configuration.resultSchema}
-          disabled={
-            busy ||
-            unsaved ||
-            endpoint.configuration.test.providers.length === 0
-          }
-          unsaved={unsaved}
-          testing={testing}
-          result={result}
-          error={testError}
-          onTest={(input) => onTest(endpoint.id, input)}
-        />
-      )}
-      {endpoint && (
-        <ExternalServiceMetrics
-          statistics={metrics}
-          testRun={environment === 'test' ? testRun : undefined}
-          functions={functions}
-          loading={metricsLoading}
-          refreshing={metricsRefreshing}
-          error={metricsError}
-          onRefresh={onRefreshMetrics}
-        />
-      )}
-      <form
-        id="external-endpoint-editor"
-        onSubmit={(event) => {
-          event.preventDefault()
-          if (!busy) submit()
-        }}
-        className="space-y-6"
-      >
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-2">
-            <Label htmlFor="external-endpoint-name">{t('Endpoint name')}</Label>
-            <Input
-              id="external-endpoint-name"
-              value={draft.name}
-              required
-              maxLength={128}
-              onChange={(event) =>
-                setDraft({ ...draft, name: event.target.value })
-              }
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="external-endpoint-id">{t('Endpoint ID')}</Label>
-            <Input
-              id="external-endpoint-id"
-              dir="ltr"
-              placeholder="hotel-search"
-              value={draft.id}
-              readOnly={Boolean(endpoint)}
-              required
-              maxLength={36}
-              onChange={(event) =>
-                setDraft({ ...draft, id: event.target.value })
-              }
-            />
-          </div>
-        </div>
-
-        <Tabs
-          value={environment}
-          onValueChange={(next) => {
-            if (next === 'test' || next === 'production')
-              onEnvironmentChange(next)
-          }}
+  const readyToTest = !!endpoint?.configuration.test.providers.length
+  const environmentTabs = (
+    <div
+      role="group"
+      aria-label={t('Service environment')}
+      className="inline-flex w-fit gap-1 rounded-lg border border-border p-1"
+    >
+      {environments.map((item) => (
+        <Button
+          key={item}
+          type="button"
+          variant={environment === item ? 'secondary' : 'ghost'}
+          size="sm"
+          aria-pressed={environment === item}
+          onClick={() => onEnvironmentChange(item)}
         >
-          <TabsList>
-            <TabsTrigger value="test">{t('Test')}</TabsTrigger>
-            <TabsTrigger value="production">{t('Production')}</TabsTrigger>
-          </TabsList>
-          <TabsContent
-            value={environment}
-            className="space-y-4 rounded-lg border border-border p-4"
+          {item === 'test' ? t('Test') : t('Production')}
+        </Button>
+      ))}
+    </div>
+  )
+
+  return (
+    <section className="min-w-0 rounded-xl border border-border bg-card">
+      <header className="flex flex-wrap items-center gap-3 px-4 pt-5 sm:px-6">
+        <div className="rounded-lg bg-muted p-2 text-muted-foreground">
+          <Network aria-hidden className="size-5" />
+        </div>
+        <h2 className="min-w-0 break-words text-lg font-semibold">
+          {endpoint?.name ?? t('New service')}
+        </h2>
+        {unsaved && (
+          <Button
+            type="button"
+            size="sm"
+            variant="link"
+            onClick={() => onViewChange('settings')}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold">
-                {t('Provider functions')}
-              </h2>
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() =>
-                  changeProfile({
-                    ...profile,
-                    providers: [...profile.providers, ''],
-                  })
-                }
-              >
-                <Plus className="size-4" aria-hidden />{' '}
-                {t('Add provider function')}
-              </Button>
-            </div>
-            {profile.providers.map((provider, index) => (
-              <div className="flex items-center gap-2" key={index}>
-                <Input
-                  aria-label={t('Provider function ID')}
-                  dir="ltr"
-                  list={listId}
-                  value={provider}
-                  required
-                  onChange={(event) =>
-                    changeProfile({
-                      ...profile,
-                      providers: profile.providers.map((id, i) =>
-                        i === index ? event.target.value : id,
-                      ),
-                    })
-                  }
+            {t('Unsaved changes')}
+          </Button>
+        )}
+      </header>
+      <Tabs
+        value={view}
+        onValueChange={(next) => {
+          if (next === 'try' || next === 'performance' || next === 'settings')
+            onViewChange(next)
+        }}
+      >
+        <div className="mt-4 overflow-x-auto border-b border-border px-2 sm:px-5">
+          <TabsList aria-label={t('External service details')}>
+            {endpoint && (
+              <>
+                <TabsTrigger value="try">
+                  <FlaskConical aria-hidden className="size-4" />{' '}
+                  {t('Try service')}
+                </TabsTrigger>
+                <TabsTrigger value="performance">
+                  <ChartColumn aria-hidden className="size-4" />{' '}
+                  {t('Performance')}
+                </TabsTrigger>
+              </>
+            )}
+            <TabsTrigger value="settings">
+              <Settings2 aria-hidden className="size-4" /> {t('Setup')}
+            </TabsTrigger>
+          </TabsList>
+        </div>
+        {endpoint && (
+          <>
+            <TabsContent
+              value="try"
+              forceMount
+              className="space-y-4 p-4 data-[state=inactive]:hidden sm:p-6"
+            >
+              {readyToTest ? (
+                <ExternalServiceTestPanel
+                  schema={endpoint.configuration.inputSchema}
+                  resultSchema={endpoint.configuration.resultSchema}
+                  disabled={busy || unsaved}
+                  testing={testing}
+                  result={result}
+                  error={testError}
+                  onTest={(input) => onTest(endpoint.id, input)}
                 />
+              ) : (
+                <div className="space-y-3 rounded-lg border border-border p-4">
+                  <p className="text-sm">
+                    {t('Choose a test provider to run your first request.')}
+                  </p>
+                  <Button
+                    type="button"
+                    onClick={() => {
+                      onEnvironmentChange('test')
+                      onViewChange('settings')
+                    }}
+                  >
+                    {t('Set up a test provider')}
+                  </Button>
+                </div>
+              )}
+              {readyToTest && unsaved && (
                 <Button
                   type="button"
-                  size="icon"
-                  variant="ghost"
-                  aria-label={t('Remove provider function')}
+                  variant="outline"
+                  onClick={() => onViewChange('settings')}
+                >
+                  {t('Return to setup to save changes')}
+                </Button>
+              )}
+              {testRun && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => {
+                    onEnvironmentChange('test')
+                    onViewChange('performance')
+                  }}
+                >
+                  {t('View test timing')}
+                </Button>
+              )}
+            </TabsContent>
+            <TabsContent value="performance" className="space-y-4 p-4 sm:p-6">
+              {environmentTabs}
+              <ExternalServiceMetrics
+                statistics={metrics}
+                testRun={environment === 'test' ? testRun : undefined}
+                functions={functions}
+                loading={metricsLoading}
+                refreshing={metricsRefreshing}
+                error={metricsError}
+                onRefresh={onRefreshMetrics}
+              />
+            </TabsContent>
+          </>
+        )}
+        <TabsContent value="settings" className="p-4 sm:p-6">
+          <form
+            id="external-endpoint-editor"
+            onSubmit={(event) => {
+              event.preventDefault()
+              if (!busy) submit()
+            }}
+            className="space-y-6"
+          >
+            <div className="space-y-2">
+              <Label htmlFor="external-endpoint-name">
+                {t('Service name')}
+              </Label>
+              <Input
+                id="external-endpoint-name"
+                value={draft.name}
+                required
+                maxLength={128}
+                onChange={(event) =>
+                  setDraft({ ...draft, name: event.target.value })
+                }
+              />
+            </div>
+
+            <div className="space-y-4 rounded-lg border border-border p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold">{t('Providers')}</h3>
+                {environmentTabs}
+              </div>
+              <p className="text-sm text-muted-foreground">
+                {environment === 'test'
+                  ? t(
+                      'These functions run when you try the service from the Console.',
+                    )
+                  : t(
+                      'These functions run when your app calls the production URL.',
+                    )}
+              </p>
+              {profile.providers.map((provider, index) => (
+                <div
+                  className="flex items-start gap-2"
+                  key={environment + ':' + index}
+                >
+                  <FunctionPicker
+                    label={t('Provider function')}
+                    value={provider}
+                    functions={functions}
+                    unavailable={profile.providers
+                      .filter((_, item) => item !== index)
+                      .concat(profile.filter)}
+                    onChange={(id) =>
+                      changeProfile({
+                        ...profile,
+                        providers: profile.providers.map((current, item) =>
+                          item === index ? id : current,
+                        ),
+                      })
+                    }
+                  />
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    aria-label={t('Remove provider function')}
+                    className="mt-6"
+                    onClick={() =>
+                      changeProfile({
+                        ...profile,
+                        providers: profile.providers.filter(
+                          (_, item) => item !== index,
+                        ),
+                      })
+                    }
+                  >
+                    <X className="size-4" aria-hidden />
+                  </Button>
+                </div>
+              ))}
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
                   onClick={() =>
                     changeProfile({
                       ...profile,
-                      providers: profile.providers.filter(
-                        (_, i) => i !== index,
-                      ),
+                      providers: [...profile.providers, ''],
                     })
                   }
                 >
-                  <X className="size-4" aria-hidden />
+                  <Plus aria-hidden className="size-4" /> {t('Add provider')}
+                </Button>
+                <Button type="button" size="sm" variant="link" asChild>
+                  <Link
+                    to="/projects/$projectId/functions"
+                    params={{ projectId }}
+                  >
+                    {t('Open Functions')}{' '}
+                    <ArrowUpRight className="size-4" aria-hidden />
+                  </Link>
                 </Button>
               </div>
-            ))}
-            <div className="space-y-2">
-              <Label htmlFor="external-result-filter">
-                {t('Result filter function')}
-              </Label>
-              <Input
-                id="external-result-filter"
-                dir="ltr"
-                list={listId}
-                placeholder={t('Optional')}
-                value={profile.filter}
-                onChange={(event) =>
-                  changeProfile({ ...profile, filter: event.target.value })
-                }
-              />
-            </div>
-            <datalist id={listId}>
-              {functions.map((fn) => (
-                <option key={fn.$id} value={fn.$id} label={fn.name} />
-              ))}
-            </datalist>
-            <Button
-              type="button"
-              size="sm"
-              variant="link"
-              className="h-auto px-0"
-              asChild
-            >
-              <Link to="/projects/$projectId/functions" params={{ projectId }}>
-                {t('Open Functions')}{' '}
-                <ArrowUpRight className="size-4" aria-hidden />
-              </Link>
-            </Button>
-          </TabsContent>
-        </Tabs>
-
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="external-input-schema">
-              {t('Request input schema')}
-            </Label>
-            <Textarea
-              id="external-input-schema"
-              dir="ltr"
-              rows={6}
-              spellCheck={false}
-              aria-describedby="external-input-schema-help"
-              className="font-mono text-xs"
-              value={draft.inputSchema}
-              onChange={(event) =>
-                setDraft({ ...draft, inputSchema: event.target.value })
-              }
-            />
-            <p
-              id="external-input-schema-help"
-              className="text-xs text-muted-foreground"
-            >
-              {t(
-                'Define the input fields as a JSON schema. Leave blank to test with raw JSON.',
-              )}
-            </p>
-            {!draft.inputSchema.trim() && (
-              <Button
-                type="button"
-                variant="link"
-                size="sm"
-                className="h-auto px-0"
-                onClick={() =>
-                  setDraft({
-                    ...draft,
-                    inputSchema: JSON.stringify(exampleInputSchema, null, 2),
-                  })
-                }
+              <details
+                open={profile.filter ? true : undefined}
+                className="group border-t border-border pt-3"
               >
-                {t('Use example schema')}
-              </Button>
-            )}
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="external-result-schema">
-              {t('Result item schema')}
-            </Label>
-            <Textarea
-              id="external-result-schema"
-              dir="ltr"
-              rows={9}
-              spellCheck={false}
-              className="font-mono text-xs"
-              value={draft.resultSchema}
-              onChange={(event) =>
-                setDraft({ ...draft, resultSchema: event.target.value })
-              }
-              aria-describedby="external-result-schema-help"
-              required
-            />
-            <p
-              id="external-result-schema-help"
-              className="text-xs text-muted-foreground"
-            >
-              {t(
-                'The test table follows these properties. Use title to label a column and x-hidden to hide it.',
-              )}
-            </p>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="external-provider-schema">
-              {t('Provider item schema')}
-            </Label>
-            <Textarea
-              id="external-provider-schema"
-              dir="ltr"
-              rows={4}
-              spellCheck={false}
-              className="font-mono text-xs"
-              value={draft.providerSchema}
-              onChange={(event) =>
-                setDraft({ ...draft, providerSchema: event.target.value })
-              }
-            />
-            <p className="text-xs text-muted-foreground">
-              {t('Leave blank to use the result schema for provider items.')}
-            </p>
-          </div>
-        </div>
+                <summary className="cursor-pointer text-sm font-medium">
+                  {t('Result filter function')}
+                </summary>
+                <div className="mt-3">
+                  <FunctionPicker
+                    key={environment}
+                    label={t('Result filter function')}
+                    value={profile.filter}
+                    functions={functions}
+                    unavailable={profile.providers}
+                    optional
+                    onChange={(filter) => changeProfile({ ...profile, filter })}
+                  />
+                </div>
+              </details>
+            </div>
 
-        <details className="rounded-lg border border-border p-3 text-sm">
-          <summary className="cursor-pointer font-medium">
-            {t('Function payload and response')}
-          </summary>
-          <p className="mt-3 text-muted-foreground">
-            {t(
-              'Providers receive input, environment and endpointId. The filter also receives the combined data array.',
-            )}
-          </p>
-          <p className="mt-2 text-muted-foreground">
-            {t(
-              'Each function returns a JSON object with a data array. The endpoint validates every item against its schema.',
-            )}
-          </p>
-          <pre
-            dir="ltr"
-            className="mt-3 overflow-x-auto rounded-md bg-muted p-3 text-xs"
-          >
-            {JSON.stringify(
-              {
-                data: [
-                  { id: 'hotel-1', name: 'Hotel', price: 120, currency: 'USD' },
-                ],
-              },
-              null,
-              2,
-            )}
-          </pre>
-        </details>
-
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="submit"
-            disabled={
-              busy || !draft.id.trim() || !draft.name.trim() || !unsaved
-            }
-          >
-            {saving ? t('Saving…') : t('Save changes')}
-          </Button>
-          {endpoint && (
-            <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
-              <AlertDialogTrigger asChild>
-                <Button type="button" variant="outline" disabled={busy}>
-                  <Trash2 className="size-4" aria-hidden />{' '}
-                  {t('Delete endpoint')}
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>
-                    {t('Delete this endpoint?')}
-                  </AlertDialogTitle>
-                  <AlertDialogDescription>
-                    {t('Deleting this endpoint disables its API URL.')}
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel>{t('Cancel')}</AlertDialogCancel>
-                  <Button
-                    variant="destructive"
-                    onClick={() => {
-                      setDeleteOpen(false)
-                      onDelete(endpoint.id)
-                    }}
+            <details className="space-y-4 rounded-lg border border-border p-4">
+              <summary className="cursor-pointer text-sm font-medium">
+                {t('Advanced settings')}
+              </summary>
+              <div className="space-y-2">
+                <Label htmlFor="external-endpoint-id">{t('Endpoint ID')}</Label>
+                <Input
+                  id="external-endpoint-id"
+                  dir="ltr"
+                  placeholder={t('Generated automatically')}
+                  value={draft.id}
+                  readOnly={Boolean(endpoint)}
+                  maxLength={36}
+                  onChange={(event) =>
+                    setDraft({ ...draft, id: event.target.value })
+                  }
+                />
+              </div>
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="external-input-schema">
+                    {t('Request input schema')}
+                  </Label>
+                  <Textarea
+                    id="external-input-schema"
+                    dir="ltr"
+                    rows={6}
+                    spellCheck={false}
+                    aria-describedby="external-input-schema-help"
+                    className="font-mono text-xs"
+                    value={draft.inputSchema}
+                    onChange={(event) =>
+                      setDraft({ ...draft, inputSchema: event.target.value })
+                    }
+                  />
+                  <p
+                    id="external-input-schema-help"
+                    className="text-xs text-muted-foreground"
                   >
-                    {t('Delete endpoint')}
+                    {t(
+                      'Define the input fields as a JSON schema. Leave blank to test with raw JSON.',
+                    )}
+                  </p>
+                  {!draft.inputSchema.trim() && (
+                    <Button
+                      type="button"
+                      variant="link"
+                      size="sm"
+                      className="h-auto px-0"
+                      onClick={() =>
+                        setDraft({
+                          ...draft,
+                          inputSchema: JSON.stringify(
+                            exampleInputSchema,
+                            null,
+                            2,
+                          ),
+                        })
+                      }
+                    >
+                      {t('Use example schema')}
+                    </Button>
+                  )}
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="external-result-schema">
+                    {t('Result item schema')}
+                  </Label>
+                  <Textarea
+                    id="external-result-schema"
+                    dir="ltr"
+                    rows={9}
+                    spellCheck={false}
+                    className="font-mono text-xs"
+                    value={draft.resultSchema}
+                    onChange={(event) =>
+                      setDraft({ ...draft, resultSchema: event.target.value })
+                    }
+                    aria-describedby="external-result-schema-help"
+                  />
+                  <p
+                    id="external-result-schema-help"
+                    className="text-xs text-muted-foreground"
+                  >
+                    {t(
+                      'The test table follows these properties. Use title to label a column and x-hidden to hide it.',
+                    )}
+                  </p>
+                  <Button
+                    type="button"
+                    variant="link"
+                    size="sm"
+                    className="h-auto px-0"
+                    onClick={() =>
+                      setDraft({
+                        ...draft,
+                        resultSchema: JSON.stringify(exampleSchema, null, 2),
+                      })
+                    }
+                  >
+                    {t('Use example result schema')}
                   </Button>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
-          )}
-        </div>
-      </form>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="external-provider-schema">
+                    {t('Provider item schema')}
+                  </Label>
+                  <Textarea
+                    id="external-provider-schema"
+                    dir="ltr"
+                    rows={4}
+                    spellCheck={false}
+                    className="font-mono text-xs"
+                    value={draft.providerSchema}
+                    onChange={(event) =>
+                      setDraft({ ...draft, providerSchema: event.target.value })
+                    }
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    {t(
+                      'Leave blank to use the result schema for provider items.',
+                    )}
+                  </p>
+                </div>
+              </div>
 
-      {(localError || error) && (
-        <p role="alert" className="text-sm text-destructive">
-          {localError ||
-            getErrorMessage(error, t('Could not save the endpoint.'))}
-        </p>
-      )}
+              <details className="rounded-lg border border-border p-3 text-sm">
+                <summary className="cursor-pointer font-medium">
+                  {t('Function payload and response')}
+                </summary>
+                <p className="mt-3 text-muted-foreground">
+                  {t(
+                    'Providers receive input, environment and endpointId. The filter also receives the combined data array.',
+                  )}
+                </p>
+                <p className="mt-2 text-muted-foreground">
+                  {t(
+                    'Each function returns a JSON object with a data array. The endpoint validates every item against its schema.',
+                  )}
+                </p>
+                <pre
+                  dir="ltr"
+                  className="mt-3 overflow-x-auto rounded-md bg-muted p-3 text-xs"
+                >
+                  {JSON.stringify(
+                    {
+                      data: [
+                        {
+                          id: 'hotel-1',
+                          name: 'Hotel',
+                          price: 120,
+                          currency: 'USD',
+                        },
+                      ],
+                    },
+                    null,
+                    2,
+                  )}
+                </pre>
+              </details>
 
-      {endpoint && (
-        <div className="space-y-4 border-t border-border pt-5">
-          <div className="space-y-2">
-            <Label htmlFor="external-endpoint-url">{t('API URL')} · POST</Label>
-            <div className="flex gap-2">
-              <Input
-                id="external-endpoint-url"
-                dir="ltr"
-                value={endpointUrl}
-                readOnly
-              />
+              {endpoint && (
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="external-endpoint-url">
+                      {t('API URL')} · POST
+                    </Label>
+                    <div className="flex gap-2">
+                      <Input
+                        id="external-endpoint-url"
+                        dir="ltr"
+                        value={endpointUrl}
+                        readOnly
+                      />
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        aria-label={t('Copy API URL')}
+                        onClick={() => {
+                          void navigator.clipboard
+                            .writeText(endpointUrl)
+                            .then(() => toast.success(t('Copied')))
+                            .catch(() =>
+                              toast.error(t('Could not copy the URL.')),
+                            )
+                        }}
+                      >
+                        <Copy className="size-4" aria-hidden />
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </details>
+
+            <div className="flex flex-wrap gap-2">
               <Button
-                variant="outline"
-                size="icon"
-                aria-label={t('Copy API URL')}
-                onClick={() => {
-                  void navigator.clipboard
-                    .writeText(endpointUrl)
-                    .then(() => toast.success(t('Copied')))
-                    .catch(() => toast.error(t('Could not copy the URL.')))
-                }}
+                type="submit"
+                disabled={busy || !draft.name.trim() || !unsaved}
               >
-                <Copy className="size-4" aria-hidden />
+                {saving
+                  ? t('Saving…')
+                  : endpoint
+                    ? t('Save changes')
+                    : t('Create service')}
               </Button>
+              {endpoint && (
+                <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
+                  <AlertDialogTrigger asChild>
+                    <Button type="button" variant="outline" disabled={busy}>
+                      <Trash2 className="size-4" aria-hidden />{' '}
+                      {t('Delete endpoint')}
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>
+                        {t('Delete this endpoint?')}
+                      </AlertDialogTitle>
+                      <AlertDialogDescription>
+                        {t('Deleting this endpoint disables its API URL.')}
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>{t('Cancel')}</AlertDialogCancel>
+                      <Button
+                        variant="destructive"
+                        onClick={() => {
+                          setDeleteOpen(false)
+                          onDelete(endpoint.id)
+                        }}
+                      >
+                        {t('Delete endpoint')}
+                      </Button>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              )}
             </div>
-          </div>
-        </div>
-      )}
+          </form>
+
+          {(localError || error) && (
+            <p role="alert" className="text-sm text-destructive">
+              {localError ||
+                getErrorMessage(error, t('Could not save the endpoint.'))}
+            </p>
+          )}
+        </TabsContent>
+      </Tabs>
     </section>
+  )
+}
+
+function FunctionPicker({
+  label,
+  value,
+  functions,
+  unavailable,
+  optional,
+  onChange,
+}: {
+  label: string
+  value: string
+  functions: FunctionOption[]
+  unavailable: string[]
+  optional?: boolean
+  onChange: (value: string) => void
+}) {
+  const t = useT()
+  const id = useId()
+  const [manual, setManual] = useState(false)
+  const unknown = !!value && !functions.some((fn) => fn.$id === value)
+  const useManual = manual || unknown
+
+  return (
+    <div className="min-w-0 flex-1 space-y-2">
+      <Label htmlFor={id}>{label}</Label>
+      <Select
+        value={useManual ? ':manual' : value || (optional ? ':none' : '')}
+        onValueChange={(next) => {
+          setManual(next === ':manual')
+          if (next !== ':manual') onChange(next === ':none' ? '' : next)
+        }}
+      >
+        <SelectTrigger id={id} aria-label={label} className="w-full">
+          <SelectValue placeholder={t('Choose a function')} />
+        </SelectTrigger>
+        <SelectContent>
+          {optional && <SelectItem value=":none">{t('No filter')}</SelectItem>}
+          {functions.map((fn) => (
+            <SelectItem
+              key={fn.$id}
+              value={fn.$id}
+              disabled={unavailable.includes(fn.$id) && fn.$id !== value}
+            >
+              {fn.name}
+            </SelectItem>
+          ))}
+          <SelectItem value=":manual">{t('Enter function ID')}</SelectItem>
+        </SelectContent>
+      </Select>
+      {useManual && (
+        <Input
+          aria-label={t('Function ID')}
+          dir="ltr"
+          value={value}
+          placeholder={t('Function ID')}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      )}
+    </div>
   )
 }

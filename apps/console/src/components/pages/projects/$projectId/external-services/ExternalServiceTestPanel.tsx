@@ -169,7 +169,6 @@ export function ExternalServiceTestPanel({
   schema,
   resultSchema,
   disabled,
-  unsaved,
   testing,
   error,
   result,
@@ -178,7 +177,6 @@ export function ExternalServiceTestPanel({
   schema?: InputSchema | null
   resultSchema: ResultSchema
   disabled: boolean
-  unsaved: boolean
   testing: boolean
   error: Error | null
   result?: TestResponse
@@ -250,8 +248,13 @@ export function ExternalServiceTestPanel({
               ))}
             </div>
           ) : (
-            <div className="space-y-1.5">
-              <Label htmlFor={rawId}>{t('Test request input')}</Label>
+            <details className="space-y-2 rounded-md border border-border px-3 py-2">
+              <summary className="cursor-pointer text-sm font-medium">
+                {t('Request data (optional)')}
+              </summary>
+              <Label htmlFor={rawId} className="sr-only">
+                {t('Test request input')}
+              </Label>
               <Textarea
                 id={rawId}
                 dir="ltr"
@@ -261,18 +264,13 @@ export function ExternalServiceTestPanel({
                 value={raw}
                 onChange={(event) => setRaw(event.target.value)}
               />
-            </div>
+            </details>
           )}
         </fieldset>
         <Button type="submit" disabled={disabled}>
           <FlaskConical aria-hidden className="size-4" />
           {testing ? t('Running test…') : t('Run test')}
         </Button>
-        {unsaved && !testing && (
-          <p className="text-xs text-muted-foreground">
-            {t('Save endpoint changes before testing.')}
-          </p>
-        )}
       </form>
       {(validationError || error) && (
         <p role="alert" className="text-sm text-destructive">
