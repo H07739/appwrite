@@ -19,6 +19,40 @@ final class TeamsConsoleClientTest extends Scope
     use ProjectConsole;
     use SideClient;
 
+    public function testOrganizationDomain(): void
+    {
+        $headers = [
+            'content-type' => 'application/json',
+            'x-appwrite-project' => 'console',
+            ...$this->getHeaders(),
+        ];
+        $team = $this->createTeamFixture($headers, ['teamId' => Id::unique(), 'name' => 'Domain test']);
+        $teamId = $team['body']['$id'];
+        $path = '/teams/' . $teamId . '/domain';
+        $domain = 'org-' . \uniqid() . '.example.com';
+
+        $response = $this->client->call(Client::METHOD_PATCH, $path, $headers, ['domain' => \strtoupper($domain)]);
+        $this->assertSame(200, $response['headers']['status-code']);
+        $this->assertSame($domain, $response['body']['domain']);
+        $this->assertSame('_appwrite-org.' . $domain, $response['body']['recordName']);
+        $this->assertStringStartsWith('appwrite-organization=', $response['body']['recordValue']);
+
+        $response = $this->client->call(Client::METHOD_GET, $path, $headers);
+        $this->assertSame(200, $response['headers']['status-code']);
+        $this->assertSame($domain, $response['body']['domain']);
+        $this->assertNull($response['body']['verified']);
+
+        $response = $this->client->call(Client::METHOD_PATCH, $path, $headers, ['domain' => 'https://example.com']);
+        $this->assertSame(400, $response['headers']['status-code']);
+
+        $response = $this->client->call(Client::METHOD_GET, $path, ['x-appwrite-project' => 'console']);
+        $this->assertSame(401, $response['headers']['status-code']);
+
+        $response = $this->client->call(Client::METHOD_PATCH, $path, $headers, ['domain' => '']);
+        $this->assertSame(200, $response['headers']['status-code']);
+        $this->assertSame('', $response['body']['domain']);
+    }
+
     public function testCreateOrganization(): void
     {
         if (System::getEnv('_APP_E2E_FRESH_INSTANCE', 'disabled') !== 'enabled') {

@@ -5,7 +5,10 @@
  */
 
 import { useState } from 'react'
-import { useParams, useNavigate } from '@tanstack/react-router'
+import { useQuery } from '@tanstack/react-query'
+import { Link, useParams, useNavigate } from '@tanstack/react-router'
+import { isCloudProfile } from '@/lib/console-profiles'
+import { organizationDomainQueryOptions } from '@/lib/react-query/hooks/organization-domain'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
@@ -36,7 +39,7 @@ import {
   isValidDomain,
 } from '@/lib/utils/proxy-domains'
 import { toast } from 'sonner'
-import { getErrorMessage } from '@/lib/utils/error-formatting'
+import { getAppwriteErrorInfo, getErrorMessage } from '@/lib/utils/error-formatting'
 import { useT } from '@/lib/i18n/translate'
 import type { Models } from '@appwrite.io/console'
 
@@ -50,7 +53,18 @@ export function AddDomainWizard({
   const navigate = useNavigate()
   const { project } = useProject(projectId)
   const region = project?.region
-  const [domain, setDomain] = useState(initialDomain ?? '')
+  const [customDomain, setCustomDomain] = useState(initialDomain ?? '')
+  const [subdomain, setSubdomain] = useState('')
+  const [fromOrganization, setFromOrganization] = useState(false)
+  const showOrganizationDomain = !isCloudProfile() && !!project?.teamId
+  const { data: organizationDomain } = useQuery(
+    organizationDomainQueryOptions(showOrganizationDomain ? project?.teamId : undefined),
+  )
+  const parentDomain = organizationDomain?.domain ?? ''
+  const domain = fromOrganization ? `${subdomain.trim()}.${parentDomain}` : customDomain
+  const validDomain = isValidDomain(domain) && (!fromOrganization || (
+    !!parentDomain && /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(subdomain.trim())
+  ))
   const { blocked: apexPlanBlocked, limit: domainsLimit } = useNewApexPlanLimit(
     project?.teamId,
     domain,
@@ -64,7 +78,11 @@ export function AddDomainWizard({
   const [domainTouched, setDomainTouched] = useState(false)
   // The server's reason the last add failed, such as a domain that exists already
   const [submitError, setSubmitError] = useState('')
-  const domainError = domainFieldError(domain, domainTouched, t) || submitError
+  const domainError = submitError || (
+    fromOrganization && domainTouched && !!subdomain.trim() && !validDomain
+      ? t('Enter a single valid subdomain label.')
+      : domainFieldError(domain, domainTouched, t)
+  )
   const [rule, setRule] = useState<Models.ProxyRule | null>(null)
   // A verify, failed or not, saves the checked records on the stored rule.
   const { rule: liveRule } = useProjectDomain(projectId, region, rule?.$id)
@@ -83,7 +101,9 @@ export function AddDomainWizard({
     deleteMutation.isPending
 
   const createRule = async (d: string) => {
-    const created = await createMutation.mutateAsync(d)
+    const created = await createMutation.mutateAsync(
+      fromOrganization ? { domain: d, fromOrganization: true } : d,
+    )
     setClaimDomain(null)
     if (created.status === 'verified') {
       toast.success(t('Domain verified successfully'))
@@ -106,7 +126,7 @@ export function AddDomainWizard({
     e.preventDefault()
     if (isPending) return
     setDomainTouched(true)
-    if (!isValidDomain(domain)) return
+    if (!validDomain) return
     const d = domain.trim().toLowerCase()
     if (apexPlanBlocked) return
 
@@ -138,7 +158,9 @@ export function AddDomainWizard({
         setClaimDomain(d)
         return
       }
-      const message = getErrorMessage(err, 'Failed to add domain')
+      const message = fromOrganization && getAppwriteErrorInfo(err).type === 'rule_verification_failed'
+        ? t('Verify the organization domain before using a subdomain.')
+        : getErrorMessage(err, 'Failed to add domain')
       setSubmitError(message)
       toast.error(message)
     }
@@ -284,7 +306,7 @@ export function AddDomainWizard({
           </Button>
           <Button
             onClick={handleSubmit}
-            disabled={isPending || !isValidDomain(domain) || apexPlanBlocked}
+            disabled={isPending || !validDomain || apexPlanBlocked}
           >
             {t('Add')}
           </Button>
@@ -300,23 +322,72 @@ export function AddDomainWizard({
           </div>
           <div className="border-t border-border" />
           <div className="px-6 py-4">
-            <Label htmlFor="domain" className="text-[12px] font-medium">
-              {t('Domain name')}
-            </Label>
-            <Input
-              id="domain"
-              placeholder="api.example.com"
-              value={domain}
-              onChange={(e) => {
-                setDomain(e.target.value)
-                setSubmitError('')
-              }}
-              onBlur={() => setDomainTouched(true)}
-              aria-invalid={domainError ? true : undefined}
-              className="font-mono mt-1.5"
-              autoFocus
-              disabled={createMutation.isPending}
-            />
+            {showOrganizationDomain && (
+              <fieldset className="mb-4 space-y-2" disabled={isPending}>
+                <legend className="text-sm font-medium">{t('Domain source')}</legend>
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name="domain-source"
+                    checked={!fromOrganization}
+                    onChange={() => {
+                      setFromOrganization(false)
+                      setDomainTouched(false)
+                      setSubmitError('')
+                    }}
+                  />
+                  {t('Custom domain')}
+                </label>
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name="domain-source"
+                    checked={fromOrganization}
+                    onChange={() => {
+                      setFromOrganization(true)
+                      setDomainTouched(false)
+                      setSubmitError('')
+                    }}
+                  />
+                  {t('Organization subdomain')}
+                </label>
+              </fieldset>
+            )}
+            {fromOrganization && !parentDomain ? (
+              <Link
+                to="/organizations/$orgId/domains"
+                params={{ orgId: project!.teamId }}
+                className="text-sm underline"
+              >
+                {t('Set up the organization domain')}
+              </Link>
+            ) : (
+              <>
+                <Label htmlFor="domain" className="text-[12px] font-medium">
+                  {fromOrganization ? t('Subdomain') : t('Domain name')}
+                </Label>
+                <div className="mt-1.5 flex items-center gap-2" dir="ltr">
+                  <Input
+                    id="domain"
+                    placeholder={fromOrganization ? 'api' : 'api.example.com'}
+                    value={fromOrganization ? subdomain : customDomain}
+                    onChange={(e) => {
+                      if (fromOrganization) setSubdomain(e.target.value)
+                      else setCustomDomain(e.target.value)
+                      setSubmitError('')
+                    }}
+                    onBlur={() => setDomainTouched(true)}
+                    aria-invalid={!!domainError}
+                    className="font-mono"
+                    autoFocus
+                    disabled={isPending}
+                  />
+                  {fromOrganization && (
+                    <span className="break-all font-mono text-sm text-muted-foreground">.{parentDomain}</span>
+                  )}
+                </div>
+              </>
+            )}
             {domainError ? (
               <p className="text-[11px] text-destructive mt-1">{domainError}</p>
             ) : null}

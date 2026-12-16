@@ -6,6 +6,7 @@ use Appwrite\Abuse\Limit;
 use Appwrite\Event\Event;
 use Appwrite\Event\Publisher\Certificate;
 use Appwrite\Extend\Exception;
+use Appwrite\Network\OrganizationDomain;
 use Appwrite\Platform\Modules\Proxy\Action;
 use Appwrite\SDK\AuthType;
 use Appwrite\SDK\Method;
@@ -19,6 +20,7 @@ use Utopia\Database\Validator\Authorization;
 use Utopia\Platform\Scope\HTTP;
 use Utopia\System\System;
 use Utopia\Validator\Domain as ValidatorDomain;
+use Utopia\Validator\Boolean;
 
 class Create extends Action
 {
@@ -61,6 +63,7 @@ class Create extends Action
             ))
             ->label('abuse', [Limit::attempts(['projectId', 'userId', 'url'], 10, seconds: 60)])
             ->param('domain', null, new ValidatorDomain(), 'Domain name.')
+            ->param('fromOrganization', false, new Boolean(), 'Use a subdomain of the verified organization domain.', true)
             ->inject('response')
             ->inject('project')
             ->inject('publisherForCertificates')
@@ -74,6 +77,7 @@ class Create extends Action
 
     public function action(
         string $domain,
+        bool $fromOrganization,
         Response $response,
         Document $project,
         Certificate $publisherForCertificates,
@@ -89,6 +93,17 @@ class Create extends Action
         $domain = \strtolower($domain);
 
         $this->validateDomainRestrictions($domain, $platform);
+
+        if ($fromOrganization) {
+            $teamId = $project->getAttribute('teamId', '');
+            $team = $teamId === '' ? new Document() : $authorization->skip(
+                fn () => $dbForPlatform->getDocument('teams', $teamId),
+            );
+            $parent = OrganizationDomain::configured($team);
+            if ($parent === '' || !\str_ends_with($domain, '.' . $parent) || !OrganizationDomain::verify($team)) {
+                throw new Exception(Exception::RULE_VERIFICATION_FAILED, 'Verify the organization domain first and use a subdomain of it.');
+            }
+        }
 
         // TODO: (@Meldiron) Remove after 1.7.x migration
         $ruleId = System::getEnv('_APP_RULES_FORMAT') === 'md5' ? md5(\strtolower($domain)) : Id::unique();

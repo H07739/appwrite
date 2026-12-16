@@ -44,6 +44,7 @@ import {
   getApexDomain,
 } from '@/lib/utils/proxy-domains'
 import { useT } from '@/lib/i18n/translate'
+import { isCloudProfile } from '@/lib/console-profiles'
 import { openDialogAfterOverlayCloses } from '@/lib/utils/overlay-lock'
 import { DeleteDomainDialog } from './domains/DeleteDomain'
 import { ViewLogsDialog } from './domains/ViewLogs'
@@ -105,7 +106,7 @@ export function Domains({
     }
   }, [isFetching, rules.length, total, currentPage, pageSize])
   const { domains: orgDomains } = useOrganizationDomains(
-    project?.teamId,
+    isCloudProfile() ? project?.teamId : undefined,
     0,
     500,
   )

@@ -259,6 +259,14 @@ trait ProxyBase
         $this->assertStringContainsString('cannot be used for security reasons', $response['body']);
     }
 
+    public function testCreateOrganizationSubdomainRequiresVerifiedParent(): void
+    {
+        $rule = $this->createAPIRule('api-' . \uniqid() . '.example.com', fromOrganization: true);
+
+        $this->assertSame(400, $rule['headers']['status-code']);
+        $this->assertSame('rule_verification_failed', $rule['body']['type']);
+    }
+
     public function testCreateAPIRuleFoldsDomainCase(): void
     {
         $domain = \uniqid() . '-Case.Custom.LOCALHOST';

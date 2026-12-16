@@ -5,6 +5,8 @@ import {
   organizationDomainsQueryOptions,
 } from '@/lib/react-query/hooks'
 import { DOMAINS_DEFAULT_PAGE_SIZE } from '@/lib/react-query/hooks/constants'
+import { isCloudProfile } from '@/lib/console-profiles'
+import { organizationDomainQueryOptions } from '@/lib/react-query/hooks/organization-domain'
 import { pageTitle } from '@/lib/utils/page-title'
 
 export const Route = createFileRoute(
@@ -34,13 +36,9 @@ export const Route = createFileRoute(
         ),
       ),
       projectData?.teamId
-        ? queryClient
-            .ensureQueryData(
-              organizationDomainsQueryOptions(projectData.teamId, 0, 500),
-            )
-            .catch(() => {
-              // Ignore errors - domains API might not be available in self-hosted
-            })
+        ? isCloudProfile()
+          ? queryClient.prefetchQuery(organizationDomainsQueryOptions(projectData.teamId, 0, 500))
+          : queryClient.prefetchQuery(organizationDomainQueryOptions(projectData.teamId))
         : Promise.resolve(),
     ])
   },

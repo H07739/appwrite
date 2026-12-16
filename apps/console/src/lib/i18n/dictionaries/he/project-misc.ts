@@ -4,6 +4,15 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const heProjectMiscDictionary: Record<string, string> = {
+  'Organization domain': "דומיין הארגון",
+  'Verify a domain to use its subdomains for project API endpoints.': "אמתו דומיין כדי להשתמש בתתי־הדומיין שלו ככתובות API לפרויקטים.",
+  'Add this TXT record in your DNS provider, then verify ownership.': "הוסיפו את רשומת ה-TXT אצל ספק ה-DNS ואמתו את הבעלות.",
+  'The ownership TXT record was not found.': "רשומת ה-TXT לאימות הבעלות חסרה.",
+  'Domain source': "מקור הדומיין",
+  'Organization subdomain': "תת־דומיין של הארגון",
+  'Set up the organization domain': "הגדרת דומיין הארגון",
+  'Verify the organization domain before using a subdomain.': "אמתו את דומיין הארגון לפני השימוש בתת־דומיין.",
+  'Enter a single valid subdomain label.': "הזינו תווית תקינה אחת של תת־דומיין.",
   'Create another provider': 'יצירת ספק נוסף',
   'Loading providers…': 'טוען ספקים…',
   'Failed to load providers': 'טעינת הספקים נכשלה',

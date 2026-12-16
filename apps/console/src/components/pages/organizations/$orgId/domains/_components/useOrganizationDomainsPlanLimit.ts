@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { isCloudProfile } from '@/lib/console-profiles'
 import {
   DOMAINS_DEFAULT_SORT_BY,
   DOMAINS_DEFAULT_SORT_ORDER,
@@ -13,7 +14,7 @@ export function useOrganizationDomainsPlanLimit(
   const { plan } = useOrganizationPlan(orgId)
   const { data } = useQuery(
     organizationDomainsQueryOptions(
-      orgId,
+      isCloudProfile() ? orgId : undefined,
       0,
       1,
       undefined,

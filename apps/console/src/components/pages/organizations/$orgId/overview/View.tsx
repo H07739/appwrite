@@ -2215,7 +2215,7 @@ export function OrgOverview({ tab: tabProp, children }: OrgOverviewProps) {
               ),
             ]
           : []),
-        ...(activeTab === 'domains'
+        ...(isCloud && activeTab === 'domains'
           ? [
               queryClient.ensureQueryData(
                 organizationDomainsQueryOptions(
@@ -2247,6 +2247,7 @@ export function OrgOverview({ tab: tabProp, children }: OrgOverviewProps) {
       activeTab,
       features.billing,
       features.orgRoles,
+      isCloud,
       queryClient,
       requestedPage,
       debouncedSearchQuery,

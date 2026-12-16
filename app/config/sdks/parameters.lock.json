@@ -3937,7 +3937,8 @@
             "teamId"
         ],
         "proxy.createAPIRule": [
-            "domain"
+            "domain",
+            "fromOrganization"
         ],
         "proxy.createFunctionRule": [
             "domain",
@@ -8454,7 +8455,8 @@
             "packageIdentifierName"
         ],
         "proxy.createAPIRule": [
-            "domain"
+            "domain",
+            "fromOrganization"
         ],
         "proxy.createFunctionRule": [
             "domain",

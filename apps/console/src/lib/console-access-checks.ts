@@ -419,7 +419,7 @@ export function canBuyOrTransferOrgDomain(
   access: ConsoleAccess,
   features: AccessCheckFeatures,
 ): boolean {
-  return canAccessOrgDomains(access, features)
+  return isCloudProfile() && canAccessOrgDomains(access, features)
 }
 
 /** Organization marketplace tab (cloud profile; browse integrations). */
@@ -501,16 +501,11 @@ export function canCreateOrgApiKey(
   return !!features.orgApiKeys && whenOrgRoles(access, features, access.isOwner)
 }
 
-/**
- * Organization Domains (route access). The `/v1/domains` API is cloud-only, so
- * the whole surface is hidden on self-hosted; with org roles enabled it is
- * further limited to owners and developers.
- */
+/** Organization domain management is available to owners and developers. */
 export function canAccessOrgDomains(
   access: ConsoleAccess,
   features: AccessCheckFeatures,
 ): boolean {
-  if (!isCloudProfile()) return false
   return whenOrgRoles(access, features, access.isOwner || access.isDeveloper)
 }
 

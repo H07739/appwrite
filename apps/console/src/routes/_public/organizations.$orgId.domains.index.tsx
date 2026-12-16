@@ -1,3 +1,6 @@
+import { SelfHostedDomain } from '@/components/pages/organizations/$orgId/domains/SelfHostedDomain'
+import { isCloudProfile } from '@/lib/console-profiles'
+import { organizationDomainQueryOptions } from '@/lib/react-query/hooks/organization-domain'
 import { View } from '@/components/pages/organizations/$orgId/domains/View'
 import { createFileRoute } from '@tanstack/react-router'
 import { pageTitle } from '@/lib/utils/page-title'
@@ -24,6 +27,10 @@ export const Route = createFileRoute('/_public/organizations/$orgId/domains/')({
     const { orgId } = params
     const { queryClient } = context
     if (!orgId) return
+    if (!isCloudProfile()) {
+      await queryClient.prefetchQuery(organizationDomainQueryOptions(orgId, true))
+      return
+    }
 
     const { search, page, limit, filterQueries, sort } = parseListSearch(
       routeSearch,
@@ -66,5 +73,6 @@ export const Route = createFileRoute('/_public/organizations/$orgId/domains/')({
 })
 
 function DomainsIndexPage() {
-  return <View />
+  const { orgId } = Route.useParams()
+  return isCloudProfile() ? <View /> : <SelfHostedDomain key={orgId} orgId={orgId} />
 }

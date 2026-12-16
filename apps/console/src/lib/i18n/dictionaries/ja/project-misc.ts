@@ -3,6 +3,15 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const jaProjectMiscDictionary: Record<string, string> = {
+  'Organization domain': "組織ドメイン",
+  'Verify a domain to use its subdomains for project API endpoints.': "ドメインを確認して、そのサブドメインをプロジェクトの API エンドポイントに使用します。",
+  'Add this TXT record in your DNS provider, then verify ownership.': "DNS プロバイダーでこの TXT レコードを追加して所有権を確認してください。",
+  'The ownership TXT record was not found.': "所有権確認用の TXT レコードが見つかりませんでした。",
+  'Domain source': "ドメインの種類",
+  'Organization subdomain': "組織のサブドメイン",
+  'Set up the organization domain': "組織ドメインを設定",
+  'Verify the organization domain before using a subdomain.': "サブドメインを使う前に組織ドメインを確認してください。",
+  'Enter a single valid subdomain label.': "有効なサブドメイン名をひとつ入力してください。",
   'Create another provider': '別のプロバイダーを作成',
   'Loading providers…': 'プロバイダーを読み込み中…',
   'Failed to load providers': 'プロバイダーを読み込めませんでした',

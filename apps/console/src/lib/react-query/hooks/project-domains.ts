@@ -11,6 +11,7 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query'
+import type { Models } from '@appwrite.io/console'
 import { ProxyResourceType, Query, StatusCode } from '@appwrite.io/console'
 import { sdk } from '@/lib/appwrite/sdk'
 import { Dependencies } from './dependencies'
@@ -199,7 +200,8 @@ export function useCreateDomain(
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: async (domain: string) => {
+    mutationFn: async (input: string | { domain: string; fromOrganization: true }) => {
+      const domain = (typeof input === 'string' ? input : input.domain).trim().toLowerCase()
       if (!projectId) {
         throw new Error('Project ID is required')
       }
@@ -208,9 +210,16 @@ export function useCreateDomain(
       }
 
       const projectSdk = sdk.forProject(projectId, region)
-      return await projectSdk.proxy.createAPIRule({
-        domain: domain.toLowerCase().trim(),
-      })
+      if (typeof input !== 'string') {
+        const { client } = projectSdk
+        return await client.call(
+          'post',
+          new URL(client.config.endpoint + '/proxy/rules/api'),
+          { 'content-type': 'application/json' },
+          { domain, fromOrganization: true },
+        ) as Models.ProxyRule
+      }
+      return await projectSdk.proxy.createAPIRule({ domain })
     },
     onSuccess: async () => {
       // Refetch, not invalidate: the domains list is unmounted behind the

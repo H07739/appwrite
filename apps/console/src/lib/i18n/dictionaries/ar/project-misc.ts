@@ -1,4 +1,13 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  'Organization domain': "نطاق المؤسسة",
+  'Verify a domain to use its subdomains for project API endpoints.': "تحقّق من ملكية نطاق لاستخدام نطاقاته الفرعية كعناوين API للمشاريع.",
+  'Add this TXT record in your DNS provider, then verify ownership.': "أضف سجل TXT هذا عند مزوّد DNS، ثم تحقّق من الملكية.",
+  'The ownership TXT record was not found.': "سجل TXT لإثبات الملكية غير موجود.",
+  'Domain source': "مصدر النطاق",
+  'Organization subdomain': "نطاق فرعي من المؤسسة",
+  'Set up the organization domain': "أعدّ نطاق المؤسسة",
+  'Verify the organization domain before using a subdomain.': "تحقّق من نطاق المؤسسة قبل استخدام نطاق فرعي.",
+  'Enter a single valid subdomain label.': "أدخل اسم نطاق فرعي واحدًا صالحًا.",
   'Create another provider': 'إنشاء مزوّد آخر',
   'Loading providers…': 'جارٍ تحميل المزوّدين…',
   'Failed to load providers': 'تعذّر تحميل المزوّدين',

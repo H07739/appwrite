@@ -7,7 +7,6 @@
 import type { QueryClient } from '@tanstack/react-query'
 import {
   getActiveProfileFeatures,
-  isCloudProfile,
 } from '@/lib/console-profiles'
 import {
   canShowDatabaseSecuritySettings,
@@ -246,7 +245,6 @@ export async function canAccessOrganizationDomains(
   queryClient: QueryClient,
   organizationId: string,
 ): Promise<boolean> {
-  if (!isCloudProfile()) return false
   const access = await getOrganizationAccess(queryClient, organizationId)
   if (!access) return true
   const features = getActiveProfileFeatures()
