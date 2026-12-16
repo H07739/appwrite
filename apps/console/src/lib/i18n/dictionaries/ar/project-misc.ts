@@ -1,4 +1,5 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  "Set a public DNS target on your Appwrite server to see the records to add.": "اضبط عنوان DNS عامًا في إعدادات خادم Appwrite حتى تظهر السجلات المطلوب إضافتها.",
   "Test results": "نتائج التجربة",
   "Rows {first}–{last} of {total}": "الصفوف {first}–{last} من {total}",
   "No columns to display.": "ماكو أعمدة للعرض.",

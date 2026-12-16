@@ -5,6 +5,7 @@ import {
   getOrganizationDomainClaimRecord,
   getOwnershipCheck,
   getOwnershipHostname,
+  getPublicDnsTarget,
   getRecordName,
   getVerificationMethods,
   isDomainClaimError,
@@ -82,6 +83,24 @@ describe('getVerificationMethods', () => {
         nameservers: [],
       }),
     ).toEqual(['a', 'aaaa'])
+  })
+})
+
+describe('getPublicDnsTarget', () => {
+  test('keeps public addresses and omits local and sample targets', () => {
+    for (const value of [
+      'cname.localhost',
+      'LOCALHOST.',
+      '127.0.0.1',
+      '::1',
+      '203.0.0.1',
+    ]) {
+      expect(getPublicDnsTarget(value)).toBeUndefined()
+    }
+    expect(getPublicDnsTarget(' 18.221.167.45 ')).toBe('18.221.167.45')
+    expect(getPublicDnsTarget(' Public.Example.com. ')).toBe(
+      'public.example.com',
+    )
   })
 })
 

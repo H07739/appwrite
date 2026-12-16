@@ -66,8 +66,8 @@ class Get extends Action
         array $platform,
         Database $dbForProject
     ) {
-        $validator = new Domain(System::getEnv('_APP_DOMAIN_TARGET_CNAME'));
-        $isCNAMEValid = !empty(System::getEnv('_APP_DOMAIN_TARGET_CNAME', '')) && $validator->isKnown() && !$validator->isTest();
+        $targetCNAME = new Domain(System::getEnv('_APP_DOMAIN_TARGET_CNAME', ''));
+        $isCNAMEValid = $targetCNAME->get() !== '' && $targetCNAME->isKnown() && !$targetCNAME->isTest();
 
         $validator = new IP(IP::V4);
         $targetA = \explode(',', System::getEnv('_APP_DOMAIN_TARGET_A', ''))[0];
@@ -99,7 +99,7 @@ class Get extends Action
         $caa = System::getEnv('_APP_DOMAIN_TARGET_CAA', '');
 
         $variables = new Document([
-            '_APP_DOMAIN_TARGET_CNAME' => System::getEnv('_APP_DOMAIN_TARGET_CNAME'),
+            '_APP_DOMAIN_TARGET_CNAME' => $isCNAMEValid ? $targetCNAME->get() : '',
             '_APP_DOMAIN_TARGET_AAAA' => System::getEnv('_APP_DOMAIN_TARGET_AAAA'),
             '_APP_DOMAIN_TARGET_A' => $targetA,
             '_APP_DOMAIN_TARGET_CAA' => empty($caa) ? '' : '0 issue "' . $caa . '"',

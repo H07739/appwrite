@@ -10,6 +10,7 @@ import {
   getClaimRecord,
   getOwnershipCheck,
   getOwnershipHostname,
+  getPublicDnsTarget,
   getRecordName,
   getVerificationMethods,
   isCloud as isCloudEndpoint,
@@ -1132,8 +1133,8 @@ export function VerifyDomainContent({
   const [activeTab, setActiveTab] = useState<string | null>(null)
   const {
     cname: rawCname,
-    a,
-    aaaa,
+    a: rawA,
+    aaaa: rawAAAA,
     caa,
     nameservers,
     sitesDomain,
@@ -1143,7 +1144,15 @@ export function VerifyDomainContent({
   // The records the last DNS check saved. Older servers and rules nobody
   // checked have none, and the screen shows only the records to add.
   const records: Models.ProxyRuleRecord[] | null | undefined = rule.records
-  const checks = records?.length ? records : null
+  const isCloud = useMemo(() => isCloudEndpoint(), [])
+  const usableChecks = isCloud
+    ? records
+    : records?.filter(
+        (record) =>
+          !(record.type in POINTING_METHODS) ||
+          getPublicDnsTarget(record.expected),
+      )
+  const checks = usableChecks?.length ? usableChecks : null
   // A subdomain points with its CNAME, so an A or AAAA record found where the
   // CNAME is missing answers in its place: a provider's URL redirect or parking
   // record, which never reaches Appwrite.
@@ -1164,7 +1173,8 @@ export function VerifyDomainContent({
         )
       : undefined
 
-  const isCloud = useMemo(() => isCloudEndpoint(), [])
+  const a = isCloud ? rawA : getPublicDnsTarget(rawA)
+  const aaaa = isCloud ? rawAAAA : getPublicDnsTarget(rawAAAA)
 
   const { features } = useConsoleProfile()
   const edgeNetworkEnabled = features.edgeNetwork
@@ -1176,17 +1186,18 @@ export function VerifyDomainContent({
   // For region-pinned routing users can use `<region>.appwrite.run`.
   // Self-hosted verifies function domains against `_APP_DOMAIN_TARGET_CNAME`
   // (same as API domains) and site domains against `_APP_DOMAIN_SITES`.
-  const cname = useMemo(() => {
+  const configuredCname = useMemo(() => {
     if (resourceType === 'function' || resourceType === 'site') {
       if (edgeNetworkEnabled) {
         return 'appwrite.network'
       }
       if (resourceType === 'site') {
-        return sitesDomain || rawCname
+        return getPublicDnsTarget(sitesDomain) || rawCname
       }
     }
     return rawCname
   }, [edgeNetworkEnabled, resourceType, rawCname, sitesDomain])
+  const cname = isCloud ? configuredCname : getPublicDnsTarget(configuredCname)
 
   // Older servers send `0 issue ""` for an unset CAA target, a record that
   // would block every CA.
@@ -1305,7 +1316,11 @@ export function VerifyDomainContent({
       <Alert variant="default" className="border-red-500/30 bg-red-500/10">
         <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-400" />
         <AlertDescription className="text-[13px] text-red-600 dark:text-red-400">
-          {t('Failed to load DNS instructions. Please try again.')}
+          {!error && !isCloud
+            ? t(
+                'Set a public DNS target on your Appwrite server to see the records to add.',
+              )
+            : t('Failed to load DNS instructions. Please try again.')}
         </AlertDescription>
       </Alert>
     )

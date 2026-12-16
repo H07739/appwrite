@@ -1,4 +1,5 @@
 /**
+  "Set a public DNS target on your Appwrite server to see the records to add.": "追加するレコードを表示するには、Appwrite サーバーに公開 DNS ターゲットを設定してください。",
   "Test results": "テスト結果",
   "Rows {first}–{last} of {total}": "{total} 件中 {first}～{last} 件",
   "No columns to display.": "表示する列がありません。",

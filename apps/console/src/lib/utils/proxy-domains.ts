@@ -227,6 +227,22 @@ export type VerificationMethod =
   | 'a'
   | 'aaaa'
 
+/** Omit local and sample targets from public DNS instructions. */
+export function getPublicDnsTarget(value?: string | null): string | undefined {
+  const target = value?.trim().toLowerCase().replace(/\.$/, '')
+  if (
+    !target ||
+    target === 'localhost' ||
+    target.endsWith('.localhost') ||
+    /^127(?:\.\d{1,3}){3}$/.test(target) ||
+    target === '::1' ||
+    target === '203.0.0.1'
+  ) {
+    return undefined
+  }
+  return target
+}
+
 /**
  * Ways a rule's domain can be pointed at Appwrite, the one to show first
  * leading. A subdomain takes a CNAME. An apex takes an ALIAS to the CNAME

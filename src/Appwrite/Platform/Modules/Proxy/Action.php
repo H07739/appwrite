@@ -781,6 +781,9 @@ class Action extends PlatformAction
 
         // Ensure at least one of CNAME/A/AAAA record points to our servers properly
         foreach ($targetCNAMEs as $targetCNAME) {
+            if ($targetCNAME->get() === '') {
+                continue;
+            }
             $checks[] = ['CNAME', $targetCNAME->get(), new $dnsValidatorClass($targetCNAME->get(), Record::TYPE_CNAME, $dnsServers), false];
         }
 

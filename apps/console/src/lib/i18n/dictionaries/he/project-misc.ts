@@ -1,4 +1,5 @@
 /**
+  "Set a public DNS target on your Appwrite server to see the records to add.": "הגדירו יעד DNS ציבורי בשרת Appwrite כדי להציג את הרשומות שיש להוסיף.",
   "Test results": "תוצאות הבדיקה",
   "Rows {first}–{last} of {total}": "שורות {first}–{last} מתוך {total}",
   "No columns to display.": "אין עמודות להצגה.",
