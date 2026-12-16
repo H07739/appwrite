@@ -20,6 +20,7 @@ use Appwrite\Event\Realtime;
 use Appwrite\Execution\Store;
 use Appwrite\Extend\Exception;
 use Appwrite\Logs\Logs;
+use Appwrite\Network\SpaceshipDnsConnection;
 use Appwrite\Messaging\Adapter\Mqtt;
 use Appwrite\Platform\Modules\Videos\Base as VideosBase;
 use Appwrite\Presences\State as PresenceState;
@@ -1700,6 +1701,8 @@ class Deletes extends Action
         $dbForProject = $getProjectDB($project);
 
         if ($project->getId() === 'console') {
+            (new SpaceshipDnsConnection($dbForProject))->remove($document);
+
             // Delete Keys
             $this->deleteByGroup('keys', [
                 Query::equal('resourceInternalId', [$teamInternalId]),
@@ -1734,6 +1737,8 @@ class Deletes extends Action
         ], $dbForProject);
 
         if ($project->getId() === 'console') {
+            (new SpaceshipDnsConnection($dbForProject))->remove($document);
+
             // Delete Keys
             $this->deleteByGroup('keys', [
                 Query::equal('resourceInternalId', [$userInternalId]),

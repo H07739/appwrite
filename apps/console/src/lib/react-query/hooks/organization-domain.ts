@@ -76,9 +76,13 @@ type OrganizationDnsRecords =
       limit: number
     }
 
-export function organizationDnsQueryOptions(orgId: string, offset: number) {
+export function organizationDnsQueryOptions(
+  orgId: string,
+  zone: string,
+  offset: number,
+) {
   return queryOptions({
-    queryKey: ['organization-dns', orgId, offset],
+    queryKey: ['organization-dns', orgId, zone, offset],
     queryFn: (): Promise<OrganizationDnsRecords> => {
       const url = new URL(endpoint(orgId).href + '/dns')
       url.searchParams.set('offset', String(offset))
@@ -99,5 +103,43 @@ export function updateOrganizationDnsRecord(
     new URL(endpoint(orgId).href + '/dns'),
     { 'content-type': 'application/json' },
     { operation, record, previous },
+  )
+}
+
+type OrganizationDnsConnection = {
+  zone: string
+  managedByServer: boolean
+  connected: boolean
+  hasStoredConnection: boolean
+  canConfigure: boolean
+}
+
+function connectionEndpoint(orgId: string): URL {
+  return new URL(endpoint(orgId).href + '/dns/connection')
+}
+
+export function organizationDnsConnectionQueryOptions(
+  orgId: string,
+  zone: string,
+) {
+  return queryOptions({
+    queryKey: ['organization-dns-connection', orgId, zone],
+    queryFn: (): Promise<OrganizationDnsConnection> =>
+      sdk.forConsole.client.call('get', connectionEndpoint(orgId)),
+    retry: false,
+  })
+}
+
+export function updateOrganizationDnsConnection(
+  orgId: string,
+  data:
+    | { operation: 'connect'; zone: string; key: string; secret: string }
+    | { operation: 'disconnect' },
+): Promise<void> {
+  return sdk.forConsole.client.call(
+    'patch',
+    connectionEndpoint(orgId),
+    { 'content-type': 'application/json' },
+    data,
   )
 }

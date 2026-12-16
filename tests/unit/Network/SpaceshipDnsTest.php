@@ -5,8 +5,12 @@ namespace Tests\Unit\Network;
 use Appwrite\Extend\Exception;
 use Appwrite\Network\OrganizationDomain;
 use Appwrite\Network\SpaceshipDns;
+use Appwrite\Network\SpaceshipDnsConnection;
+use Appwrite\Platform\Modules\Teams\Http\Domain\Dns\Connection\Get as GetDnsConnection;
 use Appwrite\Platform\Modules\Teams\Http\Domain\Dns\Get as GetDnsRecords;
+use Appwrite\Utopia\Response;
 use PHPUnit\Framework\TestCase;
+use Utopia\Database\Database;
 use Utopia\Database\Document;
 use Utopia\Database\Validator\Authorization;
 
@@ -50,36 +54,37 @@ final class SpaceshipDnsTest extends TestCase
         SpaceshipDns::record(['type' => 'A', 'name' => 'web', 'address' => '2001:db8::1'], true);
     }
 
-    public function test_access_is_limited_to_the_configured_zone_and_organization_owner(): void
+    public function test_connection_status_requires_an_organization_owner(): void
     {
-        $configuration = [
-            '_APP_DNS_SPACESHIP_TEAM' => 'operator',
-            '_APP_DNS_SPACESHIP_ZONE' => 'example.com',
-            '_APP_DNS_SPACESHIP_KEY' => 'test-key',
-            '_APP_DNS_SPACESHIP_SECRET' => 'test-secret',
-        ];
-        $original = [];
-        foreach ($configuration as $name => $value) {
-            $original[$name] = \getenv($name);
-            \putenv($name.'='.$value);
-        }
+        $member = (new Authorization)->addRole('team:operator');
+        $database = $this->createMock(Database::class);
+        $response = $this->createStub(Response::class);
+        $database->expects($this->never())->method('getDocument');
 
-        try {
-            $owner = (new Authorization)->addRole('team:operator/owner');
-            $member = (new Authorization)->addRole('team:operator');
-            $team = new Document([
-                '$id' => 'operator',
-                'prefs' => [OrganizationDomain::PREFERENCE => 'example.com'],
-            ]);
+        $this->expectException(Exception::class);
+        (new GetDnsConnection)->action('operator', new Document(['$id' => 'console']), $database, $response, $member);
+    }
 
-            $this->assertTrue(SpaceshipDns::available($team, $owner));
-            $this->assertFalse(SpaceshipDns::available($team, $member));
-            $team->setAttribute('prefs', [OrganizationDomain::PREFERENCE => 'other.example.com']);
-            $this->assertFalse(SpaceshipDns::available($team, $owner));
-        } finally {
-            foreach ($original as $name => $value) {
-                \putenv($value === false ? $name : $name.'='.$value);
-            }
-        }
+    public function test_saved_credentials_are_scoped_to_the_zone_and_hidden_from_status(): void
+    {
+        $database = $this->createStub(Database::class);
+        $database->method('getAuthorization')->willReturn(new Authorization);
+        $database->method('getDocument')->willReturn(new Document([
+            'credentials' => ['zone' => 'example.com', 'key' => 'test-key', 'secret' => 'test-secret'],
+        ]));
+        $team = new Document([
+            '$id' => 'operator',
+            '$sequence' => '42',
+            'prefs' => [OrganizationDomain::PREFERENCE => 'example.com'],
+        ]);
+        $connection = new SpaceshipDnsConnection($database);
+
+        $this->assertInstanceOf(SpaceshipDns::class, $connection->provider($team));
+        $this->assertTrue($connection->describe($team)['connected']);
+        $this->assertArrayNotHasKey('key', $connection->describe($team));
+        $this->assertArrayNotHasKey('secret', $connection->describe($team));
+        $team->setAttribute('prefs', [OrganizationDomain::PREFERENCE => 'other.example.com']);
+        $this->assertNull($connection->provider($team));
+        $this->assertTrue($connection->describe($team)['hasStoredConnection']);
     }
 }

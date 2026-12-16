@@ -3,8 +3,6 @@
 namespace Appwrite\Platform\Modules\Teams\Http\Domain\Dns;
 
 use Appwrite\Extend\Exception;
-use Appwrite\Network\OrganizationDomain;
-use Appwrite\Network\SpaceshipDns;
 use Appwrite\Utopia\Response;
 use Utopia\Database\Database;
 use Utopia\Database\Document;
@@ -32,7 +30,6 @@ class Update extends Records
             throw new Exception(Exception::USER_UNAUTHORIZED);
         }
 
-        $provider = new SpaceshipDns(OrganizationDomain::configured($team));
         match ($operation) {
             'save' => $provider->save($record),
             'replace' => $provider->replace($previous, $record),

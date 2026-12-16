@@ -18,6 +18,7 @@ import {
   type ManagedDnsRecord,
 } from '@/lib/react-query/hooks/organization-domain'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
+import { ConnectSpaceship } from './ConnectSpaceship'
 
 export function ManagedDns({
   orgId,
@@ -32,7 +33,7 @@ export function ManagedDns({
   const [previous, setPrevious] = useState<ManagedDnsRecord>()
   const [draft, setDraft] = useState<ManagedDnsRecord>()
   const [removing, setRemoving] = useState<ManagedDnsRecord>()
-  const records = useQuery(organizationDnsQueryOptions(orgId, offset))
+  const records = useQuery(organizationDnsQueryOptions(orgId, domain, offset))
   const state = records.data
   const update = useMutation({
     mutationFn: ({
@@ -104,15 +105,11 @@ export function ManagedDns({
             </p>
           )}
         </div>
-        {active && <Button onClick={() => open()}>{t('Add record')}</Button>}
+        <div className="flex flex-wrap items-center gap-2">
+          <ConnectSpaceship orgId={orgId} domain={domain} />
+          {active && <Button onClick={() => open()}>{t('Add record')}</Button>}
+        </div>
       </header>
-      {state && !active && (
-        <p className="text-sm text-muted-foreground">
-          {t(
-            'Connect Spaceship DNS in the server configuration to manage DNS records here.',
-          )}
-        </p>
-      )}
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {getErrorMessage(error)}

@@ -31,4 +31,9 @@ test('the Playground documents DNS operations using the Console session', async 
   expect(curl).toContain('--cookie "$APPWRITE_CONSOLE_COOKIE"')
   expect(curl).not.toContain('X-Appwrite-Key')
   expect(curl).not.toContain('X-Appwrite-Mode')
+  const connection = dns?.methods.find(
+    ({ id }) => id === 'updateOrganizationDnsConnection',
+  )
+  expect(connection?.path).toBe('/teams/{teamId}/domain/dns/connection')
+  expect(connection?.xAppwrite?.documentationOnly).toBe(true)
 })

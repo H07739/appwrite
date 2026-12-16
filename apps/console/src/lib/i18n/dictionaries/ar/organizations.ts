@@ -649,8 +649,17 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Edit record': 'تعديل السجل',
   'Delete DNS record': 'حذف سجل DNS',
   'Organization DNS': 'سجلات DNS للمؤسسة',
-  'Connect Spaceship DNS in the server configuration to manage DNS records here.':
-    'اربط Spaceship في إعدادات الخادم لإدارة سجلات DNS من هنا.',
+  'Connect Spaceship': 'ربط Spaceship',
+  'Update Spaceship credentials': 'تحديث بيانات ربط Spaceship',
+  'Disconnect Spaceship': 'فصل Spaceship',
+  'Connected through server settings': 'مرتبط من إعدادات الخادم',
+  'A secure server encryption key is required to connect Spaceship.':
+    'يتطلب ربط Spaceship مفتاح تشفير آمنًا على الخادم.',
+  'Create a key with DNS read and write permissions.':
+    'أنشئ مفتاحًا بصلاحيتَي قراءة سجلات DNS والكتابة عليها.',
+  'API secret': 'سر مفتاح API',
+  'Disconnecting Spaceship leaves your DNS records in place.':
+    'تبقى سجلات DNS محفوظة عند فصل Spaceship.',
   'This change can affect services using the record.':
     'قد يؤثر هذا التغيير على الخدمات التي تستخدم هذا السجل.',
   'No OAuth secrets': 'لا يوجد أسرار OAuth',

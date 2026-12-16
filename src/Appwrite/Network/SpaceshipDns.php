@@ -3,9 +3,6 @@
 namespace Appwrite\Network;
 
 use Appwrite\Extend\Exception;
-use Utopia\Database\Document;
-use Utopia\Database\Validator\Authorization;
-use Utopia\System\System;
 
 final class SpaceshipDns
 {
@@ -30,20 +27,11 @@ final class SpaceshipDns
 
     private const int PAGE_SIZE = 50;
 
-    public static function available(Document $team, Authorization $authorization): bool
-    {
-        $teamId = $team->getId();
-        $zone = OrganizationDomain::configured($team);
-
-        return $zone !== ''
-            && $zone === System::getEnv('_APP_DNS_SPACESHIP_ZONE', '')
-            && $teamId === System::getEnv('_APP_DNS_SPACESHIP_TEAM', '')
-            && $authorization->hasRole('team:'.$teamId.'/owner')
-            && System::getEnv('_APP_DNS_SPACESHIP_KEY', '') !== ''
-            && System::getEnv('_APP_DNS_SPACESHIP_SECRET', '') !== '';
-    }
-
-    public function __construct(private readonly string $zone) {}
+    public function __construct(
+        private readonly string $zone,
+        #[\SensitiveParameter] private readonly string $key,
+        #[\SensitiveParameter] private readonly string $secret,
+    ) {}
 
     public static function record(array $record, bool $save): array
     {
@@ -148,8 +136,8 @@ final class SpaceshipDns
             CURLOPT_HTTPHEADER => [
                 'Accept: application/json',
                 'Content-Type: application/json',
-                'X-API-Key: '.System::getEnv('_APP_DNS_SPACESHIP_KEY', ''),
-                'X-API-Secret: '.System::getEnv('_APP_DNS_SPACESHIP_SECRET', ''),
+                'X-API-Key: '.$this->key,
+                'X-API-Secret: '.$this->secret,
             ],
         ]);
         if ($data !== null) {

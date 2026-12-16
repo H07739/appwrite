@@ -539,6 +539,16 @@ $platformCollections = [
         ],
     ],
 
+    'dnsConnections' => [
+        '$collection' => Id::custom(Database::METADATA),
+        '$id' => Id::custom('dnsConnections'),
+        'name' => 'DNS provider connections',
+        'attributes' => [
+            Attribute::text(key: 'credentials', size: 65535, required: true, filters: [Filter::Json, 'encrypt']),
+        ],
+        'indexes' => [],
+    ],
+
     'vcsSettings' => [
         '$collection' => Id::custom(Database::METADATA),
         '$id' => Id::custom('vcsSettings'),
