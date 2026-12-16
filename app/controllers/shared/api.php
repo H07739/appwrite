@@ -638,6 +638,7 @@ Http::init()
 
         $roles = $authorization->getRoles();
         $abuseEnabled = System::getEnv('_APP_OPTIONS_ABUSE', 'enabled') !== 'disabled'
+            || $route->getLabel('abuse.enforce', false)
             || ($route->getLabel('auth.whatsappPhoneLogin', false) && (WhatsAppPhoneLogin::isConfigured($project) || ProviderDefaults::selection($project, MESSAGE_TYPE_SMS) !== []))
             || ($route->getLabel('auth.projectSMTPLogin', false) && (($project->getAttribute('smtp', [])['enabled'] ?? false) || ProviderDefaults::selection($project, MESSAGE_TYPE_EMAIL) !== []));
         // A key or a privileged console caller is trusted with throughput, so the limits that only pace legitimate
@@ -1125,6 +1126,7 @@ Http::shutdown()
         // Shutdown hooks run only when the request did not throw, so it is not a failure: give back the hits its
         // failure limits reserved on arrival. A request that failed never gets here and keeps them.
         if (System::getEnv('_APP_OPTIONS_ABUSE', 'enabled') === 'disabled'
+            && ! $route->getLabel('abuse.enforce', false)
             && !($route->getLabel('auth.whatsappPhoneLogin', false) && (WhatsAppPhoneLogin::isConfigured($project) || ProviderDefaults::selection($project, MESSAGE_TYPE_SMS) !== []))
             && !($route->getLabel('auth.projectSMTPLogin', false) && (($project->getAttribute('smtp', [])['enabled'] ?? false) || ProviderDefaults::selection($project, MESSAGE_TYPE_EMAIL) !== []))
         ) {

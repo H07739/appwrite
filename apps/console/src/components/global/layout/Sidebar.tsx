@@ -46,6 +46,7 @@ import {
   Folder,
   Zap,
   MessageSquare,
+  Headset,
   Settings,
   BarChart3,
   Gauge,
@@ -171,7 +172,7 @@ interface SidebarCopy {
   }
 }
 
-const getNavItems = (projectId: string, sidebarCopy: SidebarCopy) => {
+const getNavItems = (projectId: string, sidebarCopy: SidebarCopy, supportLabel: string) => {
   const overviewItem: NavItem = {
     id: 'overview',
     label: sidebarCopy.items.overview,
@@ -247,6 +248,12 @@ const getNavItems = (projectId: string, sidebarCopy: SidebarCopy) => {
           label: sidebarCopy.items.messaging,
           icon: MessageSquare,
           path: `/projects/${projectId}/messaging`,
+        },
+        {
+          id: 'support',
+          label: supportLabel,
+          icon: Headset,
+          path: `/projects/${projectId}/support`,
         },
         {
           id: 'videos',
@@ -376,6 +383,7 @@ export function ConsoleSidebar({
   const { catalog } = useI18n()
   const t = useT()
   const sidebarCopy = catalog.app.sidebar
+  const supportLabel = t('Customer support')
   const accountWithPrefs = account as
     | { prefs?: Record<string, unknown> }
     | undefined
@@ -389,10 +397,10 @@ export function ConsoleSidebar({
     project?.teamId,
   )
 
-  const { overviewItem, settingsItem } = getNavItems(projectId, sidebarCopy)
+  const { overviewItem, settingsItem } = getNavItems(projectId, sidebarCopy, supportLabel)
 
   const visibleCategories = useMemo(() => {
-    const { navCategories: categories } = getNavItems(projectId, sidebarCopy)
+    const { navCategories: categories } = getNavItems(projectId, sidebarCopy, supportLabel)
     // Logs leaves "Soon" once runtime logs are on. Cloud only: self-hosted
     // doesn't serve `/v1/logs`.
     const logsReady = isCloudProfile() && features.runtimeLogs
@@ -448,6 +456,7 @@ export function ConsoleSidebar({
     features,
     access,
     sidebarCopy,
+    supportLabel,
     reviewsEnabled,
     projectData?.parentId,
   ])

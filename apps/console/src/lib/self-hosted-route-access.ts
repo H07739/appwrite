@@ -7,6 +7,10 @@ function normalizePath(pathname: string | null | undefined): string {
   return (pathname ?? '/').replace(/\/+$/, '') || '/'
 }
 
+export function isCustomerSupportPath(pathname: string): boolean {
+  return /^\/support\/[a-zA-Z0-9][a-zA-Z0-9_.-]{0,35}\/?$/.test(pathname)
+}
+
 /**
  * Routes a self-hosted console may render. Everything else (marketing, docs,
  * blog, changelog) belongs on appwrite.io.
@@ -20,6 +24,7 @@ export function isSelfHostedAllowedPath(
   if (path === '/') return true
   if (isConsoleAuthPath(path)) return true
   if (isConsoleAreaPath(path)) return true
+  if (isCustomerSupportPath(path)) return true
   if (path === '/debug' || path.startsWith('/debug/')) return true
   if (path === '/reset') return true
   // Public embed player. Signed-in visitors must stay here; bouncing them to

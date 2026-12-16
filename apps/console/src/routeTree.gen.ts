@@ -92,6 +92,7 @@ import { Route as IconsSpriteDotsvgRouteImport } from './routes/icons.sprite[.]s
 import { Route as LlmsFullTxtRouteImport } from './routes/llms-full.txt'
 import { Route as LlmsTxtRouteImport } from './routes/llms.txt'
 import { Route as PlayerVideoIdRouteImport } from './routes/player.$videoId'
+import { Route as SupportProjectIdRouteImport } from './routes/support.$projectId'
 import { Route as ApiBirdApiKeysRouteImport } from './routes/_api/bird/api-keys'
 import { Route as ApiBirdDomainsRouteImport } from './routes/_api/bird/domains'
 import { Route as ApiBirdSendersRouteImport } from './routes/_api/bird/senders'
@@ -233,6 +234,7 @@ import { Route as PublicProjectsProjectIdSandboxesRouteImport } from './routes/_
 import { Route as PublicProjectsProjectIdSettingsRouteImport } from './routes/_public/projects.$projectId.settings'
 import { Route as PublicProjectsProjectIdStorageRouteImport } from './routes/_public/projects.$projectId.storage'
 import { Route as PublicProjectsProjectIdStoresRouteImport } from './routes/_public/projects.$projectId.stores'
+import { Route as PublicProjectsProjectIdSupportRouteImport } from './routes/_public/projects.$projectId.support'
 import { Route as PublicProjectsProjectIdUsageRouteImport } from './routes/_public/projects.$projectId.usage'
 import { Route as PublicProjectsProjectIdVideosRouteImport } from './routes/_public/projects.$projectId.videos'
 import { Route as PublicOrganizationsOrgIdAgentIndexRouteImport } from './routes/_public/organizations.$orgId.agent.index'
@@ -967,6 +969,11 @@ const LlmsTxtRoute = LlmsTxtRouteImport.update({
 const PlayerVideoIdRoute = PlayerVideoIdRouteImport.update({
   id: '/player/$videoId',
   path: '/player/$videoId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportProjectIdRoute = SupportProjectIdRouteImport.update({
+  id: '/support/$projectId',
+  path: '/support/$projectId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiBirdApiKeysRoute = ApiBirdApiKeysRouteImport.update({
@@ -1752,6 +1759,12 @@ const PublicProjectsProjectIdStoresRoute =
   PublicProjectsProjectIdStoresRouteImport.update({
     id: '/stores',
     path: '/stores',
+    getParentRoute: () => PublicProjectsProjectIdRoute,
+  } as any)
+const PublicProjectsProjectIdSupportRoute =
+  PublicProjectsProjectIdSupportRouteImport.update({
+    id: '/support',
+    path: '/support',
     getParentRoute: () => PublicProjectsProjectIdRoute,
   } as any)
 const PublicProjectsProjectIdUsageRoute =
@@ -4000,6 +4013,7 @@ export interface FileRoutesByFullPath {
   '/llms-full/txt': typeof LlmsFullTxtRoute
   '/llms/txt': typeof LlmsTxtRoute
   '/player/$videoId': typeof PlayerVideoIdRoute
+  '/support/$projectId': typeof SupportProjectIdRoute
   '/docs/': typeof DocsIndexRoute
   '/bird/api-keys': typeof ApiBirdApiKeysRouteWithChildren
   '/bird/domains': typeof ApiBirdDomainsRoute
@@ -4138,6 +4152,7 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/settings': typeof PublicProjectsProjectIdSettingsRouteWithChildren
   '/projects/$projectId/storage': typeof PublicProjectsProjectIdStorageRouteWithChildren
   '/projects/$projectId/stores': typeof PublicProjectsProjectIdStoresRouteWithChildren
+  '/projects/$projectId/support': typeof PublicProjectsProjectIdSupportRoute
   '/projects/$projectId/usage': typeof PublicProjectsProjectIdUsageRouteWithChildren
   '/projects/$projectId/videos': typeof PublicProjectsProjectIdVideosRouteWithChildren
   '/agent/automations/': typeof PublicAgentAutomationsIndexRoute
@@ -4540,6 +4555,7 @@ export interface FileRoutesByTo {
   '/llms-full/txt': typeof LlmsFullTxtRoute
   '/llms/txt': typeof LlmsTxtRoute
   '/player/$videoId': typeof PlayerVideoIdRoute
+  '/support/$projectId': typeof SupportProjectIdRoute
   '/docs': typeof DocsIndexRoute
   '/bird/api-keys': typeof ApiBirdApiKeysRouteWithChildren
   '/bird/domains': typeof ApiBirdDomainsRoute
@@ -4658,6 +4674,7 @@ export interface FileRoutesByTo {
   '/projects/$projectId/onboarding': typeof PublicProjectsProjectIdOnboardingRoute
   '/projects/$projectId/overview': typeof PublicProjectsProjectIdOverviewRoute
   '/projects/$projectId/playground': typeof PublicProjectsProjectIdPlaygroundRoute
+  '/projects/$projectId/support': typeof PublicProjectsProjectIdSupportRoute
   '/agent/automations': typeof PublicAgentAutomationsIndexRoute
   '/agent/settings': typeof PublicAgentSettingsIndexRoute
   '/organizations/$orgId': typeof PublicOrganizationsOrgIdIndexRoute
@@ -5033,6 +5050,7 @@ export interface FileRoutesById {
   '/llms-full/txt': typeof LlmsFullTxtRoute
   '/llms/txt': typeof LlmsTxtRoute
   '/player/$videoId': typeof PlayerVideoIdRoute
+  '/support/$projectId': typeof SupportProjectIdRoute
   '/_marketing/': typeof MarketingIndexRoute
   '/docs/': typeof DocsIndexRoute
   '/_api/bird/api-keys': typeof ApiBirdApiKeysRouteWithChildren
@@ -5172,6 +5190,7 @@ export interface FileRoutesById {
   '/_public/projects/$projectId/settings': typeof PublicProjectsProjectIdSettingsRouteWithChildren
   '/_public/projects/$projectId/storage': typeof PublicProjectsProjectIdStorageRouteWithChildren
   '/_public/projects/$projectId/stores': typeof PublicProjectsProjectIdStoresRouteWithChildren
+  '/_public/projects/$projectId/support': typeof PublicProjectsProjectIdSupportRoute
   '/_public/projects/$projectId/usage': typeof PublicProjectsProjectIdUsageRouteWithChildren
   '/_public/projects/$projectId/videos': typeof PublicProjectsProjectIdVideosRouteWithChildren
   '/_public/agent/automations/': typeof PublicAgentAutomationsIndexRoute
@@ -5580,6 +5599,7 @@ export interface FileRouteTypes {
     | '/llms-full/txt'
     | '/llms/txt'
     | '/player/$videoId'
+    | '/support/$projectId'
     | '/docs/'
     | '/bird/api-keys'
     | '/bird/domains'
@@ -5718,6 +5738,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/settings'
     | '/projects/$projectId/storage'
     | '/projects/$projectId/stores'
+    | '/projects/$projectId/support'
     | '/projects/$projectId/usage'
     | '/projects/$projectId/videos'
     | '/agent/automations/'
@@ -6120,6 +6141,7 @@ export interface FileRouteTypes {
     | '/llms-full/txt'
     | '/llms/txt'
     | '/player/$videoId'
+    | '/support/$projectId'
     | '/docs'
     | '/bird/api-keys'
     | '/bird/domains'
@@ -6238,6 +6260,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/onboarding'
     | '/projects/$projectId/overview'
     | '/projects/$projectId/playground'
+    | '/projects/$projectId/support'
     | '/agent/automations'
     | '/agent/settings'
     | '/organizations/$orgId'
@@ -6612,6 +6635,7 @@ export interface FileRouteTypes {
     | '/llms-full/txt'
     | '/llms/txt'
     | '/player/$videoId'
+    | '/support/$projectId'
     | '/_marketing/'
     | '/docs/'
     | '/_api/bird/api-keys'
@@ -6751,6 +6775,7 @@ export interface FileRouteTypes {
     | '/_public/projects/$projectId/settings'
     | '/_public/projects/$projectId/storage'
     | '/_public/projects/$projectId/stores'
+    | '/_public/projects/$projectId/support'
     | '/_public/projects/$projectId/usage'
     | '/_public/projects/$projectId/videos'
     | '/_public/agent/automations/'
@@ -7118,6 +7143,7 @@ export interface RootRouteChildren {
   LlmsFullTxtRoute: typeof LlmsFullTxtRoute
   LlmsTxtRoute: typeof LlmsTxtRoute
   PlayerVideoIdRoute: typeof PlayerVideoIdRoute
+  SupportProjectIdRoute: typeof SupportProjectIdRoute
   ApiBirdApiKeysRoute: typeof ApiBirdApiKeysRouteWithChildren
   ApiBirdDomainsRoute: typeof ApiBirdDomainsRoute
   ApiBirdSendersRoute: typeof ApiBirdSendersRoute
@@ -7720,6 +7746,13 @@ declare module '@tanstack/react-router' {
       path: '/player/$videoId'
       fullPath: '/player/$videoId'
       preLoaderRoute: typeof PlayerVideoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support/$projectId': {
+      id: '/support/$projectId'
+      path: '/support/$projectId'
+      fullPath: '/support/$projectId'
+      preLoaderRoute: typeof SupportProjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_api/bird/api-keys': {
@@ -8707,6 +8740,13 @@ declare module '@tanstack/react-router' {
       path: '/stores'
       fullPath: '/projects/$projectId/stores'
       preLoaderRoute: typeof PublicProjectsProjectIdStoresRouteImport
+      parentRoute: typeof PublicProjectsProjectIdRoute
+    }
+    '/_public/projects/$projectId/support': {
+      id: '/_public/projects/$projectId/support'
+      path: '/support'
+      fullPath: '/projects/$projectId/support'
+      preLoaderRoute: typeof PublicProjectsProjectIdSupportRouteImport
       parentRoute: typeof PublicProjectsProjectIdRoute
     }
     '/_public/projects/$projectId/usage': {
@@ -13027,6 +13067,7 @@ interface PublicProjectsProjectIdRouteChildren {
   PublicProjectsProjectIdSettingsRoute: typeof PublicProjectsProjectIdSettingsRouteWithChildren
   PublicProjectsProjectIdStorageRoute: typeof PublicProjectsProjectIdStorageRouteWithChildren
   PublicProjectsProjectIdStoresRoute: typeof PublicProjectsProjectIdStoresRouteWithChildren
+  PublicProjectsProjectIdSupportRoute: typeof PublicProjectsProjectIdSupportRoute
   PublicProjectsProjectIdUsageRoute: typeof PublicProjectsProjectIdUsageRouteWithChildren
   PublicProjectsProjectIdVideosRoute: typeof PublicProjectsProjectIdVideosRouteWithChildren
   PublicProjectsProjectIdIndexRoute: typeof PublicProjectsProjectIdIndexRoute
@@ -13079,6 +13120,7 @@ const PublicProjectsProjectIdRouteChildren: PublicProjectsProjectIdRouteChildren
       PublicProjectsProjectIdStorageRouteWithChildren,
     PublicProjectsProjectIdStoresRoute:
       PublicProjectsProjectIdStoresRouteWithChildren,
+    PublicProjectsProjectIdSupportRoute: PublicProjectsProjectIdSupportRoute,
     PublicProjectsProjectIdUsageRoute:
       PublicProjectsProjectIdUsageRouteWithChildren,
     PublicProjectsProjectIdVideosRoute:
@@ -13271,6 +13313,7 @@ const rootRouteChildren: RootRouteChildren = {
   LlmsFullTxtRoute: LlmsFullTxtRoute,
   LlmsTxtRoute: LlmsTxtRoute,
   PlayerVideoIdRoute: PlayerVideoIdRoute,
+  SupportProjectIdRoute: SupportProjectIdRoute,
   ApiBirdApiKeysRoute: ApiBirdApiKeysRouteWithChildren,
   ApiBirdDomainsRoute: ApiBirdDomainsRoute,
   ApiBirdSendersRoute: ApiBirdSendersRoute,
