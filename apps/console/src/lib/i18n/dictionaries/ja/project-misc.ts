@@ -5369,7 +5369,6 @@ export const jaProjectMiscDictionary: Record<string, string> = {
   'Claim or release a conversation': '会話の担当引き受けまたは解除',
   'Send a support message': 'サポートメッセージの送信',
   'Signal a voice or video call': '音声通話またはビデオ通話のシグナリング',
-  'Agents': '担当者',
-  'Conversations': '会話',
-  'Calls': '通話',
+  'Support conversations': 'サポート会話',
+  'Support calls': 'サポート通話',
 }

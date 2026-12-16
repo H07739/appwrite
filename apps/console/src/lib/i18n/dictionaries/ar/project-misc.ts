@@ -5046,6 +5046,6 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Claim or release a conversation': 'استلام محادثة أو تحريرها',
   'Send a support message': 'إرسال رسالة دعم',
   'Signal a voice or video call': 'إشارات مكالمة صوتية أو فيديو',
-  'Agents': 'الموظفون',
-  'Calls': 'المكالمات',
+  'Support conversations': 'محادثات الدعم',
+  'Support calls': 'مكالمات الدعم',
 }

@@ -5263,7 +5263,6 @@ export const heProjectMiscDictionary: Record<string, string> = {
   'Claim or release a conversation': 'קבלת שיחה או שחרורה',
   'Send a support message': 'שליחת הודעת תמיכה',
   'Signal a voice or video call': 'איתות לשיחת קול או וידאו',
-  'Agents': 'נציגים',
-  'Conversations': 'שיחות',
-  'Calls': 'שיחות קול ווידאו',
+  'Support conversations': 'שיחות תמיכה',
+  'Support calls': 'שיחות קול ווידאו עם התמיכה',
 }

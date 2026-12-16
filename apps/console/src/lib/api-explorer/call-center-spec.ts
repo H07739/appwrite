@@ -172,7 +172,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
     get: operation({
       id: CALL_CENTER_OVERVIEW_OPERATION_ID,
       summary: 'Call center setup and sign-in',
-      group: 'Sign-in',
+      group: 'Call center sign-in',
       description:
         otpGuide +
         '\n\n' +
@@ -199,7 +199,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
     get: operation({
       id: 'getSupportPhoneOtpDelivery',
       summary: 'Check phone code delivery',
-      group: 'Sign-in',
+      group: 'Call center sign-in',
       auth: 'project',
       description:
         'Check delivery after requesting a phone OTP. Status values include `pending`, `sent`, `failed`, `unconfirmed`, `unknown`, and `test`. A `sent` status means the configured provider accepted the send. Use the received code to finish sign-in.',
@@ -216,7 +216,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
     get: operation({
       id: 'listSupportAgents',
       summary: 'List call center agents',
-      group: 'Agents',
+      group: 'Call center accounts',
       auth: 'admin',
       description:
         'Lists the registered employees, their sign-in contacts and whether each account is enabled.',
@@ -225,7 +225,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
     post: operation({
       id: 'createSupportAgent',
       summary: 'Create a call center agent',
-      group: 'Agents',
+      group: 'Call center accounts',
       auth: 'admin',
       status: 201,
       description:
@@ -253,7 +253,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
     patch: operation({
       id: 'updateSupportAgent',
       summary: 'Enable or disable an agent',
-      group: 'Agents',
+      group: 'Call center accounts',
       auth: 'admin',
       description:
         'Set `enabled` to false to block sign-in and revoke existing sessions and authentication tokens.',
@@ -265,7 +265,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
     delete: operation({
       id: 'deleteSupportAgent',
       summary: 'Delete a call center agent',
-      group: 'Agents',
+      group: 'Call center accounts',
       auth: 'admin',
       status: 204,
       description:
@@ -277,7 +277,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
     post: operation({
       id: 'createSupportConversation',
       summary: 'Start a support conversation',
-      group: 'Conversations',
+      group: 'Support conversations',
       status: 201,
       description:
         'A signed-in customer opens a conversation. Send the subject and first message, then use the returned `id` for subsequent requests.',
@@ -297,7 +297,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
     get: operation({
       id: 'getSupportConversation',
       summary: 'Read a conversation',
-      group: 'Conversations',
+      group: 'Support conversations',
       description:
         'Returns messages, assignment and the current call state. A customer can only open their own conversations. Use the returned cursor to request earlier messages.',
       parameters: [
@@ -309,7 +309,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
     patch: operation({
       id: 'updateSupportConversationAssignment',
       summary: 'Claim or release a conversation',
-      group: 'Conversations',
+      group: 'Support conversations',
       description:
         'An agent can claim an available conversation with `assigned: true` or release their own with `assigned: false`. A conversation assigned to a different agent is locked.',
       parameters: [conversationId],
@@ -322,7 +322,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
     post: operation({
       id: 'createSupportMessage',
       summary: 'Send a support message',
-      group: 'Conversations',
+      group: 'Support conversations',
       status: 201,
       description:
         'The customer or an authorized agent can post a message of up to 4,000 characters. The server returns the sender’s display name. An agent reply claims an available conversation.',
@@ -336,7 +336,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
     patch: operation({
       id: 'updateSupportCall',
       summary: 'Signal a voice or video call',
-      group: 'Calls',
+      group: 'Support calls',
       description: [
         'Use WebRTC in the browser over HTTPS and use `iceServers` from the support overview. Request microphone permission for audio calls and camera permission for video calls. This route exchanges signaling; media travels over the WebRTC connection.',
         'To invite the customer, the assigned agent or an agent claiming the conversation sends `operation: "invite"`, `media: "audio"` or `"video"`, and a browser-generated SDP offer in `sdp`.',
