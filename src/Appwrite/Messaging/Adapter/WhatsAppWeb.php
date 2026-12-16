@@ -83,7 +83,7 @@ final class WhatsAppWeb extends SMS
             $response->setDeliveredTo(1);
             $response->addResult($recipient);
         } else {
-            $response->addResult($recipient, $result['response']['message'] ?? 'WhatsApp Web bridge is unavailable.');
+            $response->addResult($recipient, $result['response']['message'] ?? 'WhatsApp Web bridge is unavailable.', code: $result['statusCode']);
         }
 
         return $response->toArray();

@@ -7,6 +7,7 @@ use Appwrite\Event\Publisher\Usage as UsagePublisher;
 use Appwrite\Messaging\Adapter\Mqtt;
 use Appwrite\Messaging\Adapter\Push\Appwrite as AppwritePush;
 use Appwrite\Messaging\Adapter\WhatsAppWeb;
+use Appwrite\Messaging\PhoneOtpDelivery;
 use Appwrite\Messaging\Provider;
 use Appwrite\Messaging\ProviderDefaults;
 use Appwrite\Messaging\Status as MessageStatus;
@@ -16,6 +17,7 @@ use Appwrite\Network\Validator\PublicHostname;
 use Appwrite\PubSub\Adapter\Pool as PubSubPool;
 use Appwrite\Storage\Encryption;
 use Appwrite\Usage\Context as UsageContext;
+use Utopia\Cache\Cache;
 use Utopia\Compression\Algorithms\GZIP;
 use Utopia\Compression\Algorithms\Zstd;
 use Utopia\Compression\Compression;
@@ -94,6 +96,7 @@ class Messaging extends Action
             ->inject('pools')
             ->inject('adapterForSMS')
             ->inject('publicHostname')
+            ->inject('cache')
             ->callback($this->action(...));
     }
 
@@ -119,7 +122,8 @@ class Messaging extends Action
         Telemetry $telemetry,
         Group $pools,
         ?SMSAdapter $adapterForSMS,
-        PublicHostname $publicHostname
+        PublicHostname $publicHostname,
+        Cache $cache,
     ): void {
         $this->telemetry = $telemetry;
         $this->pools = $pools;
@@ -142,7 +146,15 @@ class Messaging extends Action
                 if (($payload['providerType'] ?? '') === MESSAGE_TYPE_EMAIL) {
                     $this->sendLoginEmail($message, $project, $recipients, $dbForProject);
                 } else {
-                    $this->sendInternalSMSMessage($message, $project, $recipients, $adapterForSMS, $dbForProject);
+                    $track = $message->getAttribute('data', [])['trackSupportOtp'] ?? false;
+                    try {
+                        $this->sendInternalSMSMessage($message, $project, $recipients, $adapterForSMS, $dbForProject, $cache);
+                    } catch (\Throwable $error) {
+                        if ($track && PhoneOtpDelivery::get($cache, $project, $message->getId()) === 'pending') {
+                            PhoneOtpDelivery::set($cache, $project, $message->getId(), 'failed');
+                        }
+                        throw $error;
+                    }
                 }
                 break;
             case MESSAGE_SEND_TYPE_EXTERNAL:
@@ -1466,25 +1478,33 @@ class Messaging extends Action
         array $recipients,
         ?SMSAdapter $adapterForSMS,
         Database $dbForProject,
+        Cache $cache,
     ): void {
 
         if ($project->isEmpty()) {
             throw new \Exception('Project not set in payload');
         }
 
+        $data = $message->getAttribute('data', []);
+        $track = $data['trackSupportOtp'] ?? false;
         $denyList = System::getEnv('_APP_SMS_PROJECTS_DENY_LIST', '');
         $denyList = explode(',', $denyList);
         if (\in_array($project->getId(), $denyList)) {
             Span::add('message.skipped', 'project_denied');
+            if ($track) {
+                PhoneOtpDelivery::set($cache, $project, $message->getId(), 'failed');
+            }
             return;
         }
 
-        $data = $message->getAttribute('data', []);
         $providerId = $data['authProviderId'] ?? '';
         $useWhatsApp = ($data['phoneLoginTransport'] ?? '') === 'whatsapp-web';
         $phoneLogin = ($data['phoneLogin'] ?? false) || $useWhatsApp || $providerId !== '';
         if ($phoneLogin && !$this->hasLiveLoginToken($dbForProject, $message->getId(), TOKEN_TYPE_PHONE)) {
             Span::add('message.skipped', 'phone_token_expired');
+            if ($track) {
+                PhoneOtpDelivery::set($cache, $project, $message->getId(), 'failed');
+            }
             return;
         }
 
@@ -1524,7 +1544,14 @@ class Messaging extends Action
         ]);
 
         $result = $adapterForSMS->send($sms);
-        if (($useWhatsApp || $providerId !== '') && $result['deliveredTo'] !== 1) {
+        $delivered = $result['deliveredTo'] === 1;
+        $code = (int) ($result['results'][0]['code'] ?? 0);
+        if ($track) {
+            $status = $delivered ? 'sent' : ($useWhatsApp && \in_array($code, [0, 409], true) ? 'unconfirmed' : 'failed');
+            PhoneOtpDelivery::set($cache, $project, $message->getId(), $status);
+        }
+        if (($track || $useWhatsApp || $providerId !== '') && ! $delivered) {
+            Span::add('message.delivery_code', $code);
             throw new \RuntimeException('Phone login code delivery was not confirmed.');
         }
     }

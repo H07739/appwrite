@@ -1,5 +1,21 @@
 export const arProjectMiscDictionary: Record<string, string> = {
   'Call center sign-in': 'دخول موظفي الكول سنتر',
+  'Your support workspace': 'مساحة عمل الدعم',
+  'Respond to customers and take voice or video calls from your assigned support center.':
+    'تواصل ويا الزبائن بالرسائل ومكالمات الصوت والفيديو من مركز الدعم المعيّن إلك.',
+  'Enter a valid phone number with its country code.': 'أدخل رقم هاتف صحيح مع مفتاح الدولة.',
+  'The messaging provider accepted your code.': 'مزوّد الرسائل أكّد الإرسال.',
+  'The phone code could not be sent. Try again or use your registered email.':
+    'تعذّر إرسال رمز الهاتف. جرّب مرة ثانية أو استخدم بريدك المسجّل.',
+  'Delivery could not be confirmed. Check your messages before asking for another code.':
+    'ما تأكّدنا من الإرسال. شيّك رسائلك قبل طلب رمز ثاني.',
+  'Sending your code…': 'جارٍ إرسال الرمز…',
+  'Verify your sign-in': 'تحقّق من تسجيل دخولك',
+  'Enter the code for this phone number': 'أدخل الرمز لهذا الرقم',
+  'Enter the code for this email address': 'أدخل الرمز لهذا البريد',
+  'Change contact': 'تغيير وسيلة الدخول',
+  'Send another code': 'إرسال رمز آخر',
+  'Please wait…': 'انتظر لحظة…',
   'Open agent sign-in page': 'فتح رابط دخول الموظفين',
   'Sign in with a registered call center account.': 'سجّل بحساب موظف مسجّل في الكول سنتر.',
   'Sign in using the email or phone registered by your administrator.': 'سجّل بالإيميل أو رقم الهاتف اللي سجّله الأدمن إلك.',

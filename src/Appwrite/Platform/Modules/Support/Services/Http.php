@@ -11,6 +11,7 @@ use Appwrite\Platform\Modules\Support\Http\Conversations\Create as CreateSupport
 use Appwrite\Platform\Modules\Support\Http\Conversations\Get as GetSupportConversation;
 use Appwrite\Platform\Modules\Support\Http\Conversations\Messages\Create as CreateSupportMessage;
 use Appwrite\Platform\Modules\Support\Http\Conversations\Update as UpdateSupportConversationAssignment;
+use Appwrite\Platform\Modules\Support\Http\Delivery\Get as GetSupportPhoneOtpDelivery;
 use Appwrite\Platform\Modules\Support\Http\Get as GetSupportOverview;
 use Utopia\Platform\Service;
 
@@ -22,6 +23,7 @@ class Http extends Service
         $this->addAction('createSupportAgent', CreateSupportAgent::class);
         $this->addAction('listSupportAgents', ListSupportAgents::class);
         $this->addAction('updateSupportAgent', UpdateSupportAgent::class);
+        $this->addAction('getSupportPhoneOtpDelivery', GetSupportPhoneOtpDelivery::class);
         $this->addAction('getSupportOverview', GetSupportOverview::class);
         $this->addAction('createSupportCenter', CreateSupportCenter::class);
         $this->addAction('createSupportConversation', CreateSupportConversation::class);

@@ -11,6 +11,7 @@ use Appwrite\Event\Event;
 use Appwrite\Event\Message\Messaging as MessagingMessage;
 use Appwrite\Event\Publisher\Messaging as MessagingPublisher;
 use Appwrite\Extend\Exception;
+use Appwrite\Messaging\PhoneOtpDelivery;
 use Appwrite\Messaging\ProviderDefaults;
 use Appwrite\Messaging\WhatsAppPhoneLogin;
 use Appwrite\Platform\Action;
@@ -25,6 +26,7 @@ use Appwrite\Utopia\Request;
 use Appwrite\Utopia\Response;
 use Utopia\Auth\Proofs\Code as ProofsCode;
 use Utopia\Auth\Store;
+use Utopia\Cache\Cache;
 use Utopia\Database\Database;
 use Utopia\Database\DateTime;
 use Utopia\Database\Document;
@@ -84,6 +86,7 @@ class Create extends Action
             ->param('phone', '', new Phone(), 'Phone number. Format this number with a leading \'+\' and a country code, e.g., +16175551212.')
             ->param('supportAgent', false, new Boolean(), 'Request a code for a registered support agent.', true)
             ->inject('dbForPlatform')
+            ->inject('cache')
             ->inject('request')
             ->inject('response')
             ->inject('project')
@@ -107,6 +110,7 @@ class Create extends Action
         string $phone,
         bool $supportAgent,
         Database $dbForPlatform,
+        Cache $cache,
         Request $request,
         Response $response,
         Document $project,
@@ -257,6 +261,7 @@ class Create extends Action
                 'data' => [
                     'content' => $message,
                     'phoneLogin' => true,
+                    ...($supportAgent ? ['trackSupportOtp' => true] : []),
                     ...($useWhatsApp ? ['phoneLoginTransport' => 'whatsapp-web'] : []),
                     ...($providerId !== '' ? ['authProviderId' => $providerId] : []),
                 ],
@@ -283,6 +288,9 @@ class Create extends Action
         }));
 
         $dbForProject->purgeCachedDocument('users', $recipient->getId());
+        if ($supportAgent) {
+            PhoneOtpDelivery::set($cache, $project, $token->getId(), $sms === null ? 'test' : 'pending');
+        }
         if ($sms !== null) {
             $publisherForMessaging->enqueue($sms);
         }

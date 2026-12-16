@@ -14,6 +14,7 @@ const origin = 'https://web.whatsapp.com'
 const qrSelector = '[data-ref] canvas'
 const messageSelector = '#main [data-id]'
 const uncertain = { status: 409, message: 'WhatsApp send could not be confirmed. Check the chat before retrying.' }
+const notReady = { status: 503, message: 'Link the WhatsApp Web session first.' }
 const context = await chromium.launchPersistentContext('/session', {
   headless: false,
   locale: 'en-US',
@@ -54,7 +55,7 @@ async function readMessage(request) {
 let pending = 0
 let queue = Promise.resolve()
 
-async function send({ id, to, text }) {
+async function sendAttempt({ id, to, text }) {
   const record = '/session/sends/' + id
   const previous = await readFile(record, 'utf8').catch(error => {
     if (error.code !== 'ENOENT') throw error
@@ -65,7 +66,7 @@ async function send({ id, to, text }) {
   // Latch the linked-device state before navigating, so an unpaired request
   // cannot replace the code displayed on the pairing page.
   if (!await page.locator('#pane-side').isVisible()) {
-    return { status: 409, message: 'Link the WhatsApp Web session first.' }
+    return notReady
   }
 
   const url = new URL('/send', origin)
@@ -73,11 +74,13 @@ async function send({ id, to, text }) {
   const draftMarker = randomUUID()
   url.searchParams.set('text', draftMarker)
   let recorded = false
+  let stage = 'navigation'
   try {
     await page.goto(url.toString(), { waitUntil: 'domcontentloaded', timeout: 18_000 })
     // The click-to-chat route fills this unique draft only after the phone
     // number was accepted. Avoid sending to a chat restored by the browser.
     const composer = page.locator('#main footer [contenteditable="true"][role="textbox"]')
+    stage = 'composer'
     await composer.filter({ hasText: draftMarker }).waitFor({ timeout: 15_000 })
     await composer.fill(text, { timeout: 4_000 })
     const normalize = value => value.replace(/\s+/g, ' ').trim()
@@ -95,9 +98,11 @@ async function send({ id, to, text }) {
         has: page.locator('[data-icon="send"], [data-icon="wds-ic-send-filled"]'),
       }))
       .first()
-    await sendButton.click({ trial: true, timeout: 4000 })
+    stage = 'send-control'
+    await sendButton.click({ trial: true, timeout: 5000 })
     await writeFile(record, 'pending', { flag: 'wx', mode: 0o600 })
     recorded = true
+    stage = 'confirmation'
     await sendButton.click({ timeout: 4000 })
     await page.waitForFunction(
       ({ selector, previousIds, expectedText }) => [...document.querySelectorAll(selector)]
@@ -110,16 +115,22 @@ async function send({ id, to, text }) {
     await rename(record + '.sent', record)
     return { status: 200 }
   } catch {
-    return recorded
-      ? uncertain
-      : { status: 422, message: 'WhatsApp could not open this number or prepare the message.' }
-  } finally {
-    // Restore the linked-device screen for the next operation after a
-    // disconnected session or an invalid number.
-    if (!await page.locator('#pane-side').isVisible()) {
-      await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 8_000 }).catch(() => {})
-    }
+    // A recorded attempt may already have sent a message. Never click again.
+    console.warn(JSON.stringify({ event: 'whatsapp-send', stage, recorded }))
+    return recorded ? uncertain : { status: 422, message: 'WhatsApp could not open this number or prepare the message.' }
   }
+}
+
+async function send(message) {
+  const result = await sendAttempt(message)
+  if (result.status !== 422) return result
+
+  // The first attempt stopped before clicking Send. Refresh the linked session
+  // before retrying, rather than waiting on the old chat or its stale dialog.
+  await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 12_000 }).catch(() => {})
+  const linked = page.locator('#pane-side')
+  if (!await linked.waitFor({ timeout: 12_000 }).then(() => true, () => false)) return notReady
+  return sendAttempt(message)
 }
 
 async function pairingStatus() {
