@@ -22,6 +22,7 @@ import { sdk } from '@/lib/appwrite/sdk'
 import { useT } from '@/lib/i18n/translate'
 import { functionsQueryOptions } from '@/lib/react-query/hooks/functions'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
+import { Fly4allTestPanel } from './Fly4allTestPanel'
 
 type Environment = 'test' | 'production'
 type Profile = { providers: string[]; filter: string }
@@ -292,6 +293,9 @@ function EndpointEditor({
     ? apiBase + '/' + encodeURIComponent(endpoint.id) + '/' + environment
     : ''
   const unsaved = JSON.stringify(draft) !== JSON.stringify(makeDraft(endpoint))
+  const hasHotelTest =
+    endpoint?.configuration.test.providers.includes('fly4all-guest-hotels') ===
+    true
 
   function changeProfile(profile: Profile) {
     setDraft((prev) => ({
@@ -336,6 +340,15 @@ function EndpointEditor({
 
   return (
     <section className="min-w-0 space-y-6 rounded-xl border border-border bg-card p-4 sm:p-6">
+      {endpoint && environment === 'test' && hasHotelTest && (
+        <Fly4allTestPanel
+          disabled={busy || unsaved}
+          testing={testing}
+          result={result}
+          error={testError}
+          onSearch={(input) => onTest(endpoint.id, input)}
+        />
+      )}
       <form
         id="external-endpoint-editor"
         onSubmit={(event) => {
@@ -624,7 +637,7 @@ function EndpointEditor({
               </Button>
             </div>
           </div>
-          {environment === 'test' && (
+          {environment === 'test' && !hasHotelTest && (
             <div className="space-y-3">
               <Label htmlFor="external-test-input">
                 {t('Test request input')}

@@ -1,4 +1,44 @@
 /**
+  "Test Fly4all hotel search":
+    "בדיקת חיפוש מלונות ב-Fly4all",
+  "Use English names for the city and nationality. The search is for one room.":
+    "הזינו את שם העיר והאזרחות באנגלית. החיפוש הוא לחדר אחד.",
+  "Enter a city and a nationality.":
+    "הזינו עיר ואזרחות.",
+  "Destination city":
+    "עיר היעד",
+  "Guest nationality":
+    "אזרחות האורח",
+  "Number of adults":
+    "מספר מבוגרים",
+  "Check-in date":
+    "תאריך צ׳ק-אין",
+  "Check-out date":
+    "תאריך צ׳ק-אאוט",
+  "Searching hotels…":
+    "חיפוש מלונות…",
+  "Search hotels":
+    "חיפוש מלונות",
+  "Save endpoint changes before testing.":
+    "שמרו את השינויים בנקודת הקצה לפני הבדיקה.",
+  "The hotel search failed.":
+    "חיפוש המלונות נכשל.",
+  "Hotel search results":
+    "תוצאות חיפוש המלונות",
+  "Hotels found":
+    "מלונות שנמצאו",
+  "Fly4all returned partial results. More hotels may be available.":
+    "Fly4all החזיר תוצאות חלקיות. ייתכן שמלונות נוספים זמינים.",
+  "Hotel name":
+    "שם המלון",
+  "Nightly price":
+    "מחיר ללילה",
+  "Stay total":
+    "מחיר כולל לשהייה",
+  "No hotels were found for this search.":
+    "לא נמצאו מלונות בחיפוש הזה.",
+  "View JSON response":
+    "הצגת תגובת JSON",
   "External service providers":
     "ספקי שירות חיצוניים",
   "Combine several functions behind one API endpoint.":

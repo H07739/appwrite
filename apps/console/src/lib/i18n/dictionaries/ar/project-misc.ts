@@ -1,4 +1,44 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  "Test Fly4all hotel search":
+    "تجربة بحث الفنادق من Fly4all",
+  "Use English names for the city and nationality. The search is for one room.":
+    "اكتب اسم المدينة والجنسية بالإنجليزي. البحث لغرفة واحدة.",
+  "Enter a city and a nationality.":
+    "أدخل اسم المدينة والجنسية.",
+  "Destination city":
+    "مدينة الوجهة",
+  "Guest nationality":
+    "جنسية النزيل",
+  "Number of adults":
+    "عدد البالغين",
+  "Check-in date":
+    "تاريخ الدخول",
+  "Check-out date":
+    "تاريخ الخروج",
+  "Searching hotels…":
+    "جارٍ البحث عن الفنادق…",
+  "Search hotels":
+    "بحث عن الفنادق",
+  "Save endpoint changes before testing.":
+    "احفظ تغييرات نقطة النهاية حتى تقدر تجرّب البحث.",
+  "The hotel search failed.":
+    "تعذّر البحث عن الفنادق.",
+  "Hotel search results":
+    "نتائج بحث الفنادق",
+  "Hotels found":
+    "عدد الفنادق",
+  "Fly4all returned partial results. More hotels may be available.":
+    "Fly4all رجّع نتائج جزئية. ممكن تتوفر فنادق إضافية.",
+  "Hotel name":
+    "اسم الفندق",
+  "Nightly price":
+    "سعر الليلة",
+  "Stay total":
+    "إجمالي الإقامة",
+  "No hotels were found for this search.":
+    "ما لقينا فنادق لهذا البحث.",
+  "View JSON response":
+    "عرض استجابة JSON",
   "External service providers":
     "مزودو الخدمات الخارجية",
   "Combine several functions behind one API endpoint.":
