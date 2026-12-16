@@ -7,8 +7,8 @@ function normalizePath(pathname: string | null | undefined): string {
   return (pathname ?? '/').replace(/\/+$/, '') || '/'
 }
 
-export function isCustomerSupportPath(pathname: string): boolean {
-  return /^\/support\/[a-zA-Z0-9][a-zA-Z0-9_.-]{0,35}\/?$/.test(pathname)
+export function isPublicSupportPath(pathname: string): boolean {
+  return /^\/support(?:-agent)?\/[a-zA-Z0-9][a-zA-Z0-9_.-]{0,35}\/?$/.test(pathname)
 }
 
 /**
@@ -24,7 +24,7 @@ export function isSelfHostedAllowedPath(
   if (path === '/') return true
   if (isConsoleAuthPath(path)) return true
   if (isConsoleAreaPath(path)) return true
-  if (isCustomerSupportPath(path)) return true
+  if (isPublicSupportPath(path)) return true
   if (path === '/debug' || path.startsWith('/debug/')) return true
   if (path === '/reset') return true
   // Public embed player. Signed-in visitors must stay here; bouncing them to

@@ -95,6 +95,7 @@ class Update extends Base
             ->inject('queueForRealtime')
             ->inject('authDevice')
             ->inject('publisherForDeletes')
+            ->inject('dbForPlatform')
             ->callback($this->action(...));
     }
 
@@ -121,7 +122,8 @@ class Update extends Base
         Realtime $queueForRealtime,
         ?Document $authDevice,
         DeletePublisher $publisherForDeletes,
+        Database $dbForPlatform,
     ): void {
-        $this->createSession($userId, $secret, $request, $response, $user, $dbForProject, $project, $platform, $locale, $geo, $queueForEvents, $bus, $store, $proofForToken, $proofForCode, $domainVerification, $cookieDomain, $authorization, $mqtt, $queueForRealtime, $authDevice, $publisherForDeletes);
+        $this->createSession($userId, $secret, $request, $response, $user, $dbForProject, $project, $platform, $locale, $geo, $queueForEvents, $bus, $store, $proofForToken, $proofForCode, $domainVerification, $cookieDomain, $authorization, $mqtt, $queueForRealtime, $authDevice, $publisherForDeletes, $dbForPlatform);
     }
 }

@@ -92,6 +92,7 @@ import { Route as IconsSpriteDotsvgRouteImport } from './routes/icons.sprite[.]s
 import { Route as LlmsFullTxtRouteImport } from './routes/llms-full.txt'
 import { Route as LlmsTxtRouteImport } from './routes/llms.txt'
 import { Route as PlayerVideoIdRouteImport } from './routes/player.$videoId'
+import { Route as SupportAgentProjectIdRouteImport } from './routes/support-agent.$projectId'
 import { Route as SupportProjectIdRouteImport } from './routes/support.$projectId'
 import { Route as ApiBirdApiKeysRouteImport } from './routes/_api/bird/api-keys'
 import { Route as ApiBirdDomainsRouteImport } from './routes/_api/bird/domains'
@@ -969,6 +970,11 @@ const LlmsTxtRoute = LlmsTxtRouteImport.update({
 const PlayerVideoIdRoute = PlayerVideoIdRouteImport.update({
   id: '/player/$videoId',
   path: '/player/$videoId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportAgentProjectIdRoute = SupportAgentProjectIdRouteImport.update({
+  id: '/support-agent/$projectId',
+  path: '/support-agent/$projectId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SupportProjectIdRoute = SupportProjectIdRouteImport.update({
@@ -4013,6 +4019,7 @@ export interface FileRoutesByFullPath {
   '/llms-full/txt': typeof LlmsFullTxtRoute
   '/llms/txt': typeof LlmsTxtRoute
   '/player/$videoId': typeof PlayerVideoIdRoute
+  '/support-agent/$projectId': typeof SupportAgentProjectIdRoute
   '/support/$projectId': typeof SupportProjectIdRoute
   '/docs/': typeof DocsIndexRoute
   '/bird/api-keys': typeof ApiBirdApiKeysRouteWithChildren
@@ -4555,6 +4562,7 @@ export interface FileRoutesByTo {
   '/llms-full/txt': typeof LlmsFullTxtRoute
   '/llms/txt': typeof LlmsTxtRoute
   '/player/$videoId': typeof PlayerVideoIdRoute
+  '/support-agent/$projectId': typeof SupportAgentProjectIdRoute
   '/support/$projectId': typeof SupportProjectIdRoute
   '/docs': typeof DocsIndexRoute
   '/bird/api-keys': typeof ApiBirdApiKeysRouteWithChildren
@@ -5050,6 +5058,7 @@ export interface FileRoutesById {
   '/llms-full/txt': typeof LlmsFullTxtRoute
   '/llms/txt': typeof LlmsTxtRoute
   '/player/$videoId': typeof PlayerVideoIdRoute
+  '/support-agent/$projectId': typeof SupportAgentProjectIdRoute
   '/support/$projectId': typeof SupportProjectIdRoute
   '/_marketing/': typeof MarketingIndexRoute
   '/docs/': typeof DocsIndexRoute
@@ -5599,6 +5608,7 @@ export interface FileRouteTypes {
     | '/llms-full/txt'
     | '/llms/txt'
     | '/player/$videoId'
+    | '/support-agent/$projectId'
     | '/support/$projectId'
     | '/docs/'
     | '/bird/api-keys'
@@ -6141,6 +6151,7 @@ export interface FileRouteTypes {
     | '/llms-full/txt'
     | '/llms/txt'
     | '/player/$videoId'
+    | '/support-agent/$projectId'
     | '/support/$projectId'
     | '/docs'
     | '/bird/api-keys'
@@ -6635,6 +6646,7 @@ export interface FileRouteTypes {
     | '/llms-full/txt'
     | '/llms/txt'
     | '/player/$videoId'
+    | '/support-agent/$projectId'
     | '/support/$projectId'
     | '/_marketing/'
     | '/docs/'
@@ -7143,6 +7155,7 @@ export interface RootRouteChildren {
   LlmsFullTxtRoute: typeof LlmsFullTxtRoute
   LlmsTxtRoute: typeof LlmsTxtRoute
   PlayerVideoIdRoute: typeof PlayerVideoIdRoute
+  SupportAgentProjectIdRoute: typeof SupportAgentProjectIdRoute
   SupportProjectIdRoute: typeof SupportProjectIdRoute
   ApiBirdApiKeysRoute: typeof ApiBirdApiKeysRouteWithChildren
   ApiBirdDomainsRoute: typeof ApiBirdDomainsRoute
@@ -7746,6 +7759,13 @@ declare module '@tanstack/react-router' {
       path: '/player/$videoId'
       fullPath: '/player/$videoId'
       preLoaderRoute: typeof PlayerVideoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support-agent/$projectId': {
+      id: '/support-agent/$projectId'
+      path: '/support-agent/$projectId'
+      fullPath: '/support-agent/$projectId'
+      preLoaderRoute: typeof SupportAgentProjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/support/$projectId': {
@@ -13313,6 +13333,7 @@ const rootRouteChildren: RootRouteChildren = {
   LlmsFullTxtRoute: LlmsFullTxtRoute,
   LlmsTxtRoute: LlmsTxtRoute,
   PlayerVideoIdRoute: PlayerVideoIdRoute,
+  SupportAgentProjectIdRoute: SupportAgentProjectIdRoute,
   SupportProjectIdRoute: SupportProjectIdRoute,
   ApiBirdApiKeysRoute: ApiBirdApiKeysRouteWithChildren,
   ApiBirdDomainsRoute: ApiBirdDomainsRoute,
@@ -13337,13 +13358,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

@@ -2,6 +2,9 @@
 
 namespace Appwrite\Platform\Modules\Support\Services;
 
+use Appwrite\Platform\Modules\Support\Http\Agents\Create as CreateSupportAgent;
+use Appwrite\Platform\Modules\Support\Http\Agents\Update as UpdateSupportAgent;
+use Appwrite\Platform\Modules\Support\Http\Agents\XList as ListSupportAgents;
 use Appwrite\Platform\Modules\Support\Http\Centers\Create as CreateSupportCenter;
 use Appwrite\Platform\Modules\Support\Http\Conversations\Call\Update as UpdateSupportCall;
 use Appwrite\Platform\Modules\Support\Http\Conversations\Create as CreateSupportConversation;
@@ -16,6 +19,9 @@ class Http extends Service
     public function __construct()
     {
         $this->type = self::TYPE_HTTP;
+        $this->addAction('createSupportAgent', CreateSupportAgent::class);
+        $this->addAction('listSupportAgents', ListSupportAgents::class);
+        $this->addAction('updateSupportAgent', UpdateSupportAgent::class);
         $this->addAction('getSupportOverview', GetSupportOverview::class);
         $this->addAction('createSupportCenter', CreateSupportCenter::class);
         $this->addAction('createSupportConversation', CreateSupportConversation::class);

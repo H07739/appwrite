@@ -5,6 +5,7 @@ namespace Appwrite\Platform\Modules\Support\Http;
 use Appwrite\Abuse\Limit;
 use Appwrite\Auth\Key;
 use Appwrite\Extend\Exception;
+use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\Platform\Modules\Support\SupportStore;
 use Appwrite\Utopia\Database\Documents\User;
 use Utopia\Database\Database;
@@ -21,6 +22,7 @@ abstract class SupportAction extends Action
         $this->groups(['api', 'support'])
             ->label('scope', 'account')
             ->label('abuse.enforce', true)
+            ->label('support.account', true)
             ->label('abuse', [Limit::attempts(['projectId', 'userId', 'url'], $write ? 60 : 180, seconds: 60)]);
     }
 
@@ -46,6 +48,18 @@ abstract class SupportAction extends Action
             throw new Exception(Exception::USER_UNAUTHORIZED);
         }
 
-        return new SupportStore($db, (string) $project->getSequence(), $user, $operator);
+        $employee = $operator ? null : SupportRoster::active($db, $project, $user);
+        if (! $operator && SupportRoster::isAgentAccount($user->getId()) && $employee === null) {
+            throw new Exception(Exception::USER_UNAUTHORIZED);
+        }
+
+        return new SupportStore(
+            $db,
+            (string) $project->getSequence(),
+            $user,
+            $operator || $employee !== null,
+            SupportRoster::isAdministrator($mode, $db->getAuthorization()->getRoles()),
+            $employee?->getAttribute('centerId', '') ?? '',
+        );
     }
 }

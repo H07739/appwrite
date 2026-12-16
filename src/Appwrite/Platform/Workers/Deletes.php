@@ -2,6 +2,7 @@
 
 namespace Appwrite\Platform\Workers;
 
+use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\Platform\Modules\Support\SupportStore;
 use Appwrite\Alert\Monitors;
 use Appwrite\Bus\Events\RuleDeleted;
@@ -1363,6 +1364,7 @@ class Deletes extends Action
         $projectInternalId = $document->getSequence();
 
         SupportStore::deleteProject($dbForPlatform, (string) $document->getSequence());
+        SupportRoster::deleteProject($dbForPlatform, (string) $document->getSequence());
         $executionStore?->deleteProject($projectId);
         try {
             $logs?->delete($projectId);

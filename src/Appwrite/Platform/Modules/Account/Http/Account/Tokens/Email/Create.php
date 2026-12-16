@@ -2,6 +2,7 @@
 
 namespace Appwrite\Platform\Modules\Account\Http\Account\Tokens\Email;
 
+use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\Abuse\Limit;
 use Appwrite\Auth\Key;
 use Appwrite\Auth\OTPToken;
@@ -61,6 +62,7 @@ class Create extends Action
             ->desc('Create email token (OTP)')
             ->groups(['api', 'account', 'auth'])
             ->label('scope', 'sessions.write')
+            ->label('auth.supportAgent', true)
             ->label('auth.type', 'email-otp')
             ->label('auth.projectSMTPLogin', true)
             ->label('audits.event', 'session.create')
@@ -85,6 +87,8 @@ class Create extends Action
             ->param('userId', 'unique()', fn (Database $dbForProject) => new CustomId(false, $dbForProject->getMaxUidLength()), 'ID for a new account: if the email address has never been used, a new account is created with this ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can\'t start with a special char. Max length is 36 chars. If the address already has an account, it keeps its own ID. Either way, pass the returned token\'s `$id` as tokenId to createSession.', true, ['dbForProject'])
             ->param('email', '', new EmailValidator(), 'User email.')
             ->param('phrase', false, new Boolean(), 'Toggle for security phrase. If enabled, email will be send with a randomly generated phrase and the phrase will also be included in the response. Confirming phrases match increases the security of your authentication flow.', true)
+            ->param('supportAgent', false, new Boolean(), 'Request a code for a registered support agent.', true)
+            ->inject('dbForPlatform')
             ->inject('request')
             ->inject('response')
             ->inject('project')
@@ -107,6 +111,8 @@ class Create extends Action
         string $userId,
         string $email,
         bool $phrase,
+        bool $supportAgent,
+        Database $dbForPlatform,
         Request $request,
         Response $response,
         Document $project,
@@ -142,6 +148,7 @@ class Create extends Action
         $userId = $userId === 'unique()' ? Id::unique() : $userId;
 
         $result = $dbForProject->findOne('users', [Query::equal('email', [$email])]);
+        SupportRoster::validateLogin($dbForPlatform, $project, $result, $supportAgent);
         if (!$result->isEmpty()) {
             $recipient = $result;
         } else {

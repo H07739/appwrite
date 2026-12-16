@@ -14,6 +14,7 @@ import {
   type SupportRoom,
 } from './api'
 import { ConversationPane } from './ConversationPane'
+import { SupportAgents } from './SupportAgents'
 
 export function SupportDesk({
   client,
@@ -49,6 +50,7 @@ export function SupportDesk({
     retry: false,
   })
   const data = desk.data
+  const canManage = !!data?.canManage
   const rooms = new Map(
     (data?.conversations ?? []).map((room) => [room.id, room]),
   )
@@ -129,6 +131,24 @@ export function SupportDesk({
     }
   }
 
+  if (!staff && data?.employee) {
+    return (
+      <section className="mx-auto max-w-lg space-y-3 p-6">
+        <h1 className="text-xl font-semibold">{t('Call center sign-in')}</h1>
+        <p className="text-sm text-muted-foreground">
+          {t(
+            'This is a call center account. Open the agent workspace to assist customers.',
+          )}
+        </p>
+        <Button asChild>
+          <a href={'/support-agent/' + encodeURIComponent(projectId)}>
+            {t('Open agent sign-in page')}
+          </a>
+        </Button>
+      </section>
+    )
+  }
+
   return (
     <div className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
@@ -143,19 +163,39 @@ export function SupportDesk({
             )}
           </div>
         </div>
-        {staff && (
-          <Button asChild variant="outline">
-            <a
-              href={'/support/' + encodeURIComponent(projectId)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <ExternalLink className="size-4" />
-              {t('Open customer support page')}
-            </a>
-          </Button>
+        {staff && canManage && (
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline">
+              <a
+                href={'/support/' + encodeURIComponent(projectId)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <ExternalLink className="size-4" />
+                {t('Open customer support page')}
+              </a>
+            </Button>
+            <Button asChild variant="outline">
+              <a
+                href={'/support-agent/' + encodeURIComponent(projectId)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <ExternalLink className="size-4" />
+                {t('Open agent sign-in page')}
+              </a>
+            </Button>
+          </div>
         )}
       </header>
+      {canManage && data && (
+        <SupportAgents
+          client={client}
+          projectId={projectId}
+          identity={identity}
+          centers={data.centers}
+        />
+      )}
 
       {incoming && (
         <div
@@ -211,18 +251,20 @@ export function SupportDesk({
                   </option>
                 ))}
               </select>
-              <Button
-                variant="outline"
-                className="w-full"
-                disabled={!staff && data.centers.length === 0}
-                onClick={() => {
-                  setCreating(!creating)
-                  setError('')
-                }}
-              >
-                <Plus className="size-4" />
-                {staff ? t('Add support center') : t('New conversation')}
-              </Button>
+              {(!staff || canManage) && (
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  disabled={!staff && data.centers.length === 0}
+                  onClick={() => {
+                    setCreating(!creating)
+                    setError('')
+                  }}
+                >
+                  <Plus className="size-4" />
+                  {staff ? t('Add support center') : t('New conversation')}
+                </Button>
+              )}
             </section>
             <section className="rounded-xl border border-border bg-card">
               <h2 className="border-b border-border px-4 py-3 text-sm font-semibold">

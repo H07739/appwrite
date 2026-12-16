@@ -14,6 +14,7 @@ use Appwrite\Extend\Exception;
 use Appwrite\Messaging\ProviderDefaults;
 use Appwrite\Messaging\WhatsAppPhoneLogin;
 use Appwrite\Platform\Action;
+use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\SDK\AuthType;
 use Appwrite\SDK\ContentType;
 use Appwrite\SDK\Method;
@@ -37,6 +38,7 @@ use Utopia\Locale\Locale;
 use Utopia\Messaging\Adapter\SMS\GEOSMS\CallingCode;
 use Utopia\Platform\Scope\HTTP;
 use Utopia\System\System;
+use Utopia\Validator\Boolean;
 
 class Create extends Action
 {
@@ -56,6 +58,7 @@ class Create extends Action
             ->desc('Create phone token')
             ->groups(['api', 'account', 'auth'])
             ->label('scope', 'sessions.write')
+            ->label('auth.supportAgent', true)
             ->label('auth.type', 'phone')
             ->label('auth.whatsappPhoneLogin', true)
             ->label('audits.event', 'session.create')
@@ -79,6 +82,8 @@ class Create extends Action
             ])
             ->param('userId', 'unique()', fn (Database $dbForProject) => new CustomId(false, $dbForProject->getMaxUidLength()), 'ID for a new account: if the phone number has never been used, a new account is created with this ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can\'t start with a special char. Max length is 36 chars. If the number already has an account, it keeps its own ID. Either way, pass the returned token\'s `$id` as tokenId to createSession.', true, ['dbForProject'])
             ->param('phone', '', new Phone(), 'Phone number. Format this number with a leading \'+\' and a country code, e.g., +16175551212.')
+            ->param('supportAgent', false, new Boolean(), 'Request a code for a registered support agent.', true)
+            ->inject('dbForPlatform')
             ->inject('request')
             ->inject('response')
             ->inject('project')
@@ -100,6 +105,8 @@ class Create extends Action
     public function action(
         string $userId,
         string $phone,
+        bool $supportAgent,
+        Database $dbForPlatform,
         Request $request,
         Response $response,
         Document $project,
@@ -146,6 +153,7 @@ class Create extends Action
         $userId = $userId === 'unique()' ? Id::unique() : $userId;
 
         $result = $dbForProject->findOne('users', [Query::equal('phone', [$phone])]);
+        SupportRoster::validateLogin($dbForPlatform, $project, $result, $supportAgent);
         if (!$result->isEmpty()) {
             $recipient = $result;
         } else {

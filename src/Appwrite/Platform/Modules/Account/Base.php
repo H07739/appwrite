@@ -3,6 +3,7 @@
 namespace Appwrite\Platform\Modules\Account;
 
 use Ahc\Jwt\JWT;
+use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\Auth\AuthDevice;
 use Appwrite\Auth\EncryptionKey;
 use Appwrite\Auth\MFA\Type;
@@ -194,7 +195,7 @@ abstract class Base extends Action
         return $status;
     }
 
-    protected function createSession(string $tokenId, string $secret, Request $request, Response $response, User $user, Database $dbForProject, Document $project, array $platform, Locale $locale, Geo $geo, Event $queueForEvents, Bus $bus, Store $store, ProofsToken $proofForToken, ProofsCode $proofForCode, bool $domainVerification, ?string $cookieDomain, Authorization $authorization, Mqtt $mqtt, Realtime $queueForRealtime, ?Document $authDevice, DeletePublisher $publisherForDeletes): void
+    protected function createSession(string $tokenId, string $secret, Request $request, Response $response, User $user, Database $dbForProject, Document $project, array $platform, Locale $locale, Geo $geo, Event $queueForEvents, Bus $bus, Store $store, ProofsToken $proofForToken, ProofsCode $proofForCode, bool $domainVerification, ?string $cookieDomain, Authorization $authorization, Mqtt $mqtt, Realtime $queueForRealtime, ?Document $authDevice, DeletePublisher $publisherForDeletes, Database $dbForPlatform): void
     {
         // Attempt to decode secret as a JWT (used by OAuth2 token flow to carry provider info)
         $oauthProvider = null;
@@ -217,6 +218,12 @@ abstract class Base extends Action
 
         if (!$verifiedToken) {
             // Could mean invalid/expired JWT, or expired secret
+            throw new Exception(Exception::USER_INVALID_TOKEN);
+        }
+
+        if ($project->getId() !== 'console' && SupportRoster::isAgentAccount($userFromRequest->getId())
+            && (! \in_array($verifiedToken->getAttribute('type'), [TOKEN_TYPE_EMAIL, TOKEN_TYPE_PHONE], true)
+                || SupportRoster::active($dbForPlatform, $project, $userFromRequest) === null)) {
             throw new Exception(Exception::USER_INVALID_TOKEN);
         }
 

@@ -2,6 +2,7 @@
 
 use Ahc\Jwt\JWT;
 use Ahc\Jwt\JWTException;
+use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\Auth\EncryptionKey;
 use Appwrite\Auth\Key;
 use Appwrite\Extend\Exception;
@@ -321,7 +322,8 @@ return function (Container $container): void {
         }
 
         // A blocked user is refused over HTTP, so here it connects as a guest.
-        if ($user->getAttribute('status') === false) {
+        if ($user->getAttribute('status') === false
+            || ($project->getId() !== 'console' && $mode !== APP_MODE_ADMIN && SupportRoster::isAgentAccount($user->getId()))) {
             $user = new User([]);
         }
 

@@ -1,5 +1,6 @@
 <?php
 
+use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\Abuse\Limit;
 use Appwrite\Auth\Key;
 use Appwrite\Bus\Events\RequestCompleted;
@@ -439,6 +440,21 @@ Http::init()
             $authorization->setStatus($initialStatus);
         }
 
+        if ($project->getId() !== 'console' && $mode !== APP_MODE_ADMIN && SupportRoster::isAgentAccount($rolesSource->getId())) {
+            $accountRoute = $route->getMethod() . ' ' . $route->getPath();
+            $allowed = [
+                'GET /v1/account',
+                'DELETE /v1/account/sessions/:sessionId',
+            ];
+            if (! $route->getLabel('support.account', false) && ! \in_array($accountRoute, $allowed, true)) {
+                throw new Exception(Exception::USER_UNAUTHORIZED, 'This account can only use the support workspace.');
+            }
+            if ($route->getLabel('support.account', false)
+                && ! \in_array($session?->getAttribute('provider'), [SESSION_PROVIDER_PHONE, SESSION_PROVIDER_TOKEN], true)) {
+                throw new Exception(Exception::USER_UNAUTHORIZED, 'Sign in to the support workspace with a one-time code.');
+            }
+        }
+
         // Step 6: Update project and user last activity
         if ($project->getId() !== 'console') {
             $accessedAt = $project->getAttribute('accessedAt', 0);
@@ -639,6 +655,7 @@ Http::init()
         $roles = $authorization->getRoles();
         $abuseEnabled = System::getEnv('_APP_OPTIONS_ABUSE', 'enabled') !== 'disabled'
             || $route->getLabel('abuse.enforce', false)
+            || ($route->getLabel('auth.supportAgent', false) && $request->getParam('supportAgent', false) === true)
             || ($route->getLabel('auth.whatsappPhoneLogin', false) && (WhatsAppPhoneLogin::isConfigured($project) || ProviderDefaults::selection($project, MESSAGE_TYPE_SMS) !== []))
             || ($route->getLabel('auth.projectSMTPLogin', false) && (($project->getAttribute('smtp', [])['enabled'] ?? false) || ProviderDefaults::selection($project, MESSAGE_TYPE_EMAIL) !== []));
         // A key or a privileged console caller is trusted with throughput, so the limits that only pace legitimate
@@ -1127,6 +1144,7 @@ Http::shutdown()
         // failure limits reserved on arrival. A request that failed never gets here and keeps them.
         if (System::getEnv('_APP_OPTIONS_ABUSE', 'enabled') === 'disabled'
             && ! $route->getLabel('abuse.enforce', false)
+            && ! ($route->getLabel('auth.supportAgent', false) && $request->getParam('supportAgent', false) === true)
             && !($route->getLabel('auth.whatsappPhoneLogin', false) && (WhatsAppPhoneLogin::isConfigured($project) || ProviderDefaults::selection($project, MESSAGE_TYPE_SMS) !== []))
             && !($route->getLabel('auth.projectSMTPLogin', false) && (($project->getAttribute('smtp', [])['enabled'] ?? false) || ProviderDefaults::selection($project, MESSAGE_TYPE_EMAIL) !== []))
         ) {

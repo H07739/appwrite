@@ -30,6 +30,8 @@ export type SupportMessage = {
 export type SupportOverview = {
   name: string
   operator: boolean
+  canManage: boolean
+  employee: boolean
   iceServers: RTCIceServer[]
   centers: SupportCenter[]
   conversations: SupportRoom[]

@@ -44,11 +44,22 @@ final class SupportStore
         });
     }
 
+    public static function releaseAgent(Database $db, string $project, string $agent): void
+    {
+        if (self::hasCollection($db, self::ROOMS)) {
+            $db->updateDocuments(self::ROOMS, new Document(['agentId' => '', 'agent' => '', 'call' => []]), [
+                Query::equal('project', [$project]), Query::equal('agentId', [$agent]),
+            ]);
+        }
+    }
+
     public function __construct(
         private Database $db,
         private string $project,
         private Document $actor,
         private bool $operator,
+        private bool $canManage = false,
+        private string $employeeCenter = '',
     ) {}
 
     private function name(): string
@@ -58,7 +69,7 @@ final class SupportStore
 
     private function actorId(): string
     {
-        return (string) $this->actor->getSequence();
+        return ($this->employeeCenter !== '' ? 'project:' : '').$this->actor->getSequence();
     }
 
     private function prepare(): bool
@@ -134,11 +145,22 @@ final class SupportStore
     {
         $room = $this->db->getDocument(self::ROOMS, $id, forUpdate: $lock);
         if ($room->isEmpty() || $room->getAttribute('project') !== $this->project
+            || ($this->employeeCenter !== '' && $room->getAttribute('centerId') !== $this->employeeCenter)
             || (! $this->operator && $room->getAttribute('customerId') !== $this->actorId())) {
             throw new Exception(Exception::DOCUMENT_NOT_FOUND);
         }
 
         return $room;
+    }
+
+    public function requireCenter(string $id): void
+    {
+        $this->db->getAuthorization()->skip(function () use ($id) {
+            if (! $this->prepare()) {
+                throw new Exception(Exception::DOCUMENT_NOT_FOUND);
+            }
+            $this->center($id);
+        });
     }
 
     private function center(string $id): Document
@@ -203,18 +225,26 @@ final class SupportStore
 
     public function overview(string $centerId, string $before): array
     {
+        $centerId = $this->employeeCenter ?: $centerId;
+
         return $this->db->getAuthorization()->skip(function () use ($centerId, $before) {
             $result = [
                 'operator' => $this->operator, 'name' => $this->name(),
+                'canManage' => $this->canManage, 'employee' => $this->employeeCenter !== '',
                 'iceServers' => $this->iceServers(), 'centers' => [], 'conversations' => [], 'before' => null,
             ];
             if (! $this->prepare()) {
                 return $result;
             }
 
+            $centerQueries = [Query::equal('project', [$this->project]), Query::limit(100)];
+            if ($this->employeeCenter !== '') {
+                $centerQueries[] = Query::equal('$id', [$this->employeeCenter]);
+            }
+
             $result['centers'] = array_map(
                 static fn (Document $center) => ['id' => $center->getId(), 'name' => $center->getAttribute('name')],
-                $this->db->find(self::CENTERS, [Query::equal('project', [$this->project]), Query::limit(100)])
+                $this->db->find(self::CENTERS, $centerQueries)
             );
             $queries = [Query::equal('project', [$this->project]), Query::orderDesc('$updatedAt'), Query::orderDesc('$sequence'), Query::limit(51)];
             if (! $this->operator) {
@@ -236,7 +266,7 @@ final class SupportStore
 
     public function createCenter(string $name): array
     {
-        if (! $this->operator) {
+        if (! $this->canManage) {
             throw new Exception(Exception::USER_UNAUTHORIZED);
         }
         $name = trim($name);
