@@ -1,4 +1,8 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  "{finished} of {total} providers finished": "انتهى {finished} من أصل {total} مزوّدًا",
+  "Results will appear after filtering.": "تظهر النتائج بعد تطبيق الفلتر.",
+  "No usable results were returned.": "تعذّر إرجاع نتائج صالحة.",
+  "Partial results. {count} providers failed.": "نتائج جزئية. عدد المزوّدين الذين تعذّر تنفيذ طلبهم {count}.",
   "List service endpoints": "عرض نقاط نهاية الخدمات",
   "Save a service endpoint": "حفظ نقطة نهاية الخدمة",
   "Delete a service endpoint": "حذف نقطة نهاية الخدمة",

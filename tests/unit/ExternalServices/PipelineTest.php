@@ -10,6 +10,8 @@ use Appwrite\Platform\Modules\ExternalServices\PipelineFailure;
 use Appwrite\Platform\Modules\ExternalServices\RunMetrics;
 use PHPUnit\Framework\TestCase;
 use stdClass;
+use Swoole\Coroutine;
+use Swoole\Coroutine\Channel;
 use UnexpectedValueException;
 use Utopia\Database\Document;
 
@@ -131,6 +133,70 @@ final class PipelineTest extends TestCase
         );
 
         $this->assertSame($providers, array_column($items, 'id'));
+    }
+
+    public function test_stream_delivers_fast_provider_before_the_slow_provider_finishes(): void
+    {
+        $configuration = $this->configuration();
+        $configuration->production = (object) ['providers' => ['slow', 'fast', 'broken'], 'filter' => ''];
+        $configuration->resultSchema = $configuration->providerSchema;
+        $events = [];
+        $result = null;
+        $metrics = new RunMetrics;
+
+        Coroutine\run(function () use ($configuration, &$result, &$events, $metrics): void {
+            $release = new Channel(1);
+            $result = (new Pipeline)->runStream('hotels', 'production', new stdClass, $configuration, function (string $id) use ($release): ?Document {
+                if ($id === 'broken' || ($id === 'slow' && $release->pop(2) === false)) {
+                    return null;
+                }
+
+                return $this->executionResult([['id' => $id, 'netPrice' => 100]]);
+            }, function (array $event) use (&$events, $release): void {
+                $events[] = $event;
+                if (($event['provider'] ?? null) === 2) {
+                    $release->push(true);
+                }
+            }, $metrics);
+        });
+
+        $this->assertSame('started', $events[0]['type']);
+        $this->assertLessThan(array_search(1, array_column($events, 'provider')), array_search(2, array_column($events, 'provider')));
+        $this->assertSame(['fast', 'slow'], array_column($result['data'], 'id'));
+        $this->assertSame('partial', $result['status']);
+        $this->assertSame(1, $result['failedProviders']);
+        $this->assertCount(3, $metrics->finish(2, false)['stages']);
+    }
+
+    public function test_stream_applies_result_filter_before_exposing_provider_rows(): void
+    {
+        $events = [];
+        $result = null;
+        $filterInput = null;
+        Coroutine\run(function () use (&$result, &$events, &$filterInput): void {
+            $result = (new Pipeline)->runStream('hotels', 'production', new stdClass, $this->configuration(), function (string $id, string $body) use (&$filterInput): Document {
+                if ($id === 'one') {
+                    Coroutine::sleep(0.03);
+                }
+                if ($id === 'prices') {
+                    $filterInput = array_column(json_decode($body)->data, 'id');
+
+                    return $this->executionResult([['id' => 'one', 'price' => 120]]);
+                }
+
+                return $this->executionResult([['id' => $id, 'netPrice' => 100]]);
+            }, function (array $event) use (&$events): void {
+                $events[] = $event;
+            }, new RunMetrics);
+        });
+
+        $this->assertTrue($events[0]['filtered']);
+        $this->assertSame(2, $events[1]['provider']);
+        $this->assertArrayNotHasKey('data', $events[1]);
+        $this->assertArrayNotHasKey('data', $events[2]);
+        $this->assertSame(['one', 'two'], $filterInput);
+        $this->assertSame('complete', $result['status']);
+        $this->assertSame(120, $result['data'][0]->price);
     }
 
     public function test_unsupported_schema_keywords_are_rejected(): void

@@ -144,6 +144,23 @@ class Server extends Adapter
         return $this->context ?? $this->resources;
     }
 
+    /**
+     * Give a joined child coroutine access to its request's dependencies.
+     * Callers must serialize access to mutable request resources and join the
+     * child before the request ends.
+     */
+    public static function inheritRequestContext(int $requestCoroutine): void
+    {
+        if ($requestCoroutine === Coroutine::getCid()) {
+            return;
+        }
+
+        $context = Coroutine::getContext($requestCoroutine)[self::CONTEXT_KEY] ?? null;
+        if ($context !== null) {
+            Coroutine::getContext()[self::CONTEXT_KEY] = $context;
+        }
+    }
+
     public function getServer(): SwooleServer
     {
         return $this->server;

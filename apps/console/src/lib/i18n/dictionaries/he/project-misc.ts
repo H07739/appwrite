@@ -1,4 +1,8 @@
 /**
+  "{finished} of {total} providers finished": "{finished} מתוך {total} ספקים סיימו",
+  "Results will appear after filtering.": "התוצאות יוצגו לאחר הסינון.",
+  "No usable results were returned.": "לא התקבלו תוצאות תקינות.",
+  "Partial results. {count} providers failed.": "התקבלו תוצאות חלקיות. {count} ספקים נכשלו.",
   "List service endpoints": "הצגת נקודות קצה של שירותים",
   "Save a service endpoint": "שמירת נקודת קצה של שירות",
   "Delete a service endpoint": "מחיקת נקודת קצה של שירות",

@@ -19,8 +19,11 @@ use Appwrite\Platform\Modules\ExternalServices\VariableStore;
 use Appwrite\Platform\Modules\Functions\Http\Executions\Create as CreateExecution;
 use Appwrite\Utopia\Database\Documents\User;
 use Appwrite\Utopia\Response;
+use Closure;
 use Executor\Executor;
 use stdClass;
+use Swoole\Coroutine;
+use Swoole\Coroutine\Channel;
 use Throwable;
 use Utopia\Auth\Proofs\Token;
 use Utopia\Auth\Store;
@@ -31,8 +34,11 @@ use Utopia\Database\Validator\Authorization;
 use Utopia\Database\Validator\Authorization\Input;
 use Utopia\Database\Validator\UID;
 use Utopia\Http\Adapter\Swoole\Request;
+use Utopia\Http\Adapter\Swoole\Server;
+use Utopia\Http\Exception\Disconnected;
 use Utopia\Platform\Action;
 use Utopia\Platform\Scope\HTTP;
+use Utopia\Validator\Boolean;
 use Utopia\Validator\JSON\ObjectValidator;
 use Utopia\Validator\Nullable;
 use Utopia\Validator\WhiteList;
@@ -60,6 +66,7 @@ class Create extends Action
             ->param('environment', '', new WhiteList(['test', 'production'], true), 'Endpoint environment.')
             ->param('parentId', null, new Nullable(new UID), 'Main service ID for an operation.', true)
             ->param('input', [], new ObjectValidator(65536), 'JSON object passed to each provider.', true)
+            ->param('stream', false, new Boolean, 'Deliver provider outcomes as newline-delimited JSON.', true)
             ->inject('response')
             ->inject('request')
             ->inject('project')
@@ -86,6 +93,7 @@ class Create extends Action
         string $environment,
         ?string $parentId,
         mixed $input,
+        bool $stream,
         Response $response,
         Request $request,
         Document $project,
@@ -145,9 +153,15 @@ class Create extends Action
 
         $functionIds = [...$profile->providers, ...($profile->filter === '' ? [] : [$profile->filter])];
         $providerSequences = [];
+        $unavailable = [];
         foreach ($functionIds as $id) {
             $function = $authorization->skip(fn () => $dbForProject->getDocument('functions', $id));
             if ($function->isEmpty() || ! $function->getAttribute('enabled')) {
+                if ($stream) {
+                    $unavailable[$id] = true;
+
+                    continue;
+                }
                 throw new Exception(Exception::FUNCTION_NOT_FOUND, 'A configured function is unavailable.');
             }
             if (! $authorization->isValid(new Input('execute', $function->getAttribute('execute', [])))) {
@@ -160,11 +174,27 @@ class Create extends Action
 
         $variables = (new VariableStore($dbForPlatform, $projectSequence, $endpoint['parentSequence'] ?? $endpoint['sequence']))
             ->forProviders($endpoint['sequence'], $environment, $providerSequences);
+        // The request shares its database and authorization state. Serialize
+        // preparation and bookkeeping, releasing the lock around executor I/O.
+        $requestCoroutine = $stream ? Coroutine::getCid() : null;
+        $gate = $stream ? new Channel(1) : null;
+        $gate?->push(true);
+        $remoteRunner = $gate === null ? null : static function (Closure $remote) use ($gate): array {
+            $gate->push(true);
+            try {
+                return $remote();
+            } finally {
+                $gate->pop();
+            }
+        };
         $execute = function (string $functionId, string $body, int $timeout) use (
             $response, $request, $project, $dbForProject, $dbForPlatform, $user, $queueForEvents, $publisherForFunctions,
             $geo, $store, $proofForToken, $executor, $platform, $authorization, $publisherForDeletes, $executionsRetentionCount, $bus,
-            $variables, $providerSequences
+            $variables, $providerSequences, $gate, $remoteRunner, $unavailable, $requestCoroutine
         ): ?Document {
+            if (isset($unavailable[$functionId])) {
+                return null;
+            }
             $runtimeBody = null;
             if (isset($variables[$functionId])) {
                 $event = json_decode($body, flags: JSON_THROW_ON_ERROR);
@@ -174,7 +204,11 @@ class Create extends Action
                     return null;
                 }
             }
-            $capture = new SynchronousExecution($timeout, $runtimeBody, $runtimeBody === null ? null : $providerSequences[$functionId]);
+            $capture = new SynchronousExecution($timeout, $runtimeBody, $runtimeBody === null ? null : $providerSequences[$functionId], $remoteRunner);
+            if ($requestCoroutine !== null) {
+                Server::inheritRequestContext($requestCoroutine);
+            }
+            $gate?->pop();
             try {
                 (new CreateExecution)->action(
                     functionId: $functionId, body: $body, async: false, path: '/', method: 'POST',
@@ -190,6 +224,8 @@ class Create extends Action
                 }
 
                 return null;
+            } finally {
+                $gate?->push(true);
             }
 
             return $capture->result;
@@ -197,19 +233,52 @@ class Create extends Action
 
         $response->addHeader('Cache-Control', 'private, no-store');
         $metrics = new RunMetrics;
-        $items = null;
-        $failure = null;
-        try {
-            $items = (new Pipeline)->run($endpointId, $environment, $input, $endpoint['configuration'], $execute, $metrics);
-        } catch (PipelineFailure $error) {
-            $failure = $error;
-        } finally {
-            $run = $metrics->finish($items === null ? null : count($items));
+        $pipeline = new Pipeline;
+        $record = function (array $run) use ($dbForPlatform, $projectSequence, $endpoints, $endpointId, $endpoint, $environment): void {
             try {
                 (new MetricsStore($dbForPlatform, $projectSequence))->record($endpoints, $endpointId, $endpoint['sequence'], $environment, $run);
             } catch (Throwable $error) {
                 error_log('External service metrics write failed: '.$error::class);
             }
+        };
+        if ($stream) {
+            $response->setContentType('application/x-ndjson', Response::CHARSET_UTF8)
+                ->addHeader('X-Accel-Buffering', 'no');
+            $connected = true;
+            $send = static function (array $event, bool $end = false) use ($response, &$connected): void {
+                if (! $connected) {
+                    return;
+                }
+                try {
+                    $response->chunk(json_encode($event, JSON_THROW_ON_ERROR)."\n", $end);
+                } catch (Disconnected) {
+                    $connected = false;
+                }
+            };
+
+            $completed = $pipeline->runStream($endpointId, $environment, $input, $endpoint['configuration'], $execute, $send, $metrics);
+            $run = $metrics->finish(
+                $completed['status'] === 'failed' ? null : count($completed['data']),
+                $completed['status'] === 'complete',
+            );
+            $record($run);
+            if ($environment === 'test') {
+                $completed['metrics'] = $run;
+            }
+            $send($completed, true);
+
+            return;
+        }
+
+        $items = null;
+        $failure = null;
+        try {
+            $items = $pipeline->run($endpointId, $environment, $input, $endpoint['configuration'], $execute, $metrics);
+        } catch (PipelineFailure $error) {
+            $failure = $error;
+        } finally {
+            $run = $metrics->finish($items === null ? null : count($items));
+            $record($run);
         }
 
         $details = $environment === 'test' ? ['metrics' => $run] : [];

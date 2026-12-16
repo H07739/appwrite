@@ -8,6 +8,7 @@ import { useT } from '@/lib/i18n/translate'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
 import { ExternalServiceTestResult } from './ExternalServiceTestResult'
 import type { ResultSchema, TestResponse } from './ExternalServiceTestResult'
+import type { TestStreamProgress } from './external-service-stream'
 
 type FieldSchema = {
   type:
@@ -172,6 +173,7 @@ export function ExternalServiceTestPanel({
   testing,
   error,
   result,
+  progress,
   onTest,
 }: {
   schema?: InputSchema | null
@@ -180,6 +182,7 @@ export function ExternalServiceTestPanel({
   testing: boolean
   error: Error | null
   result?: TestResponse
+  progress?: TestStreamProgress
   onTest: (input: object) => void
 }) {
   const t = useT()
@@ -278,9 +281,43 @@ export function ExternalServiceTestPanel({
             getErrorMessage(error, t('The test request failed.'))}
         </p>
       )}
-      {result && (
-        <ExternalServiceTestResult result={result} schema={resultSchema} />
+      {progress && testing && (
+        <p role="status" className="text-sm text-muted-foreground">
+          {t('{finished} of {total} providers finished')
+            .replace('{finished}', String(progress.finished))
+            .replace('{total}', String(progress.total))}
+          {progress.failed > 0 && (
+            <>
+              {' · '}
+              {t('Failed calls')} <bdi>{progress.failed}</bdi>
+            </>
+          )}
+          {progress.filtered && (
+            <> {t('Results will appear after filtering.')}</>
+          )}
+        </p>
       )}
+      {result?.status === 'failed' && (
+        <p role="alert" className="text-sm text-destructive">
+          {t('No usable results were returned.')}
+        </p>
+      )}
+      {result?.status === 'partial' && (
+        <p role="status" className="text-sm text-muted-foreground">
+          {t('Partial results. {count} providers failed.').replace(
+            '{count}',
+            String(result.failedProviders),
+          )}
+        </p>
+      )}
+      {result ? (
+        <ExternalServiceTestResult result={result} schema={resultSchema} />
+      ) : progress && progress.data.length > 0 ? (
+        <ExternalServiceTestResult
+          result={{ data: progress.data }}
+          schema={resultSchema}
+        />
+      ) : null}
     </section>
   )
 }

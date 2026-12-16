@@ -1,4 +1,8 @@
 /**
+  "{finished} of {total} providers finished": "{total} 件中 {finished} 件のプロバイダーが完了しました",
+  "Results will appear after filtering.": "フィルターの処理後に結果が表示されます。",
+  "No usable results were returned.": "利用できる結果が返されませんでした。",
+  "Partial results. {count} providers failed.": "一部の結果を表示しています。{count} 件のプロバイダーが失敗しました。",
   "List service endpoints": "サービスのエンドポイントを一覧表示",
   "Save a service endpoint": "サービスのエンドポイントを保存",
   "Delete a service endpoint": "サービスのエンドポイントを削除",

@@ -23,27 +23,32 @@ final class RunMetrics
 
             return $items;
         } finally {
-            $this->stages[] = [
-                'stage' => $stage,
-                'functionId' => $functionId,
-                'durationMs' => self::milliseconds($start),
-                'success' => $items !== null,
-                'itemCount' => $items === null ? null : count($items),
-            ];
+            $this->record($stage, $functionId, self::milliseconds($start), $items === null ? null : count($items));
         }
     }
 
-    public function finish(?int $itemCount): array
+    public function record(string $stage, string $functionId, int $duration, ?int $itemCount): void
+    {
+        $this->stages[] = [
+            'stage' => $stage,
+            'functionId' => $functionId,
+            'durationMs' => $duration,
+            'success' => $itemCount !== null,
+            'itemCount' => $itemCount,
+        ];
+    }
+
+    public function finish(?int $itemCount, ?bool $success = null): array
     {
         return [
             'durationMs' => self::milliseconds($this->startedAt),
-            'success' => $itemCount !== null,
+            'success' => $success ?? ($itemCount !== null),
             'itemCount' => $itemCount,
             'stages' => $this->stages,
         ];
     }
 
-    private static function milliseconds(int|float $start): int
+    public static function milliseconds(int|float $start): int
     {
         return (int) round((hrtime(true) - $start) / 1_000_000);
     }

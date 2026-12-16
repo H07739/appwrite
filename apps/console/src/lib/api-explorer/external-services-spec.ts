@@ -50,6 +50,12 @@ const requestBody = (
   },
 })
 const input = requestBody({
+  stream: {
+    type: 'boolean',
+    description:
+      'Enable progressive provider outcomes as newline-delimited JSON. Leave false for one JSON response.',
+    default: false,
+  },
   input: {
     type: 'object',
     description:
@@ -72,6 +78,9 @@ const runnableDescription =
   'The caller must have execution access on each configured provider and the optional filter. Pass the request fields inside `input`. The endpoint returns a JSON object with a `data` array. A provider or filter failure returns HTTP 502 with the failing stage.\n\nExample response: `{\"data\":[{\"id\":\"hotel-1\"}]}`.'
 const testDescription =
   'Uses the providers and filter configured for Test. The result includes `data` and `metrics`. Test metrics include overall duration and the duration, result count, and success status of each attempted stage.'
+
+const streamingDescription =
+  'To receive results as providers finish, set `stream` to `true`. The response uses `application/x-ndjson`. Read one JSON object per line. `started` gives the provider count. Each `provider` gives a 1-based provider number, item count, and available data. `provider_error` reports a failed provider while the others continue. The last `complete` line carries the final `data`, `failedProviders`, and a status of `complete`, `partial`, or `failed`. If the endpoint has a result filter, provider events report progress only and the last line carries the filtered results. Use a streaming client such as `curl -N`, or open **Try service** in the Console to watch results arrive.'
 
 function method({
   name,
@@ -97,9 +106,11 @@ function method({
   return {
     operationId: 'externalServices' + name[0].toUpperCase() + name.slice(1),
     summary,
-    description: consoleOnly
-      ? description + '\n\n' + adminDescription
-      : description,
+    description: [
+      description,
+      ...(execution ? [streamingDescription] : []),
+      ...(consoleOnly ? [adminDescription] : []),
+    ].join('\n\n'),
     tags: [EXTERNAL_SERVICES_API_ID],
     parameters: consoleOnly
       ? [

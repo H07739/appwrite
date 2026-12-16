@@ -71,7 +71,7 @@ The schema editor accepts a subset of JSON Schema. Supported keywords are `type`
 
 The Console generates its results table from the properties in **Result item schema**. Arrange those properties in the order you want them displayed. The `title` annotation labels a column, `description` adds a tooltip, and `x-hidden: true` hides a column from the table. A numeric field can use `x-currency` to name a sibling string field containing an ISO currency code. With no declared properties, the table takes column names from the returned records. **View JSON response** shows the full payload, including hidden and undeclared fields.
 
-Providers execute in the configured order and share a 24-second request deadline with the filter. An endpoint accepts up to 64 KiB of input and up to 500 result items. The combined result and filter input are limited to 1 MiB.
+In single-response JSON mode, providers execute in the configured order and share a 24-second request deadline with the filter. An endpoint accepts up to 64 KiB of input and up to 500 result items. The combined result and filter input are limited to 1 MiB.
 
 ## Monitor provider performance
 
@@ -90,3 +90,22 @@ The main service keeps its existing URL, such as `/external-services/hotels/prod
 In the main service, open **Service variables → Add variable**. Enter a name and a value of up to 4096 bytes, then select the provider functions allowed to read it. Each selection applies to one operation and one environment. You can also grant access to a provider on the main service itself. Use the group checkbox to select all the operation’s current providers in both environments together. Providers added later need their own grants. An empty selection grants no access. When editing a variable, leave the value blank to keep it and change only the access selections.
 
 Appwrite encrypts the value in storage and sends it only to an authorized provider for that invocation. The value is write-only in the management API and Console. For Node.js providers, read it from `req.bodyJson.variables?.PARTNER_KEY`; other runtimes can read the same field from the JSON request body. Code running the provider can use the value to authenticate with its partner. Keep variable values out of provider logs and returned data.
+
+## Receive results as providers finish
+
+Send the same POST request with `"stream": true`. The endpoint runs up to eight providers concurrently within the existing 24-second deadline and returns `application/x-ndjson`. Use a streaming client such as `curl -N` and parse each line as a separate JSON object.
+
+```bash
+curl -N -X POST "$APPWRITE_ENDPOINT/external-services/hotel-search/production" \
+  -H "X-Appwrite-Project: $APPWRITE_PROJECT_ID" \
+  -H "X-Appwrite-JWT: $APPWRITE_USER_JWT" \
+  -H 'Content-Type: application/json' \
+  -d '{"input":{"city":"Baghdad"},"stream":true}'
+```
+
+- `started` reports `totalProviders` and whether the endpoint has a result filter.
+- `provider` reports the configured provider number (starting at 1), its `itemCount`, and its `data` when the endpoint has no filter. The event order reflects completion order.
+- `provider_error` reports a failed provider. Other providers continue within the deadline.
+- `complete` is the last line. It gives the final `data`, `failedProviders`, and a `status` of `complete`, `partial`, or `failed`. Use the final array to reconcile earlier batches. An interrupted connection without this line does not confirm completion.
+
+If a result filter is configured, provider events report progress only. The filter runs once on successful batches in configured provider order, and the final line carries its validated output. Raw provider rows stay inside the service. In test mode the final line also includes `metrics`. HTTP errors still apply to requests rejected before streaming begins. Omit `stream` to keep the existing single JSON response.

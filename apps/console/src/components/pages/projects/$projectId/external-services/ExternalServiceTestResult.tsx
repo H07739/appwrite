@@ -18,7 +18,12 @@ export type ResultSchema = {
 }
 
 type ResultRow = Record<string, unknown>
-export type TestResponse = { data: ResultRow[]; metrics?: RunMetrics }
+export type TestResponse = {
+  data: ResultRow[]
+  metrics?: RunMetrics
+  status?: 'complete' | 'partial' | 'failed'
+  failedProviders?: number
+}
 
 const rowsPerPage = 25
 

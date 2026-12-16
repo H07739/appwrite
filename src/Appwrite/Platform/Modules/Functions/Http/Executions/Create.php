@@ -458,7 +458,7 @@ class Create extends Base
             $source = $deployment->getAttribute('buildPath', '');
             $command = $version === 'v2' ? '' : "nohup helpers/start.sh \"$command\"";
             try {
-                $executionResponse = $executor->createExecution(
+                $runRemote = fn () => $executor->createExecution(
                     projectId: $project->getId(),
                     deploymentId: $deployment->getId(),
                     body: $capture?->runtimeBody ?? (\strlen($body) > 0 ? $body : null),
@@ -477,6 +477,7 @@ class Create extends Base
                     logging: $function->getAttribute('logging', true),
                     requestTimeout: $capture?->timeout ?? 30
                 );
+                $executionResponse = $capture === null ? $runRemote() : $capture->runRemote($runRemote);
             } catch (ExecutorTimeout $th) {
                 throw new AppwriteException(AppwriteException::FUNCTION_SYNCHRONOUS_TIMEOUT, previous: $th);
             }

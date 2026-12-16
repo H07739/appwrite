@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   ArrowUpRight,
@@ -51,6 +51,10 @@ import {
 } from './ExternalServiceMetrics'
 import type { EndpointMetrics, RunMetrics } from './ExternalServiceMetrics'
 import { ExternalServiceVariables } from './ExternalServiceVariables'
+import {
+  readExternalServiceTest,
+  type TestStreamProgress,
+} from './external-service-stream'
 
 type Environment = 'test' | 'production'
 type ServiceView =
@@ -158,6 +162,9 @@ export function ExternalServices({ projectId }: { projectId: string }) {
   const [revision, setRevision] = useState(0)
   const [selection, setSelection] = useState<Endpoint | 'new' | null>(null)
   const [newParent, setNewParent] = useState<Endpoint>()
+  const [testProgress, setTestProgress] = useState<TestStreamProgress>()
+  const testAbort = useRef<AbortController>(null)
+  useEffect(() => () => testAbort.current?.abort(), [projectId])
   const [view, setView] = useState<ServiceView>('try')
   const endpoints = useQuery<{ endpoints: Endpoint[] }>({
     queryKey,
@@ -244,19 +251,31 @@ export function ExternalServices({ projectId }: { projectId: string }) {
       toast.error(getErrorMessage(error, t('Could not delete the endpoint.'))),
   })
   const test = useMutation({
-    mutationFn: ({
+    mutationFn: async ({
       endpoint,
       input,
     }: {
       endpoint: Endpoint
       input: object
-    }): Promise<TestResponse> =>
-      client.call(
+    }): Promise<TestResponse> => {
+      const controller = new AbortController()
+      testAbort.current = controller
+      const { uri, options } = client.prepareRequest(
         'post',
         new URL(executionUrl(apiBase, endpoint, 'test')),
         { 'content-type': 'application/json' },
-        { input },
-      ),
+        { input, stream: true },
+      )
+      try {
+        const response = await fetch(uri, {
+          ...options,
+          signal: controller.signal,
+        })
+        return await readExternalServiceTest(response, setTestProgress)
+      } finally {
+        testAbort.current = null
+      }
+    },
     onSettled: (_, __, { endpoint: { id } }) => {
       void queryClient.invalidateQueries({
         queryKey: [...queryKey, 'metrics', id, 'test'],
@@ -269,6 +288,7 @@ export function ExternalServices({ projectId }: { projectId: string }) {
     setNewParent(next === 'new' ? mainService : undefined)
     save.reset()
     test.reset()
+    setTestProgress(undefined)
     setSelection(next)
     setEnvironment('test')
     setView(next === 'new' ? 'settings' : 'try')
@@ -388,6 +408,7 @@ export function ExternalServices({ projectId }: { projectId: string }) {
             error={save.error}
             result={test.data}
             testError={test.error}
+            testProgress={testProgress}
             testing={test.isPending}
             onSave={(value) =>
               save.mutate({
@@ -397,7 +418,10 @@ export function ExternalServices({ projectId }: { projectId: string }) {
               })
             }
             onDelete={(id) => remove.mutate(id)}
-            onTest={(endpoint, input) => test.mutate({ endpoint, input })}
+            onTest={(endpoint, input) => {
+              setTestProgress(undefined)
+              test.mutate({ endpoint, input })
+            }}
           />
         )}
       </div>
@@ -427,6 +451,7 @@ function EndpointEditor({
   error,
   result,
   testError,
+  testProgress,
   environment,
   onEnvironmentChange,
   testing,
@@ -457,6 +482,7 @@ function EndpointEditor({
   error: Error | null
   result?: TestResponse
   testError: Error | null
+  testProgress?: TestStreamProgress
   testing: boolean
   onSave: (endpoint: Endpoint) => void
   onDelete: (id: string) => void
@@ -622,6 +648,7 @@ function EndpointEditor({
                   testing={testing}
                   result={result}
                   error={testError}
+                  progress={testProgress}
                   onTest={(input) => onTest(endpoint, input)}
                 />
               ) : (
