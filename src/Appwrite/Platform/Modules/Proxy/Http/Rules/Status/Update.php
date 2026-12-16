@@ -6,10 +6,12 @@ use Appwrite\Bus\Events\RuleUpdated;
 use Appwrite\Event\Event;
 use Appwrite\Event\Publisher\Certificate;
 use Appwrite\Extend\Exception;
+use Appwrite\Network\SiteDomainDns;
 use Appwrite\Platform\Modules\Proxy\Action;
 use Appwrite\SDK\AuthType;
 use Appwrite\SDK\Method;
 use Appwrite\SDK\Response as SDKResponse;
+use Appwrite\Utopia\Database\Documents\User;
 use Appwrite\Utopia\Response;
 use Utopia\Bus\Bus;
 use Utopia\Cdn\Certificates\Status;
@@ -71,6 +73,8 @@ class Update extends Action
             ->inject('dbForPlatform')
             ->inject('authorization')
             ->inject('bus')
+            ->inject('mode')
+            ->inject('user')
             ->callback($this->action(...));
     }
 
@@ -83,6 +87,8 @@ class Update extends Action
         Database $dbForPlatform,
         Authorization $authorization,
         Bus $bus,
+        string $mode,
+        User $user,
     ) {
         $rule = $authorization->skip(fn () => $dbForPlatform->getDocument('rules', $ruleId));
 
@@ -123,6 +129,15 @@ class Update extends Action
             if ($rule->getAttribute('owner') !== RULE_OWNER_APPWRITE) {
                 try {
                     $this->verifyRule($read, $dbForPlatform, $authorization);
+                } catch (Exception $error) {
+                    if ($mode === APP_MODE_ADMIN
+                        && !$renewal
+                        && $read->getAttribute('status') === RULE_STATUS_CREATED
+                        && $read->getAttribute('deploymentResourceType') === 'site'
+                        && $read->getAttribute('type') === 'deployment') {
+                        SiteDomainDns::publish($project, $read->getAttribute('domain'), $user, $dbForPlatform, $authorization);
+                    }
+                    throw $error;
                 } finally {
                     // The checks are stored whether or not the domain passed
                     $rule = $authorization->skip(fn () => $this->updateRecords($read, $dbForPlatform));

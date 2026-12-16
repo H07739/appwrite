@@ -7,10 +7,12 @@ use Appwrite\Certificates\Certificates;
 use Appwrite\Event\Event;
 use Appwrite\Event\Publisher\Certificate;
 use Appwrite\Extend\Exception;
+use Appwrite\Network\SiteDomainDns;
 use Appwrite\Platform\Modules\Proxy\Action;
 use Appwrite\SDK\AuthType;
 use Appwrite\SDK\Method;
 use Appwrite\SDK\Response as SDKResponse;
+use Appwrite\Utopia\Database\Documents\User;
 use Appwrite\Utopia\Response;
 use Utopia\Bus\Bus;
 use Utopia\Database\Database;
@@ -53,6 +55,8 @@ class Create extends Action
                 description: <<<EOT
                 Create a new proxy rule for serving Appwrite Site on custom domain.
 
+                For a Console organization owner, a subdomain in a connected Spaceship zone gets its DNS address record published automatically.
+
                 Rule ID is automatically generated as MD5 hash of a rule domain for performance purposes.
                 EOT,
                 auth: [AuthType::ADMIN, AuthType::KEY],
@@ -77,6 +81,8 @@ class Create extends Action
             ->inject('platform')
             ->inject('authorization')
             ->inject('bus')
+            ->inject('mode')
+            ->inject('user')
             ->callback($this->action(...));
     }
 
@@ -94,6 +100,8 @@ class Create extends Action
         array $platform,
         Authorization $authorization,
         Bus $bus,
+        string $mode,
+        User $user,
     ) {
 
         // DNS is case-insensitive, and the rule ID below is derived from the
@@ -164,6 +172,17 @@ class Create extends Action
         }
 
         $rule = $this->createRule($rule, $dbForPlatform, $authorization, $bus);
+
+        if ($mode === APP_MODE_ADMIN && $rule->getAttribute('status') === RULE_STATUS_CREATED) {
+            try {
+                if (SiteDomainDns::publish($project, $domain, $user, $dbForPlatform, $authorization)) {
+                    $rule->setAttribute('dnsProvisioning', 'published');
+                }
+            } catch (Exception $error) {
+                $rule->setAttribute('dnsProvisioning', 'failed');
+                $rule->setAttribute('logs', $error->getMessage());
+            }
+        }
 
         $needsCertificate = $rule->getAttribute('status', '') === RULE_STATUS_CERTIFICATE_GENERATING
             || $certificateIssuer->isAutoIssueEnabled($rule);

@@ -1670,9 +1670,19 @@ export function useCreateTemplateDeployment(
   })
 }
 
-/**
- * Hook to create a site domain rule via proxy
- */
+function showSiteDnsResult(rule: Models.ProxyRule) {
+  if (!('dnsProvisioning' in rule)) return
+
+  if (rule.dnsProvisioning === 'published') {
+    toast.success(translate('DNS record published in Spaceship'))
+  } else if (rule.dnsProvisioning === 'failed') {
+    toast.error(translate('Spaceship could not publish the DNS record'), {
+      description: rule.logs || undefined,
+    })
+  }
+}
+
+/** Hook to create a site domain rule via proxy. */
 export function useCreateSiteDomain(projectId: string | null | undefined) {
   const queryClient = useQueryClient()
 
@@ -1693,7 +1703,8 @@ export function useCreateSiteDomain(projectId: string | null | undefined) {
         siteId,
       })
     },
-    onSuccess: () => {
+    onSuccess: (rule) => {
+      showSiteDnsResult(rule)
       queryClient.invalidateQueries({
         queryKey: ['proxy-rules'],
       })
@@ -1759,7 +1770,8 @@ export function useCreateSiteDomainRule(projectId: string | null | undefined) {
         siteId,
       })
     },
-    onSuccess: async (_rule, { siteId }) => {
+    onSuccess: async (rule, { siteId }) => {
+      showSiteDnsResult(rule)
       // Refetch, not invalidate: the domains list is unmounted behind the
       // add route and uses refetchOnMount: false, so it would stay stale
       // when the wizard is left on its verify step.

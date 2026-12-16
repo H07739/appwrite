@@ -20,6 +20,11 @@ const teamId = {
 }
 
 export function addOrganizationDnsToSpec(spec: OpenApiSpec): OpenApiSpec {
+  const sitePath = '/proxy/rules/site'
+  const siteDomain = spec.paths?.[sitePath]?.post
+  const dnsDescription =
+    'When the Console user owns the organization and its parent domain is connected to Spaceship, Appwrite publishes an address record and waits for DNS verification. Existing routing records are preserved.'
+
   return {
     ...spec,
     tags: [
@@ -28,11 +33,48 @@ export function addOrganizationDnsToSpec(spec: OpenApiSpec): OpenApiSpec {
       {
         name: ORGANIZATION_DNS_API_ID,
         description:
-          'Manage a connected DNS zone as an organization owner in the self-hosted Console.',
+          'Manage a connected DNS zone as an organization owner in the self-hosted Console. Appwrite also publishes address records for eligible Sites domains when they are added.',
       },
     ],
     paths: {
       ...spec.paths,
+      [sitePath]: {
+        ...spec.paths?.[sitePath],
+        post: {
+          ...shared,
+          'x-appwrite': {
+            ...shared['x-appwrite'],
+            auth: { Admin: [] },
+          },
+          operationId: 'createSiteRule',
+          summary: 'Connect a site domain',
+          requestBody: {
+            required: true,
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  required: ['domain', 'siteId'],
+                  properties: {
+                    domain: { type: 'string' },
+                    siteId: { type: 'string' },
+                    branch: { type: 'string' },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            201: { description: 'Domain rule and DNS publication status' },
+          },
+          ...siteDomain,
+          description: [
+            siteDomain?.description ??
+              'Adds a domain to the active deployment or a branch.',
+            dnsDescription,
+          ].join('\n\n'),
+        },
+      },
       '/teams/{teamId}/domain/dns/connection': {
         get: {
           ...shared,

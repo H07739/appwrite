@@ -1737,8 +1737,6 @@ class Deletes extends Action
         ], $dbForProject);
 
         if ($project->getId() === 'console') {
-            (new SpaceshipDnsConnection($dbForProject))->remove($document);
-
             // Delete Keys
             $this->deleteByGroup('keys', [
                 Query::equal('resourceInternalId', [$userInternalId]),

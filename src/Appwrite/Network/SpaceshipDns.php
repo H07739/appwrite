@@ -93,6 +93,49 @@ final class SpaceshipDns
         return ['records' => $page['items'], 'total' => $page['total'], 'limit' => self::PAGE_SIZE];
     }
 
+    public function ensureAddress(array $record): void
+    {
+        $records = function (): \Generator {
+            for ($offset = 0; ; $offset += count($page['records'])) {
+                $page = $this->list($offset);
+                yield from $page['records'];
+                if ($page['records'] === [] || $offset + count($page['records']) >= $page['total']) {
+                    return;
+                }
+            }
+        };
+
+        if (self::needsAddress($record, $records())) {
+            $this->save($record);
+        }
+    }
+
+    /** Reject conflicting host routing and subzones delegated to other DNS servers. */
+    public static function needsAddress(array $target, iterable $records): bool
+    {
+        $exists = false;
+        foreach ($records as $record) {
+            $name = strtolower(rtrim($record['name'] ?? '', '.'));
+            $type = $record['type'] ?? '';
+            if ($type === 'NS' && $name !== '' && ($target['name'] === $name || str_ends_with($target['name'], '.'.$name))) {
+                throw new Exception(Exception::RULE_VERIFICATION_FAILED, 'Spaceship DNS cannot publish this address inside a delegated subdomain.');
+            }
+            if ($name !== $target['name'] || ! in_array($type, ['A', 'AAAA', 'CNAME', 'ALIAS'], true)) {
+                continue;
+            }
+
+            if ($type === $target['type'] && inet_pton($record['address'] ?? '') === inet_pton($target['address'])) {
+                $exists = true;
+
+                continue;
+            }
+
+            throw new Exception(Exception::RULE_VERIFICATION_FAILED, 'Spaceship already has a different routing record for this host. Review its DNS records before trying again.');
+        }
+
+        return ! $exists;
+    }
+
     public function save(array $record): void
     {
         $this->request('PUT', data: ['force' => false, 'items' => [self::record($record, true)]]);

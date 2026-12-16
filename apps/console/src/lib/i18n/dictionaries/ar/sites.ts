@@ -646,6 +646,8 @@ export const arSitesDictionary: Record<string, string> = {
   'Analytics enabled': 'التحليلات تمكّنت من ذلك',
   'Preview domain': 'نطاق معاينة',
   'Local domain': 'نطاق محلي',
+  'DNS record published in Spaceship': 'نُشر سجل DNS في Spaceship',
+  'Spaceship could not publish the DNS record': 'تعذّر نشر سجل DNS في Spaceship',
   'Deployment and branch previews get a generated URL on a shared Appwrite domain.':
     'النشر و معاينة الفروع تحصل على مولد URL على نطاق مشترك Appwrite.',
   'Current preview domain:': 'نطاق المعاينة الحالي:',

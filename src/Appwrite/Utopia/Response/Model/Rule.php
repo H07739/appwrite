@@ -98,6 +98,12 @@ class Rule extends Model
                 'default' => '',
                 'example' => 'Verification of DNS records failed with DNS resolver 8.8.8.8. Domain stage.myapp.com does not have DNS record.',
             ])
+            ->addRule('dnsProvisioning', [
+                'type' => self::TYPE_STRING,
+                'description' => 'Result of publishing a site DNS record when adding the domain. Empty when no provider operation was needed.',
+                'default' => '',
+                'example' => 'published',
+            ])
             ->addRule('renewAt', [
                 'type' => self::TYPE_DATETIME,
                 'description' => 'Certificate auto-renewal date in ISO 8601 format.',

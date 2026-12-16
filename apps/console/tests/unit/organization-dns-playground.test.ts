@@ -36,4 +36,12 @@ test('the Playground documents DNS operations using the Console session', async 
   )
   expect(connection?.path).toBe('/teams/{teamId}/domain/dns/connection')
   expect(connection?.xAppwrite?.documentationOnly).toBe(true)
+  const siteDomain = spec.services
+    .flatMap(({ methods }) => methods)
+    .find(
+      ({ path, httpMethod }) =>
+        path === '/proxy/rules/site' && httpMethod.toLowerCase() === 'post',
+    )
+  expect(siteDomain?.path).toBe('/proxy/rules/site')
+  expect(siteDomain?.description).toContain('Spaceship')
 })
