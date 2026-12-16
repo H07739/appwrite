@@ -6,6 +6,7 @@ import type {
 import {
   getActiveProfileFeatures,
   isCloudProfile,
+  isDocumentsDbEnabled,
   type ConsoleProfileFeatures,
 } from '@/lib/console-profiles'
 import { CALL_CENTER_API_ID } from './call-center-spec'
@@ -165,8 +166,9 @@ export function getFeatureGatedDatabaseApiServices(
   features: DatabaseApiServiceFeatures = getActiveProfileFeatures(),
 ): FeatureGatedDatabaseApiService[] {
   const services: FeatureGatedDatabaseApiService[] = []
+  if (isDocumentsDbEnabled()) services.push('documentsDB')
   if (isCloudProfile()) {
-    services.push('documentsDB', 'vectorsDB', 'embeddings', 'postgresql', 'mysql')
+    services.push('vectorsDB', 'embeddings', 'postgresql', 'mysql')
   }
   if (features.nativeDbsMongo) services.push('mongo')
   return services

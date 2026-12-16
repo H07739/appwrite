@@ -107,6 +107,7 @@ class Get extends Action
             '_APP_COMPUTE_BUILD_TIMEOUT' => +System::getEnv('_APP_COMPUTE_BUILD_TIMEOUT'),
             '_APP_COMPUTE_SIZE_LIMIT' => +System::getEnv('_APP_COMPUTE_SIZE_LIMIT'),
             '_APP_USAGE_STATS' => System::getEnv('_APP_USAGE_STATS', 'enabled'),
+            '_APP_DOCUMENTSDB' => System::getEnv('_APP_DOCUMENTSDB', 'disabled'),
             '_APP_VCS_ENABLED' => $isVcsEnabled,
             '_APP_VCS_PROVIDERS' => $providers,
             '_APP_VCS_PROVIDERS_WITH_REPOSITORY_CREATION' => $providersWithRepositoryCreation,

@@ -5075,4 +5075,6 @@ export const arProjectMiscDictionary: Record<string, string> = {
   "Provider settings must be a valid JSON object.": "إعدادات المزوّد لازم تكون كائن JSON صالح.",
   "Enter the settings your provider Function accepts. Store credentials in Service variables.": "أدخل الإعدادات التي تدعمها دالة المزوّد. احفظ بيانات الاعتماد في متغيّرات الخدمة.",
   "Empty string": "نص فارغ",
+  'Choose how to store your data in this database.': 'اختر طريقة تخزين البيانات في هذه القاعدة.',
+  'Database type': 'نوع قاعدة البيانات',
 }

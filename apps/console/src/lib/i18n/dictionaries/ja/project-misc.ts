@@ -5371,4 +5371,6 @@ export const jaProjectMiscDictionary: Record<string, string> = {
   'Signal a voice or video call': '音声通話またはビデオ通話のシグナリング',
   'Support conversations': 'サポート会話',
   'Support calls': 'サポート通話',
+  'Database type': 'データベースの種類',
+  'Choose how to store your data in this database.': 'このデータベースでのデータの保存方法を選択します。',
 }

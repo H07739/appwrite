@@ -38,6 +38,7 @@ import {
   getActiveProfileFeatures,
   getActiveProfileId,
   isCloudProfile,
+  isDocumentsDbEnabled,
 } from '@/lib/console-profiles'
 import { isCloudDedicatedDatabasesEnabled } from '@/lib/database-routes'
 import {
@@ -122,9 +123,7 @@ function hasConsoleUnifiedDatabaseList(): boolean {
 }
 
 /**
- * DocumentsDB/VectorsDB endpoints only exist on deployments with the matching
- * profile flag (cloud dedicated DBs). Skipping the calls keeps self-hosted
- * consoles from spamming 404s.
+ * Skip database products the active server or console profile does not expose.
  */
 function listProductDatabasesIfEnabled(
   projectSdk: ReturnType<typeof sdk.forProject>,
@@ -132,7 +131,7 @@ function listProductDatabasesIfEnabled(
   queries: string[],
 ): Promise<Models.DatabaseList> {
   if (backend === DatabaseType.Documentsdb) {
-    if (!isCloudProfile()) {
+    if (!isDocumentsDbEnabled()) {
       return Promise.resolve({ total: 0, databases: [] })
     }
     return projectSdk.documentsDB.list({ queries })
@@ -966,6 +965,9 @@ export async function fetchProjectConsoleDatabases(
   }
 
   if (!hasConsoleUnifiedDatabaseList()) {
+    if (isDocumentsDbEnabled()) {
+      return fetchProjectDatabases(projectId, page, limit, search, filterQueries)
+    }
     return fetchProjectProductDatabases(
       projectId,
       DatabaseType.Tablesdb,
@@ -1129,7 +1131,8 @@ function dedicatedComputeEngineForProductBackend(
 
 function requiresDedicatedCompute(backend: DatabaseType): boolean {
   return (
-    backend === DatabaseType.Documentsdb || backend === DatabaseType.Vectorsdb
+    backend === DatabaseType.Vectorsdb ||
+    (backend === DatabaseType.Documentsdb && isCloudProfile())
   )
 }
 
@@ -1174,7 +1177,7 @@ async function getProductDatabase(
 ): Promise<Models.Database | null> {
   try {
     if (backend === DatabaseType.Documentsdb) {
-      if (!isCloudProfile()) return null
+      if (!isDocumentsDbEnabled()) return null
       return await projectSdk.documentsDB.get({ databaseId })
     }
     if (backend === DatabaseType.Vectorsdb) {

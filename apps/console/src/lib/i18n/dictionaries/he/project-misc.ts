@@ -5265,4 +5265,6 @@ export const heProjectMiscDictionary: Record<string, string> = {
   'Signal a voice or video call': 'איתות לשיחת קול או וידאו',
   'Support conversations': 'שיחות תמיכה',
   'Support calls': 'שיחות קול ווידאו עם התמיכה',
+  'Database type': 'סוג מסד הנתונים',
+  'Choose how to store your data in this database.': 'בחרו כיצד לאחסן נתונים במסד הנתונים הזה.',
 }

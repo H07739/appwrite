@@ -4,7 +4,7 @@ import {
   isNativeDatabaseTypeValue,
 } from '@/lib/databases/database-type'
 import type { ConsoleProfileFeatures } from '@/lib/console-profiles'
-import { isCloudProfile } from '@/lib/console-profiles'
+import { isCloudProfile, isDocumentsDbEnabled } from '@/lib/console-profiles'
 import { postgresDatabaseHome } from '@/lib/postgres-database-routes'
 import { mysqlDatabaseHome } from '@/lib/mysql-database-routes'
 import { isMysqlEngine } from '@/lib/databases/native-database-engines'
@@ -31,6 +31,7 @@ export function isProductDatabaseRouteKindEnabled(
   _features?: ConsoleProfileFeatures,
 ): boolean {
   if (dbKind === 'tablesdb') return true
+  if (dbKind === 'documentsdb') return isDocumentsDbEnabled()
   return isCloudProfile()
 }
 
@@ -39,16 +40,14 @@ export function isProductDatabaseTypeEnabled(
   type: DatabaseType,
   _features?: ConsoleProfileFeatures,
 ): boolean {
-  if (type === DatabaseType.Documentsdb || type === DatabaseType.Vectorsdb) {
-    return isCloudProfile()
-  }
+  if (type === DatabaseType.Documentsdb) return isDocumentsDbEnabled()
+  if (type === DatabaseType.Vectorsdb) return isCloudProfile()
   return true
 }
 
 /**
  * Whether this database type is enabled on the active console profile.
- * TablesDB is always on. DocumentsDB, VectorsDB, and native engines are
- * cloud-only except MongoDB, which follows `nativeDbsMongo`.
+ * TablesDB is always on. Self-hosted DocumentsDB follows its server capability.
  */
 export function isDatabaseTypeFeatureEnabled(
   type: string | DatabaseType | null | undefined,
@@ -65,7 +64,8 @@ export function isDatabaseTypeFeatureEnabled(
     return isCloudProfile() && features.nativeDbsMongo
   }
 
-  if (key === 'documentsdb' || key === 'vectorsdb') return isCloudProfile()
+  if (key === 'documentsdb') return isDocumentsDbEnabled()
+  if (key === 'vectorsdb') return isCloudProfile()
   if (engine === 'postgresql' || engine === 'mysql' || engine === 'mariadb') {
     return isCloudProfile()
   }

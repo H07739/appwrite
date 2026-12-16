@@ -15,6 +15,7 @@ import { AlertCircle } from 'lucide-react'
 import { UpgradePlanLink } from '@/components/global/shared/UpgradePlanLink'
 import { DEFAULT_NEW_DATABASE_NAME } from '@/lib/default-new-database-name'
 import { useT } from '@/lib/i18n/translate'
+import { DatabaseType } from '@/lib/databases/database-type'
 
 /**
  * Validates Appwrite database ID: 1–36 chars, alphanumeric, underscore, hyphen, period.
@@ -30,7 +31,12 @@ function validateDatabaseId(id: string): boolean {
 interface CreateDatabaseProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  onCreate: (data: { databaseId?: string; name: string }) => void
+  onCreate: (data: {
+    databaseId?: string
+    name: string
+    type?: DatabaseType
+  }) => void
+  showDatabaseType?: boolean
   isLoading?: boolean
   /** When false, a warning is shown that the database will not be backed up. Omit when unknown/loading. */
   backupsEnabled?: boolean | null
@@ -42,11 +48,13 @@ export function CreateDatabase({
   open,
   onOpenChange,
   onCreate,
+  showDatabaseType = false,
   isLoading = false,
   backupsEnabled,
   orgId,
 }: CreateDatabaseProps) {
   const t = useT()
+  const [type, setType] = useState(DatabaseType.Tablesdb)
   const [databaseId, setDatabaseId] = useState<string | undefined>(undefined)
   const [name, setName] = useState(DEFAULT_NEW_DATABASE_NAME)
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -61,6 +69,7 @@ export function CreateDatabase({
   }
 
   const resetForm = () => {
+    setType(DatabaseType.Tablesdb)
     setDatabaseId(undefined)
     setName(DEFAULT_NEW_DATABASE_NAME)
     setErrors({})
@@ -105,6 +114,7 @@ export function CreateDatabase({
     onCreate({
       databaseId,
       name: name.trim(),
+      ...(showDatabaseType && { type }),
     })
   }
 
@@ -114,15 +124,40 @@ export function CreateDatabase({
         <DialogHeader className="px-6 pt-6 text-start">
           <DialogTitle>{t('Create database')}</DialogTitle>
           <DialogDescription className="text-[13px] mt-2">
-            {t(
-              'Create a new database to store and organize your data in tables.',
-            )}
+            {showDatabaseType
+              ? t('Choose how to store your data in this database.')
+              : t(
+                  'Create a new database to store and organize your data in tables.',
+                )}
           </DialogDescription>
         </DialogHeader>
         <div className="border-t border-border" />
 
         <form onSubmit={handleSubmit}>
           <div className="px-6 pb-4 pt-0 space-y-4">
+            {showDatabaseType && (
+              <div className="space-y-2">
+                <Label htmlFor="database-type">{t('Database type')}</Label>
+                <select
+                  id="database-type"
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
+                  value={type}
+                  disabled={isLoading}
+                  onChange={(event) =>
+                    setType(
+                      event.target.value === DatabaseType.Documentsdb
+                        ? DatabaseType.Documentsdb
+                        : DatabaseType.Tablesdb,
+                    )
+                  }
+                >
+                  <option value={DatabaseType.Tablesdb}>TablesDB</option>
+                  <option value={DatabaseType.Documentsdb}>
+                    DocumentsDB (NoSQL)
+                  </option>
+                </select>
+              </div>
+            )}
             <div className="space-y-2">
               <Label htmlFor="name">
                 {t('Name')} <span className="text-destructive">*</span>
@@ -173,8 +208,13 @@ export function CreateDatabase({
                   {t('Backups not enabled')}
                 </AlertTitle>
                 <AlertDescription className="text-[12px] text-amber-600/80 dark:text-amber-400/80">
-                  {t('This database will not be backed up on your current plan.')}{' '}
-                  <UpgradePlanLink orgId={orgId} analytics="create-database-backups-upgrade" />{' '}
+                  {t(
+                    'This database will not be backed up on your current plan.',
+                  )}{' '}
+                  <UpgradePlanLink
+                    orgId={orgId}
+                    analytics="create-database-backups-upgrade"
+                  />{' '}
                   {t('to enable automated backups.')}
                 </AlertDescription>
               </Alert>

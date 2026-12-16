@@ -45,6 +45,7 @@ import { AllDatabasesSection } from './_components/AllDatabasesSection'
 
 import { canCreateDatabase } from '@/lib/console-access-checks'
 import { useConsoleProfile } from '@/hooks/use-console-profile'
+import { isDocumentsDbEnabled } from '@/lib/console-profiles'
 import { DatabaseType as ApiDatabaseType } from '@/lib/databases/database-type'
 import {
   databaseRouteKindFromApiType,
@@ -404,8 +405,11 @@ export function View() {
 
   // Create database mutation
   const createDatabaseMutation = useMutation({
-    mutationFn: (data: { databaseId?: string; name: string }) =>
-      createProjectDatabase(projectId!, data),
+    mutationFn: (data: {
+      databaseId?: string
+      name: string
+      type?: ApiDatabaseType
+    }) => createProjectDatabase(projectId!, data, data.type),
     onSuccess: (database) => {
       toast.success(`${database.name} ${t('has been created')}`)
       queryClient.invalidateQueries({
@@ -413,10 +417,7 @@ export function View() {
       })
       setCreateDatabaseDialogOpen(false)
       navigate({
-        ...databaseDeepLink(
-          database.$id,
-          (database as { databaseType?: ApiDatabaseType }).databaseType,
-        ),
+        ...databaseDeepLink(database.$id, database.type),
       })
     },
     onError: (error: Error) => {
@@ -595,6 +596,7 @@ export function View() {
           onOpenChange={setCreateDatabaseDialogOpen}
           onCreate={(data) => createDatabaseMutation.mutate(data)}
           isLoading={createDatabaseMutation.isPending}
+          showDatabaseType={!useCreateDatabaseWizard && isDocumentsDbEnabled()}
           backupsEnabled={
             features.databaseBackups
               ? organizationPlan?.backupsEnabled

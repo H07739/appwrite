@@ -58,6 +58,12 @@ class ConsoleVariables extends Model
                 'default' => '',
                 'example' => 'enabled',
             ])
+            ->addRule('_APP_DOCUMENTSDB', [
+                'type' => self::TYPE_STRING,
+                'description' => 'Whether the self-hosted DocumentsDB service is enabled.',
+                'default' => 'disabled',
+                'example' => 'enabled',
+            ])
             ->addRule('_APP_VCS_ENABLED', [
                 'type' => self::TYPE_BOOLEAN,
                 'description' => 'Defines if VCS (Version Control System) is enabled.',

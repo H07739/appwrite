@@ -514,6 +514,20 @@ export function isCloudProfile(
  * feature keys added later get correct defaults (e.g. after localStorage was set).
  */
 let backendUsageStatsAvailability: boolean | null = null
+let selfHostedDocumentsDbEnabled = false
+
+export function isDocumentsDbEnabled(profileId?: ConsoleProfileId): boolean {
+  return isCloudProfile(profileId) || selfHostedDocumentsDbEnabled
+}
+
+export function setBackendDocumentsDbAvailability(value: string | undefined) {
+  const next = value === 'enabled'
+  if (selfHostedDocumentsDbEnabled === next) return
+  selfHostedDocumentsDbEnabled = next
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(CONSOLE_PROFILE_CHANGE_EVENT))
+  }
+}
 
 /**
  * Resolve the backend's public `_APP_USAGE_STATS` value. Unknown or omitted

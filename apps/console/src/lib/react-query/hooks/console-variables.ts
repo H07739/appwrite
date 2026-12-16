@@ -7,7 +7,10 @@
 import { useQuery, queryOptions } from '@tanstack/react-query'
 import { sdk } from '@/lib/appwrite/sdk'
 import type { Models } from '@appwrite.io/console'
-import { setBackendUsageStatsAvailability } from '@/lib/console-profiles'
+import {
+  setBackendDocumentsDbAvailability,
+  setBackendUsageStatsAvailability,
+} from '@/lib/console-profiles'
 
 /**
  * Fetch console variables. For cloud, use region-specific endpoint when provided.
@@ -18,6 +21,10 @@ export async function fetchConsoleVariables(
   const consoleSdk = region ? sdk.forConsoleIn(region) : sdk.forConsole
   const variables = await consoleSdk.console.variables()
   setBackendUsageStatsAvailability(variables._APP_USAGE_STATS)
+  setBackendDocumentsDbAvailability(
+    (variables as Models.ConsoleVariables & { _APP_DOCUMENTSDB?: string })
+      ._APP_DOCUMENTSDB,
+  )
   return variables
 }
 
