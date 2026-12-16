@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { useT } from '@/lib/i18n/translate'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
 import { ExternalServiceTestResult } from './ExternalServiceTestResult'
+import type { ResultSchema, TestResponse } from './ExternalServiceTestResult'
 
 type FieldSchema = {
   type:
@@ -166,6 +167,7 @@ function TestField({
 
 export function ExternalServiceTestPanel({
   schema,
+  resultSchema,
   disabled,
   unsaved,
   testing,
@@ -174,11 +176,12 @@ export function ExternalServiceTestPanel({
   onTest,
 }: {
   schema?: InputSchema | null
+  resultSchema: ResultSchema
   disabled: boolean
   unsaved: boolean
   testing: boolean
   error: Error | null
-  result?: { data: object[] }
+  result?: TestResponse
   onTest: (input: object) => void
 }) {
   const t = useT()
@@ -277,7 +280,9 @@ export function ExternalServiceTestPanel({
             getErrorMessage(error, t('The test request failed.'))}
         </p>
       )}
-      {result && <ExternalServiceTestResult result={result} />}
+      {result && (
+        <ExternalServiceTestResult result={result} schema={resultSchema} />
+      )}
     </section>
   )
 }

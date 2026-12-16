@@ -27,13 +27,14 @@ import {
   parseObject,
 } from './ExternalServiceTestPanel'
 import type { InputSchema } from './ExternalServiceTestPanel'
+import type { ResultSchema, TestResponse } from './ExternalServiceTestResult'
 
 type Environment = 'test' | 'production'
 type Profile = { providers: string[]; filter: string }
 type Configuration = Record<Environment, Profile> & {
   inputSchema?: InputSchema | null
   providerSchema: object | null
-  resultSchema: object
+  resultSchema: ResultSchema
 }
 type Endpoint = { id: string; name: string; configuration: Configuration }
 type FunctionOption = { $id: string; name: string }
@@ -156,7 +157,7 @@ export function ExternalServices({ projectId }: { projectId: string }) {
     }: {
       id: string
       input: object
-    }): Promise<{ data: object[] }> =>
+    }): Promise<TestResponse> =>
       client.call(
         'post',
         new URL(apiBase + '/' + encodeURIComponent(id) + '/test'),
@@ -293,7 +294,7 @@ function EndpointEditor({
   busy: boolean
   saving: boolean
   error: Error | null
-  result?: { data: object[] }
+  result?: TestResponse
   testError: Error | null
   testing: boolean
   onSave: (endpoint: Endpoint) => void
@@ -320,7 +321,7 @@ function EndpointEditor({
   function submit() {
     setLocalError('')
     try {
-      const resultSchema = parseObject(draft.resultSchema)
+      const resultSchema = parseObject(draft.resultSchema) as ResultSchema
       const inputSchema = draft.inputSchema.trim()
         ? (parseObject(draft.inputSchema) as InputSchema)
         : null
@@ -347,6 +348,7 @@ function EndpointEditor({
       {endpoint && environment === 'test' && (
         <ExternalServiceTestPanel
           schema={endpoint.configuration.inputSchema}
+          resultSchema={endpoint.configuration.resultSchema}
           disabled={
             busy ||
             unsaved ||
@@ -557,8 +559,17 @@ function EndpointEditor({
               onChange={(event) =>
                 setDraft({ ...draft, resultSchema: event.target.value })
               }
+              aria-describedby="external-result-schema-help"
               required
             />
+            <p
+              id="external-result-schema-help"
+              className="text-xs text-muted-foreground"
+            >
+              {t(
+                'The test table follows these properties. Use title to label a column and x-hidden to hide it.',
+              )}
+            </p>
           </div>
           <div className="space-y-2">
             <Label htmlFor="external-provider-schema">

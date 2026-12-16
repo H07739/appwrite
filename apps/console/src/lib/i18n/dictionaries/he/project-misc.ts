@@ -1,4 +1,9 @@
 /**
+  "Test results": "תוצאות הבדיקה",
+  "Rows {first}–{last} of {total}": "שורות {first}–{last} מתוך {total}",
+  "No columns to display.": "אין עמודות להצגה.",
+  "The test table follows these properties. Use title to label a column and x-hidden to hide it.": "טבלת הבדיקה משתמשת בשדות הסכמה. השתמשו ב-title לשם העמודה וב-x-hidden כדי להסתיר אותה.",
+  "Search complete": "החיפוש הושלם",
   "Test external service": "בדיקת שירות חיצוני",
   "Request input schema": "סכמת קלט לבקשה",
   "Define the input fields as a JSON schema. Leave blank to test with raw JSON.": "הגדירו שדות באמצעות סכמת JSON. השאירו ריק כדי לבדוק באמצעות JSON גולמי.",
@@ -26,8 +31,6 @@
     "שמרו את השינויים בנקודת הקצה לפני הבדיקה.",
   "Hotel search results":
     "תוצאות חיפוש המלונות",
-  "Hotels found":
-    "מלונות שנמצאו",
   "Hotel name":
     "שם המלון",
   "Nightly price":

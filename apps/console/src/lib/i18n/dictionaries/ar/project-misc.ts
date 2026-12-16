@@ -1,4 +1,9 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  "Test results": "نتائج التجربة",
+  "Rows {first}–{last} of {total}": "الصفوف {first}–{last} من {total}",
+  "No columns to display.": "ماكو أعمدة للعرض.",
+  "The test table follows these properties. Use title to label a column and x-hidden to hide it.": "جدول التجربة يتبع الحقول بهالمخطط. استخدم title لتسمية العمود وx-hidden لإخفائه.",
+  "Search complete": "اكتمل البحث",
   "Test external service": "تجربة الخدمة الخارجية",
   "Request input schema": "مخطط مدخلات الطلب",
   "Define the input fields as a JSON schema. Leave blank to test with raw JSON.": "حدّد الحقول بمخطط JSON. إذا تركته فارغ، تقدر تجرّب بإدخال JSON مباشرة.",
@@ -26,8 +31,6 @@ export const arProjectMiscDictionary: Record<string, string> = {
     "احفظ تغييرات نقطة النهاية حتى تقدر تجرّب البحث.",
   "Hotel search results":
     "نتائج بحث الفنادق",
-  "Hotels found":
-    "عدد الفنادق",
   "Hotel name":
     "اسم الفندق",
   "Nightly price":

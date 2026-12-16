@@ -1,120 +1,194 @@
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
 import { useI18n } from '@/lib/i18n'
 import { useT } from '@/lib/i18n/translate'
 
-type HotelResult = {
-  id: string
-  name: string
-  city: string
-  price: number
-  nightlyPrice: number
-  currency: string
-  searchComplete?: boolean
+type ResultColumn = {
+  title?: string
+  description?: string
+  'x-hidden'?: boolean
+  'x-currency'?: string
 }
 
-function isHotel(item: object): item is HotelResult {
-  if (item === null) return false
-  const hotel = item as Partial<HotelResult>
-  return (
-    typeof hotel.id === 'string' &&
-    typeof hotel.name === 'string' &&
-    typeof hotel.city === 'string' &&
-    typeof hotel.price === 'number' &&
-    Number.isFinite(hotel.price) &&
-    typeof hotel.nightlyPrice === 'number' &&
-    Number.isFinite(hotel.nightlyPrice) &&
-    typeof hotel.currency === 'string' &&
-    /^[A-Z]{3}$/.test(hotel.currency)
-  )
+export type ResultSchema = {
+  title?: string
+  description?: string
+  properties?: Record<string, ResultColumn>
+}
+
+type ResultRow = Record<string, unknown>
+export type TestResponse = { data: ResultRow[] }
+
+const rowsPerPage = 25
+
+function getColumns(schema: ResultSchema, rows: ResultRow[]) {
+  const properties = Object.entries(schema.properties ?? {})
+  if (properties.length > 0) {
+    return properties.filter(([, column]) => !column['x-hidden'])
+  }
+
+  const keys = new Set(rows.flatMap((row) => Object.keys(row)))
+  return Array.from(keys, (key): [string, ResultColumn] => [key, {}])
+}
+
+function readValue(row: ResultRow, key: string) {
+  return Object.hasOwn(row, key) ? row[key] : undefined
 }
 
 export function ExternalServiceTestResult({
   result,
+  schema,
 }: {
-  result: { data: object[] }
+  result: TestResponse
+  schema: ResultSchema
 }) {
   const t = useT()
   const { language } = useI18n()
+  const [page, setPage] = useState(0)
   const { data } = result
+  const pageCount = Math.ceil(data.length / rowsPerPage)
+  const currentPage = Math.min(page, Math.max(0, pageCount - 1))
+  const firstRow = currentPage * rowsPerPage
+  const rows = data.slice(firstRow, firstRow + rowsPerPage)
+  const columns = getColumns(schema, data)
+  const heading = schema.title
+    ? translateLabel(schema.title)
+    : t('Test results')
+  const formatNumber = new Intl.NumberFormat(language, {
+    maximumSignificantDigits: 21,
+  })
 
-  if (data.length === 0 || !data.every(isHotel)) {
+  function translateLabel(label: string) {
+    const localized = t(label)
+    return typeof localized === 'string' ? localized : label
+  }
+
+  function renderCell(value: unknown, currency: unknown) {
+    if (value === undefined)
+      return <span className="text-muted-foreground">-</span>
+    if (typeof value === 'boolean') return value ? t('Yes') : t('No')
+    if (typeof value === 'number') {
+      const amount =
+        typeof currency === 'string' && /^[A-Z]{3}$/.test(currency)
+          ? new Intl.NumberFormat(language, {
+              style: 'currency',
+              currency,
+              maximumFractionDigits: 3,
+            }).format(value)
+          : formatNumber.format(value)
+      return <bdi className="whitespace-nowrap tabular-nums">{amount}</bdi>
+    }
+    if (typeof value === 'string') {
+      return (
+        <bdi className="whitespace-pre-wrap [overflow-wrap:anywhere]">
+          {value}
+        </bdi>
+      )
+    }
     return (
-      <pre
-        role="status"
+      <code
         dir="ltr"
-        className="max-h-96 overflow-auto rounded-md bg-muted p-3 text-xs"
+        className="whitespace-pre-wrap text-xs [overflow-wrap:anywhere]"
       >
-        {JSON.stringify(result, null, 2)}
-      </pre>
+        {JSON.stringify(value)}
+      </code>
     )
   }
 
-  const hotels = data
-  const partiallyLoaded = hotels.some((hotel) => hotel.searchComplete === false)
-  const formatPrice = (amount: number, currency: string) =>
-    new Intl.NumberFormat(language, {
-      style: 'currency',
-      currency,
-      maximumFractionDigits: 3,
-    }).format(amount)
-
   return (
-    <div
-      className="space-y-3"
-      role="region"
-      aria-label={t('Hotel search results')}
-    >
+    <div className="space-y-3" role="region" aria-label={heading}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold">{t('Hotel search results')}</h3>
-        <span className="text-sm text-muted-foreground" role="status">
-          {t('Hotels found')}{' '}
-          {new Intl.NumberFormat(language).format(hotels.length)}
-        </span>
+        <h3 className="text-sm font-semibold">{heading}</h3>
+        {(data.length === 0 || columns.length > 0) && (
+          <span className="text-sm text-muted-foreground" role="status">
+            {data.length > 0
+              ? t('Rows {first}–{last} of {total}')
+                  .replace('{first}', formatNumber.format(firstRow + 1))
+                  .replace(
+                    '{last}',
+                    formatNumber.format(firstRow + rows.length),
+                  )
+                  .replace('{total}', formatNumber.format(data.length))
+              : t('No results found')}
+          </span>
+        )}
       </div>
-      {partiallyLoaded && (
+      {schema.description && (
         <p className="text-sm text-muted-foreground">
-          {t('The provider returned partial results.')}
+          {translateLabel(schema.description)}
         </p>
       )}
-      <div className="max-h-[30rem] overflow-auto rounded-lg border border-border bg-card">
-        <table className="w-full min-w-[26rem] text-sm">
-          <thead className="sticky top-0 bg-card text-muted-foreground">
-            <tr>
-              <th scope="col" className="px-3 py-2 text-start font-medium">
-                {t('Hotel name')}
-              </th>
-              <th scope="col" className="px-3 py-2 text-start font-medium">
-                {t('Nightly price')}
-              </th>
-              <th scope="col" className="px-3 py-2 text-start font-medium">
-                {t('Stay total')}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {hotels.map((hotel, index) => (
-              <tr
-                key={`${hotel.id}-${index}`}
-                className="border-t border-border"
-              >
-                <td className="px-3 py-2">
-                  <div className="font-medium" dir="auto">
-                    {hotel.name}
-                  </div>
-                  <div className="text-xs text-muted-foreground" dir="auto">
-                    {hotel.city}
-                  </div>
-                </td>
-                <td className="whitespace-nowrap px-3 py-2">
-                  <bdi>{formatPrice(hotel.nightlyPrice, hotel.currency)}</bdi>
-                </td>
-                <td className="whitespace-nowrap px-3 py-2 font-medium">
-                  <bdi>{formatPrice(hotel.price, hotel.currency)}</bdi>
-                </td>
+      {data.length > 0 && columns.length === 0 && (
+        <p className="text-sm text-muted-foreground">
+          {t('No columns to display.')}
+        </p>
+      )}
+      {data.length > 0 && columns.length > 0 && (
+        <div className="max-h-[30rem] max-w-full overflow-auto rounded-lg border border-border bg-card">
+          <table className="w-max min-w-full text-sm">
+            <thead className="sticky top-0 bg-card text-muted-foreground">
+              <tr>
+                {columns.map(([key, column]) => (
+                  <th
+                    key={key}
+                    scope="col"
+                    title={
+                      column.description
+                        ? translateLabel(column.description)
+                        : undefined
+                    }
+                    className="max-w-64 whitespace-nowrap px-3 py-2 text-start font-medium"
+                  >
+                    {column.title ? (
+                      translateLabel(column.title)
+                    ) : (
+                      <bdi>{key}</bdi>
+                    )}
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {rows.map((row, index) => (
+                <tr key={firstRow + index} className="border-t border-border">
+                  {columns.map(([key, column]) => (
+                    <td key={key} className="max-w-96 px-3 py-2 align-top">
+                      {renderCell(
+                        readValue(row, key),
+                        column['x-currency']
+                          ? readValue(row, column['x-currency'])
+                          : undefined,
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {pageCount > 1 && columns.length > 0 && (
+        <div className="flex justify-end gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={currentPage === 0}
+            onClick={() => setPage(currentPage - 1)}
+          >
+            {t('Previous page')}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={currentPage + 1 === pageCount}
+            onClick={() => setPage(currentPage + 1)}
+          >
+            {t('Next page')}
+          </Button>
+        </div>
+      )}
       <details>
         <summary className="cursor-pointer text-sm text-muted-foreground">
           {t('View JSON response')}

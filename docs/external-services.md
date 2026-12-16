@@ -67,4 +67,6 @@ The result schema describes one item in the final `data` array. For the example 
 
 The schema editor accepts a subset of JSON Schema. Supported keywords are `type`, `properties`, `required`, `items`, and boolean `additionalProperties`. Supported types are `object`, `array`, `string`, `integer`, `number`, `boolean`, and `null`. Declared types are checked without coercion. The endpoint returns `502` if a provider or filter fails or returns items that violate the contract. The response identifies the stage, and Function execution logs provide runtime details.
 
+The Console generates its results table from the properties in **Result item schema**. Arrange those properties in the order you want them displayed. The `title` annotation labels a column, `description` adds a tooltip, and `x-hidden: true` hides a column from the table. A numeric field can use `x-currency` to name a sibling string field containing an ISO currency code. With no declared properties, the table takes column names from the returned records. **View JSON response** shows the full payload, including hidden and undeclared fields.
+
 Providers execute in the configured order and share a 24-second request deadline with the filter. An endpoint accepts up to 64 KiB of input and up to 500 result items. The combined result and filter input are limited to 1 MiB.

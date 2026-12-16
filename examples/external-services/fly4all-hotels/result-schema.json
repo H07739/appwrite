@@ -1,16 +1,17 @@
 {
   "type": "object",
+  "title": "Hotel search results",
   "properties": {
-    "id": { "type": "string" },
-    "name": { "type": "string" },
-    "city": { "type": "string" },
-    "checkIn": { "type": "string" },
-    "checkOut": { "type": "string" },
-    "price": { "type": "number" },
-    "nightlyPrice": { "type": "number" },
-    "currency": { "type": "string" },
-    "source": { "type": "string" },
-    "searchComplete": { "type": "boolean" }
+    "name": { "type": "string", "title": "Hotel name" },
+    "city": { "type": "string", "title": "Destination city" },
+    "nightlyPrice": { "type": "number", "title": "Nightly price", "x-currency": "currency" },
+    "price": { "type": "number", "title": "Stay total", "x-currency": "currency" },
+    "searchComplete": { "type": "boolean", "title": "Search complete" },
+    "currency": { "type": "string", "x-hidden": true },
+    "id": { "type": "string", "x-hidden": true },
+    "checkIn": { "type": "string", "x-hidden": true },
+    "checkOut": { "type": "string", "x-hidden": true },
+    "source": { "type": "string", "x-hidden": true }
   },
   "required": [
     "id", "name", "city", "checkIn", "checkOut", "price", "nightlyPrice",

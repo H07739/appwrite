@@ -1,4 +1,9 @@
 /**
+  "Test results": "テスト結果",
+  "Rows {first}–{last} of {total}": "{total} 件中 {first}～{last} 件",
+  "No columns to display.": "表示する列がありません。",
+  "The test table follows these properties. Use title to label a column and x-hidden to hide it.": "テスト結果の表にはこのスキーマのプロパティが表示されます。列名には title、列の非表示には x-hidden を使います。",
+  "Search complete": "検索完了",
   "Test external service": "外部サービスをテスト",
   "Request input schema": "リクエスト入力スキーマ",
   "Define the input fields as a JSON schema. Leave blank to test with raw JSON.": "入力項目を JSON スキーマで定義します。空欄にすると生の JSON を使ってテストできます。",
@@ -26,8 +31,6 @@
     "テストする前にエンドポイントの変更を保存してください。",
   "Hotel search results":
     "ホテル検索結果",
-  "Hotels found":
-    "見つかったホテル数",
   "Hotel name":
     "ホテル名",
   "Nightly price":

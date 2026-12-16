@@ -30,16 +30,30 @@ final class ItemContract
             'array' => ['type', 'items'],
             default => ['type'],
         };
+        $allowed = [...$allowed, 'title', 'description'];
         if ($this->input) {
-            $allowed = [...$allowed, 'title', 'description', 'default', ...match ($type) {
+            $allowed = [...$allowed, 'default', ...match ($type) {
                 'string' => ['format', 'minLength', 'maxLength'],
                 'integer', 'number' => ['minimum', 'maximum'],
                 default => [],
             }];
             $this->checkInputKeywords($schema);
+        } elseif ($depth === 1) {
+            $allowed[] = 'x-hidden';
+            if ($type === 'number' || $type === 'integer') {
+                $allowed[] = 'x-currency';
+            }
         }
         if (array_diff(array_keys(get_object_vars($schema)), $allowed) !== []) {
             throw new UnexpectedValueException('The item schema uses an unsupported keyword.');
+        }
+        foreach (['title', 'description'] as $keyword) {
+            if (property_exists($schema, $keyword) && ! is_string($schema->{$keyword})) {
+                throw new UnexpectedValueException('Schema titles and descriptions must be strings.');
+            }
+        }
+        if (property_exists($schema, 'x-hidden') && ! is_bool($schema->{'x-hidden'})) {
+            throw new UnexpectedValueException('The x-hidden column setting must be a boolean.');
         }
 
         if ($type === 'object') {
@@ -59,6 +73,12 @@ final class ItemContract
                     throw new UnexpectedValueException('Each field needs a schema object.');
                 }
                 $this->checkSchema($child, $depth + 1);
+                if (property_exists($child, 'x-currency')) {
+                    $currencyField = $child->{'x-currency'};
+                    if (! is_string($currencyField) || ($properties->{$currencyField}->type ?? null) !== 'string') {
+                        throw new UnexpectedValueException('The x-currency setting must name a string field in the result schema.');
+                    }
+                }
             }
         }
 
@@ -76,11 +96,6 @@ final class ItemContract
 
     private function checkInputKeywords(stdClass $schema): void
     {
-        foreach (['title', 'description'] as $keyword) {
-            if (property_exists($schema, $keyword) && ! is_string($schema->{$keyword})) {
-                throw new UnexpectedValueException('Input titles and descriptions must be strings.');
-            }
-        }
         if (property_exists($schema, 'format') && $schema->format !== 'date') {
             throw new UnexpectedValueException('The supported input string format is date.');
         }
