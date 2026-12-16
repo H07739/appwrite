@@ -10,8 +10,8 @@ use Utopia\Database\Document;
 use Utopia\Database\Validator\Authorization;
 use Utopia\Database\Validator\UID;
 use Utopia\Platform\Scope\HTTP;
-use Utopia\Validator\Integer;
 use Utopia\Validator\JSON\ObjectValidator as JSONObject;
+use Utopia\Validator\Range;
 use Utopia\Validator\WhiteList;
 
 abstract class Records extends Action
@@ -34,7 +34,7 @@ abstract class Records extends Action
                 ->param('record', [], new JSONObject, 'DNS record in Spaceship format.')
                 ->param('previous', [], new JSONObject, 'Previous record for replacement.', true);
         } else {
-            $this->param('offset', 0, new Integer, 'Record offset.', true);
+            $this->param('offset', 0, new Range(0, 2_147_483_647), 'Record offset.', true);
         }
 
         $this->inject('project')->inject('dbForProject')->inject('response')->inject('authorization');

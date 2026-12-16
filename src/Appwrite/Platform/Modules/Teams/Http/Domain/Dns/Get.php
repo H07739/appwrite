@@ -2,7 +2,6 @@
 
 namespace Appwrite\Platform\Modules\Teams\Http\Domain\Dns;
 
-use Appwrite\Extend\Exception;
 use Appwrite\Network\OrganizationDomain;
 use Appwrite\Network\SpaceshipDns;
 use Appwrite\Utopia\Response;
@@ -26,9 +25,6 @@ class Get extends Records
     public function action(string $teamId, int $offset, Document $project, Database $dbForProject, Response $response, Authorization $authorization): void
     {
         $team = $this->team($teamId, $project, $dbForProject, $authorization);
-        if ($offset < 0 || $offset > 2147483647) {
-            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Invalid DNS record offset.');
-        }
         $available = SpaceshipDns::available($team, $authorization);
         $state = ['available' => $available];
         if ($available) {

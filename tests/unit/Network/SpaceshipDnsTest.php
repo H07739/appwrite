@@ -5,12 +5,24 @@ namespace Tests\Unit\Network;
 use Appwrite\Extend\Exception;
 use Appwrite\Network\OrganizationDomain;
 use Appwrite\Network\SpaceshipDns;
+use Appwrite\Platform\Modules\Teams\Http\Domain\Dns\Get as GetDnsRecords;
 use PHPUnit\Framework\TestCase;
 use Utopia\Database\Document;
 use Utopia\Database\Validator\Authorization;
 
 final class SpaceshipDnsTest extends TestCase
 {
+    public function test_list_accepts_query_string_offsets(): void
+    {
+        $validator = (new GetDnsRecords)->getParams()['offset']['validator'];
+
+        $this->assertTrue($validator->isValid('0'));
+        $this->assertTrue($validator->isValid('50'));
+        $this->assertFalse($validator->isValid('-1'));
+        $this->assertFalse($validator->isValid('5.5'));
+        $this->assertFalse($validator->isValid('2147483648'));
+    }
+
     public function test_wildcard_record_is_normalized_and_delete_uses_only_its_identity(): void
     {
         $record = [
