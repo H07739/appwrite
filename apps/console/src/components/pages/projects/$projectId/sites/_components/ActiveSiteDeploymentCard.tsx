@@ -59,6 +59,7 @@ import { sdk, getSiteScreenshotFilePreviewUrl } from '@/lib/appwrite/sdk'
 import { withAdminMode } from '@/lib/appwrite/admin-resource-url'
 import { useAvifSupport } from '@/lib/avif-support'
 import { useVisitUrl } from '@/hooks/use-visit-url'
+import { isLocalDomain } from '@/lib/domains/url'
 import { useT } from '@/lib/i18n/translate'
 import {
   cancelSiteDeployment,
@@ -214,27 +215,25 @@ export function ActiveSiteDeploymentCard({
 
   const activeDeploymentIdForDomains =
     activeDeploymentResolved?.$id ?? site?.deploymentId
-  // Verified rules that point to the active deployment (same data source as Domains tab)
-  const activeDomains = useMemo(() => {
-    const filtered =
-      siteDomainsRules?.filter(
-        (rule) =>
-          rule.status === 'verified' &&
-          proxyRuleServesActiveDeployment(rule, activeDeploymentIdForDomains),
-      ) || []
-    return filtered
-      .sort((a, b) => a.domain.length - b.domain.length)
-      .slice(0, 3)
-  }, [siteDomainsRules, activeDeploymentIdForDomains])
-  const totalActiveDomains = useMemo(
+  const liveDomains = useMemo(
     () =>
-      siteDomainsRules?.filter(
-        (rule) =>
-          rule.status === 'verified' &&
-          proxyRuleServesActiveDeployment(rule, activeDeploymentIdForDomains),
-      ).length ?? 0,
+      (siteDomainsRules ?? [])
+        .filter(
+          (rule) =>
+            rule.status === 'verified' &&
+            proxyRuleServesActiveDeployment(rule, activeDeploymentIdForDomains),
+        )
+        .sort(
+          (a, b) =>
+            Number(isLocalDomain(a.domain)) - Number(isLocalDomain(b.domain)) ||
+            Number(Boolean(a.deploymentVcsProviderBranch)) -
+              Number(Boolean(b.deploymentVcsProviderBranch)) ||
+            a.domain.length - b.domain.length,
+        ),
     [siteDomainsRules, activeDeploymentIdForDomains],
   )
+  const activeDomains = liveDomains.slice(0, 3)
+  const totalActiveDomains = liveDomains.length
   const hasMoreDomains = totalActiveDomains > activeDomains.length
   const vcsProvider = activeDeploymentResolved
     ? detectVcsProvider(activeDeploymentResolved)
@@ -684,7 +683,12 @@ export function ActiveSiteDeploymentCard({
                       rel="noopener noreferrer"
                       className="inline-flex min-w-0 max-w-full items-center gap-1.5 font-mono text-[13px] link-neutral"
                     >
-                      <span className="truncate">{rule.domain}</span>
+                      <bdi className="truncate">{rule.domain}</bdi>
+                      {isLocalDomain(rule.domain) && (
+                        <span className="shrink-0 text-[11px] text-muted-foreground">
+                          {t('Local domain')}
+                        </span>
+                      )}
                       <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground" />
                     </a>
                   ))}
@@ -841,8 +845,13 @@ export function ActiveSiteDeploymentCard({
                         >
                           <Globe className="h-3.5 w-3.5 shrink-0 text-muted-foreground group-hover:text-foreground" />
                           <span className="flex-1 truncate font-mono text-[12px] text-foreground">
-                            {rule.domain}
+                            <bdi>{rule.domain}</bdi>
                           </span>
+                          {isLocalDomain(rule.domain) && (
+                            <span className="shrink-0 text-[11px] text-muted-foreground">
+                              {t('Local domain')}
+                            </span>
+                          )}
                           <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground group-hover:text-foreground" />
                         </a>
                       ))}

@@ -645,6 +645,7 @@ export const arSitesDictionary: Record<string, string> = {
     'ليس لديك إذن لتتمكن من إجراء التحليلات في هذا الموقع',
   'Analytics enabled': 'التحليلات تمكّنت من ذلك',
   'Preview domain': 'نطاق معاينة',
+  'Local domain': 'نطاق محلي',
   'Deployment and branch previews get a generated URL on a shared Appwrite domain.':
     'النشر و معاينة الفروع تحصل على مولد URL على نطاق مشترك Appwrite.',
   'Current preview domain:': 'نطاق المعاينة الحالي:',

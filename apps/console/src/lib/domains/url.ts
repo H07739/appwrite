@@ -1,18 +1,22 @@
-/**
- * Build a browsable URL for a proxy-rule or deployment domain.
- *
- * Local domains (`localhost`, `*.localhost`, loopback IPs) are served by the
- * local traefik/router without TLS, so they must use `http://` — `https://`
- * simply fails there. Everything else gets `https://`.
- */
-export function domainUrl(domain: string): string {
-  const hostname = domain.replace(/:\d+$/, '')
-  const isLocal =
+/** Whether a hostname is intended for loopback access. */
+export function isLocalDomain(domain: string): boolean {
+  const hostname = domain
+    .replace(/^(\[[^\]]+\]|[^:]+):\d+$/, '$1')
+    .replace(/\.$/, '')
+    .toLowerCase()
+  return (
     hostname === 'localhost' ||
     hostname.endsWith('.localhost') ||
     hostname === '127.0.0.1' ||
-    hostname === '::1'
-  return `${isLocal ? 'http' : 'https'}://${domain}`
+    hostname === '::1' ||
+    hostname === '[::1]'
+  )
+}
+
+/** Build a browsable URL for a proxy-rule or deployment domain. */
+export function domainUrl(domain: string): string {
+  const host = domain === '::1' ? '[::1]' : domain
+  return `${isLocalDomain(host) ? 'http' : 'https'}://${host}`
 }
 
 /**

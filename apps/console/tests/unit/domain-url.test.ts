@@ -12,6 +12,11 @@ describe('domainUrl', () => {
     expect(domainUrl('localhost')).toBe('http://localhost')
     expect(domainUrl('localhost:8080')).toBe('http://localhost:8080')
     expect(domainUrl('127.0.0.1')).toBe('http://127.0.0.1')
+    expect(domainUrl('Preview.Sites.Localhost.')).toBe(
+      'http://Preview.Sites.Localhost.',
+    )
+    expect(domainUrl('::1')).toBe('http://[::1]')
+    expect(domainUrl('[::1]:8080')).toBe('http://[::1]:8080')
   })
 
   test('uses https for public domains', () => {

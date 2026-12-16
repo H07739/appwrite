@@ -60,6 +60,8 @@ export function ProxyRuleContextMenu({
   const t = useT()
   const visitUrl = useVisitUrl()
   const ruleUrl = domainUrl(rule.domain)
+  const siteDomainPending =
+    rule.deploymentResourceType === 'site' && rule.status !== 'verified'
 
   return (
     <ContextMenu>
@@ -109,7 +111,10 @@ export function ProxyRuleContextMenu({
               <ContextMenuIcon icon={Copy} />
               {t('Copy domain')}
             </ContextMenuItem>
-            <ContextMenuItem onSelect={() => copyToClipboard('Link', ruleUrl)}>
+            <ContextMenuItem
+              disabled={siteDomainPending}
+              onSelect={() => copyToClipboard('Link', ruleUrl)}
+            >
               <ContextMenuIcon icon={Link2} />
               {t('Copy link')}
             </ContextMenuItem>
@@ -126,11 +131,15 @@ export function ProxyRuleContextMenu({
           </ContextMenuSubContent>
         </ContextMenuSub>
         <ContextMenuSeparator />
-        <ContextMenuItem onSelect={() => openInNewTab(visitUrl(rule.domain))}>
+        <ContextMenuItem
+          disabled={siteDomainPending}
+          onSelect={() => openInNewTab(visitUrl(rule.domain))}
+        >
           <ContextMenuIcon icon={ExternalLink} />
           {t('Open in new tab')}
         </ContextMenuItem>
         <ContextMenuItem
+          disabled={siteDomainPending}
           onSelect={() => openInNewWindow(visitUrl(rule.domain))}
         >
           <ContextMenuIcon icon={Square} />

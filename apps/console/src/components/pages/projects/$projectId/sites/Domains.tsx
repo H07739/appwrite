@@ -60,6 +60,7 @@ import { useT } from '@/lib/i18n/translate'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
 import { openDialogAfterOverlayCloses } from '@/lib/utils/overlay-lock'
 import { useVisitUrl } from '@/hooks/use-visit-url'
+import { isLocalDomain } from '@/lib/domains/url'
 import {
   DomainMonitorCell,
   DomainMonitorMenuItem,
@@ -270,6 +271,9 @@ export function View() {
               </TableHeader>
               <TableBody>
                 {rules.map((rule) => {
+                  const hostname = (
+                    <bdi className="font-mono text-[13px]">{rule.domain}</bdi>
+                  )
 
                   return (
                     <ProxyRuleContextMenu
@@ -294,15 +298,24 @@ export function View() {
                         }}
                       >
                         <TableCell className="px-4 py-3">
-                          <a
-                            href={visitUrl(rule.domain)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 font-mono text-[13px] font-medium link-neutral"
-                          >
-                            {rule.domain}
-                            <ExternalLink className="h-3 w-3 text-muted-foreground shrink-0" />
-                          </a>
+                          {rule.status === 'verified' ? (
+                            <a
+                              href={visitUrl(rule.domain)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 font-medium link-neutral"
+                            >
+                              {hostname}
+                              <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground" />
+                            </a>
+                          ) : (
+                            hostname
+                          )}
+                          {isLocalDomain(rule.domain) && (
+                            <span className="ms-2 text-[11px] text-muted-foreground">
+                              {t('Local domain')}
+                            </span>
+                          )}
                         </TableCell>
                         <TableCell className="px-4 py-3 text-[13px]">
                           {rule.redirectUrl ? (
