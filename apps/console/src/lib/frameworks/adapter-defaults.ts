@@ -86,8 +86,8 @@ export function getFrameworkCreateDefaults(
   const fields = getFrameworkAdapterBuildFields(adapter)
   return {
     ...fields,
-    installCommand: fields.installCommand || 'npm install',
-    buildCommand: fields.buildCommand || 'npm run build',
+    installCommand: adapter.installCommand ?? 'npm install',
+    buildCommand: adapter.buildCommand ?? 'npm run build',
     outputDirectory: fields.outputDirectory || '.output',
     adapter: framework.adapters.length > 1 ? '' : adapter.key,
     buildRuntime: framework.buildRuntime || 'node-22',
