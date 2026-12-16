@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "city": {
+      "title": "Destination city",
+      "description": "Enter the city name in English.",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80,
+      "default": "Baghdad"
+    },
+    "nationality": {
+      "title": "Guest nationality",
+      "description": "Enter the nationality in English.",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60,
+      "default": "Iraq"
+    },
+    "checkIn": { "title": "Check-in date", "type": "string", "format": "date" },
+    "checkOut": { "title": "Check-out date", "type": "string", "format": "date" },
+    "adults": {
+      "title": "Number of adults",
+      "description": "This search is for one room.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "default": 2
+    }
+  },
+  "required": ["city", "checkIn", "checkOut"]
+}

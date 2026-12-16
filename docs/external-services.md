@@ -16,6 +16,24 @@ curl -X POST "$APPWRITE_ENDPOINT/external-services/hotel-search/production" \
 
 `APPWRITE_ENDPOINT` includes `/v1`. For browser requests, use a session or JWT. Keep API keys on trusted servers.
 
+## Configure the test form
+
+Set **Request input schema** on the endpoint and save it. In **Test**, the Console generates input fields from the schema's `properties`. It uses text, date, number, and choice controls, with JSON editors for arrays and objects. The API checks this same schema in both environments. Existing endpoints with an empty schema continue to accept a raw JSON object.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "city": { "type": "string", "title": "Destination city", "minLength": 2 },
+    "checkIn": { "type": "string", "title": "Check-in date", "format": "date" },
+    "limit": { "type": "integer", "minimum": 1, "default": 10 }
+  },
+  "required": ["city", "checkIn"]
+}
+```
+
+Input schemas support the item contract keywords below, plus `title` and `description` for field labels and help text, `default` for the initial form value, `format: "date"` and length bounds (`minLength`, `maxLength`) for strings, and range bounds (`minimum`, `maximum`) for numbers. Defaults populate the Console form. Direct API callers supply required values themselves. The API returns HTTP 400 when the input fails validation.
+
 ## Implement the Functions
 
 Each provider receives `input`, `environment`, and `endpointId`. It returns an object containing a `data` array. This Node.js example returns one hotel; swap in your provider's API call and map its response to the same shape.

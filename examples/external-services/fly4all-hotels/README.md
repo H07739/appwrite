@@ -10,7 +10,7 @@ Start [the internal browser bridge](../../../apps/fly4all-web) on the Docker net
 docker compose --env-file /path/to/private/bridge.env -f apps/fly4all-web/compose.yml up -d --build
 ```
 
-Deploy this directory as a Node.js 22 Function with `index.js` as its entry point, a 23-second timeout, and the same token stored as a **secret Function variable**. Assign that Function to an external service endpoint and paste [the result contract](./result-schema.json) into the item-schema fields. The bridge is reachable by its internal Docker hostname and has no published port.
+Deploy this directory as a Node.js 22 Function with `index.js` as its entry point, a 23-second timeout, and the same token stored as a **secret Function variable**. Assign that Function to an external service endpoint and paste [the request schema](./input-schema.json) into **Request input schema** to generate the search form. Set [the result contract](./result-schema.json) as **Result item schema**. The bridge is reachable by its internal Docker hostname and has no published port.
 
 ## Search input
 

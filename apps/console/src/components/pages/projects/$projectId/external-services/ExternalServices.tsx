@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowUpRight, Copy, FlaskConical, Plus, Trash2, X } from 'lucide-react'
+import { ArrowUpRight, Copy, Plus, Trash2, X } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -22,11 +22,16 @@ import { sdk } from '@/lib/appwrite/sdk'
 import { useT } from '@/lib/i18n/translate'
 import { functionsQueryOptions } from '@/lib/react-query/hooks/functions'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
-import { Fly4allTestPanel } from './Fly4allTestPanel'
+import {
+  ExternalServiceTestPanel,
+  parseObject,
+} from './ExternalServiceTestPanel'
+import type { InputSchema } from './ExternalServiceTestPanel'
 
 type Environment = 'test' | 'production'
 type Profile = { providers: string[]; filter: string }
 type Configuration = Record<Environment, Profile> & {
+  inputSchema?: InputSchema | null
   providerSchema: object | null
   resultSchema: object
 }
@@ -36,8 +41,18 @@ type Draft = {
   id: string
   name: string
   profiles: Record<Environment, Profile>
+  inputSchema: string
   providerSchema: string
   resultSchema: string
+}
+
+const exampleInputSchema = {
+  type: 'object',
+  properties: {
+    city: { type: 'string' },
+    limit: { type: 'integer', minimum: 1, default: 10 },
+  },
+  required: ['city'],
 }
 
 const exampleSchema = {
@@ -60,6 +75,9 @@ function makeDraft(endpoint?: Endpoint): Draft {
       test: config?.test ?? { providers: [], filter: '' },
       production: config?.production ?? { providers: [], filter: '' },
     },
+    inputSchema: config?.inputSchema
+      ? JSON.stringify(config.inputSchema, null, 2)
+      : '',
     providerSchema: config?.providerSchema
       ? JSON.stringify(config.providerSchema, null, 2)
       : '',
@@ -284,7 +302,6 @@ function EndpointEditor({
 }) {
   const t = useT()
   const [draft, setDraft] = useState(() => makeDraft(endpoint))
-  const [testInput, setTestInput] = useState('{}')
   const [localError, setLocalError] = useState('')
   const [deleteOpen, setDeleteOpen] = useState(false)
   const listId = useId()
@@ -293,10 +310,6 @@ function EndpointEditor({
     ? apiBase + '/' + encodeURIComponent(endpoint.id) + '/' + environment
     : ''
   const unsaved = JSON.stringify(draft) !== JSON.stringify(makeDraft(endpoint))
-  const hasHotelTest =
-    endpoint?.configuration.test.providers.includes('fly4all-guest-hotels') ===
-    true
-
   function changeProfile(profile: Profile) {
     setDraft((prev) => ({
       ...prev,
@@ -304,49 +317,46 @@ function EndpointEditor({
     }))
   }
 
-  function parseObject(text: string): object {
-    const object: unknown = JSON.parse(text)
-    if (object === null || typeof object !== 'object' || Array.isArray(object))
-      throw new Error()
-    return object
-  }
-
   function submit() {
     setLocalError('')
     try {
       const resultSchema = parseObject(draft.resultSchema)
+      const inputSchema = draft.inputSchema.trim()
+        ? (parseObject(draft.inputSchema) as InputSchema)
+        : null
       const providerSchema = draft.providerSchema.trim()
         ? parseObject(draft.providerSchema)
         : null
       onSave({
         id: draft.id.trim(),
         name: draft.name.trim(),
-        configuration: { ...draft.profiles, resultSchema, providerSchema },
+        configuration: {
+          ...draft.profiles,
+          inputSchema,
+          resultSchema,
+          providerSchema,
+        },
       })
     } catch {
-      setLocalError(t('Enter valid JSON objects for the item schemas.'))
-    }
-  }
-
-  function runTest() {
-    if (!endpoint) return
-    setLocalError('')
-    try {
-      onTest(endpoint.id, parseObject(testInput))
-    } catch {
-      setLocalError(t('Enter a valid JSON object for the test input.'))
+      setLocalError(t('Enter valid JSON objects for the endpoint schemas.'))
     }
   }
 
   return (
     <section className="min-w-0 space-y-6 rounded-xl border border-border bg-card p-4 sm:p-6">
-      {endpoint && environment === 'test' && hasHotelTest && (
-        <Fly4allTestPanel
-          disabled={busy || unsaved}
+      {endpoint && environment === 'test' && (
+        <ExternalServiceTestPanel
+          schema={endpoint.configuration.inputSchema}
+          disabled={
+            busy ||
+            unsaved ||
+            endpoint.configuration.test.providers.length === 0
+          }
+          unsaved={unsaved}
           testing={testing}
           result={result}
           error={testError}
-          onSearch={(input) => onTest(endpoint.id, input)}
+          onTest={(input) => onTest(endpoint.id, input)}
         />
       )}
       <form
@@ -493,6 +503,47 @@ function EndpointEditor({
 
         <div className="space-y-4">
           <div className="space-y-2">
+            <Label htmlFor="external-input-schema">
+              {t('Request input schema')}
+            </Label>
+            <Textarea
+              id="external-input-schema"
+              dir="ltr"
+              rows={6}
+              spellCheck={false}
+              aria-describedby="external-input-schema-help"
+              className="font-mono text-xs"
+              value={draft.inputSchema}
+              onChange={(event) =>
+                setDraft({ ...draft, inputSchema: event.target.value })
+              }
+            />
+            <p
+              id="external-input-schema-help"
+              className="text-xs text-muted-foreground"
+            >
+              {t(
+                'Define the input fields as a JSON schema. Leave blank to test with raw JSON.',
+              )}
+            </p>
+            {!draft.inputSchema.trim() && (
+              <Button
+                type="button"
+                variant="link"
+                size="sm"
+                className="h-auto px-0"
+                onClick={() =>
+                  setDraft({
+                    ...draft,
+                    inputSchema: JSON.stringify(exampleInputSchema, null, 2),
+                  })
+                }
+              >
+                {t('Use example schema')}
+              </Button>
+            )}
+          </div>
+          <div className="space-y-2">
             <Label htmlFor="external-result-schema">
               {t('Result item schema')}
             </Label>
@@ -637,48 +688,6 @@ function EndpointEditor({
               </Button>
             </div>
           </div>
-          {environment === 'test' && !hasHotelTest && (
-            <div className="space-y-3">
-              <Label htmlFor="external-test-input">
-                {t('Test request input')}
-              </Label>
-              <Textarea
-                id="external-test-input"
-                dir="ltr"
-                rows={4}
-                className="font-mono text-xs"
-                value={testInput}
-                onChange={(event) => setTestInput(event.target.value)}
-              />
-              <Button
-                type="button"
-                variant="outline"
-                disabled={
-                  busy ||
-                  unsaved ||
-                  endpoint.configuration.test.providers.length === 0
-                }
-                onClick={runTest}
-              >
-                <FlaskConical className="size-4" aria-hidden />{' '}
-                {testing ? t('Running test…') : t('Run test')}
-              </Button>
-              {testError && (
-                <p role="alert" className="text-sm text-destructive">
-                  {getErrorMessage(testError, t('The test request failed.'))}
-                </p>
-              )}
-              {result && (
-                <pre
-                  role="status"
-                  dir="ltr"
-                  className="max-h-96 overflow-auto rounded-md bg-muted p-3 text-xs"
-                >
-                  {JSON.stringify(result, null, 2)}
-                </pre>
-              )}
-            </div>
-          )}
         </div>
       )}
     </section>

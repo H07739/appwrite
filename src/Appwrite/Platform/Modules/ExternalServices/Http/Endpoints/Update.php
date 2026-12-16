@@ -32,7 +32,7 @@ class Update extends Admin
             ->label('audits.resource', 'externalService/{request.endpointId}')
             ->param('endpointId', '', new UID, 'Endpoint ID.')
             ->param('name', '', new Text(128), 'Endpoint display name.')
-            ->param('configuration', null, new ObjectValidator(24576), 'Provider and filter functions for each environment and the item contracts.')
+            ->param('configuration', null, new ObjectValidator(24576), 'Provider and filter functions for each environment and the input and item contracts.')
             ->param('createOnly', false, new Boolean, 'Refuse to overwrite an existing endpoint.', true)
             ->inject('project')
             ->inject('user')
@@ -59,12 +59,19 @@ class Update extends Admin
 
         $resultSchema = $configuration->resultSchema;
         $providerSchema = $configuration->providerSchema ?? $resultSchema;
+        $inputSchema = $configuration->inputSchema ?? null;
         if (! $providerSchema instanceof stdClass) {
             throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'The provider item schema must be an object.');
+        }
+        if ($inputSchema !== null && ! $inputSchema instanceof stdClass) {
+            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'The input schema must be an object.');
         }
         try {
             new ItemContract($resultSchema);
             new ItemContract($providerSchema);
+            if ($inputSchema !== null) {
+                new ItemContract($inputSchema, input: true);
+            }
         } catch (UnexpectedValueException $error) {
             throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, $error->getMessage());
         }
@@ -94,7 +101,12 @@ class Update extends Admin
             }
         });
 
-        $stored = json_encode([...$profiles, 'providerSchema' => $configuration->providerSchema ?? null, 'resultSchema' => $resultSchema], JSON_THROW_ON_ERROR);
+        $stored = json_encode([
+            ...$profiles,
+            'providerSchema' => $configuration->providerSchema ?? null,
+            'resultSchema' => $resultSchema,
+            'inputSchema' => $inputSchema,
+        ], JSON_THROW_ON_ERROR);
         $store = new EndpointStore($db, (string) $project->getSequence());
         $response->addHeader('Cache-Control', 'private, no-store')->json($store->save($endpointId, $name, $stored, $createOnly));
     }

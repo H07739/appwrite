@@ -1,10 +1,17 @@
 export const arProjectMiscDictionary: Record<string, string> = {
-  "Test Fly4all hotel search":
-    "تجربة بحث الفنادق من Fly4all",
-  "Use English names for the city and nationality. The search is for one room.":
-    "اكتب اسم المدينة والجنسية بالإنجليزي. البحث لغرفة واحدة.",
-  "Enter a city and a nationality.":
-    "أدخل اسم المدينة والجنسية.",
+  "Test external service": "تجربة الخدمة الخارجية",
+  "Request input schema": "مخطط مدخلات الطلب",
+  "Define the input fields as a JSON schema. Leave blank to test with raw JSON.": "حدّد الحقول بمخطط JSON. إذا تركته فارغ، تقدر تجرّب بإدخال JSON مباشرة.",
+  "Use example schema": "استخدم مخططًا كمثال",
+  "Enter valid JSON objects for the endpoint schemas.": "أدخل كائنات JSON صالحة لمخططات نقطة النهاية.",
+  "Check the value for {field}.": "تحقّق من قيمة الحقل {field}.",
+  "Omit field": "تخطّي الحقل",
+  "Yes": "نعم",
+  "No": "لا",
+  "The provider returned partial results.": "رجّع المزوّد نتائج جزئية.",
+  "Enter the city name in English.": "اكتب اسم المدينة بالإنجليزي.",
+  "Enter the nationality in English.": "اكتب اسم الجنسية بالإنجليزي.",
+  "This search is for one room.": "البحث لغرفة واحدة.",
   "Destination city":
     "مدينة الوجهة",
   "Guest nationality":
@@ -15,28 +22,18 @@ export const arProjectMiscDictionary: Record<string, string> = {
     "تاريخ الدخول",
   "Check-out date":
     "تاريخ الخروج",
-  "Searching hotels…":
-    "جارٍ البحث عن الفنادق…",
-  "Search hotels":
-    "بحث عن الفنادق",
   "Save endpoint changes before testing.":
     "احفظ تغييرات نقطة النهاية حتى تقدر تجرّب البحث.",
-  "The hotel search failed.":
-    "تعذّر البحث عن الفنادق.",
   "Hotel search results":
     "نتائج بحث الفنادق",
   "Hotels found":
     "عدد الفنادق",
-  "Fly4all returned partial results. More hotels may be available.":
-    "Fly4all رجّع نتائج جزئية. ممكن تتوفر فنادق إضافية.",
   "Hotel name":
     "اسم الفندق",
   "Nightly price":
     "سعر الليلة",
   "Stay total":
     "إجمالي الإقامة",
-  "No hotels were found for this search.":
-    "ما لقينا فنادق لهذا البحث.",
   "View JSON response":
     "عرض استجابة JSON",
   "External service providers":
@@ -101,8 +98,6 @@ export const arProjectMiscDictionary: Record<string, string> = {
     "فشل طلب الاختبار.",
   "Enter a valid JSON object for the test input.":
     "أدخل كائن JSON صالح لطلب الاختبار.",
-  "Enter valid JSON objects for the item schemas.":
-    "أدخل كائنات JSON صالحة لعقود العناصر.",
   "API URL":
     "رابط API",
   "Test":

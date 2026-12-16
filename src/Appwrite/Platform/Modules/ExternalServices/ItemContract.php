@@ -9,10 +9,10 @@ final class ItemContract
 {
     private const TYPES = ['object', 'array', 'string', 'integer', 'number', 'boolean', 'null'];
 
-    public function __construct(private readonly stdClass $schema)
+    public function __construct(private readonly stdClass $schema, private readonly bool $input = false)
     {
         if (($schema->type ?? null) !== 'object') {
-            throw new UnexpectedValueException('The item schema must have type object.');
+            throw new UnexpectedValueException('The schema must have type object.');
         }
 
         $this->checkSchema($schema, 0);
@@ -30,6 +30,14 @@ final class ItemContract
             'array' => ['type', 'items'],
             default => ['type'],
         };
+        if ($this->input) {
+            $allowed = [...$allowed, 'title', 'description', 'default', ...match ($type) {
+                'string' => ['format', 'minLength', 'maxLength'],
+                'integer', 'number' => ['minimum', 'maximum'],
+                default => [],
+            }];
+            $this->checkInputKeywords($schema);
+        }
         if (array_diff(array_keys(get_object_vars($schema)), $allowed) !== []) {
             throw new UnexpectedValueException('The item schema uses an unsupported keyword.');
         }
@@ -60,6 +68,36 @@ final class ItemContract
             }
             $this->checkSchema($schema->items, $depth + 1);
         }
+
+        if ($this->input && property_exists($schema, 'default') && ! $this->accepts($schema, $schema->default)) {
+            throw new UnexpectedValueException('An input default must match its field schema.');
+        }
+    }
+
+    private function checkInputKeywords(stdClass $schema): void
+    {
+        foreach (['title', 'description'] as $keyword) {
+            if (property_exists($schema, $keyword) && ! is_string($schema->{$keyword})) {
+                throw new UnexpectedValueException('Input titles and descriptions must be strings.');
+            }
+        }
+        if (property_exists($schema, 'format') && $schema->format !== 'date') {
+            throw new UnexpectedValueException('The supported input string format is date.');
+        }
+        foreach (['minLength', 'maxLength'] as $keyword) {
+            if (property_exists($schema, $keyword) && (! is_int($schema->{$keyword}) || $schema->{$keyword} < 0)) {
+                throw new UnexpectedValueException('Input length limits must be non-negative integers.');
+            }
+        }
+        foreach (['minimum', 'maximum'] as $keyword) {
+            if (property_exists($schema, $keyword) && ! $this->isNumber($schema->{$keyword})) {
+                throw new UnexpectedValueException('Input range limits must be finite numbers.');
+            }
+        }
+        if (($schema->minLength ?? 0) > ($schema->maxLength ?? PHP_INT_MAX)
+            || ($schema->minimum ?? -INF) > ($schema->maximum ?? INF)) {
+            throw new UnexpectedValueException('Input minimums cannot exceed maximums.');
+        }
     }
 
     public function matches(mixed $item): bool
@@ -72,13 +110,37 @@ final class ItemContract
         return match ($schema->type) {
             'object' => $value instanceof stdClass && $this->matchesObject($schema, $value),
             'array' => is_array($value) && array_is_list($value) && array_all($value, fn (mixed $item) => $this->accepts($schema->items, $item)),
-            'string' => is_string($value),
-            'integer' => is_int($value),
-            'number' => is_int($value) || (is_float($value) && is_finite($value)),
+            'string' => is_string($value) && $this->matchesString($schema, $value),
+            'integer' => is_int($value) && $this->matchesRange($schema, $value),
+            'number' => $this->isNumber($value) && $this->matchesRange($schema, $value),
             'boolean' => is_bool($value),
             'null' => $value === null,
             default => false,
         };
+    }
+
+    private function matchesString(stdClass $schema, string $value): bool
+    {
+        if (isset($schema->minLength) || isset($schema->maxLength)) {
+            $length = mb_strlen($value, 'UTF-8');
+            if ($length < ($schema->minLength ?? 0) || $length > ($schema->maxLength ?? PHP_INT_MAX)) {
+                return false;
+            }
+        }
+
+        return ! isset($schema->format)
+            || (preg_match('/\A([0-9]{4})-([0-9]{2})-([0-9]{2})\z/', $value, $parts) === 1
+                && checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1]));
+    }
+
+    private function isNumber(mixed $value): bool
+    {
+        return is_int($value) || (is_float($value) && is_finite($value));
+    }
+
+    private function matchesRange(stdClass $schema, int|float $value): bool
+    {
+        return $value >= ($schema->minimum ?? -INF) && $value <= ($schema->maximum ?? INF);
     }
 
     private function matchesObject(stdClass $schema, stdClass $value): bool

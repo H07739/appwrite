@@ -1,10 +1,17 @@
 /**
-  "Test Fly4all hotel search":
-    "Fly4all のホテル検索をテスト",
-  "Use English names for the city and nationality. The search is for one room.":
-    "都市名と国籍は英語で入力してください。検索対象は1室です。",
-  "Enter a city and a nationality.":
-    "都市と国籍を入力してください。",
+  "Test external service": "外部サービスをテスト",
+  "Request input schema": "リクエスト入力スキーマ",
+  "Define the input fields as a JSON schema. Leave blank to test with raw JSON.": "入力項目を JSON スキーマで定義します。空欄にすると生の JSON を使ってテストできます。",
+  "Use example schema": "サンプルスキーマを使う",
+  "Enter valid JSON objects for the endpoint schemas.": "エンドポイントの各スキーマを有効な JSON オブジェクトで入力してください。",
+  "Check the value for {field}.": "{field} の値を確認してください。",
+  "Omit field": "項目を省略",
+  "Yes": "はい",
+  "No": "いいえ",
+  "The provider returned partial results.": "プロバイダーから一部の結果が返されました。",
+  "Enter the city name in English.": "都市名を英語で入力してください。",
+  "Enter the nationality in English.": "国籍を英語で入力してください。",
+  "This search is for one room.": "この検索は1部屋が対象です。",
   "Destination city":
     "目的地の都市",
   "Guest nationality":
@@ -15,28 +22,18 @@
     "チェックイン日",
   "Check-out date":
     "チェックアウト日",
-  "Searching hotels…":
-    "ホテルを検索中…",
-  "Search hotels":
-    "ホテルを検索",
   "Save endpoint changes before testing.":
     "テストする前にエンドポイントの変更を保存してください。",
-  "The hotel search failed.":
-    "ホテル検索に失敗しました。",
   "Hotel search results":
     "ホテル検索結果",
   "Hotels found":
     "見つかったホテル数",
-  "Fly4all returned partial results. More hotels may be available.":
-    "Fly4all は一部の結果を返しました。ほかにも空室のあるホテルがある場合があります。",
   "Hotel name":
     "ホテル名",
   "Nightly price":
     "1泊あたりの料金",
   "Stay total":
     "宿泊料金の合計",
-  "No hotels were found for this search.":
-    "この条件に一致するホテルが見つかりませんでした。",
   "View JSON response":
     "JSON レスポンスを表示",
   "External service providers":
@@ -101,8 +98,6 @@
     "テストリクエストに失敗しました。",
   "Enter a valid JSON object for the test input.":
     "テストの入力に有効な JSON オブジェクトを入力してください。",
-  "Enter valid JSON objects for the item schemas.":
-    "項目スキーマに有効な JSON オブジェクトを入力してください。",
   "API URL":
     "API URL",
   "Test":

@@ -1,0 +1,283 @@
+import { useId, useState } from 'react'
+import { FlaskConical } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
+import { useT } from '@/lib/i18n/translate'
+import { getErrorMessage } from '@/lib/utils/error-formatting'
+import { ExternalServiceTestResult } from './ExternalServiceTestResult'
+
+type FieldSchema = {
+  type:
+    | 'string'
+    | 'integer'
+    | 'number'
+    | 'boolean'
+    | 'array'
+    | 'object'
+    | 'null'
+  title?: string
+  description?: string
+  default?: unknown
+  format?: 'date'
+  minLength?: number
+  maxLength?: number
+  minimum?: number
+  maximum?: number
+}
+
+export type InputSchema = {
+  type: 'object'
+  properties?: Record<string, FieldSchema>
+  required?: string[]
+}
+
+export function parseObject(text: string): object {
+  const value: unknown = JSON.parse(text)
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    throw new Error()
+  }
+  return value
+}
+
+function initialValue(field: FieldSchema): string {
+  if (field.default === undefined) return ''
+  return typeof field.default === 'string'
+    ? field.default
+    : JSON.stringify(field.default)
+}
+
+function fieldValue(field: FieldSchema, value: string): unknown {
+  switch (field.type) {
+    case 'string':
+      return value
+    case 'integer':
+    case 'number': {
+      const number = Number(value)
+      if (
+        !Number.isFinite(number) ||
+        (field.type === 'integer' && !Number.isSafeInteger(number))
+      )
+        throw new Error()
+      return number
+    }
+    case 'boolean':
+      return value === 'true'
+    case 'null':
+      return null
+    case 'object':
+      return parseObject(value)
+    case 'array': {
+      const array: unknown = JSON.parse(value)
+      if (!Array.isArray(array)) throw new Error()
+      return array
+    }
+  }
+}
+
+function TestField({
+  field,
+  name,
+  required,
+  value,
+  onChange,
+}: {
+  field: FieldSchema
+  name: string
+  required: boolean
+  value: string
+  onChange: (value: string) => void
+}) {
+  const t = useT()
+  const id = useId()
+  const descriptionId = field.description ? id + '-description' : undefined
+  const props = {
+    id,
+    required,
+    'aria-describedby': descriptionId,
+  }
+
+  return (
+    <div className="space-y-1.5">
+      <Label htmlFor={id}>{field.title ? t(field.title) : name}</Label>
+      {field.type === 'boolean' || field.type === 'null' ? (
+        <select
+          {...props}
+          className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-ring"
+          value={field.type === 'null' && required ? 'null' : value}
+          onChange={(event) => onChange(event.target.value)}
+        >
+          {!(field.type === 'null' && required) && (
+            <option value="">
+              {required ? t('Select a value') : t('Omit field')}
+            </option>
+          )}
+          {field.type === 'boolean' ? (
+            <>
+              <option value="true">{t('Yes')}</option>
+              <option value="false">{t('No')}</option>
+            </>
+          ) : (
+            <option value="null">null</option>
+          )}
+        </select>
+      ) : field.type === 'object' || field.type === 'array' ? (
+        <Textarea
+          {...props}
+          dir="ltr"
+          rows={3}
+          className="font-mono"
+          spellCheck={false}
+          placeholder={field.type === 'object' ? '{}' : '[]'}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      ) : field.type === 'integer' || field.type === 'number' ? (
+        <Input
+          {...props}
+          dir="ltr"
+          type="number"
+          step={field.type === 'integer' ? 1 : 'any'}
+          min={field.minimum}
+          max={field.maximum}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      ) : (
+        <Input
+          {...props}
+          dir={field.format === 'date' ? 'ltr' : 'auto'}
+          type={field.format === 'date' ? 'date' : 'text'}
+          minLength={field.minLength}
+          maxLength={field.maxLength}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      )}
+      {field.description && (
+        <p id={descriptionId} className="text-xs text-muted-foreground">
+          {t(field.description)}
+        </p>
+      )}
+    </div>
+  )
+}
+
+export function ExternalServiceTestPanel({
+  schema,
+  disabled,
+  unsaved,
+  testing,
+  error,
+  result,
+  onTest,
+}: {
+  schema?: InputSchema | null
+  disabled: boolean
+  unsaved: boolean
+  testing: boolean
+  error: Error | null
+  result?: { data: object[] }
+  onTest: (input: object) => void
+}) {
+  const t = useT()
+  const fields = Object.entries(schema?.properties ?? {})
+  const [values, setValues] = useState(
+    () => new Map(fields.map(([key, field]) => [key, initialValue(field)])),
+  )
+  const [raw, setRaw] = useState('{}')
+  const [validationError, setValidationError] = useState('')
+  const rawId = useId()
+
+  function runTest() {
+    setValidationError('')
+    if (!schema) {
+      try {
+        onTest(parseObject(raw))
+      } catch {
+        setValidationError(t('Enter a valid JSON object for the test input.'))
+      }
+      return
+    }
+
+    const entries: [string, unknown][] = []
+    for (const [name, field] of fields) {
+      const value = values.get(name) ?? ''
+      if (value === '' && !schema.required?.includes(name)) continue
+      try {
+        entries.push([name, fieldValue(field, value)])
+      } catch {
+        setValidationError(
+          t('Check the value for {field}.').replace(
+            '{field}',
+            field.title ? t(field.title) : name,
+          ),
+        )
+        return
+      }
+    }
+    onTest(Object.fromEntries(entries))
+  }
+
+  return (
+    <section className="space-y-4 rounded-xl border border-border bg-muted/25 p-4 sm:p-5">
+      <h2 className="text-base font-semibold">{t('Test external service')}</h2>
+      <form
+        className="space-y-4"
+        onSubmit={(event) => {
+          event.preventDefault()
+          if (!disabled) runTest()
+        }}
+      >
+        <fieldset disabled={testing} className="min-w-0">
+          {schema ? (
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {fields.map(([name, field]) => (
+                <TestField
+                  key={name}
+                  name={name}
+                  field={field}
+                  required={schema.required?.includes(name) ?? false}
+                  value={values.get(name) ?? ''}
+                  onChange={(value) =>
+                    setValues((previous) => new Map(previous).set(name, value))
+                  }
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="space-y-1.5">
+              <Label htmlFor={rawId}>{t('Test request input')}</Label>
+              <Textarea
+                id={rawId}
+                dir="ltr"
+                rows={4}
+                className="font-mono text-xs"
+                spellCheck={false}
+                value={raw}
+                onChange={(event) => setRaw(event.target.value)}
+              />
+            </div>
+          )}
+        </fieldset>
+        <Button type="submit" disabled={disabled}>
+          <FlaskConical aria-hidden className="size-4" />
+          {testing ? t('Running test…') : t('Run test')}
+        </Button>
+        {unsaved && !testing && (
+          <p className="text-xs text-muted-foreground">
+            {t('Save endpoint changes before testing.')}
+          </p>
+        )}
+      </form>
+      {(validationError || error) && (
+        <p role="alert" className="text-sm text-destructive">
+          {validationError ||
+            getErrorMessage(error, t('The test request failed.'))}
+        </p>
+      )}
+      {result && <ExternalServiceTestResult result={result} />}
+    </section>
+  )
+}

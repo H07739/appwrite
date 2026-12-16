@@ -1,10 +1,17 @@
 /**
-  "Test Fly4all hotel search":
-    "בדיקת חיפוש מלונות ב-Fly4all",
-  "Use English names for the city and nationality. The search is for one room.":
-    "הזינו את שם העיר והאזרחות באנגלית. החיפוש הוא לחדר אחד.",
-  "Enter a city and a nationality.":
-    "הזינו עיר ואזרחות.",
+  "Test external service": "בדיקת שירות חיצוני",
+  "Request input schema": "סכמת קלט לבקשה",
+  "Define the input fields as a JSON schema. Leave blank to test with raw JSON.": "הגדירו שדות באמצעות סכמת JSON. השאירו ריק כדי לבדוק באמצעות JSON גולמי.",
+  "Use example schema": "שימוש בסכמה לדוגמה",
+  "Enter valid JSON objects for the endpoint schemas.": "הזינו אובייקטי JSON תקינים עבור סכמות נקודת הקצה.",
+  "Check the value for {field}.": "בדקו את הערך של השדה {field}.",
+  "Omit field": "השמטת השדה",
+  "Yes": "כן",
+  "No": "לא",
+  "The provider returned partial results.": "הספק החזיר תוצאות חלקיות.",
+  "Enter the city name in English.": "הזינו את שם העיר באנגלית.",
+  "Enter the nationality in English.": "הזינו את הלאום באנגלית.",
+  "This search is for one room.": "החיפוש מיועד לחדר אחד.",
   "Destination city":
     "עיר היעד",
   "Guest nationality":
@@ -15,28 +22,18 @@
     "תאריך צ׳ק-אין",
   "Check-out date":
     "תאריך צ׳ק-אאוט",
-  "Searching hotels…":
-    "חיפוש מלונות…",
-  "Search hotels":
-    "חיפוש מלונות",
   "Save endpoint changes before testing.":
     "שמרו את השינויים בנקודת הקצה לפני הבדיקה.",
-  "The hotel search failed.":
-    "חיפוש המלונות נכשל.",
   "Hotel search results":
     "תוצאות חיפוש המלונות",
   "Hotels found":
     "מלונות שנמצאו",
-  "Fly4all returned partial results. More hotels may be available.":
-    "Fly4all החזיר תוצאות חלקיות. ייתכן שמלונות נוספים זמינים.",
   "Hotel name":
     "שם המלון",
   "Nightly price":
     "מחיר ללילה",
   "Stay total":
     "מחיר כולל לשהייה",
-  "No hotels were found for this search.":
-    "לא נמצאו מלונות בחיפוש הזה.",
   "View JSON response":
     "הצגת תגובת JSON",
   "External service providers":
@@ -101,8 +98,6 @@
     "בקשת הבדיקה נכשלה.",
   "Enter a valid JSON object for the test input.":
     "הזינו אובייקט JSON תקין לקלט הבדיקה.",
-  "Enter valid JSON objects for the item schemas.":
-    "הזינו אובייקטי JSON תקינים לסכמות הפריטים.",
   "API URL":
     "כתובת API",
   "Test":

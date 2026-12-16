@@ -10,6 +10,7 @@ use Appwrite\Extend\Exception;
 use Appwrite\Functions\SynchronousExecution;
 use Appwrite\Geo\Geo;
 use Appwrite\Platform\Modules\ExternalServices\EndpointStore;
+use Appwrite\Platform\Modules\ExternalServices\ItemContract;
 use Appwrite\Platform\Modules\ExternalServices\Pipeline;
 use Appwrite\Platform\Modules\ExternalServices\PipelineFailure;
 use Appwrite\Platform\Modules\Functions\Http\Executions\Create as CreateExecution;
@@ -104,6 +105,19 @@ class Create extends Action
         }
 
         $endpoint = (new EndpointStore($dbForPlatform, (string) $project->getSequence()))->get($endpointId);
+        // JSON object validators can represent an empty object as an empty PHP array.
+        $input = is_string($input) ? json_decode($input, depth: 32) : $input;
+        if (is_array($input) && ($input === [] || ! array_is_list($input))) {
+            $input = (object) $input;
+        }
+        if (! $input instanceof stdClass) {
+            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Input must be a JSON object.');
+        }
+        $inputSchema = $endpoint['configuration']->inputSchema ?? null;
+        if ($inputSchema !== null && ! (new ItemContract($inputSchema, input: true))->matches($input)) {
+            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Request input does not match this endpoint’s input schema.');
+        }
+
         $profile = $endpoint['configuration']->{$environment};
         if ($profile->providers === []) {
             throw new Exception(Exception::GENERAL_RESOURCE_LOCKED, 'Configure providers for this environment before calling the endpoint.');
@@ -146,14 +160,6 @@ class Create extends Action
         };
 
         $response->addHeader('Cache-Control', 'private, no-store');
-        // JSON object validators can represent an empty object as an empty PHP array.
-        $input = is_string($input) ? json_decode($input, depth: 32) : $input;
-        if (is_array($input) && ($input === [] || ! array_is_list($input))) {
-            $input = (object) $input;
-        }
-        if (! $input instanceof stdClass) {
-            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Input must be a JSON object.');
-        }
         try {
             $items = (new Pipeline)->run($endpointId, $environment, $input, $endpoint['configuration'], $execute);
         } catch (PipelineFailure $error) {
