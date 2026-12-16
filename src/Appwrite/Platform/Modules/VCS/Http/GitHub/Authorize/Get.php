@@ -12,6 +12,8 @@ use Appwrite\SDK\MethodType;
 use Appwrite\SDK\Response as SDKResponse;
 use Appwrite\Utopia\Database\Documents\User;
 use Appwrite\Utopia\Response;
+use Appwrite\Vcs\Factory;
+use Appwrite\Vcs\GitHubSettings;
 use Appwrite\Vcs\State;
 use Utopia\Database\Document;
 use Utopia\Platform\Scope\HTTP;
@@ -58,6 +60,7 @@ class Get extends Action
             ->inject('project')
             ->inject('platform')
             ->inject('user')
+            ->inject('vcsFactory')
             ->callback($this->action(...));
     }
 
@@ -67,7 +70,8 @@ class Get extends Action
         Response $response,
         Document $project,
         array $platform,
-        User $user
+        User $user,
+        Factory $vcsFactory
     ) {
         $signingKey = EncryptionKey::current();
 
@@ -83,9 +87,13 @@ class Get extends Action
             throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Redirect URLs are too long to complete the installation. Please use shorter success and failure URLs.');
         }
 
-        $appName = System::getEnv('_APP_VCS_GITHUB_APP_NAME');
+        $appName = $vcsFactory->getGitHubAppName();
         $protocol = System::getEnv('_APP_OPTIONS_FORCE_HTTPS') === 'disabled' ? 'http' : 'https';
         $hostname = $platform['consoleHostname'] ?? '';
+        $callbackBase = $protocol . '://' . $hostname;
+        if ($vcsFactory->hasManagedGitHubApp()) {
+            $callbackBase = GitHubSettings::consoleUrl($platform) ?? $callbackBase;
+        }
 
         if (empty($appName)) {
             throw new Exception(Exception::GENERAL_SERVER_ERROR, 'GitHub App name is not configured. Please configure VCS (Version Control System) variables in .env file.');
@@ -93,7 +101,7 @@ class Get extends Action
 
         $url = "https://github.com/apps/$appName/installations/new?" . \http_build_query([
             'state' => $state,
-            'redirect_uri' => $protocol . '://' . $hostname . "/v1/vcs/github/callback"
+            'redirect_uri' => $callbackBase . '/v1/vcs/github/callback'
         ]);
 
         $response

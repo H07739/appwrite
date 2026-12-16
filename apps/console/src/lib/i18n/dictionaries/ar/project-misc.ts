@@ -233,6 +233,17 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Open conversation': 'فتح المحادثة',
   'Load earlier conversations': 'عرض المحادثات الأقدم',
   'Customer support': 'دعم العملاء',
+  'GitHub setup': 'إعداد GitHub',
+  'Set up GitHub': 'إعداد الربط مع GitHub',
+  'Install GitHub App': 'تثبيت تطبيق GitHub',
+  'Your GitHub App is ready. Install it on GitHub and select the repositories for this project.':
+    'تطبيق GitHub جاهز. ثبّته في GitHub وحدّد المستودعات المطلوبة لهذا المشروع.',
+  'Create a GitHub App for this server. Appwrite fills in the callback and webhook settings and saves the credentials automatically.':
+    'أنشئ تطبيق GitHub لهذا الخادم. يضبط Appwrite عناوين الربط والـWebhook ويحفظ بيانات الاعتماد تلقائيًا.',
+  'Set a public HTTPS address for the Console before connecting GitHub.':
+    'اضبط عنوان HTTPS عام للوحة التحكم قبل ربط GitHub.',
+  'GitHub setup could not be completed. Start the setup again.':
+    'تعذّر إكمال إعداد GitHub. أعد تشغيل معالج الربط.',
   'Visitor map': 'خريطة الزوار',
   'Recent visits by approximate country, with IP address and time on visible pages.':
     'الزيارات الأخيرة حسب البلد التقريبي، مع عنوان IP والوقت الذي بقيت فيه الصفحة ظاهرة.',

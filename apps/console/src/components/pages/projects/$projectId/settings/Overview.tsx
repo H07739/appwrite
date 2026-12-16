@@ -71,6 +71,7 @@ import {
   patchProjectProtocolsInCache,
 } from '@/lib/project-settings'
 import { GitConfigurationCard } from './GitConfigurationCard'
+import { GitHubSetup } from './GitHubSetup'
 import { PremiumGeoDBCard } from './_components/PremiumGeoDBCard'
 import { SSOAddonCard } from '@/components/global/shared/sso-addon/SSOAddonCard'
 import { TransferProjectCard } from './_components/TransferProjectCard'
@@ -1096,6 +1097,9 @@ export function ProjectSettingsOverview({
           </div>
 
           {/* Git installations cannot be connected from inside an environment */}
+          {!environmentId && !isCloudProfile() && (
+            <GitHubSetup projectId={projectId} getGitHubAuthUrl={getGitHubAuthUrl} />
+          )}
           {!environmentId && (
             <GitConfigurationCard
               projectId={projectId}

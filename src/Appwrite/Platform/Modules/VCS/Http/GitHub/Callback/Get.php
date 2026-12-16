@@ -3,7 +3,6 @@
 namespace Appwrite\Platform\Modules\VCS\Http\GitHub\Callback;
 
 use Appwrite\Auth\EncryptionKey;
-use Appwrite\Auth\OAuth2\Github as OAuth2Github;
 use Appwrite\Extend\Exception;
 use Appwrite\Platform\Modules\VCS\Http\Callback\Ownership;
 use Appwrite\Platform\Permission as AppwritePermission;
@@ -131,7 +130,7 @@ class Get extends Action
                 return;
             }
 
-            $oauth2 = new OAuth2Github($clientForOAuth2, System::getEnv('_APP_VCS_GITHUB_CLIENT_ID', ''), System::getEnv('_APP_VCS_GITHUB_CLIENT_SECRET', ''), '');
+            $oauth2 = $vcsFactory->oauth2FromProvider('github', $clientForOAuth2);
 
             try {
                 $accessToken = $oauth2->getAccessToken($code);

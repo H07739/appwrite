@@ -15,6 +15,9 @@ use Appwrite\Platform\Modules\VCS\Http\GitHub\Authorize\External\Update as Updat
 use Appwrite\Platform\Modules\VCS\Http\GitHub\Authorize\Get as GetGitHubAuthorize;
 use Appwrite\Platform\Modules\VCS\Http\GitHub\Callback\Get as GetGitHubCallback;
 use Appwrite\Platform\Modules\VCS\Http\GitHub\Events\Create as CreateGitHubEvent;
+use Appwrite\Platform\Modules\VCS\Http\GitHub\Setup\Callback as CompleteGitHubSetup;
+use Appwrite\Platform\Modules\VCS\Http\GitHub\Setup\Create as StartGitHubSetup;
+use Appwrite\Platform\Modules\VCS\Http\GitHub\Setup\Get as GetGitHubSetup;
 use Appwrite\Platform\Modules\VCS\Http\Gitlab\Authorize\Get as GetGitlabAuthorize;
 use Appwrite\Platform\Modules\VCS\Http\Gitlab\Callback\Get as GetGitlabCallback;
 use Appwrite\Platform\Modules\VCS\Http\Gitlab\Events\Create as CreateGitlabEvent;
@@ -43,6 +46,9 @@ class Http extends Service
         // GitHub Authorization & Callback
         $this->addAction('getVCSGitHubAuthorize', GetGitHubAuthorize::class);
         $this->addAction('getVCSGitHubCallback', GetGitHubCallback::class);
+        $this->addAction(GetGitHubSetup::getName(), GetGitHubSetup::class);
+        $this->addAction(StartGitHubSetup::getName(), StartGitHubSetup::class);
+        $this->addAction(CompleteGitHubSetup::getName(), CompleteGitHubSetup::class);
         $this->addAction('updateExternalDeployment', UpdateExternalDeployment::class);
 
         // Gitea Authorization & Callback

@@ -12,6 +12,7 @@ import {
 import { CALL_CENTER_API_ID } from './call-center-spec'
 import { EXTERNAL_SERVICES_API_ID } from './external-services-spec'
 import { VISITOR_MAP_API_ID } from './visitor-map-spec'
+import { GITHUB_SETUP_API_ID } from './github-setup-spec'
 
 /**
  * Canonical Appwrite API services and display labels.
@@ -30,6 +31,7 @@ export const API_SERVICE_ORDER = [
   'messaging',
   CALL_CENTER_API_ID,
   VISITOR_MAP_API_ID,
+  GITHUB_SETUP_API_ID,
   'tokens',
   'locale',
   'avatars',
@@ -111,7 +113,7 @@ export const API_EXPLORER_PRODUCT_GROUPS: ApiExplorerProductGroupDefinition[] =
     {
       id: 'sites',
       label: 'Sites',
-      services: ['sites', VISITOR_MAP_API_ID],
+      services: ['sites', VISITOR_MAP_API_ID, GITHUB_SETUP_API_ID],
     },
     {
       id: 'storage',
@@ -156,6 +158,7 @@ export const PROJECT_API_EXPLORER_BASE_ALLOWED_SERVICES: readonly string[] = [
   'messaging',
   CALL_CENTER_API_ID,
   VISITOR_MAP_API_ID,
+  GITHUB_SETUP_API_ID,
   'sites',
   'avatars',
   'locale',
@@ -218,6 +221,7 @@ export const API_SERVICE_LABELS: Record<string, string> = {
   messaging: 'Messaging',
   [CALL_CENTER_API_ID]: 'Customer support',
   [VISITOR_MAP_API_ID]: 'Visitor map',
+  [GITHUB_SETUP_API_ID]: 'GitHub setup',
   health: 'Health',
   locale: 'Locale',
   presences: 'Presences',

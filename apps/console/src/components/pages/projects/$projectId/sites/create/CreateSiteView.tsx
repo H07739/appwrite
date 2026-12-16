@@ -38,6 +38,7 @@ import {
   useConsoleVariables,
 } from '@/lib/react-query/hooks'
 import { getApiEndpoint } from '@/lib/appwrite/sdk'
+import { isCloudProfile } from '@/lib/console-profiles'
 import { getVcsInstallationErrorKind } from '@/lib/utils/error-formatting'
 import { VcsInstallationErrorState } from '@/components/global/shared/VcsInstallationError'
 import {
@@ -367,6 +368,14 @@ export function CreateSiteView() {
     >
       <div className="grid gap-12 lg:grid-cols-5">
         <CreateWizardLeftColumn title={t('Import repository')}>
+          {!environmentId && !isCloudProfile() && projectId
+            && !vcsOAuthProviders.some((provider) => provider.id === 'github') && (
+              <Button variant="outline" asChild>
+                <Link to="/projects/$projectId/settings" params={{ projectId }} hash="github-setup">
+                  {t('Set up GitHub')}
+                </Link>
+              </Button>
+            )}
           {environmentId ? (
             <EnvironmentGitNotice />
           ) : !hasInstallations ? (

@@ -25,6 +25,7 @@ class Factory
         protected Cache $cache,
         protected Client $client,
         ?array $registry = null,
+        private readonly ?GitHubSettings $gitHubSettings = null,
     ) {
         $this->registry = $registry ?? Config::getParam('vcs', []);
     }
@@ -137,7 +138,17 @@ class Factory
         return $this->getEnv($key, 'webhookSecret');
     }
 
-    public function oauth2FromProvider(string $key): OAuth2
+    public function getGitHubAppName(): string
+    {
+        return $this->getEnv('github', 'appName');
+    }
+
+    public function hasManagedGitHubApp(): bool
+    {
+        return ($this->gitHubSettings?->load() ?? []) !== [];
+    }
+
+    public function oauth2FromProvider(string $key, ?Client $client = null): OAuth2
     {
         $builder = $this->registry[$key]['oauth2'] ?? null;
 
@@ -149,7 +160,7 @@ class Factory
         $clientSecret = $this->getEnv($key, 'clientSecret');
         $endpoint = $this->registry[$key]['endpoint'] ?? $this->getEnv($key, 'endpoint');
 
-        $oauth2 = $builder($this->client, $clientId, $clientSecret, $endpoint);
+        $oauth2 = $builder($client ?? $this->client, $clientId, $clientSecret, $endpoint);
 
         if (!$oauth2 instanceof OAuth2) {
             throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'VCS provider "' . $key . '" oauth2 builder returned an invalid client');
@@ -160,6 +171,13 @@ class Factory
 
     protected function getEnv(string $key, string $name): string
     {
+        if ($key === 'github' && in_array($name, GitHubSettings::KEYS, true)) {
+            $settings = $this->gitHubSettings?->load() ?? [];
+            if ($settings !== []) {
+                return (string) ($settings[$name] ?? '');
+            }
+        }
+
         $variable = $this->registry[$key]['variables'][$name]['envVariable'] ?? '';
 
         return empty($variable) ? '' : System::getEnv($variable, '');

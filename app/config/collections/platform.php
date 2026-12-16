@@ -539,6 +539,16 @@ $platformCollections = [
         ],
     ],
 
+    'vcsSettings' => [
+        '$collection' => Id::custom(Database::METADATA),
+        '$id' => Id::custom('vcsSettings'),
+        'name' => 'VCS settings',
+        'attributes' => [
+            Attribute::text(key: 'credentials', size: 65535, required: true, filters: [Filter::Json, 'encrypt']),
+        ],
+        'indexes' => [],
+    ],
+
     'vcsCommentLocks' => [
         '$collection' => Id::custom(Database::METADATA),
         '$id' => Id::custom('vcsCommentLocks'),

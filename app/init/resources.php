@@ -42,6 +42,7 @@ use Appwrite\Storage\Uploads;
 use Appwrite\Usage\Connection as UsageConnection;
 use Appwrite\Utopia\Database\Documents\Project;
 use Appwrite\Vcs\Factory as VcsFactory;
+use Appwrite\Vcs\GitHubSettings;
 use Appwrite\Vcs\InstallationTokens;
 use Appwrite\Vcs\RepositoryWebhooks;
 use Executor\Executor;
@@ -59,6 +60,7 @@ use Utopia\Client\Pool as HttpClientPool;
 use Utopia\Client\Psr18\StreamingClientInterface;
 use Utopia\Config\Config;
 use Utopia\Console\Console;
+use Utopia\Database\Database;
 use Utopia\Database\Document;
 use Utopia\Database\Validator\Authorization;
 use Utopia\DI\Container;
@@ -575,7 +577,8 @@ $container->set('servers', function () {
 $container->set('promiseAdapter', fn ($register) => $register->get('promiseAdapter'), ['register']);
 
 // The VCS endpoints are the operator's own (_APP_VCS_*), which may be on a private network
-$container->set('vcsFactory', fn (Cache $cache) => new VcsFactory($cache, new Client(new CurlAdapter())), ['cache']);
+$container->set('gitHubSettings', fn (Database $dbForPlatform) => new GitHubSettings($dbForPlatform), ['dbForPlatform']);
+$container->set('vcsFactory', fn (Cache $cache, GitHubSettings $gitHubSettings) => new VcsFactory($cache, new Client(new CurlAdapter()), gitHubSettings: $gitHubSettings), ['cache', 'gitHubSettings']);
 $container->set('installationTokens', fn () => new InstallationTokens(), []);
 $container->set('repositoryWebhooks', fn (VcsFactory $vcsFactory) => new RepositoryWebhooks($vcsFactory), ['vcsFactory']);
 

@@ -3,6 +3,7 @@ import { parseOpenApiSpec } from './parse-spec'
 import { addExternalServicesToSpec } from './external-services-spec'
 import { addCallCenterToSpec } from './call-center-spec'
 import { addVisitorMapToSpec } from './visitor-map-spec'
+import { addGitHubSetupToSpec } from './github-setup-spec'
 
 const specLoaders: Record<
   ApiSpecPlatform,
@@ -26,7 +27,9 @@ export async function loadRawApiSpec(
   const loader = specLoaders[platform]
   const module = await loader()
   const spec = addVisitorMapToSpec(
-    addCallCenterToSpec(addExternalServicesToSpec(module.default)),
+    addGitHubSetupToSpec(
+      addCallCenterToSpec(addExternalServicesToSpec(module.default)),
+    ),
   )
   rawSpecCache.set(platform, spec)
   return spec
