@@ -179,15 +179,5 @@ services:
     networks:
       - runtimes
 
-  fork-group-tours:
-    profiles:
-      - setup
-    image: appwrite-fork/group-tours-setup:${APPWRITE_FORK_TAG:-local}
-    pull_policy: never
-    build:
-      context: ./examples/external-services/group-tours
-      dockerfile: Dockerfile.setup
-    network_mode: host
-
 volumes:
   whatsapp-session:

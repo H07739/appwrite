@@ -79,16 +79,6 @@ case "${1:-}" in
         done
         "${compose[@]}" up -d --no-build --wait --wait-timeout 300
         ;;
-    group-tours)
-        if [[ "$#" != 3 ]]; then
-            printf 'Usage: %s group-tours APPWRITE_V1_URL PROJECT_ID\n' "$0" >&2
-            exit 1
-        fi
-        "${compose[@]}" build fork-group-tours
-        read -rsp 'Appwrite Console administrator session cookie (name=value): ' session_cookie
-        printf '\n' >&2
-        printf '%s\n' "$session_cookie" | "${compose[@]}" run --rm -T --no-deps fork-group-tours "$2" "$3"
-        ;;
     *)
         exec "${compose[@]}" "$@"
         ;;

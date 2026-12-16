@@ -1,7 +1,0 @@
-*
-!package.json
-!bun.lock
-!index.js
-!setup.mjs
-!*-input.json
-!*-result.json
