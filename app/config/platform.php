@@ -27,6 +27,13 @@ return [
         System::getEnv('_APP_CONSOLE_DOMAIN', 'localhost'),
         System::getEnv('_APP_MIGRATION_HOST'),
     ])),
+    'consoleAliases' => \array_values(\array_filter(
+        \array_map(
+            static fn (string $hostname): string => \strtolower(\trim($hostname)),
+            \explode(',', System::getEnv('_APP_CONSOLE_WEB_ALIASES', '')),
+        ),
+        \Appwrite\Network\ManagedConsoleDomain::isValid(...),
+    )),
     'schemas' => \array_filter(\explode(',', System::getEnv('_APP_CONSOLE_SCHEMA', ''))),
     'platformName' => APP_EMAIL_PLATFORM_NAME,
     'logoUrl' => APP_EMAIL_LOGO_URL,

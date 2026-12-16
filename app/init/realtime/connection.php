@@ -132,6 +132,7 @@ return function (Container $container): void {
 
         /* The console session reaches loopback pages only when the console itself runs there */
         if ($project->getId() === 'console' || $mode === APP_MODE_ADMIN) {
+            $allowedHostnames = [...$allowedHostnames, ...($platform['consoleAliases'] ?? [])];
             $allowedHostnames = Platform::getConsoleHostnames($allowedHostnames, [$platform['consoleHostname'] ?? '', (string) $consoleHostname]);
         }
 
