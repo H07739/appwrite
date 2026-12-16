@@ -1,4 +1,11 @@
 /**
+  "Console HTTPS": "コンソールの HTTPS",
+  "Open Console on this domain": "このドメインでコンソールを開く",
+  "Setting up HTTPS. This may take a few minutes.": "HTTPS を設定しています。数分かかる場合があります。",
+  "HTTPS setup failed. Check that the domain points to this server, then try again.": "HTTPS の設定に失敗しました。ドメインがこのサーバーを指すことを確認して再試行してください。",
+  "Verify ownership and point the domain to this server to enable HTTPS.": "所有権を確認し、ドメインをこのサーバーに向けて HTTPS を有効にします。",
+  "Enable Console HTTPS": "コンソールの HTTPS を有効化",
+  "Disable Console HTTPS": "コンソールの HTTPS を無効化",
  * Japanese translations for organizations.
  * Keys are the exact English source strings (English is the source of truth).
  */

@@ -4,6 +4,7 @@ namespace Appwrite\Platform\Modules\Teams\Http\Domain;
 
 use Appwrite\Abuse\Limit;
 use Appwrite\Extend\Exception;
+use Appwrite\Network\ManagedConsoleDomain;
 use Appwrite\Network\OrganizationDomain;
 use Appwrite\Platform\Action;
 use Appwrite\SDK\AuthType;
@@ -64,6 +65,7 @@ class Get extends Action
         $response->addHeader('Cache-Control', 'private, no-store')->json([
             ...OrganizationDomain::describe($team),
             'verified' => $verify ? OrganizationDomain::verify($team) : null,
+            'console' => ManagedConsoleDomain::describe($teamId, OrganizationDomain::configured($team)),
         ]);
     }
 }

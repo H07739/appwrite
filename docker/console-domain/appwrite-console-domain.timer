@@ -1,0 +1,9 @@
+[Unit]
+Description=Check for Appwrite Console domain changes
+
+[Timer]
+OnBootSec=20s
+OnUnitInactiveSec=30s
+
+[Install]
+WantedBy=timers.target

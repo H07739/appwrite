@@ -126,7 +126,7 @@ return function (Container $container): void {
     }, ['request', 'console', 'authorization']);
 
     $container->set('originValidator', function (array $platform, Request $request, Project $project, Authorization $authorization, string $mode) use ($findRule) {
-        $allowedHostnames = [...($platform['hostnames'] ?? [])];
+        $allowedHostnames = [...($platform['hostnames'] ?? []), \Appwrite\Network\ManagedConsoleDomain::active()];
 
         $consoleHostname = \parse_url($platform['consoleUrl'] ?? '', PHP_URL_HOST);
 

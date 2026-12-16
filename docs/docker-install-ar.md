@@ -175,6 +175,36 @@ ssh -N -L 8080:127.0.0.1:8080 ubuntu@SERVER_IP
 3. اضبط `_APP_CONSOLE_URL=https://console.example.com` في خدمتي Appwrite وRealtime على عنوان اللوحة الفعلي. تستخدمه الخدمتان لقبول طلبات المتصفح من النطاق عند تسجيل الدخول والوصول إلى المشروع.
 4. وجّه طلبات HTTP إلى HTTPS مع إبقاء مسار التحقق متاحًا على المنفذ 80. اضبط التجديد الدوري للشهادة وإعادة تحميل Nginx بعد التجديد، ثم جرّب فتح اللوحة وتسجيل الدخول من النطاق.
 
+### إدارة HTTPS من إعدادات نطاق المؤسسة
+
+جهّز Nginx وCertbot على مضيف Docker مرة واحدة، واترك منفذي 80 و443 لـ Nginx. احتفظ بعنوان تثبيت اللوحة الأولي للوصول إلى الإعدادات عند تبديل النطاق. إذا كان العنوان الأولي هو IP عام بشهادة مخصصة، عيّن مضيف HTTPS الخاص به كمضيف Nginx الافتراضي باستخدام `listen 443 ssl default_server`. اربط منافذ الخدمات على loopback فقط، مثلاً `127.0.0.1:3001:3000` للوحة، و`127.0.0.1:9501:80` لخادم Appwrite، و`127.0.0.1:9502:80` لـ Realtime. إذا استخدمت Traefik للتهيئة الأولية، انشره على منفذ محلي مختلف عن منافذ Nginx العامة.
+
+1. ضع `_APP_CONSOLE_DOMAIN_TEAM` في ملف البيئة على معرّف المؤسسة التي تدير عنوان اللوحة، ثم أعد إنشاء خدمتي `appwrite` و`appwrite-realtime` من ملفات Compose المحدّثة. يتحكّم مالك هذه المؤسسة في عنوان اللوحة.
+2. ثبّت `docker/console-domain/reconcile.py` تحت `/usr/local/lib/appwrite-console-domain/` وثبّت ملفي الخدمة والموقت من المجلد نفسه تحت `/etc/systemd/system/`. عرّف مسار تخزين الإعدادات الفعلي من `docker inspect appwrite` عبر السطر التالي.
+
+   ```bash
+   docker inspect appwrite --format '{{range .Mounts}}{{if eq .Destination "/storage/config"}}{{.Source}}{{end}}{{end}}'
+   ```
+
+3. أنشئ `/etc/appwrite-console-domain.conf` واضبط القيم التالية بحسب خادمك، ثم شغّل الموقت.
+
+   ```ini
+   APPWRITE_DOMAIN_STATE_DIR=/var/lib/docker/volumes/appwrite_appwrite-config/_data
+   APPWRITE_DOMAIN_EMAIL=admin@example.com
+   APPWRITE_DOMAIN_CERTBOT=/usr/bin/certbot
+   APPWRITE_DOMAIN_WEBROOT=/var/www/appwrite-acme
+   APPWRITE_DOMAIN_CONSOLE_PORT=3001
+   APPWRITE_DOMAIN_API_PORT=9501
+   APPWRITE_DOMAIN_REALTIME_PORT=9502
+   ```
+
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now appwrite-console-domain.timer
+   ```
+
+4. وجّه نطاق المؤسسة إلى الخادم وأضف سجل TXT الذي يظهر في **المؤسسة ← النطاقات**. اضغط **تحقّق** ثم **تفعيل HTTPS للوحة**. تعرض اللوحة حالة الطلب، وتتولى الخدمة إصدار الشهادة وتجديدها وتحديث Nginx. يمكن إيقاف HTTPS من الصفحة نفسها قبل تغيير النطاق.
+
 ## 4. إرسال البريد من Gmail الشخصي
 
 1. فعّل التحقّق بخطوتين في حساب Google وأنشئ [كلمة مرور للتطبيق](https://myaccount.google.com/apppasswords).

@@ -1,0 +1,9 @@
+[Unit]
+Description=Apply the Appwrite Console domain and HTTPS settings
+After=network-online.target docker.service nginx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/appwrite-console-domain.conf
+ExecStart=/usr/bin/python3 /usr/local/lib/appwrite-console-domain/reconcile.py --state-dir ${APPWRITE_DOMAIN_STATE_DIR} --email ${APPWRITE_DOMAIN_EMAIL} --certbot ${APPWRITE_DOMAIN_CERTBOT} --webroot ${APPWRITE_DOMAIN_WEBROOT} --console-port ${APPWRITE_DOMAIN_CONSOLE_PORT} --api-port ${APPWRITE_DOMAIN_API_PORT} --realtime-port ${APPWRITE_DOMAIN_REALTIME_PORT}

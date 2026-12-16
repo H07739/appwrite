@@ -1,4 +1,11 @@
 export const arOrganizationsDictionary: Record<string, string> = {
+  "Console HTTPS": "HTTPS للوحة التحكم",
+  "Open Console on this domain": "فتح اللوحة على هذا النطاق",
+  "Setting up HTTPS. This may take a few minutes.": "جارٍ إعداد HTTPS. قد يستغرق بضع دقائق.",
+  "HTTPS setup failed. Check that the domain points to this server, then try again.": "تعذّر إعداد HTTPS. تأكد أن النطاق يشير إلى هذا الخادم، ثم أعد المحاولة.",
+  "Verify ownership and point the domain to this server to enable HTTPS.": "تحقّق من الملكية ووجّه النطاق إلى هذا الخادم لتفعيل HTTPS.",
+  "Enable Console HTTPS": "تفعيل HTTPS للوحة",
+  "Disable Console HTTPS": "إيقاف HTTPS للوحة",
   'Invoice breakdown unavailable.': 'فشل في الفواتير غير متاح',
   'Recorded charges; detailed pricing unavailable.':
     'رسوم مسجلة؛ تسعير مفصل غير متاح.',

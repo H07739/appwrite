@@ -268,7 +268,7 @@ return function (Container $context): void {
      * Native platforms' app IDs are not hostnames, see Platform::getHostnames().
      */
     $context->set('allowedHostnames', function (array $platform, Document $project, Document $rule, Request $request, string $mode): array {
-        $allowed = [...($platform['hostnames'] ?? [])];
+        $allowed = [...($platform['hostnames'] ?? []), \Appwrite\Network\ManagedConsoleDomain::active()];
 
         $consoleHostname = \parse_url($platform['consoleUrl'] ?? '', PHP_URL_HOST);
 

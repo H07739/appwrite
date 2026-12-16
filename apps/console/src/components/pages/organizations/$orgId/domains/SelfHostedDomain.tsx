@@ -15,8 +15,13 @@ import { domainFieldError } from '@/lib/utils/proxy-domains'
 export function SelfHostedDomain({ orgId }: { orgId: string }) {
   const t = useT()
   const queryClient = useQueryClient()
-  const options = organizationDomainQueryOptions(orgId, true)
-  const domainQuery = useQuery(options)
+  const options = organizationDomainQueryOptions(orgId)
+  const domainQuery = useQuery({
+    ...options,
+    refetchInterval: (query) =>
+      query.state.data?.console?.state === 'pending' ? 3000 : false,
+    refetchIntervalInBackground: true,
+  })
   const saved = domainQuery.data
   const [draft, setDraft] = useState<string>()
   const value = draft ?? saved?.domain ?? ''
@@ -27,10 +32,6 @@ export function SelfHostedDomain({ orgId }: { orgId: string }) {
     mutationFn: (domain: string) => updateOrganizationDomain(orgId, domain),
     onSuccess: (result) => {
       queryClient.setQueryData(options.queryKey, result)
-      queryClient.setQueryData(
-        organizationDomainQueryOptions(orgId).queryKey,
-        result,
-      )
       setDraft(undefined)
     },
   })
@@ -38,7 +39,12 @@ export function SelfHostedDomain({ orgId }: { orgId: string }) {
     mutationFn: () => getOrganizationDomain(orgId, true),
     onSuccess: (result) => queryClient.setQueryData(options.queryKey, result),
   })
-  const pending = save.isPending || verify.isPending
+  const consoleHttps = useMutation({
+    mutationFn: (action: 'enable' | 'disable') =>
+      updateOrganizationDomain(orgId, saved?.domain ?? '', action),
+    onSuccess: (result) => queryClient.setQueryData(options.queryKey, result),
+  })
+  const pending = save.isPending || verify.isPending || consoleHttps.isPending
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6">
@@ -146,9 +152,62 @@ export function SelfHostedDomain({ orgId }: { orgId: string }) {
             )}
           </div>
         )}
-        {(save.error || verify.error) && (
+        {saved?.domain && saved.console?.available && (
+          <div className="space-y-3 border-t border-border pt-4">
+            <h3 className="text-sm font-semibold">{t('Console HTTPS')}</h3>
+            {saved.console.state === 'active' ? (
+              <a
+                className="underline"
+                href={'https://' + saved.domain + '/console'}
+              >
+                {t('Open Console on this domain')}
+              </a>
+            ) : (
+              <p className="text-sm text-muted-foreground" role="status">
+                {saved.console.state === 'pending'
+                  ? t('Setting up HTTPS. This may take a few minutes.')
+                  : saved.console.state === 'error'
+                    ? t(
+                        'HTTPS setup failed. Check that the domain points to this server, then try again.',
+                      )
+                    : t(
+                        'Verify ownership and point the domain to this server to enable HTTPS.',
+                      )}
+              </p>
+            )}
+            <div className="flex flex-wrap gap-2">
+              {(saved.console.state === 'disabled' ||
+                saved.console.state === 'error') && (
+                <Button
+                  type="button"
+                  disabled={
+                    pending ||
+                    (saved.console.state === 'disabled' &&
+                      saved.verified !== true)
+                  }
+                  onClick={() => consoleHttps.mutate('enable')}
+                >
+                  {saved.console.state === 'error'
+                    ? t('Retry')
+                    : t('Enable Console HTTPS')}
+                </Button>
+              )}
+              {saved.console.state !== 'disabled' && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={pending}
+                  onClick={() => consoleHttps.mutate('disable')}
+                >
+                  {t('Disable Console HTTPS')}
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
+        {(save.error || verify.error || consoleHttps.error) && (
           <p role="alert" className="text-sm text-destructive">
-            {getErrorMessage(save.error ?? verify.error)}
+            {getErrorMessage(save.error ?? verify.error ?? consoleHttps.error)}
           </p>
         )}
       </section>

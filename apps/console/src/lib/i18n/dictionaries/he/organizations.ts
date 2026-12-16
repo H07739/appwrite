@@ -1,4 +1,11 @@
 /**
+  "Console HTTPS": "HTTPS למסוף",
+  "Open Console on this domain": "פתיחת המסוף בדומיין הזה",
+  "Setting up HTTPS. This may take a few minutes.": "מגדירים HTTPS. הפעולה יכולה להימשך כמה דקות.",
+  "HTTPS setup failed. Check that the domain points to this server, then try again.": "הגדרת HTTPS נכשלה. ודאו שהדומיין מפנה לשרת הזה ונסו שוב.",
+  "Verify ownership and point the domain to this server to enable HTTPS.": "אמתו בעלות והפנו את הדומיין לשרת הזה כדי להפעיל HTTPS.",
+  "Enable Console HTTPS": "הפעלת HTTPS למסוף",
+  "Disable Console HTTPS": "כיבוי HTTPS למסוף",
  * Hebrew translations for the Organizations console area.
  * Keys are the exact English source strings (English is the source of truth).
  */

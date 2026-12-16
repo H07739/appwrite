@@ -6,6 +6,10 @@ export type OrganizationDomain = {
   recordName: string
   recordValue: string
   verified: boolean | null
+  console?: {
+    available: boolean
+    state: 'disabled' | 'pending' | 'active' | 'error'
+  }
 }
 
 function endpoint(orgId: string): URL {
@@ -29,12 +33,13 @@ export function getOrganizationDomain(
 export function updateOrganizationDomain(
   orgId: string,
   domain: string,
+  consoleAction?: 'enable' | 'disable',
 ): Promise<OrganizationDomain> {
   return sdk.forConsole.client.call(
     'patch',
     endpoint(orgId),
     { 'content-type': 'application/json' },
-    { domain },
+    { domain, consoleAction },
   )
 }
 
