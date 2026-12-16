@@ -43,6 +43,8 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { sdk } from '@/lib/appwrite/sdk'
+import { EXTERNAL_SERVICES_API_ID } from '@/lib/api-explorer/external-services-spec'
+import { projectExternalOperationId } from '@/lib/api-explorer/project-external-services'
 import { useT } from '@/lib/i18n/translate'
 import { functionsQueryOptions } from '@/lib/react-query/hooks/functions'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
@@ -344,7 +346,13 @@ export function ExternalServices({ projectId }: { projectId: string }) {
             <Link
               to="/projects/$projectId/playground"
               params={{ projectId }}
-              search={{ service: 'externalServices', operation: 'runService' }}
+              search={{
+                service: EXTERNAL_SERVICES_API_ID,
+                operation:
+                  active && active !== 'new'
+                    ? projectExternalOperationId(active.id)
+                    : 'externalServicesRunService',
+              }}
             >
               {t('Playground')}
             </Link>

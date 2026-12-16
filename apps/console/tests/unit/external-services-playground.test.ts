@@ -43,3 +43,70 @@ test('Playground documents nested operations and their scoped variables', async 
     'runService',
   ])
 })
+
+test('Playground generates project-specific methods from saved contracts', async () => {
+  const { projectExternalOperationId, withProjectExternalServices } =
+    await import('@/lib/api-explorer/project-external-services')
+  const parsed = await loadParsedApiSpec('server')
+  const endpoints = [
+    {
+      id: 'inventory',
+      name: 'Inventory',
+      configuration: {
+        resultSchema: {
+          type: 'object',
+          properties: { ref: { type: 'string' } },
+          'x-operations': [{ endpointId: 'availability', field: 'ref' }],
+        },
+      },
+    },
+    {
+      id: 'availability',
+      parentId: 'inventory',
+      name: 'Availability',
+      configuration: {
+        inputSchema: {
+          type: 'object',
+          properties: { ref: { type: 'string', minLength: 2 } },
+          required: ['ref'],
+        },
+        resultSchema: {
+          type: 'object',
+          properties: { inStock: { type: 'boolean' } },
+        },
+      },
+    },
+  ]
+  const find = (id: string, environment?: 'test' | 'production') =>
+    withProjectExternalServices(parsed.services, endpoints)
+      .find((service) => service.id === 'externalServices')
+      ?.methods.find(
+        (method) =>
+          method.operationId === projectExternalOperationId(id, environment),
+      )
+
+  expect(find('inventory')?.path).toBe(
+    '/external-services/inventory/production',
+  )
+  const production = find('availability')
+  expect(production?.path).toBe(
+    '/external-services/inventory/operations/availability/production',
+  )
+  expect(production?.parameters).toEqual([])
+  expect(production?.scope).toBe('executions.write')
+  expect(
+    production?.requestBody?.content?.['application/json']?.schema?.properties
+      ?.input,
+  ).toEqual(endpoints[1]?.configuration.inputSchema)
+  expect(production?.description).toContain('"inStock"')
+  expect(production?.description).toContain('"resultField": "ref"')
+  expect(find('availability', 'test')?.xAppwrite?.documentationOnly).toBe(true)
+
+  endpoints[1]!.name = 'Stock status'
+  expect(find('availability')?.summary).toBe('Stock status')
+  endpoints.pop()
+  expect(find('availability')).toBeUndefined()
+  expect(
+    parsed.services.find(({ id }) => id === 'externalServices')?.methods,
+  ).not.toContain(production)
+})

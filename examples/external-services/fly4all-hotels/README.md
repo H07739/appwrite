@@ -19,7 +19,7 @@ Deploy the same code in two more Functions, each with the same secret token and 
 | `fly4all-hotel-details` | `details` | [Hotel details](./details-result-schema.json) |
 | `fly4all-hotel-rooms` | `rooms` | [Room offers](./rooms-result-schema.json) |
 
-Both operations use the [selection request schema](./selection-input-schema.json).
+Both operations use the [selection request schema](./selection-input-schema.json). The project’s Playground automatically documents the saved search and both operations under **External service providers → Project services**.
 
 ## Search input
 

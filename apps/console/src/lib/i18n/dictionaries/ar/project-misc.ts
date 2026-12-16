@@ -5034,4 +5034,5 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Could not load the selected item. Try a new search.':
     'تعذّر تحميل العنصر المحدد. جرّب إجراء بحث جديد.',
   'Open link': 'فتح الرابط',
+  'Project services': 'خدمات المشروع',
 }

@@ -245,7 +245,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
       name: 'runOperation',
       summary: 'Run an operation in production',
       description:
-        'Runs one operation under a main service. The main service does not run as part of this request. Use the operation’s own input fields. For Fly4all, run the `fly4all-hotels` main service, then copy the selected hotel’s `data[].detailsRef`. Use `parentId=fly4all-hotels` and send `{"input":{"detailsRef":"<reference from search>"}}`. Select `endpointId=fly4all-hotel-details` for the address, rating, photos and amenities, or `endpointId=fly4all-hotel-rooms` for room availability, prices, meals and cancellation terms. The reference is valid for up to 15 minutes.\n\n' +
+        'Runs one operation under a main service. The main service does not run as part of this request. Use the operation’s own input fields.\n\n' +
         runnableDescription,
       group: 'Execution',
       parameters: [parentId, operationId],

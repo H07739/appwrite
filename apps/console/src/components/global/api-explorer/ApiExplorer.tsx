@@ -119,6 +119,11 @@ import {
   apiNavItemClassName,
   apiNavMethodItemClassName,
 } from '@/lib/api-explorer/nav-styles'
+import {
+  isProjectExternalOperation,
+  withProjectExternalServices,
+  type ExternalServiceDocumentation,
+} from '@/lib/api-explorer/project-external-services'
 import { API_EXPLORER_SEND_REQUEST_SHORTCUT_RAW } from '@/lib/api-explorer/shortcuts'
 import { useApiExplorerShortcuts } from '@/lib/api-explorer/use-api-explorer-shortcuts'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
@@ -158,6 +163,7 @@ export type ApiExplorerProps = {
   config: ApiExplorerConfig
   initialServiceId?: string
   initialOperationId?: string
+  externalServiceDocumentation?: ExternalServiceDocumentation[]
   onSelectionChange?: (selection: {
     serviceId: string
     operationId: string
@@ -303,13 +309,16 @@ function applyMethodFormState(
   setters.setBodyJsonValue(
     generateSampleRequestBody(getRequestBodyJsonSchema(method)),
   )
-  setters.setBodyInputMode('form')
+  setters.setBodyInputMode(
+    isProjectExternalOperation(method.operationId) ? 'json' : 'form',
+  )
 }
 
 export function ApiExplorer({
   config,
   initialServiceId,
   initialOperationId,
+  externalServiceDocumentation,
   onSelectionChange,
   platform: controlledPlatform,
   onPlatformChange,
@@ -368,10 +377,17 @@ export function ApiExplorer({
     [config.allowedServices, features],
   )
 
-  const visibleServices = useMemo(
+  const documentedServices = useMemo(
     () =>
-      filterAllowedServices(parsedSpec?.services ?? [], allowedServices),
-    [parsedSpec?.services, allowedServices],
+      withProjectExternalServices(
+        parsedSpec?.services ?? [],
+        externalServiceDocumentation ?? [],
+      ),
+    [parsedSpec?.services, externalServiceDocumentation],
+  )
+  const visibleServices = useMemo(
+    () => filterAllowedServices(documentedServices, allowedServices),
+    [documentedServices, allowedServices],
   )
 
   useEffect(() => {
@@ -484,6 +500,7 @@ export function ApiExplorer({
       selectedMethod?.operationId === method.operationId &&
       selectedServiceId === method.service
     ) {
+      if (selectedMethod !== method) setSelectedMethod(method)
       if (!urlMatchesSelection) {
         onSelectionChange?.({
           serviceId: method.service,
@@ -503,7 +520,7 @@ export function ApiExplorer({
     initialServiceId,
     onSelectionChange,
     parsedSpec,
-    selectedMethod?.operationId,
+    selectedMethod,
     selectedServiceId,
     specLoading,
     visibleServices,

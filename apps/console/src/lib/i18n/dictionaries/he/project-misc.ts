@@ -5251,4 +5251,5 @@ export const heProjectMiscDictionary: Record<string, string> = {
   'Could not load the selected item. Try a new search.':
     'טעינת הפריט שנבחר נכשלה. כדאי לחפש שוב.',
   'Open link': 'פתיחת קישור',
+  'Project services': 'שירותי הפרויקט',
 }

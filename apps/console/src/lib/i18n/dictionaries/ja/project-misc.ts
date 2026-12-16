@@ -5357,4 +5357,5 @@ export const jaProjectMiscDictionary: Record<string, string> = {
   'Could not load the selected item. Try a new search.':
     '選択した項目を読み込めませんでした。もう一度検索してください。',
   'Open link': 'リンクを開く',
+  'Project services': 'プロジェクトサービス',
 }
