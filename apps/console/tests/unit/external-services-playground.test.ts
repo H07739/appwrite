@@ -51,6 +51,11 @@ test('Playground documents nested operations and their scoped variables', async 
 
 test('Playground generates project-specific methods from saved contracts', async () => {
   const parsed = await loadParsedApiSpec('server')
+  const inputSchema = {
+    type: 'object',
+    properties: { ref: { type: 'string', description: 'Selection reference' } },
+    required: ['ref'],
+  }
   const endpoints: ExternalServiceDocumentation[] = [
     {
       id: 'inventory',
@@ -68,13 +73,7 @@ test('Playground generates project-specific methods from saved contracts', async
       parentId: 'inventory',
       name: 'Availability',
       configuration: {
-        inputSchema: {
-          type: 'object',
-          properties: {
-            ref: { type: 'string', description: 'Selection reference' },
-          },
-          required: ['ref'],
-        },
+        inputSchema,
         resultSchema: {
           type: 'object',
           properties: { inStock: { type: 'boolean' } },
@@ -102,7 +101,7 @@ test('Playground generates project-specific methods from saved contracts', async
   expect(
     production?.requestBody?.content?.['application/json']?.schema?.properties
       ?.input,
-  ).toEqual(endpoints[1]?.configuration.inputSchema)
+  ).toEqual(inputSchema)
   expect(production?.description).toContain('"inStock"')
   expect(production?.description).toContain('"resultField": "ref"')
   expect(find('availability', 'test')?.xAppwrite?.documentationOnly).toBe(true)
