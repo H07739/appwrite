@@ -1,0 +1,15 @@
+services:
+  fly4all-web:
+    build: .
+    restart: unless-stopped
+    init: true
+    shm_size: 256mb
+    environment:
+      FLY4ALL_BRIDGE_TOKEN: ${FLY4ALL_BRIDGE_TOKEN:?Set FLY4ALL_BRIDGE_TOKEN}
+    networks:
+      - runtimes
+
+networks:
+  runtimes:
+    external: true
+    name: ${FLY4ALL_RUNTIMES_NETWORK:-runtimes}

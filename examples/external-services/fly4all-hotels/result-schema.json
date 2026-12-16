@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "city": { "type": "string" },
+    "checkIn": { "type": "string" },
+    "checkOut": { "type": "string" },
+    "price": { "type": "number" },
+    "nightlyPrice": { "type": "number" },
+    "currency": { "type": "string" },
+    "source": { "type": "string" },
+    "searchComplete": { "type": "boolean" }
+  },
+  "required": [
+    "id", "name", "city", "checkIn", "checkOut", "price", "nightlyPrice",
+    "currency", "source", "searchComplete"
+  ],
+  "additionalProperties": false
+}

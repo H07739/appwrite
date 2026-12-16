@@ -19,4 +19,4 @@ The `countryCode` filter is optional. A successful lookup returns Appwrite's ext
 
 ## Hotel availability
 
-The website uses a separate hotel availability request with the destination ID, check-in and check-out dates, nationality, and room occupancy. The public hotel availability request returned HTTP 403 during verification, so this Function serves destination lookup only. Date-specific hotel rates and availability require access to that search flow.
+The website uses a separate hotel availability request with the destination ID, check-in and check-out dates, nationality, and room occupancy. The public hotel availability request returned HTTP 403 during verification, so this Function serves destination lookup only. For date-specific hotel rates and availability, use the separate [Fly4all guest hotel provider](../fly4all-hotels), which opens the website and follows its guest search flow.
