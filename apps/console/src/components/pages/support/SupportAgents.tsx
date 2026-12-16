@@ -5,14 +5,23 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useT } from '@/lib/i18n/translate'
-import { supportApi, type SupportCenter } from './api'
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
+import { supportApi } from './api'
+import { normalizeSupportPhone } from './otp-input'
 
 type Agent = {
   id: string
   name: string
   email: string
   phone: string
-  centerId: string
   enabled: boolean
 }
 
@@ -20,43 +29,36 @@ export function SupportAgents({
   client,
   projectId,
   identity,
-  centers,
 }: {
   client: Client
   projectId: string
   identity: string
-  centers: SupportCenter[]
 }) {
   const t = useT()
   const queryClient = useQueryClient()
-  const [open, setOpen] = useState(false)
   const [formOpen, setFormOpen] = useState(false)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
-  const [centerId, setCenterId] = useState('')
+  const [agentToDelete, setAgentToDelete] = useState<Agent | null>(null)
   const queryKey = ['support-agents', projectId, identity]
-  const selectedCenter = centerId || centers[0]?.id || ''
 
   const roster = useQuery({
     queryKey,
     queryFn: () => supportApi<{ agents: Agent[] }>(client, 'get', '/agents'),
-    enabled: open,
     retry: false,
   })
   const create = useMutation({
     mutationFn: () =>
       supportApi<Agent>(client, 'post', '/agents', {
         name: name.trim(),
-        centerId: selectedCenter,
         ...(email.trim() && { email: email.trim() }),
-        ...(phone.trim() && { phone: phone.trim() }),
+        ...(phone.trim() && { phone: normalizeSupportPhone(phone) }),
       }),
     onSuccess: async () => {
       setName('')
       setEmail('')
       setPhone('')
-      setCenterId('')
       setFormOpen(false)
       await queryClient.invalidateQueries({ queryKey })
     },
@@ -71,32 +73,29 @@ export function SupportAgents({
       ),
     onSuccess: () => queryClient.invalidateQueries({ queryKey }),
   })
+  const remove = useMutation({
+    mutationFn: (agent: Agent) =>
+      supportApi<void>(
+        client,
+        'delete',
+        '/agents/' + encodeURIComponent(agent.id),
+      ),
+    onSuccess: async () => {
+      setAgentToDelete(null)
+      await queryClient.invalidateQueries({ queryKey })
+    },
+  })
   const error = create.error ?? change.error ?? roster.error
 
   return (
-    <details
-      className="rounded-xl border border-border bg-card"
-      open={open}
-      onToggle={(event) => setOpen(event.currentTarget.open)}
-    >
-      <summary className="cursor-pointer px-4 py-3 font-medium">
-        {t('Call center accounts')}
-      </summary>
+    <section className="rounded-xl border border-border bg-card">
+      <header className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <h2 className="font-medium">{t('Call center accounts')}</h2>
+        <Button size="sm" onClick={() => setFormOpen(!formOpen)}>
+          {t('Add agent')}
+        </Button>
+      </header>
       <div className="space-y-4 border-t border-border p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm text-muted-foreground">
-            {t(
-              'Agents can only view and handle conversations in their assigned support center.',
-            )}
-          </p>
-          <Button
-            size="sm"
-            disabled={centers.length === 0}
-            onClick={() => setFormOpen(!formOpen)}
-          >
-            {t('Add agent')}
-          </Button>
-        </div>
         {error && (
           <p className="text-sm text-destructive" role="alert">
             {error.message}
@@ -109,7 +108,6 @@ export function SupportAgents({
               event.preventDefault()
               if (
                 !create.isPending &&
-                selectedCenter &&
                 name.trim() &&
                 (email.trim() || phone.trim())
               )
@@ -128,23 +126,6 @@ export function SupportAgents({
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="support-agent-center">
-                {t('Support center')}
-              </Label>
-              <select
-                id="support-agent-center"
-                className="w-full rounded-md border border-border bg-background p-2 text-sm"
-                value={selectedCenter}
-                onChange={(event) => setCenterId(event.target.value)}
-              >
-                {centers.map((center) => (
-                  <option key={center.id} value={center.id}>
-                    {center.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="space-y-1.5">
               <Label htmlFor="support-agent-email">{t('Email')}</Label>
               <Input
                 id="support-agent-email"
@@ -160,7 +141,6 @@ export function SupportAgents({
                 id="support-agent-phone"
                 type="tel"
                 dir="ltr"
-                pattern="[+][1-9][0-9]{6,14}"
                 placeholder="+9647700000000"
                 value={phone}
                 onChange={(event) => setPhone(event.target.value)}
@@ -187,7 +167,7 @@ export function SupportAgents({
             </div>
           </form>
         )}
-        {open && roster.isPending && (
+        {roster.isPending && (
           <p role="status" className="text-sm text-muted-foreground">
             {t('Loading…')}
           </p>
@@ -203,10 +183,7 @@ export function SupportAgents({
             className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3"
           >
             <div className="min-w-0 space-y-1">
-              <p className="break-words text-sm font-medium">
-                {agent.name} ·{' '}
-                {centers.find((center) => center.id === agent.centerId)?.name}
-              </p>
+              <p className="break-words text-sm font-medium">{agent.name}</p>
               <p
                 className="break-words text-xs text-muted-foreground"
                 dir="ltr"
@@ -214,17 +191,72 @@ export function SupportAgents({
                 {[agent.email, agent.phone].filter(Boolean).join(' · ')}
               </p>
             </div>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={change.isPending}
-              onClick={() => change.mutate(agent)}
-            >
-              {agent.enabled ? t('Disable agent') : t('Enable agent')}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={change.isPending || remove.isPending}
+                onClick={() => change.mutate(agent)}
+              >
+                {agent.enabled ? t('Disable agent') : t('Enable agent')}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="text-destructive"
+                disabled={change.isPending || remove.isPending}
+                onClick={() => {
+                  remove.reset()
+                  setAgentToDelete(agent)
+                }}
+              >
+                {t('Delete call center employee')}
+              </Button>
+            </div>
           </div>
         ))}
       </div>
-    </details>
+      <AlertDialog
+        open={agentToDelete !== null}
+        onOpenChange={(open) => {
+          if (!open && !remove.isPending) setAgentToDelete(null)
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {t('Delete call center employee?')}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {t(
+                'This removes the sign-in account and returns its conversations to the shared queue.',
+              )}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <p className="break-words text-sm font-medium">
+            {agentToDelete?.name}
+          </p>
+          {remove.error && (
+            <p className="text-sm text-destructive" role="alert">
+              {remove.error.message}
+            </p>
+          )}
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={remove.isPending}>
+              {t('Cancel')}
+            </AlertDialogCancel>
+            <Button
+              variant="destructive"
+              disabled={!agentToDelete || remove.isPending}
+              onClick={() => {
+                if (agentToDelete) remove.mutate(agentToDelete)
+              }}
+            >
+              {t('Delete call center employee')}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </section>
   )
 }

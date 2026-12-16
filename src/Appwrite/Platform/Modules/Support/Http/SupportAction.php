@@ -59,7 +59,7 @@ abstract class SupportAction extends Action
             $user,
             $operator || $employee !== null,
             SupportRoster::isAdministrator($mode, $db->getAuthorization()->getRoles()),
-            $employee?->getAttribute('centerId', '') ?? '',
+            $employee !== null,
         );
     }
 }

@@ -110,8 +110,8 @@ export function SupportSignIn({
     if (method === 'phone' && !/^\+[1-9]\d{6,14}$/.test(number)) {
       throw new Error(t('Enter a valid phone number with its country code.'))
     }
-    const token = agent
-      ? await client.call<{ $id: string }>(
+    const token: { $id: string } = agent
+      ? await client.call(
           'post',
           new URL(
             client.config.endpoint +

@@ -1,4 +1,7 @@
 /**
+  'Delete call center employee': 'コールセンター担当者を削除',
+  'Delete call center employee?': 'コールセンター担当者のアカウントを削除しますか？',
+  'This removes the sign-in account and returns its conversations to the shared queue.': 'ログイン用アカウントが削除され、担当していた会話は共有キューに戻ります。',
  * Japanese translations for project misc.
  * Keys are the exact English source strings (English is the source of truth).
  */

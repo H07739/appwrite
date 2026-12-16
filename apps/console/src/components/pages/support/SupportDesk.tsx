@@ -1,18 +1,13 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { ExternalLink, Headset, MessageSquare, Plus } from 'lucide-react'
-import type { Client } from '@appwrite.io/console'
+import { AppwriteException, type Client } from '@appwrite.io/console'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { useT } from '@/lib/i18n/translate'
-import {
-  supportApi,
-  type SupportCenter,
-  type SupportOverview,
-  type SupportRoom,
-} from './api'
+import { supportApi, type SupportOverview, type SupportRoom } from './api'
 import { ConversationPane } from './ConversationPane'
 import { SupportAgents } from './SupportAgents'
 
@@ -28,28 +23,23 @@ export function SupportDesk({
   identity: string
 }) {
   const t = useT()
-  const [center, setCenter] = useState('')
   const [history, setHistory] = useState<SupportRoom[]>([])
   const [olderCursor, setOlderCursor] = useState<string | null | undefined>()
   const [selected, setSelected] = useState<SupportRoom | null>(null)
   const [creating, setCreating] = useState(false)
-  const [centerName, setCenterName] = useState('')
   const [subject, setSubject] = useState('')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const desk = useQuery({
-    queryKey: ['support-desk', projectId, staff, identity, center],
-    queryFn: () =>
-      supportApi<SupportOverview>(
-        client,
-        'get',
-        center ? '?centerId=' + encodeURIComponent(center) : '',
-      ),
-    refetchInterval: 3500,
+    queryKey: ['support-desk', projectId, staff, identity],
+    queryFn: () => supportApi<SupportOverview>(client, 'get'),
+    refetchInterval: (query) => (query.state.data?.canManage ? false : 3500),
     retry: false,
   })
-  const data = desk.data
+  const unauthorized =
+    desk.error instanceof AppwriteException && desk.error.code === 401
+  const data = unauthorized ? undefined : desk.data
   const canManage = !!data?.canManage
   const rooms = new Map(
     (data?.conversations ?? []).map((room) => [room.id, room]),
@@ -65,14 +55,8 @@ export function SupportDesk({
       )
   const before = olderCursor === undefined ? data?.before : olderCursor
 
-  function switchCenter(id: string) {
-    setCenter(id)
-    setHistory([])
-    setOlderCursor(undefined)
-  }
-
   async function loadOlder(cursor: string) {
-    const query = new URLSearchParams({ centerId: center, before: cursor })
+    const query = new URLSearchParams({ before: cursor })
     setBusy(true)
     setError('')
     try {
@@ -96,30 +80,15 @@ export function SupportDesk({
     setBusy(true)
     setError('')
     try {
-      if (staff) {
-        const created = await supportApi<SupportCenter>(
-          client,
-          'post',
-          '/centers',
-          { name: centerName },
-        )
-        switchCenter(created.id)
-        setCenterName('')
-      } else {
-        const created = await supportApi<SupportRoom>(
-          client,
-          'post',
-          '/conversations',
-          {
-            centerId: center || data!.centers[0].id,
-            title: subject,
-            message,
-          },
-        )
-        setSelected(created)
-        setSubject('')
-        setMessage('')
-      }
+      const created = await supportApi<SupportRoom>(
+        client,
+        'post',
+        '/conversations',
+        { title: subject, message },
+      )
+      setSelected(created)
+      setSubject('')
+      setMessage('')
       setCreating(false)
       await desk.refetch()
     } catch (cause) {
@@ -193,7 +162,6 @@ export function SupportDesk({
           client={client}
           projectId={projectId}
           identity={identity}
-          centers={data.centers}
         />
       )}
 
@@ -230,42 +198,22 @@ export function SupportDesk({
           {t('Loading…')}
         </p>
       )}
-      {data && (
+      {data && !canManage && (
         <div className="grid gap-4 lg:grid-cols-[19rem_minmax(0,1fr)]">
           <aside className="min-w-0 space-y-4">
-            <section className="space-y-3 rounded-xl border border-border bg-card p-4">
-              <Label htmlFor="support-center">{t('Support center')}</Label>
-              <select
-                id="support-center"
-                value={center}
-                className="w-full rounded-md border border-border bg-background p-2 text-sm"
-                onChange={(event) => {
-                  switchCenter(event.target.value)
-                  setSelected(null)
+            {!staff && (
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={() => {
+                  setCreating(!creating)
+                  setError('')
                 }}
               >
-                <option value="">{t('All support centers')}</option>
-                {data.centers.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.name}
-                  </option>
-                ))}
-              </select>
-              {(!staff || canManage) && (
-                <Button
-                  variant="outline"
-                  className="w-full"
-                  disabled={!staff && data.centers.length === 0}
-                  onClick={() => {
-                    setCreating(!creating)
-                    setError('')
-                  }}
-                >
-                  <Plus className="size-4" />
-                  {staff ? t('Add support center') : t('New conversation')}
-                </Button>
-              )}
-            </section>
+                <Plus className="size-4" />
+                {t('New conversation')}
+              </Button>
+            )}
             <section className="rounded-xl border border-border bg-card">
               <h2 className="border-b border-border px-4 py-3 text-sm font-semibold">
                 {t('Conversations')}
@@ -326,69 +274,30 @@ export function SupportDesk({
                 if (!busy) void create()
               }}
             >
-              <h2 className="font-semibold">
-                {staff ? t('Add support center') : t('New conversation')}
-              </h2>
-              {staff ? (
-                <div className="space-y-2">
-                  <Label htmlFor="support-center-name">
-                    {t('Support center name')}
-                  </Label>
-                  <Input
-                    id="support-center-name"
-                    value={centerName}
-                    onChange={(event) => setCenterName(event.target.value)}
-                    maxLength={128}
-                    required
-                    dir="auto"
-                  />
-                </div>
-              ) : (
-                <>
-                  <div className="space-y-2">
-                    <Label htmlFor="support-new-center">
-                      {t('Support center')}
-                    </Label>
-                    <select
-                      id="support-new-center"
-                      className="w-full rounded-md border border-border bg-background p-2 text-sm"
-                      value={center || data.centers[0]?.id}
-                      onChange={(event) => switchCenter(event.target.value)}
-                    >
-                      {data.centers.map((item) => (
-                        <option key={item.id} value={item.id}>
-                          {item.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="support-subject">{t('Subject')}</Label>
-                    <Input
-                      id="support-subject"
-                      value={subject}
-                      onChange={(event) => setSubject(event.target.value)}
-                      maxLength={160}
-                      required
-                      dir="auto"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="support-first-message">
-                      {t('Message')}
-                    </Label>
-                    <Textarea
-                      id="support-first-message"
-                      value={message}
-                      onChange={(event) => setMessage(event.target.value)}
-                      maxLength={4000}
-                      rows={5}
-                      required
-                      dir="auto"
-                    />
-                  </div>
-                </>
-              )}
+              <h2 className="font-semibold">{t('New conversation')}</h2>
+              <div className="space-y-2">
+                <Label htmlFor="support-subject">{t('Subject')}</Label>
+                <Input
+                  id="support-subject"
+                  value={subject}
+                  onChange={(event) => setSubject(event.target.value)}
+                  maxLength={160}
+                  required
+                  dir="auto"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="support-first-message">{t('Message')}</Label>
+                <Textarea
+                  id="support-first-message"
+                  value={message}
+                  onChange={(event) => setMessage(event.target.value)}
+                  maxLength={4000}
+                  rows={5}
+                  required
+                  dir="auto"
+                />
+              </div>
               {error && (
                 <p className="text-sm text-destructive" role="alert">
                   {error}
@@ -397,14 +306,9 @@ export function SupportDesk({
               <div className="flex gap-2">
                 <Button
                   type="submit"
-                  disabled={
-                    busy ||
-                    (staff
-                      ? !centerName.trim()
-                      : !subject.trim() || !message.trim())
-                  }
+                  disabled={busy || !subject.trim() || !message.trim()}
                 >
-                  {staff ? t('Create') : t('Send')}
+                  {t('Send')}
                 </Button>
                 <Button
                   type="button"
@@ -433,13 +337,7 @@ export function SupportDesk({
                   aria-hidden
                 />
                 <p className="text-sm text-muted-foreground">
-                  {data.centers.length === 0
-                    ? t(
-                        staff
-                          ? 'Create a support center to start receiving messages.'
-                          : 'This project has no support centers yet.',
-                      )
-                    : t('Select a conversation to view its messages.')}
+                  {t('Select a conversation to view its messages.')}
                 </p>
               </div>
             </div>

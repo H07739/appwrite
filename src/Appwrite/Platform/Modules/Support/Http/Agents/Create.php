@@ -17,7 +17,6 @@ use Utopia\Database\Database;
 use Utopia\Database\Document;
 use Utopia\Database\Id;
 use Utopia\Database\Query;
-use Utopia\Database\Validator\UID;
 use Utopia\Emails\Validator\Email;
 use Utopia\Platform\Scope\HTTP;
 use Utopia\Validator\Nullable;
@@ -43,7 +42,7 @@ class Create extends Base
             ->label('audits.event', 'support.agent.create')
             ->label('audits.resource', 'support.agent/{response.id}')
             ->param('name', '', new Text(128), 'Agent display name.')
-            ->param('centerId', '', new UID, 'Support center ID.')
+            ->param('centerId', '', new Text(36, 0), 'Optional legacy support center ID.', true)
             ->param('email', null, new Nullable(new Email), 'Email for OTP sign-in.', true)
             ->param('phone', null, new Nullable(new Phone), 'Phone number for OTP sign-in.', true)
             ->inject('project')
@@ -66,8 +65,10 @@ class Create extends Base
         if ($name === '' || ($email === null && $phone === null)) {
             throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Enter a name and an email address or phone number.');
         }
-        $support = new SupportStore($dbForPlatform, (string) $project->getSequence(), $user, operator: true, canManage: true);
-        $support->requireCenter($centerId);
+        if ($centerId !== '') {
+            $support = new SupportStore($dbForPlatform, (string) $project->getSequence(), $user, operator: true, canManage: true);
+            $support->requireCenter($centerId);
+        }
         SupportRoster::prepare($dbForPlatform);
 
         $id = SupportRoster::USER_PREFIX.Id::unique();

@@ -8,7 +8,6 @@ use Appwrite\Utopia\Database\Documents\User;
 use Appwrite\Utopia\Response;
 use Utopia\Database\Database;
 use Utopia\Database\Document;
-use Utopia\Database\Validator\UID;
 use Utopia\Validator\Text;
 
 class Create extends SupportAction
@@ -24,7 +23,7 @@ class Create extends SupportAction
             ->setHttpMethod(self::HTTP_REQUEST_METHOD_POST)
             ->setHttpPath('/v1/support/conversations')
             ->desc('Start a customer support conversation')
-            ->param('centerId', '', new UID, 'Support center ID.')
+            ->param('centerId', '', new Text(36, 0), 'Optional legacy support center ID.', true)
             ->param('title', '', new Text(160), 'Conversation subject.')
             ->param('message', '', new Text(4000), 'First customer message.');
         $this->supportRoute(write: true);

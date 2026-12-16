@@ -1,4 +1,7 @@
 /**
+  'Delete call center employee': 'מחיקת עובד מוקד',
+  'Delete call center employee?': 'למחוק את חשבון עובד המוקד?',
+  'This removes the sign-in account and returns its conversations to the shared queue.': 'חשבון הכניסה יימחק והשיחות שלו יחזרו לתור המשותף.',
  * Hebrew translations for messaging, settings, api-keys, apps, usage, overview,
  * realtime, activity, and other project console areas.
  * Keys are the exact English source strings (English is the source of truth).

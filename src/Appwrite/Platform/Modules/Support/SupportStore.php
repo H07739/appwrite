@@ -59,7 +59,7 @@ final class SupportStore
         private Document $actor,
         private bool $operator,
         private bool $canManage = false,
-        private string $employeeCenter = '',
+        private bool $employee = false,
     ) {}
 
     private function name(): string
@@ -69,16 +69,16 @@ final class SupportStore
 
     private function actorId(): string
     {
-        return ($this->employeeCenter !== '' ? 'project:' : '').$this->actor->getSequence();
+        return ($this->employee ? 'project:' : '').$this->actor->getSequence();
     }
 
-    private function prepare(): bool
+    private function prepare(bool $create = false): bool
     {
         if (self::hasCollection($this->db, self::MESSAGES)) {
             return true;
         }
 
-        if (! $this->operator) {
+        if (! $this->operator && ! $create) {
             return false;
         }
 
@@ -145,7 +145,6 @@ final class SupportStore
     {
         $room = $this->db->getDocument(self::ROOMS, $id, forUpdate: $lock);
         if ($room->isEmpty() || $room->getAttribute('project') !== $this->project
-            || ($this->employeeCenter !== '' && $room->getAttribute('centerId') !== $this->employeeCenter)
             || (! $this->operator && $room->getAttribute('customerId') !== $this->actorId())) {
             throw new Exception(Exception::DOCUMENT_NOT_FOUND);
         }
@@ -156,9 +155,7 @@ final class SupportStore
     public function requireCenter(string $id): void
     {
         $this->db->getAuthorization()->skip(function () use ($id) {
-            if (! $this->prepare()) {
-                throw new Exception(Exception::DOCUMENT_NOT_FOUND);
-            }
+            $this->prepare();
             $this->center($id);
         });
     }
@@ -183,14 +180,26 @@ final class SupportStore
         return $call;
     }
 
-    private function room(Document $room, bool $details = false): array
+    private function assignedAgent(Document $room): string
     {
         $agentId = $room->getAttribute('agentId', '');
+        // An old Console assignment can be picked up from the employee queue
+        // as soon as its call ends.
+        if ($this->employee && ! str_starts_with($agentId, 'project:') && $this->activeCall($room) === []) {
+            return '';
+        }
+
+        return $agentId;
+    }
+
+    private function room(Document $room, bool $details = false): array
+    {
+        $agentId = $this->assignedAgent($room);
         $out = [
             'id' => $room->getId(),
             'centerId' => $room->getAttribute('centerId'),
             'customer' => $room->getAttribute('customer'),
-            'agent' => $room->getAttribute('agent', ''),
+            'agent' => $agentId === '' ? '' : $room->getAttribute('agent', ''),
             'agentIsMe' => $this->operator && $agentId === $this->actorId(),
             'assigned' => $agentId !== '',
             'title' => $room->getAttribute('title'),
@@ -225,12 +234,10 @@ final class SupportStore
 
     public function overview(string $centerId, string $before): array
     {
-        $centerId = $this->employeeCenter ?: $centerId;
-
         return $this->db->getAuthorization()->skip(function () use ($centerId, $before) {
             $result = [
                 'operator' => $this->operator, 'name' => $this->name(),
-                'canManage' => $this->canManage, 'employee' => $this->employeeCenter !== '',
+                'canManage' => $this->canManage, 'employee' => $this->employee,
                 'iceServers' => $this->iceServers(), 'centers' => [], 'conversations' => [], 'before' => null,
             ];
             if (! $this->prepare()) {
@@ -238,9 +245,6 @@ final class SupportStore
             }
 
             $centerQueries = [Query::equal('project', [$this->project]), Query::limit(100)];
-            if ($this->employeeCenter !== '') {
-                $centerQueries[] = Query::equal('$id', [$this->employeeCenter]);
-            }
 
             $result['centers'] = array_map(
                 static fn (Document $center) => ['id' => $center->getId(), 'name' => $center->getAttribute('name')],
@@ -295,11 +299,12 @@ final class SupportStore
             throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Enter a conversation subject.');
         }
 
+        $this->db->getAuthorization()->skip(fn () => $this->prepare(create: true));
+
         return $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($centerId, $title, $text) {
-            if (! $this->prepare()) {
-                throw new Exception(Exception::DOCUMENT_NOT_FOUND);
+            if ($centerId !== '') {
+                $this->center($centerId);
             }
-            $this->center($centerId);
             $room = $this->db->createDocument(self::ROOMS, new Document([
                 '$id' => Id::unique(), 'project' => $this->project, 'centerId' => $centerId,
                 'customerId' => $this->actorId(), 'customer' => $this->name(), 'title' => $title,
@@ -367,7 +372,7 @@ final class SupportStore
 
     private function claim(Document $room): void
     {
-        $agent = $room->getAttribute('agentId', '');
+        $agent = $this->assignedAgent($room);
         if ($agent !== '' && $agent !== $this->actorId()) {
             throw new Exception(Exception::GENERAL_RESOURCE_LOCKED, 'This conversation is assigned to another agent.');
         }
@@ -455,6 +460,9 @@ final class SupportStore
     private function update(string $id, callable $change): array
     {
         return $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($id, $change) {
+            if ($this->employee && SupportRoster::activeInProject($this->db, $this->project, $this->actor, lock: true) === null) {
+                throw new Exception(Exception::USER_UNAUTHORIZED);
+            }
             $room = $this->access($id, lock: true);
             $result = $change($room);
             $this->db->updateDocument(self::ROOMS, $id, new Document([

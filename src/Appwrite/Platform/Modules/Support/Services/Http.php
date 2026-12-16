@@ -3,6 +3,7 @@
 namespace Appwrite\Platform\Modules\Support\Services;
 
 use Appwrite\Platform\Modules\Support\Http\Agents\Create as CreateSupportAgent;
+use Appwrite\Platform\Modules\Support\Http\Agents\Delete as DeleteSupportAgent;
 use Appwrite\Platform\Modules\Support\Http\Agents\Update as UpdateSupportAgent;
 use Appwrite\Platform\Modules\Support\Http\Agents\XList as ListSupportAgents;
 use Appwrite\Platform\Modules\Support\Http\Centers\Create as CreateSupportCenter;
@@ -23,6 +24,7 @@ class Http extends Service
         $this->addAction('createSupportAgent', CreateSupportAgent::class);
         $this->addAction('listSupportAgents', ListSupportAgents::class);
         $this->addAction('updateSupportAgent', UpdateSupportAgent::class);
+        $this->addAction('deleteSupportAgent', DeleteSupportAgent::class);
         $this->addAction('getSupportPhoneOtpDelivery', GetSupportPhoneOtpDelivery::class);
         $this->addAction('getSupportOverview', GetSupportOverview::class);
         $this->addAction('createSupportCenter', CreateSupportCenter::class);

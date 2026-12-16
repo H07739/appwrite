@@ -1,4 +1,7 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  'Delete call center employee': 'حذف موظف الكول سنتر',
+  'Delete call center employee?': 'حذف حساب موظف الكول سنتر؟',
+  'This removes the sign-in account and returns its conversations to the shared queue.': 'راح ينحذف حساب الدخول وترجع محادثاته إلى قائمة المحادثات المشتركة.',
   'Call center sign-in': 'دخول موظفي الكول سنتر',
   'Your support workspace': 'مساحة عمل الدعم',
   'Respond to customers and take voice or video calls from your assigned support center.':
@@ -2102,7 +2105,6 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Installs and registered apps for your OAuth2 server.':
     'تثبيت و تسجيل تطبيقات لخادمك OAuth2.',
   "Couldn't load agent usage": 'لم أستطع تحميل استخدام الوكيل',
-  Conversations: 'ثانيا - المناقشات',
   'Tool calls': 'تُنادِي أداةُ الاتصالات',
   Memories: 'الذاكرة التي تُولدت في الفترة من',
   'Input tokens': 'رمز إدخال دَدخِل رمزي إدخال رمزي إدخال',

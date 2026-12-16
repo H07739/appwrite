@@ -3,6 +3,7 @@
 namespace Appwrite\Platform\Modules\Support;
 
 use Appwrite\Auth\Key;
+use Appwrite\Deletes\Targets;
 use Appwrite\Extend\Exception;
 use Appwrite\Utopia\Database\Documents\User;
 use Utopia\Database\Attribute;
@@ -39,9 +40,9 @@ final class SupportRoster
         }
     }
 
-    private static function id(Document $project, string $userId): string
+    private static function id(string $projectSequence, string $userId): string
     {
-        return substr(hash('sha256', $project->getSequence().':'.$userId), 0, 32);
+        return substr(hash('sha256', $projectSequence.':'.$userId), 0, 32);
     }
 
     private static function exists(Database $db): bool
@@ -82,15 +83,22 @@ final class SupportRoster
 
     public static function active(Database $db, Document $project, Document $user): ?Document
     {
-        if (! self::isAgentAccount($user->getId()) || $project->getId() === 'console' || ! $user->getAttribute('status', true)) {
+        return $project->getId() === 'console'
+            ? null
+            : self::activeInProject($db, (string) $project->getSequence(), $user);
+    }
+
+    public static function activeInProject(Database $db, string $projectSequence, Document $user, bool $lock = false): ?Document
+    {
+        if (! self::isAgentAccount($user->getId()) || ! $user->getAttribute('status', true)) {
             return null;
         }
 
-        return $db->getAuthorization()->skip(function () use ($db, $project, $user) {
+        return $db->getAuthorization()->skip(function () use ($db, $projectSequence, $user, $lock) {
             if (! self::exists($db)) {
                 return null;
             }
-            $agent = $db->getDocument(self::COLLECTION, self::id($project, $user->getId()));
+            $agent = $db->getDocument(self::COLLECTION, self::id($projectSequence, $user->getId()), forUpdate: $lock);
             if ($agent->isEmpty() || ! $agent->getAttribute('enabled', false)
                 || $agent->getAttribute('sequence') !== (string) $user->getSequence()) {
                 return null;
@@ -113,7 +121,7 @@ final class SupportRoster
     public static function register(Database $db, Document $project, Document $user, string $centerId): array
     {
         $agent = $db->getAuthorization()->skip(fn () => $db->createDocument(self::COLLECTION, new Document([
-            '$id' => self::id($project, $user->getId()),
+            '$id' => self::id((string) $project->getSequence(), $user->getId()),
             'project' => (string) $project->getSequence(),
             'userId' => $user->getId(),
             'sequence' => (string) $user->getSequence(),
@@ -142,7 +150,7 @@ final class SupportRoster
             if (! self::exists($db)) {
                 throw new Exception(Exception::USER_NOT_FOUND);
             }
-            $id = self::id($project, $userId);
+            $id = self::id((string) $project->getSequence(), $userId);
             $agent = $db->getDocument(self::COLLECTION, $id, forUpdate: true);
             if ($agent->isEmpty()) {
                 throw new Exception(Exception::USER_NOT_FOUND);
@@ -153,6 +161,40 @@ final class SupportRoster
             }
 
             return self::present($agent);
+        }));
+    }
+
+    public static function delete(Database $db, Database $dbForProject, Document $project, string $userId): void
+    {
+        $projectSequence = (string) $project->getSequence();
+        $db->getAuthorization()->skip(fn () => $db->withTransaction(function () use ($db, $dbForProject, $projectSequence, $userId) {
+            if (! self::isAgentAccount($userId) || ! self::exists($db)) {
+                throw new Exception(Exception::USER_NOT_FOUND);
+            }
+
+            $id = self::id($projectSequence, $userId);
+            $agent = $db->getDocument(self::COLLECTION, $id, forUpdate: true);
+            if ($agent->isEmpty()) {
+                throw new Exception(Exception::USER_NOT_FOUND);
+            }
+
+            $sequence = $agent->getAttribute('sequence');
+            $dbForProject->getAuthorization()->skip(fn () => $dbForProject->withTransaction(function () use ($dbForProject, $userId, $sequence) {
+                $account = $dbForProject->getDocument('users', $userId, forUpdate: true);
+                $owner = Query::equal('userInternalId', [$sequence]);
+
+                Targets::delete($dbForProject, $owner);
+                $dbForProject->deleteDocuments('sessions', [$owner]);
+                $dbForProject->deleteDocuments('tokens', [$owner]);
+
+                if (! $account->isEmpty() && (string) $account->getSequence() === $sequence) {
+                    $dbForProject->deleteDocument('users', $userId);
+                }
+            }));
+            $dbForProject->purgeCachedDocument('users', $userId);
+
+            SupportStore::releaseAgent($db, $projectSequence, 'project:'.$sequence);
+            $db->deleteDocument(self::COLLECTION, $id);
         }));
     }
 

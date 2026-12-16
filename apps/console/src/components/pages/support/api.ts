@@ -1,6 +1,5 @@
 import type { Client } from '@appwrite.io/console'
 
-export type SupportCenter = { id: string; name: string }
 export type SupportRoom = {
   id: string
   centerId: string
@@ -33,7 +32,6 @@ export type SupportOverview = {
   canManage: boolean
   employee: boolean
   iceServers: RTCIceServer[]
-  centers: SupportCenter[]
   conversations: SupportRoom[]
   before: string | null
 }
@@ -45,7 +43,7 @@ export type Conversation = SupportRoom & {
 
 export function supportApi<T>(
   client: Client,
-  method: 'get' | 'post' | 'patch',
+  method: 'get' | 'post' | 'patch' | 'delete',
   path = '',
   data?: Record<string, string | boolean>,
 ): Promise<T> {
