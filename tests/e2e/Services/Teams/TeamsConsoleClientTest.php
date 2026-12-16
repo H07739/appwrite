@@ -51,6 +51,17 @@ final class TeamsConsoleClientTest extends Scope
         $response = $this->client->call(Client::METHOD_PATCH, $path, $headers, ['domain' => '']);
         $this->assertSame(200, $response['headers']['status-code']);
         $this->assertSame('', $response['body']['domain']);
+
+        $response = $this->client->call(Client::METHOD_GET, $path . '?verify=true', $headers);
+        $this->assertSame(200, $response['headers']['status-code']);
+        $this->assertFalse($response['body']['verified']);
+
+        $response = $this->client->call(Client::METHOD_GET, $path . '?verify=false', $headers);
+        $this->assertSame(200, $response['headers']['status-code']);
+        $this->assertNull($response['body']['verified']);
+
+        $response = $this->client->call(Client::METHOD_GET, $path . '?verify=invalid', $headers);
+        $this->assertSame(400, $response['headers']['status-code']);
     }
 
     public function testCreateOrganization(): void

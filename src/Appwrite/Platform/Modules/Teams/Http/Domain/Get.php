@@ -43,7 +43,7 @@ class Get extends Action
                 responses: [new SDKResponse(code: Response::STATUS_CODE_OK, model: Response::MODEL_ANY)],
             ))
             ->param('teamId', '', new UID, 'Organization ID.')
-            ->param('verify', false, new Boolean, 'Check DNS ownership.', true)
+            ->param('verify', false, new Boolean(loose: true), 'Check DNS ownership.', true)
             ->inject('project')
             ->inject('dbForProject')
             ->inject('response')
