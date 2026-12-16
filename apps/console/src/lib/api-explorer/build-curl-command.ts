@@ -41,10 +41,7 @@ function buildRequestUrl(
 ): string {
   let resolvedPath = path
   for (const [key, value] of Object.entries(pathParams)) {
-    resolvedPath = resolvedPath.replace(
-      `{${key}}`,
-      encodeURIComponent(value),
-    )
+    resolvedPath = resolvedPath.replace(`{${key}}`, encodeURIComponent(value))
   }
 
   const base = endpoint.replace(/\/$/, '')
@@ -85,8 +82,15 @@ export type BuildCurlCommandInput = {
 }
 
 export function buildCurlCommand(input: BuildCurlCommandInput): string {
-  const { config, method, pathParams, queryParams, body, formData, requestAuth } =
-    input
+  const {
+    config,
+    method,
+    pathParams,
+    queryParams,
+    body,
+    formData,
+    requestAuth,
+  } = input
   const methodUpper = method.httpMethod.toUpperCase()
   const url = buildRequestUrl(
     config.endpoint,
@@ -103,10 +107,14 @@ export function buildCurlCommand(input: BuildCurlCommandInput): string {
     methodUpper !== 'GET' &&
     methodUpper !== 'HEAD'
 
+  const documentationOnly = method.xAppwrite?.documentationOnly
   const headers = buildExplorerRequestHeaders({
     projectId: config.projectId,
-    apiKey: config.apiKey,
-    jwt: requestAuth?.mode === 'user' ? requestAuth.jwt : undefined,
+    apiKey: documentationOnly ? undefined : config.apiKey,
+    jwt:
+      !documentationOnly && requestAuth?.mode === 'user'
+        ? requestAuth.jwt
+        : undefined,
     contentType:
       hasJsonBody && contentType === 'application/json'
         ? contentType
@@ -125,6 +133,8 @@ export function buildCurlCommand(input: BuildCurlCommandInput): string {
 
   if (headers['X-Appwrite-Mode'] === 'admin') {
     lines.push('  --cookie "$APPWRITE_CONSOLE_COOKIE" \\')
+  } else if (documentationOnly && method.xAppwrite?.auth?.ProjectSession) {
+    lines.push('  --cookie "$APPWRITE_PROJECT_COOKIE" \\')
   }
 
   if (formData) {

@@ -8,6 +8,7 @@ import {
   isCloudProfile,
   type ConsoleProfileFeatures,
 } from '@/lib/console-profiles'
+import { CALL_CENTER_API_ID } from './call-center-spec'
 import { EXTERNAL_SERVICES_API_ID } from './external-services-spec'
 
 /**
@@ -25,6 +26,7 @@ export const API_SERVICE_ORDER = [
   'functions',
   EXTERNAL_SERVICES_API_ID,
   'messaging',
+  CALL_CENTER_API_ID,
   'tokens',
   'locale',
   'avatars',
@@ -121,7 +123,7 @@ export const API_EXPLORER_PRODUCT_GROUPS: ApiExplorerProductGroupDefinition[] =
     {
       id: 'messaging',
       label: 'Messaging',
-      services: ['messaging'],
+      services: ['messaging', CALL_CENTER_API_ID],
     },
     {
       id: 'platform',
@@ -149,6 +151,7 @@ export const PROJECT_API_EXPLORER_BASE_ALLOWED_SERVICES: readonly string[] = [
   'functions',
   EXTERNAL_SERVICES_API_ID,
   'messaging',
+  CALL_CENTER_API_ID,
   'sites',
   'avatars',
   'locale',
@@ -208,6 +211,7 @@ export const API_SERVICE_LABELS: Record<string, string> = {
   functions: 'Functions',
   [EXTERNAL_SERVICES_API_ID]: 'External service providers',
   messaging: 'Messaging',
+  [CALL_CENTER_API_ID]: 'Customer support',
   health: 'Health',
   locale: 'Locale',
   presences: 'Presences',

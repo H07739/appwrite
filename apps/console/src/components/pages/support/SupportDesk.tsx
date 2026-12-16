@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { ExternalLink, Headset, MessageSquare, Plus } from 'lucide-react'
 import { AppwriteException, type Client } from '@appwrite.io/console'
@@ -7,6 +8,10 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { useT } from '@/lib/i18n/translate'
+import {
+  CALL_CENTER_API_ID,
+  CALL_CENTER_OVERVIEW_OPERATION_ID,
+} from '@/lib/api-explorer/call-center-spec'
 import { supportApi, type SupportOverview, type SupportRoom } from './api'
 import { ConversationPane } from './ConversationPane'
 import { SupportAgents } from './SupportAgents'
@@ -134,6 +139,18 @@ export function SupportDesk({
         </div>
         {staff && canManage && (
           <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline">
+              <Link
+                to="/projects/$projectId/playground"
+                params={{ projectId }}
+                search={{
+                  service: CALL_CENTER_API_ID,
+                  operation: CALL_CENTER_OVERVIEW_OPERATION_ID,
+                }}
+              >
+                {t('Playground')}
+              </Link>
+            </Button>
             <Button asChild variant="outline">
               <a
                 href={'/support/' + encodeURIComponent(projectId)}
