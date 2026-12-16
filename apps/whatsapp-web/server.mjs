@@ -12,7 +12,7 @@ await mkdir('/session/sends', { mode: 0o700, recursive: true })
 
 const origin = 'https://web.whatsapp.com'
 const qrSelector = '[data-ref] canvas'
-const outgoingSelector = '#main .message-out[data-id], #main [data-id]:has(.message-out)'
+const messageSelector = '#main [data-id]'
 const uncertain = { status: 409, message: 'WhatsApp send could not be confirmed. Check the chat before retrying.' }
 const context = await chromium.launchPersistentContext('/session', {
   headless: false,
@@ -80,22 +80,30 @@ async function send({ id, to, text }) {
     const composer = page.locator('#main footer [contenteditable="true"][role="textbox"]')
     await composer.filter({ hasText: draftMarker }).waitFor({ timeout: 15_000 })
     await composer.fill(text, { timeout: 4_000 })
+    const normalize = value => value.replace(/\s+/g, ' ').trim()
+    if (normalize(await composer.innerText({ timeout: 4_000 })) !== normalize(text)) {
+      throw new Error('The WhatsApp composer did not contain the requested message.')
+    }
 
     // Observe a new outgoing bubble. A click without this confirmation is
     // ambiguous and must never be retried by the bridge.
-    const outgoing = page.locator(outgoingSelector)
-    const previousIds = await outgoing.evaluateAll(rows => rows.map(row => row.dataset.id))
-    const sendButton = page.locator('#main footer button').filter({
-      has: page.locator('[data-icon="send"], [data-icon="wds-ic-send-filled"]'),
-    })
-    await sendButton.waitFor({ timeout: 4000 })
+    const messages = page.locator(messageSelector)
+    const previousIds = await messages.evaluateAll(rows => rows.map(row => row.dataset.id))
+    const footer = page.locator('#main footer')
+    const sendButton = footer.getByRole('button', { name: /^(Send|إرسال)$/ })
+      .or(footer.locator('button').filter({
+        has: page.locator('[data-icon="send"], [data-icon="wds-ic-send-filled"]'),
+      }))
+      .first()
+    await sendButton.click({ trial: true, timeout: 4000 })
     await writeFile(record, 'pending', { flag: 'wx', mode: 0o600 })
     recorded = true
     await sendButton.click({ timeout: 4000 })
     await page.waitForFunction(
-      ({ selector, previousIds }) => [...document.querySelectorAll(selector)]
-        .some(row => row.dataset.id && !previousIds.includes(row.dataset.id)),
-      { selector: outgoingSelector, previousIds },
+      ({ selector, previousIds, expectedText }) => [...document.querySelectorAll(selector)]
+        .some(row => row.dataset.id && !previousIds.includes(row.dataset.id)
+          && row.innerText.replace(/\s+/g, ' ').trim().includes(expectedText)),
+      { selector: messageSelector, previousIds, expectedText: normalize(text) },
       { timeout: 8000 },
     )
     await writeFile(record + '.sent', 'sent', { mode: 0o600 })
