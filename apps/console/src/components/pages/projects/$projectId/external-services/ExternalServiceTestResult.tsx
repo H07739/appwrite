@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { useI18n } from '@/lib/i18n'
 import { useT } from '@/lib/i18n/translate'
+import type { RunMetrics } from './ExternalServiceMetrics'
 
 type ResultColumn = {
   title?: string
@@ -17,7 +18,7 @@ export type ResultSchema = {
 }
 
 type ResultRow = Record<string, unknown>
-export type TestResponse = { data: ResultRow[] }
+export type TestResponse = { data: ResultRow[]; metrics?: RunMetrics }
 
 const rowsPerPage = 25
 

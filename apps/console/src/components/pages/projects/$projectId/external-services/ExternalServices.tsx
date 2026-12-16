@@ -28,6 +28,11 @@ import {
 } from './ExternalServiceTestPanel'
 import type { InputSchema } from './ExternalServiceTestPanel'
 import type { ResultSchema, TestResponse } from './ExternalServiceTestResult'
+import {
+  ExternalServiceMetrics,
+  failedTestMetrics,
+} from './ExternalServiceMetrics'
+import type { EndpointMetrics, RunMetrics } from './ExternalServiceMetrics'
 
 type Environment = 'test' | 'production'
 type Profile = { providers: string[]; filter: string }
@@ -103,6 +108,24 @@ export function ExternalServices({ projectId }: { projectId: string }) {
     queryKey,
     queryFn: () => client.call('get', new URL(apiBase)),
   })
+  const endpointId = selection && selection !== 'new' ? selection.id : ''
+  const metricsKey = [...queryKey, 'metrics', endpointId, environment]
+  const metrics = useQuery<EndpointMetrics>({
+    queryKey: metricsKey,
+    queryFn: () =>
+      client.call(
+        'get',
+        new URL(
+          apiBase +
+            '/' +
+            encodeURIComponent(endpointId) +
+            '/metrics/' +
+            environment,
+        ),
+      ),
+    enabled: !!endpointId,
+    refetchInterval: 15000,
+  })
   const functions = useQuery({
     ...functionsQueryOptions(projectId, 0, 100),
     enabled: selection !== null,
@@ -164,6 +187,11 @@ export function ExternalServices({ projectId }: { projectId: string }) {
         { 'content-type': 'application/json' },
         { input },
       ),
+    onSettled: (_, __, { id }) => {
+      void queryClient.invalidateQueries({
+        queryKey: [...queryKey, 'metrics', id, 'test'],
+      })
+    },
   })
 
   function select(next: Endpoint | 'new') {
@@ -250,6 +278,12 @@ export function ExternalServices({ projectId }: { projectId: string }) {
             apiBase={apiBase}
             endpoint={selection === 'new' ? undefined : selection}
             functions={functions.data?.functions ?? []}
+            metrics={metrics.data}
+            metricsError={metrics.error}
+            metricsLoading={metrics.isLoading}
+            metricsRefreshing={metrics.isFetching}
+            onRefreshMetrics={() => void metrics.refetch()}
+            testRun={test.data?.metrics ?? failedTestMetrics(test.error)}
             busy={save.isPending || remove.isPending || test.isPending}
             saving={save.isPending}
             error={save.error}
@@ -273,6 +307,12 @@ function EndpointEditor({
   endpoint,
   apiBase,
   functions,
+  metrics,
+  metricsError,
+  metricsLoading,
+  metricsRefreshing,
+  onRefreshMetrics,
+  testRun,
   busy,
   saving,
   error,
@@ -289,6 +329,12 @@ function EndpointEditor({
   endpoint?: Endpoint
   apiBase: string
   functions: FunctionOption[]
+  metrics?: EndpointMetrics
+  metricsError: Error | null
+  metricsLoading: boolean
+  metricsRefreshing: boolean
+  onRefreshMetrics: () => void
+  testRun?: RunMetrics
   environment: Environment
   onEnvironmentChange: (environment: Environment) => void
   busy: boolean
@@ -359,6 +405,17 @@ function EndpointEditor({
           result={result}
           error={testError}
           onTest={(input) => onTest(endpoint.id, input)}
+        />
+      )}
+      {endpoint && (
+        <ExternalServiceMetrics
+          statistics={metrics}
+          testRun={environment === 'test' ? testRun : undefined}
+          functions={functions}
+          loading={metricsLoading}
+          refreshing={metricsRefreshing}
+          error={metricsError}
+          onRefresh={onRefreshMetrics}
         />
       )}
       <form

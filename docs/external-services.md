@@ -70,3 +70,9 @@ The schema editor accepts a subset of JSON Schema. Supported keywords are `type`
 The Console generates its results table from the properties in **Result item schema**. Arrange those properties in the order you want them displayed. The `title` annotation labels a column, `description` adds a tooltip, and `x-hidden: true` hides a column from the table. A numeric field can use `x-currency` to name a sibling string field containing an ISO currency code. With no declared properties, the table takes column names from the returned records. **View JSON response** shows the full payload, including hidden and undeclared fields.
 
 Providers execute in the configured order and share a 24-second request deadline with the filter. An endpoint accepts up to 64 KiB of input and up to 500 result items. The combined result and filter input are limited to 1 MiB.
+
+## Monitor provider performance
+
+Open an endpoint in the Console and switch between **Test** and **Production** to see each environment’s request counts, success rate, average duration and recent performance. Each provider and filter has its own counts and timings. **Latest test timing** shows the total pipeline time and how long each attempted stage took, including failures. The total includes the time spent combining and validating results.
+
+Metrics accumulate from the time this feature is enabled. A provider skipped after an earlier failure is never counted as an attempted call. Endpoint metrics cover requests that reach the pipeline. Project owners and administrators can also read the counters at `GET /v1/external-services/:endpointId/metrics/:environment`. Test responses include the timing breakdown in `metrics`, while the production response keeps its existing shape.

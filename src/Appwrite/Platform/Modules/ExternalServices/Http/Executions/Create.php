@@ -11,13 +11,16 @@ use Appwrite\Functions\SynchronousExecution;
 use Appwrite\Geo\Geo;
 use Appwrite\Platform\Modules\ExternalServices\EndpointStore;
 use Appwrite\Platform\Modules\ExternalServices\ItemContract;
+use Appwrite\Platform\Modules\ExternalServices\MetricsStore;
 use Appwrite\Platform\Modules\ExternalServices\Pipeline;
 use Appwrite\Platform\Modules\ExternalServices\PipelineFailure;
+use Appwrite\Platform\Modules\ExternalServices\RunMetrics;
 use Appwrite\Platform\Modules\Functions\Http\Executions\Create as CreateExecution;
 use Appwrite\Utopia\Database\Documents\User;
 use Appwrite\Utopia\Response;
 use Executor\Executor;
 use stdClass;
+use Throwable;
 use Utopia\Auth\Proofs\Token;
 use Utopia\Auth\Store;
 use Utopia\Bus\Bus;
@@ -104,7 +107,9 @@ class Create extends Action
             throw new Exception(Exception::USER_UNAUTHORIZED);
         }
 
-        $endpoint = (new EndpointStore($dbForPlatform, (string) $project->getSequence()))->get($endpointId);
+        $projectSequence = (string) $project->getSequence();
+        $endpoints = new EndpointStore($dbForPlatform, $projectSequence);
+        $endpoint = $endpoints->get($endpointId, includeSequence: true);
         // JSON object validators can represent an empty object as an empty PHP array.
         $input = is_string($input) ? json_decode($input, depth: 32) : $input;
         if (is_array($input) && ($input === [] || ! array_is_list($input))) {
@@ -160,17 +165,33 @@ class Create extends Action
         };
 
         $response->addHeader('Cache-Control', 'private, no-store');
+        $metrics = new RunMetrics;
+        $items = null;
+        $failure = null;
         try {
-            $items = (new Pipeline)->run($endpointId, $environment, $input, $endpoint['configuration'], $execute);
+            $items = (new Pipeline)->run($endpointId, $environment, $input, $endpoint['configuration'], $execute, $metrics);
         } catch (PipelineFailure $error) {
+            $failure = $error;
+        } finally {
+            $run = $metrics->finish($items === null ? null : count($items));
+            try {
+                (new MetricsStore($dbForPlatform, $projectSequence))->record($endpoints, $endpointId, $endpoint['sequence'], $environment, $run);
+            } catch (Throwable $error) {
+                error_log('External service metrics write failed: '.$error::class);
+            }
+        }
+
+        $details = $environment === 'test' ? ['metrics' => $run] : [];
+        if ($failure !== null) {
             $response->setStatusCode(Response::STATUS_CODE_BAD_GATEWAY)->json([
-                'type' => 'external_service_failed', 'message' => $error->getMessage(),
-                'stage' => $error->stage, 'provider' => $error->provider,
+                'type' => 'external_service_failed', 'message' => $failure->getMessage(),
+                'stage' => $failure->stage, 'provider' => $failure->provider,
+                ...$details,
             ]);
 
             return;
         }
 
-        $response->json(['data' => $items]);
+        $response->json(['data' => $items, ...$details]);
     }
 }

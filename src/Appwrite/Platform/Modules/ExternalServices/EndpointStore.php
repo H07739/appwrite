@@ -77,15 +77,31 @@ final class EndpointStore
         });
     }
 
-    public function get(string $endpointId): array
+    public function get(string $endpointId, bool $includeSequence = false): array
     {
-        return $this->db->getAuthorization()->skip(function () use ($endpointId) {
+        return $this->db->getAuthorization()->skip(function () use ($endpointId, $includeSequence) {
             $document = self::exists($this->db) ? $this->db->getDocument(self::COLLECTION, $this->id($endpointId)) : new Document;
             if ($document->isEmpty()) {
                 throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service endpoint not found.');
             }
 
-            return $this->present($document);
+            $endpoint = $this->present($document);
+            if ($includeSequence) {
+                $endpoint['sequence'] = (string) $document->getSequence();
+            }
+
+            return $endpoint;
+        });
+    }
+
+    /** Serialize counter updates for the current generation of an endpoint. */
+    public function withCurrentEndpoint(string $endpointId, string $sequence, callable $callback): void
+    {
+        $this->db->withTransaction(function () use ($endpointId, $sequence, $callback) {
+            $document = $this->db->getDocument(self::COLLECTION, $this->id($endpointId), forUpdate: true);
+            if (! $document->isEmpty() && (string) $document->getSequence() === $sequence) {
+                $callback();
+            }
         });
     }
 
@@ -114,7 +130,14 @@ final class EndpointStore
     {
         $this->db->getAuthorization()->skip(function () use ($endpointId) {
             if (self::exists($this->db)) {
-                $this->db->deleteDocument(self::COLLECTION, $this->id($endpointId));
+                $this->db->withTransaction(function () use ($endpointId) {
+                    $id = $this->id($endpointId);
+                    $document = $this->db->getDocument(self::COLLECTION, $id, forUpdate: true);
+                    if (! $document->isEmpty()) {
+                        MetricsStore::deleteFor($this->db, $this->project, (string) $document->getSequence());
+                        $this->db->deleteDocument(self::COLLECTION, $id);
+                    }
+                });
             }
         });
     }
@@ -125,6 +148,7 @@ final class EndpointStore
             if (self::exists($db)) {
                 $db->deleteDocuments(self::COLLECTION, [Query::equal('project', [$project])]);
             }
+            MetricsStore::deleteFor($db, $project);
         });
     }
 

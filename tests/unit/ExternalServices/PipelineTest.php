@@ -7,6 +7,7 @@ namespace Tests\Unit\ExternalServices;
 use Appwrite\Platform\Modules\ExternalServices\ItemContract;
 use Appwrite\Platform\Modules\ExternalServices\Pipeline;
 use Appwrite\Platform\Modules\ExternalServices\PipelineFailure;
+use Appwrite\Platform\Modules\ExternalServices\RunMetrics;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 use UnexpectedValueException;
@@ -64,9 +65,15 @@ final class PipelineTest extends TestCase
             return $this->executionResult(array_map(fn (stdClass $item) => ['id' => $item->id, 'price' => $item->netPrice + 20], $event->data));
         };
 
-        $items = (new Pipeline)->run('hotels', 'production', (object) ['city' => 'Baghdad'], $this->configuration(), $execute);
+        $metrics = new RunMetrics;
+        $items = (new Pipeline)->run('hotels', 'production', (object) ['city' => 'Baghdad'], $this->configuration(), $execute, $metrics);
         $this->assertSame(['one', 'two', 'prices'], $invoked);
         $this->assertSame([120, 120], array_column($items, 'price'));
+        $run = $metrics->finish(count($items));
+        $this->assertTrue($run['success']);
+        $this->assertSame(['one', 'two', 'prices'], array_column($run['stages'], 'functionId'));
+        $this->assertSame(['provider', 'provider', 'filter'], array_column($run['stages'], 'stage'));
+        $this->assertSame([1, 1, 2], array_column($run['stages'], 'itemCount'));
     }
 
     public function test_test_environment_uses_only_its_provider_and_enforces_final_schema(): void
@@ -87,6 +94,7 @@ final class PipelineTest extends TestCase
 
     public function test_provider_types_are_enforced_before_filtering(): void
     {
+        $metrics = new RunMetrics;
         $execute = function (string $id): Document {
             $this->assertSame('one', $id);
 
@@ -94,11 +102,15 @@ final class PipelineTest extends TestCase
         };
 
         try {
-            (new Pipeline)->run('hotels', 'production', new stdClass, $this->configuration(), $execute);
+            (new Pipeline)->run('hotels', 'production', new stdClass, $this->configuration(), $execute, $metrics);
             self::fail('A provider returned a string in a number field.');
         } catch (PipelineFailure $error) {
             $this->assertSame('provider', $error->stage);
             $this->assertSame(1, $error->provider);
+            $run = $metrics->finish(null);
+            $this->assertFalse($run['success']);
+            $this->assertSame(['one'], array_column($run['stages'], 'functionId'));
+            $this->assertFalse($run['stages'][0]['success']);
         }
     }
 
