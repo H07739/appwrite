@@ -77,6 +77,8 @@ Use the result item schema's root `x-operations` annotation to add actions to Te
 
 In single-response JSON mode, providers execute in the configured order and share a 24-second request deadline with the filter. An endpoint accepts up to 64 KiB of input and up to 500 result items. The combined result and filter input are limited to 1 MiB.
 
+For a result action that opens a direct contract operation, declare a string `providerId` in the result item schema and return the selected row's provider binding ID. The Console sends that provider ID to the child operation. If the child requires an offer reference, the Console also sends the selected action field as `offerId`.
+
 ## Monitor provider performance
 
 Open an endpoint in the Console and switch between **Test** and **Production** to see each environment’s request counts, success rate, average duration and recent performance. Each provider and filter has its own counts and timings. **Latest test timing** shows the total pipeline time and how long each attempted stage took, including failures. The total includes the time spent combining and validating results.
