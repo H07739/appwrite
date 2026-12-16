@@ -15,6 +15,7 @@ export type ResultOperation = {
   endpointId: string
   label: string
   field: string
+  providerIds?: string[]
 }
 
 export type ResultSchema = {
@@ -57,7 +58,11 @@ export function ExternalServiceTestResult({
   result: TestResponse
   schema: ResultSchema
   operations?: ResultOperation[]
-  onOpen?: (operation: ResultOperation, value: string) => void
+  onOpen?: (
+    operation: ResultOperation,
+    value: string,
+    providerId?: string,
+  ) => void
 }) {
   const t = useT()
   const { language } = useI18n()
@@ -98,10 +103,46 @@ export function ExternalServiceTestResult({
       return <bdi className="whitespace-nowrap tabular-nums">{amount}</bdi>
     }
     if (typeof value === 'string') {
+      if (value.startsWith('https://') && URL.canParse(value)) {
+        return (
+          <a
+            href={value}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary underline"
+          >
+            {t('Open link')}
+          </a>
+        )
+      }
       return (
         <bdi className="whitespace-pre-wrap [overflow-wrap:anywhere]">
           {value}
         </bdi>
+      )
+    }
+    if (
+      Array.isArray(value) &&
+      value.length > 0 &&
+      value.every(
+        (item) =>
+          item &&
+          typeof item === 'object' &&
+          typeof item.day === 'number' &&
+          typeof item.title === 'string',
+      )
+    ) {
+      return (
+        <ol className="min-w-56 space-y-2">
+          {value.map((item, index) => (
+            <li key={index} className="flex gap-2">
+              <bdi className="font-medium">
+                {formatNumber.format(item.day)}.
+              </bdi>
+              <bdi>{item.title}</bdi>
+            </li>
+          ))}
+        </ol>
       )
     }
     if (
@@ -220,7 +261,18 @@ export function ExternalServiceTestResult({
                       <div className="flex min-w-max flex-wrap gap-2">
                         {operations.map((operation) => {
                           const value = readValue(row, operation.field)
-                          if (typeof value !== 'string' || !value.trim())
+                          const providerValue = readValue(row, 'providerId')
+                          const providerId =
+                            typeof providerValue === 'string'
+                              ? providerValue
+                              : undefined
+                          if (
+                            typeof value !== 'string' ||
+                            !value.trim() ||
+                            (operation.providerIds &&
+                              (!providerId ||
+                                !operation.providerIds.includes(providerId)))
+                          )
                             return null
                           return (
                             <Button
@@ -228,7 +280,9 @@ export function ExternalServiceTestResult({
                               type="button"
                               size="sm"
                               variant="outline"
-                              onClick={() => onOpen?.(operation, value)}
+                              onClick={() =>
+                                onOpen?.(operation, value, providerId)
+                              }
                             >
                               {t(operation.label)}
                             </Button>

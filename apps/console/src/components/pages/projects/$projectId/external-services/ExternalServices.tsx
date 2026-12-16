@@ -563,10 +563,12 @@ function EndpointEditor({
       operation,
       field,
       value,
+      target,
     }: {
       operation: Endpoint
       field: string
       value: string
+      target?: DirectTarget
     }): Promise<TestResponse> => {
       const { uri, options } = sdk
         .forProject(projectId)
@@ -574,7 +576,7 @@ function EndpointEditor({
           'post',
           new URL(executionUrl(apiBase, operation, 'test')),
           { 'content-type': 'application/json' },
-          { input: { [field]: value }, stream: true },
+          { input: { [field]: value }, stream: true, ...target },
         )
       const result = await readExternalServiceTest(await fetch(uri, options))
       if (result.status === 'failed') throw new Error('The provider failed.')
@@ -583,23 +585,39 @@ function EndpointEditor({
   })
   const resultOperations = (
     endpoint?.configuration.resultSchema['x-operations'] ?? []
-  ).filter((action) =>
-    operations.some(
-      (operation) =>
-        operation.id === action.endpointId &&
-        operation.configuration.contract?.mode !== 'direct' &&
-        operation.configuration.test.providers.length > 0 &&
-        operation.configuration.inputSchema?.properties?.[action.field]
-          ?.type === 'string',
-    ),
-  )
+  ).flatMap((action) => {
+    const operation = operations.find((entry) => entry.id === action.endpointId)
+    const test = operation?.configuration.test
+    if (
+      !test?.providers.length ||
+      operation?.configuration.inputSchema?.properties?.[action.field]?.type !==
+        'string'
+    ) {
+      return []
+    }
+    if (operation.configuration.contract?.mode !== 'direct') return [action]
+    if (!endpoint?.configuration.resultSchema.properties?.providerId) return []
+    const providerIds = test.providers
+      .filter((id) => test.providerOptions?.[id]?.enabled !== false)
+      .map((id) => test.providerOptions?.[id]?.id || id)
+    return providerIds.length ? [{ ...action, providerIds }] : []
+  })
 
-  function openOperation(action: ResultOperation, value: string) {
+  function openOperation(
+    action: ResultOperation,
+    value: string,
+    providerId?: string,
+  ) {
     const operation = operations.find((entry) => entry.id === action.endpointId)
     if (!operation) return
+    const contract = operation.configuration.contract
+    const target =
+      contract?.mode === 'direct' && providerId
+        ? { providerId, ...(contract.requireOfferId && { offerId: value }) }
+        : undefined
     operationResult.reset()
     setOpenedOperation({ endpoint: operation, label: action.label })
-    operationResult.mutate({ operation, field: action.field, value })
+    operationResult.mutate({ operation, field: action.field, value, target })
   }
 
   const profile = draft.profiles[environment]

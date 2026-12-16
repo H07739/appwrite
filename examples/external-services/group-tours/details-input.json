@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "reference": {
+      "type": "string",
+      "title": "Trip reference",
+      "description": "Use the selected result's reference as offerId. The reference input field is optional.",
+      "maxLength": 250
+    }
+  },
+  "required": []
+}

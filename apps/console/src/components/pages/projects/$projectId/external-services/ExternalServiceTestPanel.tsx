@@ -190,7 +190,11 @@ export function ExternalServiceTestPanel({
   result?: TestResponse
   progress?: TestStreamProgress
   operations?: ResultOperation[]
-  onOpen?: (operation: ResultOperation, value: string) => void
+  onOpen?: (
+    operation: ResultOperation,
+    value: string,
+    providerId?: string,
+  ) => void
   onTest: (input: object) => void
 }) {
   const t = useT()

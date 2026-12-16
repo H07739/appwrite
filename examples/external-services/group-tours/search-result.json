@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Tour name"
+    },
+    "providerId": {
+      "type": "string",
+      "title": "Tour operator",
+      "enum": [
+        "intrepid",
+        "g-adventures",
+        "exodus"
+      ]
+    },
+    "destination": {
+      "type": "string",
+      "title": "Destination"
+    },
+    "durationDays": {
+      "type": "integer",
+      "title": "Duration in days"
+    },
+    "priceFrom": {
+      "type": "number",
+      "title": "Price from",
+      "x-currency": "currency"
+    },
+    "currency": {
+      "type": "string",
+      "title": "Currency",
+      "enum": [
+        "USD"
+      ],
+      "x-hidden": true
+    },
+    "url": {
+      "type": "string",
+      "title": "Operator website"
+    },
+    "id": {
+      "type": "string",
+      "title": "Trip ID",
+      "x-hidden": true
+    },
+    "reference": {
+      "type": "string",
+      "title": "Trip reference",
+      "x-hidden": true
+    }
+  },
+  "required": [
+    "name",
+    "providerId",
+    "url",
+    "id",
+    "reference",
+    "destination"
+  ],
+  "title": "Group tour results",
+  "x-operations": [
+    {
+      "endpointId": "group-tour-details",
+      "label": "Tour details",
+      "field": "reference"
+    }
+  ]
+}
