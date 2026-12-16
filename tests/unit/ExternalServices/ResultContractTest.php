@@ -45,4 +45,28 @@ final class ResultContractTest extends TestCase
         $this->expectException(UnexpectedValueException::class);
         new ItemContract($schema);
     }
+
+    public function test_actions_use_a_declared_string_field_without_requiring_it(): void
+    {
+        $schema = json_decode(<<<'JSON'
+            {
+                "type": "object",
+                "properties": {
+                    "reference": {"type": "string", "x-hidden": true},
+                    "number": {"type": "integer"}
+                },
+                "x-operations": [
+                    {"endpointId": "hotel-details", "label": "Hotel details", "field": "reference"}
+                ]
+            }
+            JSON, flags: JSON_THROW_ON_ERROR);
+
+        $contract = new ItemContract($schema);
+        $this->assertTrue($contract->matches((object) ['reference' => 'selection']));
+        $this->assertTrue($contract->matches((object) ['number' => 1]));
+
+        $schema->{'x-operations'}[0]->field = 'number';
+        $this->expectException(UnexpectedValueException::class);
+        new ItemContract($schema);
+    }
 }

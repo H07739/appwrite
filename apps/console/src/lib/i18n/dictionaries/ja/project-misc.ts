@@ -5339,4 +5339,22 @@ export const jaProjectMiscDictionary: Record<string, string> = {
   Outage: '障害',
   'Down for': 'ダウン時間',
   'Endpoints affected': '影響を受けたエンドポイント',
+  'Hotel details': 'ホテルの詳細',
+  'Room offers': '客室プラン',
+  'Hotel selection reference': 'ホテル選択参照',
+  'Copy the detailsRef from a recent Fly4all search.':
+    '直近のFly4all検索結果から detailsRef をコピーしてください。',
+  'Hotel star rating': 'ホテルの星評価',
+  'Check-in time': 'チェックイン時刻',
+  'Check-out time': 'チェックアウト時刻',
+  'Hotel amenities': 'ホテルの設備',
+  'Hotel photos': 'ホテルの写真',
+  'Room name': '客室名',
+  'Meal plan': '食事プラン',
+  Refundable: '返金可',
+  'Cancellation policy': 'キャンセルポリシー',
+  'Results for the selected item': '選択した項目の結果',
+  'Could not load the selected item. Try a new search.':
+    '選択した項目を読み込めませんでした。もう一度検索してください。',
+  'Open link': 'リンクを開く',
 }

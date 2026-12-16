@@ -1,0 +1,73 @@
+{
+  "type": "object",
+  "title": "Hotel details",
+  "required": [
+    "id",
+    "name",
+    "source",
+    "roomCount",
+    "photos",
+    "amenities"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Hotel name"
+    },
+    "address": {
+      "type": "string",
+      "title": "Address"
+    },
+    "city": {
+      "type": "string",
+      "title": "Destination city"
+    },
+    "country": {
+      "type": "string",
+      "title": "Country"
+    },
+    "starRating": {
+      "type": "number",
+      "title": "Hotel star rating"
+    },
+    "checkInTime": {
+      "type": "string",
+      "title": "Check-in time"
+    },
+    "checkOutTime": {
+      "type": "string",
+      "title": "Check-out time"
+    },
+    "roomCount": {
+      "type": "integer",
+      "title": "Room offers"
+    },
+    "description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "amenities": {
+      "type": "array",
+      "title": "Hotel amenities",
+      "items": {
+        "type": "string"
+      }
+    },
+    "photos": {
+      "type": "array",
+      "title": "Hotel photos",
+      "items": {
+        "type": "string"
+      }
+    },
+    "id": {
+      "type": "string",
+      "x-hidden": true
+    },
+    "source": {
+      "type": "string",
+      "x-hidden": true
+    }
+  }
+}

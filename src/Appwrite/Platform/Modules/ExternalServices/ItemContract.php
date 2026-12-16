@@ -4,6 +4,7 @@ namespace Appwrite\Platform\Modules\ExternalServices;
 
 use stdClass;
 use UnexpectedValueException;
+use Utopia\Database\Validator\UID;
 
 final class ItemContract
 {
@@ -38,6 +39,8 @@ final class ItemContract
                 default => [],
             }];
             $this->checkInputKeywords($schema);
+        } elseif ($depth === 0) {
+            $allowed[] = 'x-operations';
         } elseif ($depth === 1) {
             $allowed[] = 'x-hidden';
             if ($type === 'number' || $type === 'integer') {
@@ -62,6 +65,9 @@ final class ItemContract
             if (! $properties instanceof stdClass || ! is_array($required) || ! array_is_list($required)
                 || (property_exists($schema, 'additionalProperties') && ! is_bool($schema->additionalProperties))) {
                 throw new UnexpectedValueException('Invalid object properties, required fields or additionalProperties.');
+            }
+            if (property_exists($schema, 'x-operations')) {
+                $this->checkOperations($schema->{'x-operations'}, $properties);
             }
             foreach ($required as $key) {
                 if (! is_string($key) || ! property_exists($properties, $key)) {
@@ -91,6 +97,25 @@ final class ItemContract
 
         if ($this->input && property_exists($schema, 'default') && ! $this->accepts($schema, $schema->default)) {
             throw new UnexpectedValueException('An input default must match its field schema.');
+        }
+    }
+
+    private function checkOperations(mixed $operations, stdClass $properties): void
+    {
+        if (! is_array($operations) || ! array_is_list($operations)) {
+            throw new UnexpectedValueException('Result operations must be a list.');
+        }
+
+        $validator = new UID;
+        $seen = [];
+        foreach ($operations as $operation) {
+            if (! $operation instanceof stdClass || ! is_string($operation->endpointId ?? null)
+                || ! $validator->isValid($operation->endpointId) || isset($seen[$operation->endpointId])
+                || ! is_string($operation->label ?? null) || trim($operation->label) === ''
+                || ! is_string($operation->field ?? null) || ($properties->{$operation->field}->type ?? null) !== 'string') {
+                throw new UnexpectedValueException('Each result operation needs a distinct endpoint ID, a label, and a declared string field.');
+            }
+            $seen[$operation->endpointId] = true;
         }
     }
 

@@ -11,10 +11,17 @@ type ResultColumn = {
   'x-currency'?: string
 }
 
+export type ResultOperation = {
+  endpointId: string
+  label: string
+  field: string
+}
+
 export type ResultSchema = {
   title?: string
   description?: string
   properties?: Record<string, ResultColumn>
+  'x-operations'?: ResultOperation[]
 }
 
 type ResultRow = Record<string, unknown>
@@ -44,9 +51,13 @@ function readValue(row: ResultRow, key: string) {
 export function ExternalServiceTestResult({
   result,
   schema,
+  operations = [],
+  onOpen,
 }: {
   result: TestResponse
   schema: ResultSchema
+  operations?: ResultOperation[]
+  onOpen?: (operation: ResultOperation, value: string) => void
 }) {
   const t = useT()
   const { language } = useI18n()
@@ -57,6 +68,8 @@ export function ExternalServiceTestResult({
   const firstRow = currentPage * rowsPerPage
   const rows = data.slice(firstRow, firstRow + rowsPerPage)
   const columns = getColumns(schema, data)
+  const showActions = operations.length > 0 && !!onOpen
+  const hasColumns = columns.length > 0 || showActions
   const heading = schema.title
     ? translateLabel(schema.title)
     : t('Test results')
@@ -91,6 +104,33 @@ export function ExternalServiceTestResult({
         </bdi>
       )
     }
+    if (
+      Array.isArray(value) &&
+      value.every((item) => typeof item === 'string')
+    ) {
+      if (value.length === 0)
+        return <span className="text-muted-foreground">-</span>
+      return (
+        <ul className="min-w-32 space-y-1">
+          {value.map((item, index) => (
+            <li key={index}>
+              {item.startsWith('https://') && URL.canParse(item) ? (
+                <a
+                  href={item}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline"
+                >
+                  {t('Open link')} <bdi>{formatNumber.format(index + 1)}</bdi>
+                </a>
+              ) : (
+                <bdi className="[overflow-wrap:anywhere]">{item}</bdi>
+              )}
+            </li>
+          ))}
+        </ul>
+      )
+    }
     return (
       <code
         dir="ltr"
@@ -105,7 +145,7 @@ export function ExternalServiceTestResult({
     <div className="space-y-3" role="region" aria-label={heading}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-semibold">{heading}</h3>
-        {(data.length === 0 || columns.length > 0) && (
+        {(data.length === 0 || hasColumns) && (
           <span className="text-sm text-muted-foreground" role="status">
             {data.length > 0
               ? t('Rows {first}–{last} of {total}')
@@ -124,12 +164,12 @@ export function ExternalServiceTestResult({
           {translateLabel(schema.description)}
         </p>
       )}
-      {data.length > 0 && columns.length === 0 && (
+      {data.length > 0 && !hasColumns && (
         <p className="text-sm text-muted-foreground">
           {t('No columns to display.')}
         </p>
       )}
-      {data.length > 0 && columns.length > 0 && (
+      {data.length > 0 && hasColumns && (
         <div className="max-h-[30rem] max-w-full overflow-auto rounded-lg border border-border bg-card">
           <table className="w-max min-w-full text-sm">
             <thead className="sticky top-0 bg-card text-muted-foreground">
@@ -152,6 +192,14 @@ export function ExternalServiceTestResult({
                     )}
                   </th>
                 ))}
+                {showActions && (
+                  <th
+                    scope="col"
+                    className="sticky end-0 bg-card px-3 py-2 text-start font-medium"
+                  >
+                    {t('Actions')}
+                  </th>
+                )}
               </tr>
             </thead>
             <tbody>
@@ -167,13 +215,35 @@ export function ExternalServiceTestResult({
                       )}
                     </td>
                   ))}
+                  {showActions && (
+                    <td className="sticky end-0 bg-card px-3 py-2">
+                      <div className="flex min-w-max flex-wrap gap-2">
+                        {operations.map((operation) => {
+                          const value = readValue(row, operation.field)
+                          if (typeof value !== 'string' || !value.trim())
+                            return null
+                          return (
+                            <Button
+                              key={operation.endpointId}
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              onClick={() => onOpen?.(operation, value)}
+                            >
+                              {t(operation.label)}
+                            </Button>
+                          )
+                        })}
+                      </div>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
-      {pageCount > 1 && columns.length > 0 && (
+      {pageCount > 1 && hasColumns && (
         <div className="flex justify-end gap-2">
           <Button
             type="button"

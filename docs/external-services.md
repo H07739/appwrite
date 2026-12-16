@@ -71,6 +71,8 @@ The schema editor accepts a subset of JSON Schema. Supported keywords are `type`
 
 The Console generates its results table from the properties in **Result item schema**. Arrange those properties in the order you want them displayed. The `title` annotation labels a column, `description` adds a tooltip, and `x-hidden: true` hides a column from the table. A numeric field can use `x-currency` to name a sibling string field containing an ISO currency code. With no declared properties, the table takes column names from the returned records. **View JSON response** shows the full payload, including hidden and undeclared fields.
 
+Use the result item schema's root `x-operations` annotation to add actions to Test results. Each entry has an `endpointId` for a child operation, a `label` for the button and a `field` for a string field declared on both the result item and the child operation's request schema. The Console passes the selected row's field to the child's Test endpoint. The action appears on rows with a value and when the operation has a Test provider. The field may be hidden from the results table.
+
 In single-response JSON mode, providers execute in the configured order and share a 24-second request deadline with the filter. An endpoint accepts up to 64 KiB of input and up to 500 result items. The combined result and filter input are limited to 1 MiB.
 
 ## Monitor provider performance

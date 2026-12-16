@@ -35,6 +35,13 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { sdk } from '@/lib/appwrite/sdk'
 import { useT } from '@/lib/i18n/translate'
 import { functionsQueryOptions } from '@/lib/react-query/hooks/functions'
@@ -44,7 +51,12 @@ import {
   parseObject,
 } from './ExternalServiceTestPanel'
 import type { InputSchema } from './ExternalServiceTestPanel'
-import type { ResultSchema, TestResponse } from './ExternalServiceTestResult'
+import { ExternalServiceTestResult } from './ExternalServiceTestResult'
+import type {
+  ResultOperation,
+  ResultSchema,
+  TestResponse,
+} from './ExternalServiceTestResult'
 import {
   ExternalServiceMetrics,
   failedTestMetrics,
@@ -492,6 +504,49 @@ function EndpointEditor({
   const [draft, setDraft] = useState(() => makeDraft(endpoint))
   const [localError, setLocalError] = useState('')
   const [deleteOpen, setDeleteOpen] = useState(false)
+  const [openedOperation, setOpenedOperation] = useState<{
+    endpoint: Endpoint
+    label: string
+  }>()
+  const operationResult = useMutation({
+    mutationFn: ({
+      operation,
+      field,
+      value,
+    }: {
+      operation: Endpoint
+      field: string
+      value: string
+    }): Promise<TestResponse> =>
+      sdk
+        .forProject(projectId)
+        .project.client.call(
+          'post',
+          new URL(executionUrl(apiBase, operation, 'test')),
+          { 'content-type': 'application/json' },
+          { input: { [field]: value } },
+        ),
+  })
+  const resultOperations = (
+    endpoint?.configuration.resultSchema['x-operations'] ?? []
+  ).filter((action) =>
+    operations.some(
+      (operation) =>
+        operation.id === action.endpointId &&
+        operation.configuration.test.providers.length > 0 &&
+        operation.configuration.inputSchema?.properties?.[action.field]
+          ?.type === 'string',
+    ),
+  )
+
+  function openOperation(action: ResultOperation, value: string) {
+    const operation = operations.find((entry) => entry.id === action.endpointId)
+    if (!operation) return
+    operationResult.reset()
+    setOpenedOperation({ endpoint: operation, label: action.label })
+    operationResult.mutate({ operation, field: action.field, value })
+  }
+
   const profile = draft.profiles[environment]
   const endpointUrl = endpoint
     ? executionUrl(apiBase, endpoint, environment)
@@ -649,6 +704,8 @@ function EndpointEditor({
                   result={result}
                   error={testError}
                   progress={testProgress}
+                  operations={resultOperations}
+                  onOpen={openOperation}
                   onTest={(input) => onTest(endpoint, input)}
                 />
               ) : (
@@ -1141,6 +1198,38 @@ function EndpointEditor({
           )}
         </TabsContent>
       </Tabs>
+      <Dialog
+        open={!!openedOperation}
+        onOpenChange={(open) => {
+          if (!open) {
+            setOpenedOperation(undefined)
+            operationResult.reset()
+          }
+        }}
+      >
+        <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-4xl">
+          <DialogHeader>
+            <DialogTitle>
+              {openedOperation && t(openedOperation.label)}
+            </DialogTitle>
+            <DialogDescription>
+              {t('Results for the selected item')}
+            </DialogDescription>
+          </DialogHeader>
+          {operationResult.isPending && <p role="status">{t('Loading…')}</p>}
+          {operationResult.isError && (
+            <p role="alert" className="text-sm text-destructive">
+              {t('Could not load the selected item. Try a new search.')}
+            </p>
+          )}
+          {openedOperation && operationResult.data && (
+            <ExternalServiceTestResult
+              result={operationResult.data}
+              schema={openedOperation.endpoint.configuration.resultSchema}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   )
 }

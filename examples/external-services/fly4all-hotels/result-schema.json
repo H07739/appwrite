@@ -11,11 +11,16 @@
     "id": { "type": "string", "x-hidden": true },
     "checkIn": { "type": "string", "x-hidden": true },
     "checkOut": { "type": "string", "x-hidden": true },
-    "source": { "type": "string", "x-hidden": true }
+    "source": { "type": "string", "x-hidden": true },
+    "detailsRef": { "type": "string", "x-hidden": true }
   },
   "required": [
     "id", "name", "city", "checkIn", "checkOut", "price", "nightlyPrice",
     "currency", "source", "searchComplete"
+  ],
+  "x-operations": [
+    { "endpointId": "fly4all-hotel-details", "label": "Hotel details", "field": "detailsRef" },
+    { "endpointId": "fly4all-hotel-rooms", "label": "Room offers", "field": "detailsRef" }
   ],
   "additionalProperties": false
 }

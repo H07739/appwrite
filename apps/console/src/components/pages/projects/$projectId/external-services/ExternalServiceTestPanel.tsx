@@ -7,7 +7,11 @@ import { Textarea } from '@/components/ui/textarea'
 import { useT } from '@/lib/i18n/translate'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
 import { ExternalServiceTestResult } from './ExternalServiceTestResult'
-import type { ResultSchema, TestResponse } from './ExternalServiceTestResult'
+import type {
+  ResultOperation,
+  ResultSchema,
+  TestResponse,
+} from './ExternalServiceTestResult'
 import type { TestStreamProgress } from './external-service-stream'
 
 type FieldSchema = {
@@ -174,6 +178,8 @@ export function ExternalServiceTestPanel({
   error,
   result,
   progress,
+  operations,
+  onOpen,
   onTest,
 }: {
   schema?: InputSchema | null
@@ -183,6 +189,8 @@ export function ExternalServiceTestPanel({
   error: Error | null
   result?: TestResponse
   progress?: TestStreamProgress
+  operations?: ResultOperation[]
+  onOpen?: (operation: ResultOperation, value: string) => void
   onTest: (input: object) => void
 }) {
   const t = useT()
@@ -311,11 +319,18 @@ export function ExternalServiceTestPanel({
         </p>
       )}
       {result ? (
-        <ExternalServiceTestResult result={result} schema={resultSchema} />
+        <ExternalServiceTestResult
+          result={result}
+          schema={resultSchema}
+          operations={operations}
+          onOpen={onOpen}
+        />
       ) : progress && progress.data.length > 0 ? (
         <ExternalServiceTestResult
           result={{ data: progress.data }}
           schema={resultSchema}
+          operations={operations}
+          onOpen={onOpen}
         />
       ) : null}
     </section>

@@ -1,6 +1,6 @@
-const WEBSITE = 'https://fly4all.com'
-const CATALOG = 'https://api.tourscope.site'
-const SEARCH = '/public/v1/hotels/search'
+export const WEBSITE = 'https://fly4all.com'
+export const CATALOG = 'https://api.tourscope.site'
+export const SEARCH = '/public/v1/hotels/search'
 const BROWSER_TIMEOUT = 18_500
 const DATE_FORMAT = new Intl.DateTimeFormat('en-US', {
   month: 'long',
@@ -219,7 +219,7 @@ export async function searchHotels(browser, criteria) {
     if (!normalized.complete && normalized.data.length === 0) {
       throw new SearchError('fly4all_search_pending', 504)
     }
-    return normalized
+    return { ...normalized, searchId }
   } finally {
     clearTimeout(timer)
     await context.close().catch(() => {})

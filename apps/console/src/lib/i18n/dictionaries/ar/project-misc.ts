@@ -5016,4 +5016,22 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Checklist complete. You\\u2019ve got this.':
     'قائمة المراجعات كاملة. أنت u2019 قد حصلت على هذا.',
   Stats: 'لا بأس',
+  'Hotel details': 'تفاصيل الفندق',
+  'Room offers': 'عروض الغرف',
+  'Hotel selection reference': 'مرجع الفندق المحدد',
+  'Copy the detailsRef from a recent Fly4all search.':
+    'انسخ قيمة detailsRef من نتيجة بحث حديثة في Fly4all.',
+  'Hotel star rating': 'تصنيف الفندق بالنجوم',
+  'Check-in time': 'وقت تسجيل الوصول',
+  'Check-out time': 'وقت تسجيل المغادرة',
+  'Hotel amenities': 'مرافق الفندق',
+  'Hotel photos': 'صور الفندق',
+  'Room name': 'اسم الغرفة',
+  'Meal plan': 'الوجبات المشمولة',
+  Refundable: 'قابل للاسترداد',
+  'Cancellation policy': 'سياسة الإلغاء',
+  'Results for the selected item': 'نتائج العنصر المحدد',
+  'Could not load the selected item. Try a new search.':
+    'تعذّر تحميل العنصر المحدد. جرّب إجراء بحث جديد.',
+  'Open link': 'فتح الرابط',
 }

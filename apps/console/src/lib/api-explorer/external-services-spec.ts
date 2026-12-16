@@ -174,7 +174,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
       name: 'saveEndpoint',
       summary: 'Save a service endpoint',
       description:
-        'Creates or updates an endpoint. Supply `parentId` when creating an operation under an existing main service. Its parent stays fixed after creation. Use `createOnly` to refuse overwriting an existing endpoint. Test and Production may use distinct provider functions and filters. Set `inputSchema` to validate request parameters and `resultSchema` to validate each final item. An optional `providerSchema` validates results before the filter.',
+        'Creates or updates an endpoint. Supply `parentId` when creating an operation under an existing main service. Its parent stays fixed after creation. Use `createOnly` to refuse overwriting an existing endpoint. Test and Production may use distinct provider functions and filters. Set `inputSchema` to validate request parameters and `resultSchema` to validate each final item. An optional `providerSchema` validates results before the filter. Use `resultSchema["x-operations"]` to map a returned string field to a related operation in the Console results.',
       group: 'Endpoints',
       parameters: [endpointId],
       body: requestBody(
@@ -245,7 +245,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
       name: 'runOperation',
       summary: 'Run an operation in production',
       description:
-        'Runs one operation under a main service. The main service does not run as part of this request. Use the operation’s own input fields. For example, hotel details may take `input.hotelId`, while a booking operation may need dates and guest details.\n\n' +
+        'Runs one operation under a main service. The main service does not run as part of this request. Use the operation’s own input fields. For Fly4all, run the `fly4all-hotels` main service, then copy the selected hotel’s `data[].detailsRef`. Use `parentId=fly4all-hotels` and send `{"input":{"detailsRef":"<reference from search>"}}`. Select `endpointId=fly4all-hotel-details` for the address, rating, photos and amenities, or `endpointId=fly4all-hotel-rooms` for room availability, prices, meals and cancellation terms. The reference is valid for up to 15 minutes.\n\n' +
         runnableDescription,
       group: 'Execution',
       parameters: [parentId, operationId],

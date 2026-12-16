@@ -2,6 +2,7 @@ import { timingSafeEqual } from 'node:crypto'
 import { createServer } from 'node:http'
 import { chromium } from 'playwright'
 import { SearchError, searchHotels, validateInput } from './search.mjs'
+import { getHotelDetails, makeDetailsRef, readDetailsRef } from './details.mjs'
 
 const token = process.env.FLY4ALL_BRIDGE_TOKEN ?? ''
 if (!/^[a-f0-9]{64}$/.test(token)) throw new Error('Configure a 64-character FLY4ALL_BRIDGE_TOKEN')
@@ -34,7 +35,7 @@ async function readBody(request) {
 }
 
 createServer(async (request, response) => {
-  if (request.method !== 'POST' || request.url !== '/search') return send(response, 404, {})
+  if (request.method !== 'POST' || !['/search', '/details'].includes(request.url)) return send(response, 404, {})
   const supplied = Buffer.from(request.headers.authorization ?? '')
   if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) {
     return send(response, 401, { type: 'unauthorized' })
@@ -43,12 +44,24 @@ createServer(async (request, response) => {
 
   active++
   try {
-    const criteria = validateInput(await readBody(request))
-    const results = await searchHotels(browser, criteria)
-    send(response, 200, results)
+    const input = await readBody(request)
+    if (request.url === '/details') {
+      const selection = readDetailsRef(input?.detailsRef, token)
+      send(response, 200, await getHotelDetails(browser, selection))
+      return
+    }
+
+    const { data, complete, searchId } = await searchHotels(browser, validateInput(input))
+    send(response, 200, {
+      complete,
+      data: data.map(hotel => {
+        const detailsRef = makeDetailsRef(searchId, hotel.id, token)
+        return detailsRef ? { ...hotel, detailsRef } : hotel
+      }),
+    })
   } catch (error) {
     if (error instanceof SearchError) send(response, error.status, { type: error.type })
-    else send(response, 504, { type: 'fly4all_search_timeout' })
+    else send(response, 504, { type: request.url === '/details' ? 'fly4all_details_timeout' : 'fly4all_search_timeout' })
   } finally {
     active--
   }

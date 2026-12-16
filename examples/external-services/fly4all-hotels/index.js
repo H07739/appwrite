@@ -1,14 +1,16 @@
-const SEARCH = 'http://fly4all-web:9206/search'
+const BRIDGE = 'http://fly4all-web:9206'
 
 module.exports = async ({ req, res, error }) => {
   const token = process.env.FLY4ALL_BRIDGE_TOKEN
-  if (!/^[a-f0-9]{64}$/.test(token ?? '')) {
-    error('The Fly4all browser bridge token is missing')
+  const operation = process.env.FLY4ALL_HOTEL_OPERATION ?? 'search'
+  if (!/^[a-f0-9]{64}$/.test(token ?? '') || !['search', 'details', 'rooms'].includes(operation)) {
+    error('The Fly4all browser bridge configuration is invalid')
     return res.json({ type: 'fly4all_not_configured' }, 502)
   }
 
+  const searching = operation === 'search'
   try {
-    const response = await fetch(SEARCH, {
+    const response = await fetch(BRIDGE + (searching ? '/search' : '/details'), {
       method: 'POST',
       headers: {
         Authorization: 'Bearer ' + token,
@@ -21,20 +23,21 @@ module.exports = async ({ req, res, error }) => {
 
     const output = await response.json()
     if (!response.ok) {
-      const status = response.status === 400 || response.status === 422 ? response.status : 502
-      error('Fly4all guest search failed with HTTP ' + response.status)
-      return res.json({ type: output.type ?? 'fly4all_search_unavailable' }, status)
+      const status = [400, 410, 422].includes(response.status) ? response.status : 502
+      error('Fly4all hotel request failed with HTTP ' + response.status)
+      return res.json({ type: output.type ?? 'fly4all_unavailable' }, status)
     }
-    if (!Array.isArray(output.data) || typeof output.complete !== 'boolean') {
+    const data = operation === 'rooms' ? output.rooms : output.data
+    if (!Array.isArray(data) || (searching && typeof output.complete !== 'boolean')) {
       error('The Fly4all browser bridge returned an invalid response')
       return res.json({ type: 'fly4all_invalid_response' }, 502)
     }
 
     return res.json({
-      data: output.data.map((hotel) => ({ ...hotel, searchComplete: output.complete })),
+      data: searching ? data.map((hotel) => ({ ...hotel, searchComplete: output.complete })) : data,
     })
   } catch {
     error('The Fly4all browser bridge request failed')
-    return res.json({ type: 'fly4all_search_unavailable' }, 502)
+    return res.json({ type: 'fly4all_unavailable' }, 502)
   }
 }

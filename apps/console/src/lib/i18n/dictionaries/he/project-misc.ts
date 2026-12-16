@@ -5233,4 +5233,22 @@ export const heProjectMiscDictionary: Record<string, string> = {
   Outage: 'השבתה',
   'Down for': 'לא זמין במשך',
   'Endpoints affected': 'נקודות קצה שנפגעו',
+  'Hotel details': 'פרטי המלון',
+  'Room offers': 'הצעות לחדרים',
+  'Hotel selection reference': 'מזהה בחירת המלון',
+  'Copy the detailsRef from a recent Fly4all search.':
+    'יש להעתיק את הערך detailsRef מחיפוש עדכני ב-Fly4all.',
+  'Hotel star rating': 'דירוג הכוכבים של המלון',
+  'Check-in time': 'שעת צ׳ק-אין',
+  'Check-out time': 'שעת צ׳ק-אאוט',
+  'Hotel amenities': 'מתקני המלון',
+  'Hotel photos': 'תמונות המלון',
+  'Room name': 'שם החדר',
+  'Meal plan': 'ארוחות כלולות',
+  Refundable: 'ניתן להחזר',
+  'Cancellation policy': 'מדיניות ביטול',
+  'Results for the selected item': 'תוצאות עבור הפריט שנבחר',
+  'Could not load the selected item. Try a new search.':
+    'טעינת הפריט שנבחר נכשלה. כדאי לחפש שוב.',
+  'Open link': 'פתיחת קישור',
 }

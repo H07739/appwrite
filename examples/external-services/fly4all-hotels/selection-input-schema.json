@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "detailsRef": {
+      "type": "string",
+      "title": "Hotel selection reference",
+      "description": "Copy the detailsRef from a recent Fly4all search.",
+      "minLength": 2,
+      "maxLength": 512
+    }
+  },
+  "required": [
+    "detailsRef"
+  ],
+  "additionalProperties": false
+}

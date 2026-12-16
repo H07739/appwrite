@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "title": "Room offers",
+  "required": [
+    "name",
+    "available",
+    "price",
+    "nightlyPrice",
+    "currency",
+    "hotelId",
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Room name"
+    },
+    "available": {
+      "type": "boolean",
+      "title": "Available"
+    },
+    "board": {
+      "type": "string",
+      "title": "Meal plan"
+    },
+    "nightlyPrice": {
+      "type": "number",
+      "title": "Nightly price",
+      "x-currency": "currency"
+    },
+    "price": {
+      "type": "number",
+      "title": "Stay total",
+      "x-currency": "currency"
+    },
+    "refundable": {
+      "type": "boolean",
+      "title": "Refundable"
+    },
+    "cancellation": {
+      "type": "string",
+      "title": "Cancellation policy"
+    },
+    "hotelId": {
+      "type": "string",
+      "x-hidden": true
+    },
+    "currency": {
+      "type": "string",
+      "x-hidden": true
+    },
+    "source": {
+      "type": "string",
+      "x-hidden": true
+    }
+  }
+}
