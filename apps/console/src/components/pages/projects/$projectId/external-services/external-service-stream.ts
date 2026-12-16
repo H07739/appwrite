@@ -21,7 +21,7 @@ export type TestStreamProgress = {
 
 export async function readExternalServiceTest(
   response: Response,
-  onProgress: (progress: TestStreamProgress) => void,
+  onProgress?: (progress: TestStreamProgress) => void,
 ): Promise<TestResponse> {
   if (!response.ok) {
     const error = await response.json().catch(() => null)
@@ -86,7 +86,7 @@ export async function readExternalServiceTest(
               failedProviders: event.failedProviders,
             }
         }
-        if (progress) onProgress(progress)
+        if (progress) onProgress?.(progress)
       }
       if (done) throw new Error()
     }

@@ -509,7 +509,7 @@ function EndpointEditor({
     label: string
   }>()
   const operationResult = useMutation({
-    mutationFn: ({
+    mutationFn: async ({
       operation,
       field,
       value,
@@ -517,15 +517,19 @@ function EndpointEditor({
       operation: Endpoint
       field: string
       value: string
-    }): Promise<TestResponse> =>
-      sdk
+    }): Promise<TestResponse> => {
+      const { uri, options } = sdk
         .forProject(projectId)
-        .project.client.call(
+        .project.client.prepareRequest(
           'post',
           new URL(executionUrl(apiBase, operation, 'test')),
           { 'content-type': 'application/json' },
-          { input: { [field]: value } },
-        ),
+          { input: { [field]: value }, stream: true },
+        )
+      const result = await readExternalServiceTest(await fetch(uri, options))
+      if (result.status === 'failed') throw new Error('The provider failed.')
+      return result
+    },
   })
   const resultOperations = (
     endpoint?.configuration.resultSchema['x-operations'] ?? []
