@@ -27,6 +27,15 @@ Self-hosted Backend-as-a-Service. Hybrid monolithic-microservice architecture on
 
 `composer check` / `composer analyze` over the whole project is very slow. Prefer specific files during development.
 
+## Fork Docker deployment
+
+Include deployment support in the same change as each new fork feature. A fresh installation and a rebuild of an existing installation with `./bin/appwrite-fork deploy` must expose the feature without edits to the source files.
+
+- Add any required services and runtime configuration to [the fork Compose files](docker/fork/), and wire new images into [the deployment command](bin/appwrite-fork). Provide defaults for missing settings on upgrades and preserve administrator settings, credentials, and persistent data.
+- Use the existing database bootstrap and migration paths for feature schema and required runtime records. Initialization must be safe to rerun. Keep test fixtures, demo providers, and sample project data out of deployment initialization.
+- Keep account linking, project-specific choices, and deployment secrets in the Console or private environment file. Update the [Arabic Docker deployment guide](docs/docker-install-ar.md) and document new API operations in the Playground using the existing conventions.
+- Verify the feature using the fork Docker entry point, including the configuration it receives on both a fresh install and an existing rebuild.
+
 ## Stack
 
 - PHP 8.5+, Swoole 6.x (async runtime, replaces PHP-FPM)
