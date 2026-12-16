@@ -170,6 +170,8 @@ ssh -N -L 8080:127.0.0.1:8080 ubuntu@SERVER_IP
 
 لعرض تعليمات سجل `A` في لوحة التحكم، اضبط `_APP_DOMAIN_TARGET_A` على IPv4 العام لخادمك، واترك `_APP_DOMAIN_TARGET_CNAME` فارغًا إذا كنت تستخدم التوجيه المباشر إلى IP. اترك `_APP_DOMAIN_TARGET_AAAA` فارغًا إذا كان خادمك بلا IPv6 عام. أعد إنشاء خدمات Appwrite بعد تعديل ملف البيئة.
 
+عند استخدام Let's Encrypt، اضبط `_APP_DOMAIN_TARGET_CAA=letsencrypt.org` حتى تعرض لوحة التحكم الجهة الصحيحة. إذا كان DNS يقيّد جهات الإصدار بسجلات CAA، أضف `0 issue "letsencrypt.org"` إلى السجل الأقرب الذي يطبَّق على النطاق. يمكن إضافة سجل عند `@` للسماح بإصدار شهادات للنطاق الأساسي ونطاقاته الفرعية التي ترثه، أو إضافة سجل باسم النطاق الفرعي لتخصيص الإذن له. [إعداد CAA في Let’s Encrypt](https://letsencrypt.org/docs/caa/)
+
 ### فتح لوحة التحكم عبر نطاق مع Nginx خارجي
 
 1. وجّه سجل `A` للنطاق إلى عنوان الخادم العام. أضف في Nginx مضيفًا باسم النطاق على المنفذ 80، ووجّه المسار `/.well-known/acme-challenge/` إلى مجلد التحقق إذا كنت تستخدم Certbot بوضع `webroot`. [التحقق عبر Webroot في Certbot](https://eff-certbot.readthedocs.io/en/stable/using.html#webroot)
