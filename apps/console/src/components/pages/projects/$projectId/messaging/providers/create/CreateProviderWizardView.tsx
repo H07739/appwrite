@@ -24,8 +24,11 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { sdk } from '@/lib/appwrite/sdk'
-import { isWhatsAppWebToken, whatsappWebProviderRequest } from '@/lib/messaging/whatsapp-web'
-import { getErrorMessage } from '@/lib/utils/error-formatting'
+import { whatsappWebProviderRequest } from '@/lib/messaging/whatsapp-web'
+import {
+  getAppwriteErrorInfo,
+  getErrorMessage,
+} from '@/lib/utils/error-formatting'
 import { toast } from 'sonner'
 import { translate, useT } from '@/lib/i18n/translate'
 import type { AnalyticsActionId } from '@/lib/analytics-actions'
@@ -468,28 +471,13 @@ const PROVIDERS: ProviderConfig[] = [
     name: 'WhatsApp Web',
     type: 'sms',
     description: 'Send text messages through a linked personal WhatsApp account.',
-    fields: [
-      COMMON_NAME_FIELD,
-      {
-        key: 'authToken',
-        label: 'WhatsApp Web bridge token',
-        type: 'password',
-        required: true,
-        helper: 'Link your WhatsApp device before enabling this provider.',
-      },
-    ],
-    submit: (projectSdk, providerId, v) => {
-      const authToken = String(v.authToken).trim()
-      if (!isWhatsAppWebToken(authToken)) {
-        throw new Error(translate('Enter a valid WhatsApp Web bridge token.'))
-      }
-      return whatsappWebProviderRequest(projectSdk.client, 'post', '', {
+    fields: [],
+    submit: (projectSdk, providerId) =>
+      whatsappWebProviderRequest(projectSdk.client, 'post', '', {
         providerId,
-        name: String(v.name).trim(),
-        authToken,
+        name: 'WhatsApp Web',
         enabled: false,
-      })
-    },
+      }),
   },
   {
     id: 'twilio',
@@ -801,7 +789,6 @@ export function CreateProviderWizardView() {
   const [step, setStep] = useState<'pick' | 'configure'>('pick')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [values, setValues] = useState<Record<string, unknown>>({})
-  const [createAnotherWhatsAppProvider, setCreateAnotherWhatsAppProvider] = useState(false)
   const [whatsAppProviderId, setWhatsAppProviderId] = useState<string>()
 
   const { project } = useProject(pid)
@@ -831,10 +818,9 @@ export function CreateProviderWizardView() {
   const existingWhatsAppProviders = whatsAppProviders.data?.providers ?? []
   const whatsAppProvider = existingWhatsAppProviders.find(
     (provider) => provider.$id === whatsAppProviderId,
-  ) ?? existingWhatsAppProviders[0]
-  const pairingProviderId = configuringWhatsApp && !createAnotherWhatsAppProvider
-    ? whatsAppProviderId ?? whatsAppProvider?.$id
-    : undefined
+  )
+  const pairingProviderId = configuringWhatsApp ? whatsAppProviderId : undefined
+  const needsWhatsAppQr = configuringWhatsApp && !pairingProviderId
 
   const oneClickProvider = selected?.oneClick
     ? getAvailableSmtpQuickSetupProvider(selected.oneClick.provider)
@@ -906,37 +892,53 @@ export function CreateProviderWizardView() {
     mutationFn: async () => {
       if (!selected) throw new Error('No provider selected')
       const projectSdk = sdk.forProject(pid)
-      const request = selected.submit(projectSdk, ID.unique(), values)
+      const providerId =
+        selected.id === 'whatsapp-web' ? 'personal-whatsapp' : ID.unique()
+      const request = selected.submit(projectSdk, providerId, values)
       // Whether a minted key stays or goes is decided by this request alone,
       // even if the wizard is closed before it settles.
       oneClickRef.current?.settleCredential(values.apiKey, request)
       return await request
     },
     onSuccess: async (provider) => {
+      if (selectedId === 'whatsapp-web') {
+        setWhatsAppProviderId(provider.$id)
+        setValues({})
+      }
       await queryClient.refetchQueries({
         queryKey: ['providers', 'project', pid],
       })
+      if (selectedId === 'whatsapp-web') return
+
       toast.success(
         `${t('Provider')} ${selected?.name} ${t('created successfully')}`,
       )
-      if (selectedId === 'whatsapp-web') {
-        setWhatsAppProviderId(provider.$id)
-        setCreateAnotherWhatsAppProvider(false)
-        setValues({})
-        return
-      }
       navigate({
         to: '/projects/$projectId/messaging/providers/$providerId',
         params: { projectId: pid, providerId: provider.$id },
       })
     },
-    onError: (e: Error) =>
-      toast.error(getErrorMessage(e) || t('Could not create provider')),
+    onError: async (error: Error) => {
+      const errorType = getAppwriteErrorInfo(error).type
+      if (selectedId === 'whatsapp-web' && errorType === 'provider_already_exists') {
+        const { data } = await whatsAppProviders.refetch()
+        const existing = data?.providers[0]
+        if (existing) {
+          setWhatsAppProviderId(existing.$id)
+          return
+        }
+      }
+
+      const message =
+        selectedId === 'whatsapp-web' && errorType === 'provider_missing_credentials'
+          ? t('WhatsApp Web is unavailable. Check the bridge connection.')
+          : getErrorMessage(error) || t('Could not create provider')
+      toast.error(message)
+    },
   })
 
   const handlePickProvider = (p: ProviderConfig) => {
     setSelectedId(p.id)
-    setCreateAnotherWhatsAppProvider(false)
     setWhatsAppProviderId(undefined)
     setValues(defaultsForProvider(p))
     setStep('configure')
@@ -959,20 +961,32 @@ export function CreateProviderWizardView() {
       ? `${t('Configure')} ${selected.name}`
       : t('Add provider')
 
-  const showProviderForm =
-    !configuringWhatsApp ||
-    (!pairingProviderId && !whatsAppProviders.isPending && !whatsAppProviders.isError)
-
   const footer =
-    step === 'configure' && selected && showProviderForm ? (
+    step === 'configure' && selected && !pairingProviderId ? (
       <div className="flex w-full justify-end">
-        <Button
-          type="button"
-          disabled={!canSubmit}
-          onClick={() => mutation.mutate()}
-        >
-          {t('Create provider')}
-        </Button>
+        {configuringWhatsApp ? (
+          <Button
+            type="button"
+            disabled={
+              whatsAppProviders.isPending ||
+              whatsAppProviders.isError ||
+              mutation.isPending
+            }
+            onClick={() => {
+              const existing = existingWhatsAppProviders[0]
+              if (existing) setWhatsAppProviderId(existing.$id)
+              else mutation.mutate()
+            }}
+          >
+            {mutation.isPending
+              ? t('Generating QR code…')
+              : t('Generate QR code')}
+          </Button>
+        ) : (
+          <Button type="button" disabled={!canSubmit} onClick={() => mutation.mutate()}>
+            {t('Create provider')}
+          </Button>
+        )}
       </div>
     ) : undefined
 
@@ -1040,20 +1054,14 @@ export function CreateProviderWizardView() {
                 key={pairingProviderId}
                 projectId={pid}
                 providerId={pairingProviderId}
-                enabled={whatsAppProvider?.$id === pairingProviderId && whatsAppProvider.enabled}
+                enabled={whatsAppProvider?.enabled ?? false}
               />
-              <Button type="button" variant="ghost" onClick={() => {
-                setCreateAnotherWhatsAppProvider(true)
-                setValues(defaultsForProvider(selected))
-              }}>
-                {t('Create another provider')}
-              </Button>
             </>
           )}
-          {configuringWhatsApp && !pairingProviderId && whatsAppProviders.isPending && (
+          {needsWhatsAppQr && whatsAppProviders.isPending && (
             <p role="status" className="text-sm text-muted-foreground">{t('Loading providers…')}</p>
           )}
-          {configuringWhatsApp && !pairingProviderId && whatsAppProviders.isError && (
+          {needsWhatsAppQr && whatsAppProviders.isError && (
             <div className="space-y-2">
               <p role="alert" className="text-sm text-destructive">
                 {getErrorMessage(whatsAppProviders.error) || t('Failed to load providers')}
@@ -1063,7 +1071,12 @@ export function CreateProviderWizardView() {
               </Button>
             </div>
           )}
-          {showProviderForm && (
+          {needsWhatsAppQr && !whatsAppProviders.isPending && !whatsAppProviders.isError && (
+            <p className="text-sm text-muted-foreground">
+              {t('Generate a QR code, then scan it with WhatsApp on your phone.')}
+            </p>
+          )}
+          {!configuringWhatsApp && (
             <ProviderForm
               provider={selected}
               values={values}

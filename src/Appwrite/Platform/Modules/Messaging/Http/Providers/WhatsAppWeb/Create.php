@@ -2,6 +2,7 @@
 
 namespace Appwrite\Platform\Modules\Messaging\Http\Providers\WhatsAppWeb;
 
+use Appwrite\Auth\Key;
 use Appwrite\Event\Event;
 use Appwrite\Extend\Exception;
 use Appwrite\SDK\AuthType;
@@ -15,6 +16,7 @@ use Utopia\Database\Exception\Duplicate as DuplicateException;
 use Utopia\Database\Id;
 use Utopia\Platform\Action;
 use Utopia\Platform\Scope\HTTP;
+use Utopia\System\System;
 use Utopia\Validator\Boolean;
 use Utopia\Validator\Nullable;
 use Utopia\Validator\Text;
@@ -57,16 +59,42 @@ class Create extends Action
             ))
             ->param('providerId', '', fn (Database $dbForProject) => new CustomId(false, $dbForProject->getMaxUidLength()), 'Provider ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can\'t start with a special char. Max length is 36 chars.', false, ['dbForProject'])
             ->param('name', '', new Text(128), 'Provider name.')
-            ->param('authToken', '', new Text(64, 64), 'WhatsApp Web bridge send token.')
+            ->param('authToken', '', new Text(64, 64), 'Optional bridge token. The console uses the configured server credential.', true)
             ->param('enabled', null, new Nullable(new Boolean), 'Set as enabled.', true)
+            ->inject('project')
+            ->inject('mode')
+            ->inject('apiKey')
             ->inject('queueForEvents')
             ->inject('dbForProject')
             ->inject('response')
             ->callback($this->action(...));
     }
 
-    public function action(string $providerId, string $name, string $authToken, ?bool $enabled, Event $queueForEvents, Database $dbForProject, Response $response): void
-    {
+    public function action(
+        string $providerId,
+        string $name,
+        string $authToken,
+        ?bool $enabled,
+        Document $project,
+        string $mode,
+        ?Key $apiKey,
+        Event $queueForEvents,
+        Database $dbForProject,
+        Response $response,
+    ): void {
+        if ($authToken === '') {
+            if ($mode !== APP_MODE_ADMIN || $apiKey !== null) {
+                throw new Exception(Exception::USER_UNAUTHORIZED);
+            }
+
+            $configuredProject = System::getEnv('_APP_WHATSAPP_WEB_PROJECT_ID', '');
+            $authToken = System::getEnv('_APP_WHATSAPP_WEB_TOKEN', '');
+            if ($configuredProject === '' || $project->getId() !== $configuredProject || ! preg_match('/^[a-f0-9]{64}$/D', $authToken)) {
+                throw new Exception(Exception::PROVIDER_MISSING_CREDENTIALS, 'WhatsApp Web is not configured for this project on the server.');
+            }
+            $enabled = false;
+        }
+
         if (! preg_match('/^[a-f0-9]{64}$/D', $authToken)) {
             throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Invalid WhatsApp Web bridge token.');
         }

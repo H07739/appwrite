@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
 import { sdk } from '@/lib/appwrite/sdk'
@@ -27,7 +28,7 @@ export function WhatsAppWebPairingPanel({
     retry: false,
     refetchInterval: (query) => {
       const status = query.state.data?.status
-      return status === 'qr' || status === 'waiting' ? 10_000 : false
+      return status === 'qr' || status === 'waiting' ? 3_000 : false
     },
   })
   const status = pairing.data?.status
@@ -51,6 +52,19 @@ export function WhatsAppWebPairingPanel({
         }),
       ]),
   })
+
+  const activationStarted = useRef(false)
+  const { mutate: activate } = enable
+  useEffect(() => {
+    if (
+      status === 'linked' &&
+      enabled === false &&
+      !activationStarted.current
+    ) {
+      activationStarted.current = true
+      activate()
+    }
+  }, [status, enabled, activate])
 
   return (
     <div className="space-y-3">
@@ -89,26 +103,21 @@ export function WhatsAppWebPairingPanel({
           {t('WhatsApp is linked.')}
         </p>
       )}
-      {status === 'linked' &&
-        enabled !== undefined &&
-        (enabled || enable.isSuccess ? (
-          <p role="status" className="text-sm">
-            {t('Enabled')}
-          </p>
-        ) : (
-          <Button
-            type="button"
-            disabled={enable.isPending}
-            onClick={() => enable.mutate()}
-          >
-            {t('Enable')}
-          </Button>
-        ))}
-      {enable.isError && (
-        <p role="alert" className="text-sm text-destructive">
-          {getErrorMessage(enable.error) ||
-            t('Failed to update provider status')}
+      {status === 'linked' && (enabled || enable.isSuccess) && (
+        <p role="status" className="text-sm">
+          {t('Enabled')}
         </p>
+      )}
+      {enable.isError && (
+        <div className="space-y-2">
+          <p role="alert" className="text-sm text-destructive">
+            {getErrorMessage(enable.error) ||
+              t('Failed to update provider status')}
+          </p>
+          <Button type="button" variant="outline" onClick={() => activate()}>
+            {t('Retry')}
+          </Button>
+        </div>
       )}
       {status === 'waiting' && (
         <p role="status" className="text-sm">

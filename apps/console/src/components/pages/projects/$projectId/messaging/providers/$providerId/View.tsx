@@ -46,7 +46,6 @@ import {
 import { AwsSesRegionSelect } from '../../_components/AwsSesRegionSelect'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
 import type { Models } from '@appwrite.io/console'
-import { isWhatsAppWebToken } from '@/lib/messaging/whatsapp-web'
 import { WhatsAppWebPairingPanel } from '../_components/WhatsAppWebPairingPanel'
 import { ProviderDeliveriesCard } from '../../_components/ProviderDeliveriesCard'
 
@@ -165,7 +164,6 @@ export function View({
   const [sesSecretKey, setSesSecretKey] = useState('')
   const [sesRegion, setSesRegion] = useState('')
 
-  const [whatsAppWebToken, setWhatsAppWebToken] = useState('')
   const [smsCredentialsJson, setSmsCredentialsJson] = useState('{}')
   const [smsOptionsJson, setSmsOptionsJson] = useState('{}')
 
@@ -178,7 +176,6 @@ export function View({
   const [appwriteExpiry, setAppwriteExpiry] = useState('')
 
   useEffect(() => {
-    setWhatsAppWebToken('')
     setGmailAppPassword('')
   }, [projectId, providerId])
 
@@ -237,7 +234,7 @@ export function View({
         sesRegion !== providerText(c, 'region')
       )
     }
-    if (isWhatsAppWebProvider) return whatsAppWebToken.trim() !== ''
+    if (isWhatsAppWebProvider) return false
     if (provider.type === 'sms') {
       return (
         !jsonStableEqual(
@@ -281,7 +278,6 @@ export function View({
     sesSecretKey,
     sesRegion,
     isWhatsAppWebProvider,
-    whatsAppWebToken,
     smsCredentialsJson,
     smsOptionsJson,
     fcmServiceAccountJson,
@@ -321,15 +317,7 @@ export function View({
       return
     }
 
-    if (isWhatsAppWebProvider) {
-      const authToken = whatsAppWebToken.trim()
-      if (!isWhatsAppWebToken(authToken)) {
-        toast.error(t('Enter a valid WhatsApp Web bridge token.'))
-        return
-      }
-      updateSettingsMutation.mutate({ credentials: { authToken } })
-      return
-    }
+    if (isWhatsAppWebProvider) return
 
     if (provider.type === 'sms') {
       let credentials: Record<string, unknown>
@@ -516,8 +504,7 @@ export function View({
       })
     },
     onSuccess: async () => {
-      setWhatsAppWebToken('')
-    setGmailAppPassword('')
+      setGmailAppPassword('')
       await queryClient.refetchQueries({
         queryKey: ['provider', 'project', projectId, providerId],
       })
@@ -859,28 +846,6 @@ export function View({
                     providerId={providerId}
                   />
                 )}
-                {isWhatsAppWebProvider && (
-                  <div>
-                    <Label htmlFor="whatsapp-web-token">
-                      {t('WhatsApp Web bridge token')}
-                    </Label>
-                    <Input
-                      id="whatsapp-web-token"
-                      type="password"
-                      autoComplete="new-password"
-                      value={whatsAppWebToken}
-                      onChange={(event) =>
-                        setWhatsAppWebToken(event.target.value)
-                      }
-                      className="mt-1.5"
-                    />
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {t(
-                        'Link your WhatsApp device before enabling this provider.',
-                      )}
-                    </p>
-                  </div>
-                )}
                 {provider.type === 'sms' && !isWhatsAppWebProvider && (
                   <>
                     <div>
@@ -1066,18 +1031,20 @@ export function View({
                   )}
               </div>
             </div>
-            <div className="px-6 py-4 border-t border-border bg-muted/30 flex justify-end">
-              <Button
-                size="sm"
-                className="h-9 text-[13px]"
-                onClick={handleSaveConfiguration}
-                disabled={
-                  !hasConfigurationChanges || updateSettingsMutation.isPending
-                }
-              >
-                {t('Update')}
-              </Button>
-            </div>
+            {!isWhatsAppWebProvider && (
+              <div className="px-6 py-4 border-t border-border bg-muted/30 flex justify-end">
+                <Button
+                  size="sm"
+                  className="h-9 text-[13px]"
+                  onClick={handleSaveConfiguration}
+                  disabled={
+                    !hasConfigurationChanges || updateSettingsMutation.isPending
+                  }
+                >
+                  {t('Update')}
+                </Button>
+              </div>
+            )}
           </div>
         </div>
         )}

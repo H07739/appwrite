@@ -177,7 +177,7 @@ ssh -N -L 8080:127.0.0.1:8080 ubuntu@SERVER_IP
 
 ## 5. ربط واتساب الشخصي
 
-شغّل خدمة واتساب ويب على خادم Docker نفسه بعد تشغيل Appwrite. تنضم الخدمة إلى شبكة `appwrite` وتحفظ جلسة الجهاز المرتبط في وحدة تخزين Docker. رمز خدمة الربط مخصّص لهذا الخادم.
+شغّل خدمة واتساب ويب على خادم Docker نفسه بعد تشغيل Appwrite. تنضم إلى شبكة `appwrite` وتحفظ جلسة الجهاز المرتبط في وحدة تخزين Docker. يحدد مدير الخادم المشروع الذي يستخدم جلسة واتساب.
 
 ```bash
 umask 077
@@ -188,14 +188,22 @@ if [ ! -e "$config_dir/whatsapp.env" ]; then
     > "$config_dir/whatsapp.env"
 fi
 
+read -r -p 'Appwrite project ID: ' whatsapp_project_id
+whatsapp_token="$(sed -n 's/^WHATSAPP_SEND_TOKEN=//p' "$config_dir/whatsapp.env")"
+
+# Run once per installation. If both settings already exist, edit them in place.
+printf '\n_APP_WHATSAPP_WEB_PROJECT_ID=%s\n_APP_WHATSAPP_WEB_TOKEN=%s\n' \
+  "$whatsapp_project_id" "$whatsapp_token" >> "$config_dir/appwrite.env"
+unset whatsapp_token
+
 docker compose --env-file "$config_dir/whatsapp.env" \
   -f apps/whatsapp-web/compose.yml up -d --build
+aw up -d --wait appwrite
 ```
 
-1. افتح **المراسلة ← المزوّدون ← إضافة مزوّد ← SMS ← WhatsApp Web**. إذا لم يكن المزوّد موجودًا، أدخل قيمة `WHATSAPP_SEND_TOKEN` من الملف الخاص بالخادم وأنشئ المزوّد.
-2. يظهر رمز QR في شاشة الإعداد. في تطبيق واتساب على هاتفك اختر **الأجهزة المرتبطة ← ربط جهاز** وامسح الرمز. يظهر الرمز أيضًا في صفحة إعدادات المزوّد. [الأجهزة المرتبطة في واتساب](https://faq.whatsapp.com/378279804439436/)
-3. عند ظهور **تم ربط واتساب**، اضغط **تفعيل**.
-4. أنشئ هدفًا من نوع SMS للمستخدم برقم دولي يبدأ بـ `+` واختر مزوّد WhatsApp Web للهدف. بعدها أنشئ رسالة عبر قناة SMS داخل Appwrite. تصل الرسالة إلى محادثة واتساب. يدعم هذا المسار الرسائل النصية.
+1. في المشروع المحدد افتح **المراسلة ← المزوّدون ← إضافة مزوّد ← SMS ← WhatsApp Web** واضغط **إنشاء QR**.
+2. في واتساب على هاتفك اختر **الأجهزة المرتبطة ← ربط جهاز** وامسح الرمز. يفعّل Appwrite المزوّد بعد تأكيد الربط. [الأجهزة المرتبطة في واتساب](https://faq.whatsapp.com/378279804439436/)
+3. أنشئ هدفًا من نوع SMS للمستخدم برقم دولي يبدأ بـ `+` واختر مزوّد WhatsApp Web للهدف. بعدها أنشئ رسالة عبر قناة SMS داخل Appwrite. تصل الرسالة النصية إلى محادثة واتساب.
 
 يعمل هذا الربط عبر واجهة واتساب ويب، وقد يحتاج إلى إعادة الربط أو إلى تحديث الخدمة إذا تغيّرت الواجهة. عند ظهور حالة إرسال غير مؤكدة، راجع المحادثة قبل إرسال نسخة ثانية. [تفاصيل خدمة الربط](../apps/whatsapp-web/README.md)
 

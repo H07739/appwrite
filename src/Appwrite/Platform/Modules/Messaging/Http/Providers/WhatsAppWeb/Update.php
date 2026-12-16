@@ -4,6 +4,7 @@ namespace Appwrite\Platform\Modules\Messaging\Http\Providers\WhatsAppWeb;
 
 use Appwrite\Event\Event;
 use Appwrite\Extend\Exception;
+use Appwrite\Messaging\Adapter\WhatsAppWeb;
 use Appwrite\SDK\AuthType;
 use Appwrite\SDK\Method;
 use Appwrite\SDK\Response as SDKResponse;
@@ -85,6 +86,13 @@ class Update extends Action
             }
 
             $provider->setAttribute('credentials', ['authToken' => $authToken]);
+        }
+
+        if ($enabled === true && ! $provider->getAttribute('enabled', false)) {
+            $token = $provider->getAttribute('credentials', [])['authToken'] ?? '';
+            if ((new WhatsAppWeb($token))->getPairing()['status'] !== 'linked') {
+                throw new Exception(Exception::PROVIDER_MISSING_CREDENTIALS, 'Link the WhatsApp device before enabling this provider.');
+            }
         }
 
         if ($enabled !== null) {

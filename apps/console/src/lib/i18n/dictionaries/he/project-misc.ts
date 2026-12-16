@@ -4,6 +4,9 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const heProjectMiscDictionary: Record<string, string> = {
+  'Generate QR code': 'יצירת קוד QR',
+  'Generating QR code…': 'יוצר קוד QR…',
+  'Generate a QR code, then scan it with WhatsApp on your phone.': 'צרו קוד QR וסרקו אותו ב-WhatsApp בטלפון.',
   'Organization domain': "דומיין הארגון",
   'Verify a domain to use its subdomains for project API endpoints.': "אמתו דומיין כדי להשתמש בתתי־הדומיין שלו ככתובות API לפרויקטים.",
   'Add this TXT record in your DNS provider, then verify ownership.': "הוסיפו את רשומת ה-TXT אצל ספק ה-DNS ואמתו את הבעלות.",

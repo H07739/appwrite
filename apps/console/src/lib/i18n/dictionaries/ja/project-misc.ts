@@ -3,6 +3,9 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const jaProjectMiscDictionary: Record<string, string> = {
+  'Generate QR code': 'QR コードを生成',
+  'Generating QR code…': 'QR コードを生成中…',
+  'Generate a QR code, then scan it with WhatsApp on your phone.': 'QR コードを生成し、スマートフォンの WhatsApp でスキャンしてください。',
   'Organization domain': "組織ドメイン",
   'Verify a domain to use its subdomains for project API endpoints.': "ドメインを確認して、そのサブドメインをプロジェクトの API エンドポイントに使用します。",
   'Add this TXT record in your DNS provider, then verify ownership.': "DNS プロバイダーでこの TXT レコードを追加して所有権を確認してください。",

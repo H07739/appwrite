@@ -1,9 +1,5 @@
 import type { Client, Models } from '@appwrite.io/console'
 
-export function isWhatsAppWebToken(token: string): boolean {
-  return /^[a-f0-9]{64}$/.test(token)
-}
-
 export function whatsappWebProviderRequest(
   client: Client,
   method: 'post' | 'patch',

@@ -1,4 +1,7 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  'Generate QR code': 'إنشاء QR',
+  'Generating QR code…': 'جارٍ إنشاء رمز QR…',
+  'Generate a QR code, then scan it with WhatsApp on your phone.': 'أنشئ رمز QR، ثم امسحه من واتساب على تلفونك.',
   'Organization domain': "نطاق المؤسسة",
   'Verify a domain to use its subdomains for project API endpoints.': "تحقّق من ملكية نطاق لاستخدام نطاقاته الفرعية كعناوين API للمشاريع.",
   'Add this TXT record in your DNS provider, then verify ownership.': "أضف سجل TXT هذا عند مزوّد DNS، ثم تحقّق من الملكية.",
