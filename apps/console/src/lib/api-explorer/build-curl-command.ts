@@ -108,8 +108,10 @@ export function buildCurlCommand(input: BuildCurlCommandInput): string {
     methodUpper !== 'HEAD'
 
   const documentationOnly = method.xAppwrite?.documentationOnly
+  const consoleSession =
+    documentationOnly && method.xAppwrite?.auth?.ConsoleSession
   const headers = buildExplorerRequestHeaders({
-    projectId: config.projectId,
+    projectId: consoleSession ? 'console' : config.projectId,
     apiKey: documentationOnly ? undefined : config.apiKey,
     jwt:
       !documentationOnly && requestAuth?.mode === 'user'
@@ -131,7 +133,7 @@ export function buildCurlCommand(input: BuildCurlCommandInput): string {
     lines.push(`  -H ${shellQuote(`${key}: ${value}`)} \\`)
   }
 
-  if (headers['X-Appwrite-Mode'] === 'admin') {
+  if (consoleSession || headers['X-Appwrite-Mode'] === 'admin') {
     lines.push('  --cookie "$APPWRITE_CONSOLE_COOKIE" \\')
   } else if (documentationOnly && method.xAppwrite?.auth?.ProjectSession) {
     lines.push('  --cookie "$APPWRITE_PROJECT_COOKIE" \\')

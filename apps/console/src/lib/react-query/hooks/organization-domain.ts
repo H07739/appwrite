@@ -55,3 +55,49 @@ export function organizationDomainQueryOptions(
     retry: false,
   })
 }
+
+export type ManagedDnsRecord = {
+  type: string
+  name: string
+  ttl?: number
+  group?: { type: string }
+  [field: string]: unknown
+}
+
+type OrganizationDnsRecords =
+  | { available: false }
+  | {
+      available: true
+      zone: string
+      fields: Record<string, string[]>
+      numberFields: string[]
+      records: ManagedDnsRecord[]
+      total: number
+      limit: number
+    }
+
+export function organizationDnsQueryOptions(orgId: string, offset: number) {
+  return queryOptions({
+    queryKey: ['organization-dns', orgId, offset],
+    queryFn: (): Promise<OrganizationDnsRecords> => {
+      const url = new URL(endpoint(orgId).href + '/dns')
+      url.searchParams.set('offset', String(offset))
+      return sdk.forConsole.client.call('get', url)
+    },
+    retry: false,
+  })
+}
+
+export function updateOrganizationDnsRecord(
+  orgId: string,
+  operation: 'save' | 'replace' | 'delete',
+  record: ManagedDnsRecord,
+  previous?: ManagedDnsRecord,
+): Promise<void> {
+  return sdk.forConsole.client.call(
+    'patch',
+    new URL(endpoint(orgId).href + '/dns'),
+    { 'content-type': 'application/json' },
+    { operation, record, previous },
+  )
+}

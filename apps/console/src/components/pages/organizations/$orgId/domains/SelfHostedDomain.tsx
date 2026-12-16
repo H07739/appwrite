@@ -11,6 +11,7 @@ import {
 } from '@/lib/react-query/hooks/organization-domain'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
 import { domainFieldError } from '@/lib/utils/proxy-domains'
+import { ManagedDns } from './ManagedDns'
 
 export function SelfHostedDomain({ orgId }: { orgId: string }) {
   const t = useT()
@@ -47,7 +48,7 @@ export function SelfHostedDomain({ orgId }: { orgId: string }) {
   const pending = save.isPending || verify.isPending || consoleHttps.isPending
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6">
+    <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-6 sm:px-6">
       <section className="space-y-4 rounded-xl border border-border bg-card p-6">
         <header className="space-y-1">
           <h2 className="text-lg font-semibold">{t('Organization domain')}</h2>
@@ -211,6 +212,9 @@ export function SelfHostedDomain({ orgId }: { orgId: string }) {
           </p>
         )}
       </section>
+      {saved?.domain && (
+        <ManagedDns key={saved.domain} orgId={orgId} domain={saved.domain} />
+      )}
     </div>
   )
 }

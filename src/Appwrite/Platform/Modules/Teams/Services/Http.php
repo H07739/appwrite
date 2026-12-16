@@ -2,6 +2,8 @@
 
 namespace Appwrite\Platform\Modules\Teams\Services;
 
+use Appwrite\Platform\Modules\Teams\Http\Domain\Dns\Get as GetOrganizationDnsRecords;
+use Appwrite\Platform\Modules\Teams\Http\Domain\Dns\Update as UpdateOrganizationDnsRecord;
 use Appwrite\Platform\Modules\Teams\Http\Domain\Get as GetOrganizationDomain;
 use Appwrite\Platform\Modules\Teams\Http\Domain\Update as UpdateOrganizationDomain;
 use Appwrite\Platform\Modules\Teams\Http\Memberships\Create as CreateMembership;
@@ -37,6 +39,8 @@ class Http extends Service
         $this->addAction('updateTeamPreferences', UpdatePreferences::class);
         $this->addAction('getOrganizationDomain', GetOrganizationDomain::class);
         $this->addAction('updateOrganizationDomain', UpdateOrganizationDomain::class);
+        $this->addAction('getOrganizationDnsRecords', GetOrganizationDnsRecords::class);
+        $this->addAction('updateOrganizationDnsRecord', UpdateOrganizationDnsRecord::class);
 
         // Memberships
         $this->addAction('createTeamMembership', CreateMembership::class);

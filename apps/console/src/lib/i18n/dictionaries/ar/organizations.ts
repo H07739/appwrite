@@ -644,7 +644,15 @@ export const arOrganizationsDictionary: Record<string, string> = {
     'لا تُدمج أبداً أسرار OAuth في تطبيقات الهاتف المحمول أو SPAs أو المستودعات العامة. استخدم متغيرات البيئة مثل متغيرات البيئة مثل',
   'Next payment of': 'الدفعة التالية',
   'Next projects page': 'صفحة المشاريع التالية',
-  'No DNS records': 'لا يوجد سجلات DNS',
+  'No DNS records': 'لا توجد سجلات DNS',
+  'Add record': 'إضافة سجل',
+  'Edit record': 'تعديل السجل',
+  'Delete DNS record': 'حذف سجل DNS',
+  'Organization DNS': 'سجلات DNS للمؤسسة',
+  'Connect Spaceship DNS in the server configuration to manage DNS records here.':
+    'اربط Spaceship في إعدادات الخادم لإدارة سجلات DNS من هنا.',
+  'This change can affect services using the record.':
+    'قد يؤثر هذا التغيير على الخدمات التي تستخدم هذا السجل.',
   'No OAuth secrets': 'لا يوجد أسرار OAuth',
   'No additional apps in the catalog yet.': 'لا تطبيقات إضافية في الكتالوج بعد',
   'No apps in this section': 'لا تطبيق في هذا القسم',

@@ -13,6 +13,7 @@ import { CALL_CENTER_API_ID } from './call-center-spec'
 import { EXTERNAL_SERVICES_API_ID } from './external-services-spec'
 import { VISITOR_MAP_API_ID } from './visitor-map-spec'
 import { GITHUB_SETUP_API_ID } from './github-setup-spec'
+import { ORGANIZATION_DNS_API_ID } from './organization-dns-spec'
 
 /**
  * Canonical Appwrite API services and display labels.
@@ -32,6 +33,7 @@ export const API_SERVICE_ORDER = [
   CALL_CENTER_API_ID,
   VISITOR_MAP_API_ID,
   GITHUB_SETUP_API_ID,
+  ORGANIZATION_DNS_API_ID,
   'tokens',
   'locale',
   'avatars',
@@ -133,7 +135,7 @@ export const API_EXPLORER_PRODUCT_GROUPS: ApiExplorerProductGroupDefinition[] =
     {
       id: 'platform',
       label: 'Platform',
-      services: ['project', 'webhooks', 'proxy'],
+      services: ['project', 'webhooks', 'proxy', ORGANIZATION_DNS_API_ID],
     },
     {
       id: 'utilities',
@@ -159,6 +161,7 @@ export const PROJECT_API_EXPLORER_BASE_ALLOWED_SERVICES: readonly string[] = [
   CALL_CENTER_API_ID,
   VISITOR_MAP_API_ID,
   GITHUB_SETUP_API_ID,
+  ORGANIZATION_DNS_API_ID,
   'sites',
   'avatars',
   'locale',
@@ -222,6 +225,7 @@ export const API_SERVICE_LABELS: Record<string, string> = {
   [CALL_CENTER_API_ID]: 'Customer support',
   [VISITOR_MAP_API_ID]: 'Visitor map',
   [GITHUB_SETUP_API_ID]: 'GitHub setup',
+  [ORGANIZATION_DNS_API_ID]: 'Organization DNS',
   health: 'Health',
   locale: 'Locale',
   presences: 'Presences',
@@ -258,8 +262,7 @@ export function filterAllowedServices(
     allowedServices ?? getProjectApiExplorerAllowedServices(),
   )
   return services.filter(
-    (service) =>
-      allowed.has(service.id) && !isInternalApiService(service.id),
+    (service) => allowed.has(service.id) && !isInternalApiService(service.id),
   )
 }
 
@@ -321,8 +324,12 @@ export function getServiceLabel(serviceId: string): string {
 }
 
 export function compareServices(a: string, b: string): number {
-  const aIndex = API_SERVICE_ORDER.indexOf(a as (typeof API_SERVICE_ORDER)[number])
-  const bIndex = API_SERVICE_ORDER.indexOf(b as (typeof API_SERVICE_ORDER)[number])
+  const aIndex = API_SERVICE_ORDER.indexOf(
+    a as (typeof API_SERVICE_ORDER)[number],
+  )
+  const bIndex = API_SERVICE_ORDER.indexOf(
+    b as (typeof API_SERVICE_ORDER)[number],
+  )
   if (aIndex !== -1 && bIndex !== -1) return aIndex - bIndex
   if (aIndex !== -1) return -1
   if (bIndex !== -1) return 1
