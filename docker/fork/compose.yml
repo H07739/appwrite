@@ -159,6 +159,7 @@ services:
     shm_size: 256mb
     environment:
       WHATSAPP_SEND_TOKEN: ${_APP_WHATSAPP_WEB_TOKEN:-}
+      WHATSAPP_APPWRITE_PROJECT_ID: ${_APP_WHATSAPP_WEB_PROJECT_ID:-}
     volumes:
       - whatsapp-session:/session
     networks:

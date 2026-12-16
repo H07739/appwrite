@@ -173,7 +173,10 @@ const sendServer = createServer(async (request, response) => {
 })
 sendServer.requestTimeout = 10_000
 
-await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 30_000 })
+// A fresh Docker installation can start the bridge before assigning it to a project.
+if (process.env.WHATSAPP_APPWRITE_PROJECT_ID !== '') {
+  await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 30_000 })
+}
 sendServer.listen(9205, '0.0.0.0')
 process.on('SIGTERM', async () => {
   sendServer.close()

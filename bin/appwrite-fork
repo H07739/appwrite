@@ -33,7 +33,8 @@ if [[ "${1:-}" == init ]]; then
         "$temporary"
 
     for name in _APP_OPENSSL_KEY_V1 _APP_EXECUTOR_SECRET _APP_JOBS_SECRET \
-        _APP_NOTIFICATIONS_TRACKING_SECRET _APP_DB_PASS _APP_DB_ROOT_PASS _APP_USAGE_PASS; do
+        _APP_NOTIFICATIONS_TRACKING_SECRET _APP_DB_PASS _APP_DB_ROOT_PASS _APP_USAGE_PASS \
+        _APP_WHATSAPP_WEB_TOKEN; do
         value="$(openssl rand -hex 32)"
         sed -i "/^${name}=/d" "$temporary"
         printf '%s=%s\n' "$name" "$value" >> "$temporary"
