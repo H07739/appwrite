@@ -137,6 +137,12 @@ $register->set('pools', function () {
             'multiple' => false,
             'schemes' => ['redis'],
         ],
+        'visitorMap' => [
+            'type' => 'visitorMap',
+            'dsns' => $fallbackForRedis,
+            'multiple' => false,
+            'schemes' => ['redis'],
+        ],
     ];
 
     $maxConnections = (int) System::getEnv('_APP_CONNECTIONS_MAX', 151);
@@ -290,6 +296,7 @@ $register->set('pools', function () {
                         return $adapter;
                     case 'abuse':
                     case 'lock':
+                    case 'visitorMap':
                         return $resource();
                     default:
                         throw new Exception(Exception::GENERAL_SERVER_ERROR, "Server error: Missing adapter implementation.");

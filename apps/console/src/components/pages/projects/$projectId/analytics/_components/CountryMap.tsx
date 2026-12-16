@@ -177,9 +177,10 @@ export function CountryMap({
   onSelect,
   isActive,
   mobile = false,
+  showValueMenu = true,
 }: {
   /** Known `country` rows (ISO-2 values). */
-  rows: Models.AnalyticsMetric[]
+  rows: Pick<Models.AnalyticsMetric, 'value' | 'visitors'>[]
   /** Fixed height of the area the map fits into. */
   height: number
   formatLabel: (code: string) => string
@@ -188,6 +189,7 @@ export function CountryMap({
   isActive?: (code: string) => boolean
   /** Mobile properties count users, not visitors. */
   mobile?: boolean
+  showValueMenu?: boolean
 }) {
   const t = useT()
   const world = useCountryShapes()
@@ -255,7 +257,7 @@ export function CountryMap({
               />
             )
             // Countries with traffic get the same right-click menu as rows.
-            return value > 0 && shape.code ? (
+            return showValueMenu && value > 0 && shape.code ? (
               <AnalyticsValueMenu
                 key={`${shape.code}-${index}`}
                 dimension={AnalyticsDimension.Country}

@@ -350,6 +350,8 @@ export function canSeeProjectNavItem(
 ): boolean {
   if (!features.orgRoles) return true
   switch (itemId) {
+    case 'visitor-map':
+      return access.isOwner && access.canSeeProjects
     case 'external-services':
     case 'support':
     case 'apps':

@@ -11,6 +11,7 @@ import {
 } from '@/lib/console-profiles'
 import { CALL_CENTER_API_ID } from './call-center-spec'
 import { EXTERNAL_SERVICES_API_ID } from './external-services-spec'
+import { VISITOR_MAP_API_ID } from './visitor-map-spec'
 
 /**
  * Canonical Appwrite API services and display labels.
@@ -28,6 +29,7 @@ export const API_SERVICE_ORDER = [
   EXTERNAL_SERVICES_API_ID,
   'messaging',
   CALL_CENTER_API_ID,
+  VISITOR_MAP_API_ID,
   'tokens',
   'locale',
   'avatars',
@@ -109,7 +111,7 @@ export const API_EXPLORER_PRODUCT_GROUPS: ApiExplorerProductGroupDefinition[] =
     {
       id: 'sites',
       label: 'Sites',
-      services: ['sites'],
+      services: ['sites', VISITOR_MAP_API_ID],
     },
     {
       id: 'storage',
@@ -153,6 +155,7 @@ export const PROJECT_API_EXPLORER_BASE_ALLOWED_SERVICES: readonly string[] = [
   EXTERNAL_SERVICES_API_ID,
   'messaging',
   CALL_CENTER_API_ID,
+  VISITOR_MAP_API_ID,
   'sites',
   'avatars',
   'locale',
@@ -214,6 +217,7 @@ export const API_SERVICE_LABELS: Record<string, string> = {
   [EXTERNAL_SERVICES_API_ID]: 'External service providers',
   messaging: 'Messaging',
   [CALL_CENTER_API_ID]: 'Customer support',
+  [VISITOR_MAP_API_ID]: 'Visitor map',
   health: 'Health',
   locale: 'Locale',
   presences: 'Presences',

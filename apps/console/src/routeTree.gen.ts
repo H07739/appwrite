@@ -239,6 +239,7 @@ import { Route as PublicProjectsProjectIdStoresRouteImport } from './routes/_pub
 import { Route as PublicProjectsProjectIdSupportRouteImport } from './routes/_public/projects.$projectId.support'
 import { Route as PublicProjectsProjectIdUsageRouteImport } from './routes/_public/projects.$projectId.usage'
 import { Route as PublicProjectsProjectIdVideosRouteImport } from './routes/_public/projects.$projectId.videos'
+import { Route as PublicProjectsProjectIdVisitorMapRouteImport } from './routes/_public/projects.$projectId.visitor-map'
 import { Route as PublicOrganizationsOrgIdAgentIndexRouteImport } from './routes/_public/organizations.$orgId.agent.index'
 import { Route as PublicOrganizationsOrgIdAgentAgentIdRouteImport } from './routes/_public/organizations.$orgId.agent.$agentId'
 import { Route as PublicOrganizationsOrgIdAgentAutomationsRouteImport } from './routes/_public/organizations.$orgId.agent.automations'
@@ -1790,6 +1791,12 @@ const PublicProjectsProjectIdVideosRoute =
   PublicProjectsProjectIdVideosRouteImport.update({
     id: '/videos',
     path: '/videos',
+    getParentRoute: () => PublicProjectsProjectIdRoute,
+  } as any)
+const PublicProjectsProjectIdVisitorMapRoute =
+  PublicProjectsProjectIdVisitorMapRouteImport.update({
+    id: '/visitor-map',
+    path: '/visitor-map',
     getParentRoute: () => PublicProjectsProjectIdRoute,
   } as any)
 const PublicOrganizationsOrgIdAgentIndexRoute =
@@ -4170,6 +4177,7 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/support': typeof PublicProjectsProjectIdSupportRoute
   '/projects/$projectId/usage': typeof PublicProjectsProjectIdUsageRouteWithChildren
   '/projects/$projectId/videos': typeof PublicProjectsProjectIdVideosRouteWithChildren
+  '/projects/$projectId/visitor-map': typeof PublicProjectsProjectIdVisitorMapRoute
   '/agent/automations/': typeof PublicAgentAutomationsIndexRoute
   '/agent/settings/': typeof PublicAgentSettingsIndexRoute
   '/organizations/$orgId/': typeof PublicOrganizationsOrgIdIndexRoute
@@ -4692,6 +4700,7 @@ export interface FileRoutesByTo {
   '/projects/$projectId/overview': typeof PublicProjectsProjectIdOverviewRoute
   '/projects/$projectId/playground': typeof PublicProjectsProjectIdPlaygroundRoute
   '/projects/$projectId/support': typeof PublicProjectsProjectIdSupportRoute
+  '/projects/$projectId/visitor-map': typeof PublicProjectsProjectIdVisitorMapRoute
   '/agent/automations': typeof PublicAgentAutomationsIndexRoute
   '/agent/settings': typeof PublicAgentSettingsIndexRoute
   '/organizations/$orgId': typeof PublicOrganizationsOrgIdIndexRoute
@@ -5212,6 +5221,7 @@ export interface FileRoutesById {
   '/_public/projects/$projectId/support': typeof PublicProjectsProjectIdSupportRoute
   '/_public/projects/$projectId/usage': typeof PublicProjectsProjectIdUsageRouteWithChildren
   '/_public/projects/$projectId/videos': typeof PublicProjectsProjectIdVideosRouteWithChildren
+  '/_public/projects/$projectId/visitor-map': typeof PublicProjectsProjectIdVisitorMapRoute
   '/_public/agent/automations/': typeof PublicAgentAutomationsIndexRoute
   '/_public/agent/settings/': typeof PublicAgentSettingsIndexRoute
   '/_public/organizations/$orgId/': typeof PublicOrganizationsOrgIdIndexRoute
@@ -5762,6 +5772,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/support'
     | '/projects/$projectId/usage'
     | '/projects/$projectId/videos'
+    | '/projects/$projectId/visitor-map'
     | '/agent/automations/'
     | '/agent/settings/'
     | '/organizations/$orgId/'
@@ -6284,6 +6295,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/overview'
     | '/projects/$projectId/playground'
     | '/projects/$projectId/support'
+    | '/projects/$projectId/visitor-map'
     | '/agent/automations'
     | '/agent/settings'
     | '/organizations/$orgId'
@@ -6803,6 +6815,7 @@ export interface FileRouteTypes {
     | '/_public/projects/$projectId/support'
     | '/_public/projects/$projectId/usage'
     | '/_public/projects/$projectId/videos'
+    | '/_public/projects/$projectId/visitor-map'
     | '/_public/agent/automations/'
     | '/_public/agent/settings/'
     | '/_public/organizations/$orgId/'
@@ -8801,6 +8814,13 @@ declare module '@tanstack/react-router' {
       path: '/videos'
       fullPath: '/projects/$projectId/videos'
       preLoaderRoute: typeof PublicProjectsProjectIdVideosRouteImport
+      parentRoute: typeof PublicProjectsProjectIdRoute
+    }
+    '/_public/projects/$projectId/visitor-map': {
+      id: '/_public/projects/$projectId/visitor-map'
+      path: '/visitor-map'
+      fullPath: '/projects/$projectId/visitor-map'
+      preLoaderRoute: typeof PublicProjectsProjectIdVisitorMapRouteImport
       parentRoute: typeof PublicProjectsProjectIdRoute
     }
     '/_public/organizations/$orgId/agent/': {
@@ -13111,6 +13131,7 @@ interface PublicProjectsProjectIdRouteChildren {
   PublicProjectsProjectIdSupportRoute: typeof PublicProjectsProjectIdSupportRoute
   PublicProjectsProjectIdUsageRoute: typeof PublicProjectsProjectIdUsageRouteWithChildren
   PublicProjectsProjectIdVideosRoute: typeof PublicProjectsProjectIdVideosRouteWithChildren
+  PublicProjectsProjectIdVisitorMapRoute: typeof PublicProjectsProjectIdVisitorMapRoute
   PublicProjectsProjectIdIndexRoute: typeof PublicProjectsProjectIdIndexRoute
   PublicProjectsProjectIdEnvironmentsCreateRoute: typeof PublicProjectsProjectIdEnvironmentsCreateRoute
   PublicProjectsProjectIdMonitorsMonitorIdRoute: typeof PublicProjectsProjectIdMonitorsMonitorIdRouteWithChildren
@@ -13168,6 +13189,8 @@ const PublicProjectsProjectIdRouteChildren: PublicProjectsProjectIdRouteChildren
       PublicProjectsProjectIdUsageRouteWithChildren,
     PublicProjectsProjectIdVideosRoute:
       PublicProjectsProjectIdVideosRouteWithChildren,
+    PublicProjectsProjectIdVisitorMapRoute:
+      PublicProjectsProjectIdVisitorMapRoute,
     PublicProjectsProjectIdIndexRoute: PublicProjectsProjectIdIndexRoute,
     PublicProjectsProjectIdEnvironmentsCreateRoute:
       PublicProjectsProjectIdEnvironmentsCreateRoute,

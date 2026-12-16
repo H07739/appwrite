@@ -55,6 +55,7 @@ import {
   ChevronLeft,
   X,
   Globe,
+  MapPin,
   Plug,
   Activity,
   Shield,
@@ -173,7 +174,7 @@ interface SidebarCopy {
   }
 }
 
-const getNavItems = (projectId: string, sidebarCopy: SidebarCopy, supportLabel: string, externalServicesLabel: string) => {
+const getNavItems = (projectId: string, sidebarCopy: SidebarCopy, supportLabel: string, externalServicesLabel: string, visitorMapLabel: string) => {
   const overviewItem: NavItem = {
     id: 'overview',
     label: sidebarCopy.items.overview,
@@ -261,6 +262,12 @@ const getNavItems = (projectId: string, sidebarCopy: SidebarCopy, supportLabel: 
           label: supportLabel,
           icon: Headset,
           path: `/projects/${projectId}/support`,
+        },
+        {
+          id: 'visitor-map',
+          label: visitorMapLabel,
+          icon: MapPin,
+          path: `/projects/${projectId}/visitor-map`,
         },
         {
           id: 'videos',
@@ -392,6 +399,7 @@ export function ConsoleSidebar({
   const sidebarCopy = catalog.app.sidebar
   const supportLabel = t('Customer support')
   const externalServicesLabel = t('External service providers')
+  const visitorMapLabel = t('Visitor map')
   const accountWithPrefs = account as
     | { prefs?: Record<string, unknown> }
     | undefined
@@ -405,10 +413,10 @@ export function ConsoleSidebar({
     project?.teamId,
   )
 
-  const { overviewItem, settingsItem } = getNavItems(projectId, sidebarCopy, supportLabel, externalServicesLabel)
+  const { overviewItem, settingsItem } = getNavItems(projectId, sidebarCopy, supportLabel, externalServicesLabel, visitorMapLabel)
 
   const visibleCategories = useMemo(() => {
-    const { navCategories: categories } = getNavItems(projectId, sidebarCopy, supportLabel, externalServicesLabel)
+    const { navCategories: categories } = getNavItems(projectId, sidebarCopy, supportLabel, externalServicesLabel, visitorMapLabel)
     // Logs leaves "Soon" once runtime logs are on. Cloud only: self-hosted
     // doesn't serve `/v1/logs`.
     const logsReady = isCloudProfile() && features.runtimeLogs
@@ -466,6 +474,7 @@ export function ConsoleSidebar({
     sidebarCopy,
     supportLabel,
     externalServicesLabel,
+    visitorMapLabel,
     reviewsEnabled,
     projectData?.parentId,
   ])
