@@ -3,7 +3,6 @@
 namespace Appwrite\Platform\Modules\Account;
 
 use Ahc\Jwt\JWT;
-use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\Auth\AuthDevice;
 use Appwrite\Auth\EncryptionKey;
 use Appwrite\Auth\MFA\Type;
@@ -17,6 +16,7 @@ use Appwrite\Extend\Exception;
 use Appwrite\Geo\Geo;
 use Appwrite\Messaging\Adapter\Mqtt;
 use Appwrite\Platform\Action;
+use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\Utopia\Database\Documents\Project;
 use Appwrite\Utopia\Database\Documents\User;
 use Appwrite\Utopia\Request;
@@ -221,10 +221,12 @@ abstract class Base extends Action
             throw new Exception(Exception::USER_INVALID_TOKEN);
         }
 
-        if ($project->getId() !== 'console' && SupportRoster::isAgentAccount($userFromRequest->getId())
-            && (! \in_array($verifiedToken->getAttribute('type'), [TOKEN_TYPE_EMAIL, TOKEN_TYPE_PHONE], true)
-                || SupportRoster::active($dbForPlatform, $project, $userFromRequest) === null)) {
-            throw new Exception(Exception::USER_INVALID_TOKEN);
+        $supportAgent = null;
+        if ($project->getId() !== 'console' && SupportRoster::isAgentAccount($userFromRequest->getId())) {
+            $supportAgent = SupportRoster::active($dbForPlatform, $project, $userFromRequest);
+            if ($supportAgent === null || ! \in_array($verifiedToken->getAttribute('type'), [TOKEN_TYPE_EMAIL, TOKEN_TYPE_PHONE], true)) {
+                throw new Exception(Exception::USER_INVALID_TOKEN);
+            }
         }
 
         // OAuth2 tokens must have a provider from the JWT
@@ -365,7 +367,7 @@ abstract class Base extends Action
         // orders this against an address change, which deletes the token and resets the verification it proves
         $claimed = false;
         $emailVerified = false;
-        $session = $dbForProject->withTransaction(function () use ($dbForProject, $authorization, $verifiedToken, $session, $user, $verification, $project, &$claimed, &$emailVerified, $mqtt) {
+        $session = $dbForProject->withTransaction(function () use ($dbForProject, $authorization, $verifiedToken, $session, $user, $verification, $project, $supportAgent, &$claimed, &$emailVerified, $mqtt) {
             $claimed = false; // A retried attempt starts over
             $emailVerified = false;
             /** @var User $locked */
@@ -381,7 +383,13 @@ abstract class Base extends Action
             $guarded = $locked->getMinimumFactors() > 1;
             if ($verification !== null && !$locked->getAttribute($verification, false) && !$guarded) {
                 $proven = $verification === 'phoneVerification' ? MESSAGE_TYPE_SMS : MESSAGE_TYPE_EMAIL;
-                $authorization->skip(fn () => User::revokeCredentials($dbForProject, $user, $project, $proven, $mqtt));
+                // Keep only the alternate contact that an administrator enrolled for this employee.
+                $alternateField = $proven === MESSAGE_TYPE_SMS ? 'email' : 'phone';
+                $enrolledContact = $supportAgent?->getAttribute($alternateField, '');
+                $preservedContact = $enrolledContact && $enrolledContact === $locked->getAttribute($alternateField)
+                    ? $enrolledContact
+                    : null;
+                $authorization->skip(fn () => User::revokeCredentials($dbForProject, $user, $project, $proven, $mqtt, $preservedContact));
                 $claimed = true;
             }
 

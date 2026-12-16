@@ -530,16 +530,16 @@ class User extends Document
     }
 
     /**
-     * Revoke every way into the account other than the address just proven: password,
-     * sessions, tokens, MFA factors, passkeys, identities, account keys, the other
-     * address and every target not on the proven channel.
+     * Revoke the credentials attached before the address was proven: password,
+     * sessions, tokens, MFA factors, passkeys, identities, account keys and targets.
+     * A caller may preserve an exact alternate address enrolled by an administrator.
      *
      * Used when the owner of an email or phone claims an account that was
      * registered with it but never verified, so nobody else keeps access.
      * `$proven` is the channel of the proven address, MESSAGE_TYPE_EMAIL or MESSAGE_TYPE_SMS.
      * Persists the revocation in one transaction and mirrors it on `$user`.
      */
-    public static function revokeCredentials(Database $dbForProject, Document $user, Document $project, string $proven = MESSAGE_TYPE_EMAIL, ?Mqtt $mqtt = null): void
+    public static function revokeCredentials(Database $dbForProject, Document $user, Document $project, string $proven = MESSAGE_TYPE_EMAIL, ?Mqtt $mqtt = null, ?string $preservedContact = null): void
     {
         $sequence = $user->getSequence();
         if ($sequence === '' || $sequence === null || $user->getAttribute('status') === false) {
@@ -558,23 +558,35 @@ class User extends Document
             'mfaRecoveryCodes' => [],
         ];
 
-        // The address that was not proven belongs to whoever registered the account
-        $attributes += $proven === MESSAGE_TYPE_SMS
-            ? [
-                'email' => null,
-                'emailVerification' => false,
-                'emailCanonical' => null,
-                'emailIsCanonical' => null,
-                'emailIsCorporate' => null,
-                'emailIsDisposable' => null,
-                'emailIsFree' => null,
-            ]
-            : [
-                'phone' => null,
-                'phoneVerification' => false,
-            ];
+        if ($preservedContact === null) {
+            $attributes += $proven === MESSAGE_TYPE_SMS
+                ? [
+                    'email' => null,
+                    'emailVerification' => false,
+                    'emailCanonical' => null,
+                    'emailIsCanonical' => null,
+                    'emailIsCorporate' => null,
+                    'emailIsDisposable' => null,
+                    'emailIsFree' => null,
+                ]
+                : [
+                    'phone' => null,
+                    'phoneVerification' => false,
+                ];
+        }
 
-        $dbForProject->withTransaction(function () use ($dbForProject, $user, $project, $sequence, $attributes, $proven, $mqtt) {
+        $targetQueries = [
+            Query::equal('userInternalId', [$sequence]),
+            Query::notEqual('providerType', $proven),
+        ];
+        if ($preservedContact !== null) {
+            $targetQueries[] = Query::or([
+                Query::notEqual('providerType', $proven === MESSAGE_TYPE_SMS ? MESSAGE_TYPE_EMAIL : MESSAGE_TYPE_SMS),
+                Query::notEqual('identifier', $preservedContact),
+            ]);
+        }
+
+        $dbForProject->withTransaction(function () use ($dbForProject, $user, $project, $sequence, $attributes, $targetQueries, $mqtt) {
             foreach (['sessions', 'tokens', 'challenges', 'authenticators', 'identities'] as $collection) {
                 $dbForProject->deleteDocuments($collection, [
                     Query::equal('userInternalId', [$sequence]),
@@ -588,10 +600,7 @@ class User extends Document
                 ]);
             }
 
-            Targets::delete($dbForProject, Query::and([
-                Query::equal('userInternalId', [$sequence]),
-                Query::notEqual('providerType', $proven),
-            ]), $mqtt, $project->getId());
+            Targets::delete($dbForProject, Query::and($targetQueries), $mqtt, $project->getId());
 
             // Editions revoke the credentials they keep in their own collections
             (new Hooks())->trigger('credentialsRevoked', [$dbForProject, $user, $project]);
