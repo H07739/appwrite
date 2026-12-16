@@ -1,4 +1,13 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  'Configure email delivery to edit this template.': 'اضبط إرسال البريد حتى تتمكن من تعديل هذا القالب.',
+  'Email OTP': 'رمز تسجيل الدخول بالبريد',
+  'SMS OTP template': 'قالب رمز الهاتف',
+  'Template channel': 'قناة القالب',
+  'SMS and WhatsApp sign-in code': 'رمز تسجيل الدخول عبر SMS وواتساب',
+  'Appwrite sends this message when a user signs in with a phone number.': 'يرسل Appwrite هذه الرسالة عندما يسجّل المستخدم الدخول برقم الهاتف.',
+  'Phone OTP template updated': 'تم تحديث قالب رمز الهاتف',
+  'Could not load the phone OTP template.': 'تعذّر تحميل قالب رمز الهاتف.',
+  'The message must contain the OTP placeholder.': 'يجب أن تحتوي الرسالة على المتغيّر {{otp}}.',
   'Default sending provider': 'مزوّد الإرسال الافتراضي',
   'Used for sign-in codes and messages without a provider assigned to the recipient.': 'يُستخدم لرموز تسجيل الدخول وللرسائل التي لم يُعيَّن فيها مزوّد للمستلم.',
   'Could not load the default provider.': 'تعذّر تحميل المزوّد الافتراضي.',

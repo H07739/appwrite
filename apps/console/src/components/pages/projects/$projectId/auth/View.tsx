@@ -27,7 +27,6 @@ import type { CompactFilterKey } from '@/lib/table-filters'
 import { cn } from '@/lib/utils'
 import {
   Users,
-  AlertCircle,
   CheckCircle2,
   XCircle,
   Mail,
@@ -58,7 +57,6 @@ import {
   deleteProjectUser,
   deleteProjectTeam,
 } from '@/lib/react-query/hooks/users'
-import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert'
 import { ServiceHeader, type Tab } from '../shared/ServiceHeader'
 import { ServiceListViewToggle } from '../shared/ServiceListViewToggle'
 import {
@@ -1306,37 +1304,6 @@ export function View({
     />
   )
 
-  // SMTP alert for templates tab
-  const smtpAlert =
-    activeTab === 'templates' && !isSmtpEnabled ? (
-      <div className="border-b border-border bg-amber-500/5">
-        <div className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6">
-          <Alert
-            variant="default"
-            className="border-amber-500/30 bg-transparent"
-          >
-            <AlertCircle className="h-4 w-4 text-amber-500" />
-            <AlertTitle className="text-[13px] font-medium text-amber-600 dark:text-amber-400">
-              {t('SMTP server required')}
-            </AlertTitle>
-            <AlertDescription className="text-[12px] text-amber-600/80 dark:text-amber-400/80">
-              <span className="inline">
-                {t('Custom SMTP server is required to edit email templates.')}{' '}
-                <Link
-                  to="/projects/$projectId/settings/smtp"
-                  params={{ projectId: projectId as string }}
-                  className="font-medium underline hover:no-underline inline"
-                >
-                  {t('Set up SMTP server')}
-                </Link>{' '}
-                {t('to customize your email templates.')}
-              </span>
-            </AlertDescription>
-          </Alert>
-        </div>
-      </div>
-    ) : undefined
-
   const viewToggle =
     activeTab === 'users' ? (
       <ServiceListViewToggle
@@ -1474,7 +1441,6 @@ export function View({
           ) : undefined
         }
         fullWidthBorder
-        contentAfterBorder={smtpAlert}
         rightContent={viewToggle}
       />
 

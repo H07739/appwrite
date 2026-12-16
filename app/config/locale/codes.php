@@ -15,6 +15,10 @@ return [
         "name" => "Afrikaans",
     ],
     [
+        "code" => "ar",
+        "name" => "Arabic",
+    ],
+    [
         "code" => "ar-ae",
         "name" => "Arabic (U.A.E.)",
     ],

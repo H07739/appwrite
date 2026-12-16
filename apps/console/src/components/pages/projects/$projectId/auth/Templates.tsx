@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import type { CSSProperties } from 'react'
-import { useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { Link } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import {
   ProjectEmailTemplateId,
@@ -59,6 +60,8 @@ import {
 import { cn } from '@/lib/utils'
 import { DocsRouteLink } from '@/components/pages/docs/DocsRouteLink'
 import { useT } from '@/lib/i18n/translate'
+import { providerDefaultsQueryOptions } from '@/lib/messaging/provider-defaults'
+import { SmsOtpTemplate } from './SmsOtpTemplate'
 
 // GitHub Circle Icon Component
 function GitHubIcon({ className }: { className?: string }) {
@@ -107,7 +110,7 @@ const EMAIL_TEMPLATE_TYPES = [
   },
   {
     type: ProjectEmailTemplateId.OtpSession,
-    label: 'OTP Session',
+    label: 'Email OTP',
     description: 'Send an email to users that sign in with an email OTP.',
     variables: [
       { variable: '{{user}}', description: 'User name' },
@@ -168,6 +171,44 @@ const EMAIL_TEMPLATE_TYPES = [
 
 export function Templates({ projectId, isSmtpEnabled }: TemplatesProps) {
   const t = useT()
+  const [channel, setChannel] = useState('email')
+  const [smsLocale, setSmsLocale] = useState<string>(ProjectEmailTemplateLocale.En)
+  const { data: localeData } = useLocaleCodes()
+
+  return (
+    <div className="space-y-4">
+      <ToggleGroup
+        type="single"
+        variant="outline"
+        value={channel}
+        onValueChange={(value) => value && setChannel(value)}
+        aria-label={t('Template channel')}
+      >
+        <ToggleGroupItem value="email">{t('Email templates')}</ToggleGroupItem>
+        <ToggleGroupItem value="sms">{t('SMS OTP template')}</ToggleGroupItem>
+      </ToggleGroup>
+      {channel === 'email' ? (
+        <EmailTemplates projectId={projectId} isSmtpEnabled={isSmtpEnabled} />
+      ) : (
+        <SmsOtpTemplate
+          key={smsLocale}
+          projectId={projectId}
+          locale={smsLocale}
+          localeSelector={
+            <LocaleSelector
+              locale={smsLocale}
+              localeCodes={localeData?.localeCodes ?? []}
+              onLocaleChange={setSmsLocale}
+            />
+          }
+        />
+      )}
+    </div>
+  )
+}
+
+function EmailTemplates({ projectId, isSmtpEnabled }: TemplatesProps) {
+  const t = useT()
   const { data: localeData } = useLocaleCodes()
   const queryClient = useQueryClient()
 
@@ -177,6 +218,11 @@ export function Templates({ projectId, isSmtpEnabled }: TemplatesProps) {
   const [selectedLocale, setSelectedLocale] = useState<string>(
     ProjectEmailTemplateLocale.En,
   )
+  const { data: defaults } = useQuery(providerDefaultsQueryOptions(projectId))
+  const isEmailOtp = selectedType === ProjectEmailTemplateId.OtpSession
+  const usesMessagingProvider = isEmailOtp && !!defaults?.email
+  const canEditContent = isSmtpEnabled || usesMessagingProvider
+  const canEditSender = isSmtpEnabled && !usesMessagingProvider
   const [resetDialogOpen, setResetDialogOpen] = useState(false)
   const [resetType, setResetType] = useState<string | null>(null)
   const [resetLocale, setResetLocale] = useState<string | null>(null)
@@ -278,15 +324,20 @@ export function Templates({ projectId, isSmtpEnabled }: TemplatesProps) {
       return
     }
 
+    if (isEmailOtp && !formData.message.includes('{{otp}}')) {
+      toast.error(t('The message must contain the OTP placeholder.'))
+      return
+    }
+
     try {
       await updateMutation.mutateAsync({
         type: selectedType,
         locale: selectedLocale,
         subject: formData.subject || '',
         message: formData.message || '',
-        senderName: formData.senderName || undefined,
-        senderEmail: formData.senderEmail || undefined,
-        replyToEmail: formData.replyToEmail || undefined,
+        senderName: canEditSender ? formData.senderName : undefined,
+        senderEmail: canEditSender ? formData.senderEmail : undefined,
+        replyToEmail: canEditSender ? formData.replyToEmail : undefined,
       })
 
       const templateTypeLabel =
@@ -365,6 +416,30 @@ export function Templates({ projectId, isSmtpEnabled }: TemplatesProps) {
 
   return (
     <div className="w-full">
+      {!canEditContent && (
+        <div className="mb-4 rounded-md border border-border bg-muted/30 p-3 text-sm text-muted-foreground">
+          {t('Configure email delivery to edit this template.')}{' '}
+          <Link
+            to="/projects/$projectId/settings/smtp"
+            params={{ projectId }}
+            className="underline"
+          >
+            {t('SMTP settings')}
+          </Link>
+          {isEmailOtp && (
+            <>
+              {' · '}
+              <Link
+                to="/projects/$projectId/messaging/providers"
+                params={{ projectId }}
+                className="underline"
+              >
+                {t('Messaging providers')}
+              </Link>
+            </>
+          )}
+        </div>
+      )}
       {/* Mobile - template picker */}
       <div className="min-[640px]:hidden">
         <TemplateTypeSelector
@@ -444,7 +519,8 @@ export function Templates({ projectId, isSmtpEnabled }: TemplatesProps) {
               formData={formData}
               onFieldChange={handleFieldChange}
               hasChanges={!!template && hasChanges}
-              isSmtpEnabled={isSmtpEnabled}
+              canEditContent={canEditContent}
+              canEditSender={canEditSender}
               onUpdate={handleUpdate}
               onReset={() => handleResetClick(selectedType, selectedLocale)}
               isUpdating={updateMutation.isPending}
@@ -509,7 +585,8 @@ interface TemplateEditorProps {
   }
   onFieldChange: (field: string, value: string) => void
   hasChanges: boolean
-  isSmtpEnabled: boolean
+  canEditContent: boolean
+  canEditSender: boolean
   onUpdate: () => void
   onReset: () => void
   isUpdating: boolean
@@ -543,7 +620,8 @@ function TemplateEditor({
   formData,
   onFieldChange,
   hasChanges,
-  isSmtpEnabled,
+  canEditContent,
+  canEditSender,
   onUpdate,
   onReset,
   isUpdating,
@@ -560,7 +638,7 @@ function TemplateEditor({
   >(null)
   // Without custom SMTP the body is read-only, so it opens on the rendered mail.
   const messageView =
-    messageViewChoice ?? (isSmtpEnabled ? 'source' : 'preview')
+    messageViewChoice ?? (canEditContent ? 'source' : 'preview')
   const isRTL = isRTLLocale(locale)
 
   // Follow parent template updates before paint. An effect would let the
@@ -679,7 +757,7 @@ function TemplateEditor({
               onChange={(e) =>
                 handleLocalFieldChange('senderName', e.target.value)
               }
-              disabled={!isSmtpEnabled}
+              disabled={!canEditSender}
               dir={isRTL ? 'rtl' : 'ltr'}
             />
           </div>
@@ -695,7 +773,7 @@ function TemplateEditor({
               onChange={(e) =>
                 handleLocalFieldChange('senderEmail', e.target.value)
               }
-              disabled={!isSmtpEnabled}
+              disabled={!canEditSender}
               dir={isRTL ? 'rtl' : 'ltr'}
             />
           </div>
@@ -711,6 +789,7 @@ function TemplateEditor({
               onChange={(e) =>
                 handleLocalFieldChange('replyToEmail', e.target.value)
               }
+              disabled={!canEditSender}
               dir={isRTL ? 'rtl' : 'ltr'}
             />
           </div>
@@ -725,6 +804,7 @@ function TemplateEditor({
               onChange={(e) =>
                 handleLocalFieldChange('subject', e.target.value)
               }
+              disabled={!canEditContent}
               dir={isRTL ? 'rtl' : 'ltr'}
             />
           </div>
@@ -734,7 +814,7 @@ function TemplateEditor({
             <div className="flex items-center justify-between">
               <Label>{t('Message')}</Label>
               <div className="flex items-center gap-3">
-                {!isSmtpEnabled && (
+                {!canEditContent && (
                   <TooltipProvider>
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -848,10 +928,10 @@ function TemplateEditor({
               <div
                 role="group"
                 aria-label={t('Message')}
-                className={cn('h-[28rem]', !isSmtpEnabled && 'opacity-60')}
+                className={cn('h-[28rem]', !canEditContent && 'opacity-60')}
                 style={EDITOR_SURFACE}
               >
-                {isSmtpEnabled ? (
+                {canEditContent ? (
                   <CodeEditor
                     value={localFormData.message}
                     onChange={(value) => handleLocalFieldChange('message', value)}
@@ -880,7 +960,7 @@ function TemplateEditor({
       {/* Footer Actions */}
       <div className="border-t border-border bg-muted/30 px-4 py-3 @[500px]:px-6 @[500px]:py-4">
         <div className="flex flex-col-reverse gap-2 @[500px]:flex-row @[500px]:items-center @[500px]:justify-between">
-          {!isSmtpEnabled ? (
+          {!canEditContent ? (
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -911,7 +991,7 @@ function TemplateEditor({
           )}
           <Button
             onClick={onUpdate}
-            disabled={!hasChanges || isUpdating || isResetting}
+            disabled={!canEditContent || !hasChanges || isUpdating || isResetting}
             className="w-full @[500px]:w-auto"
           >
             {t('Update template')}

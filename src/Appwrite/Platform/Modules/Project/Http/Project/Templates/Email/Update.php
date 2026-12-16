@@ -4,6 +4,7 @@ namespace Appwrite\Platform\Modules\Project\Http\Project\Templates\Email;
 
 use Appwrite\Event\Event as QueueEvent;
 use Appwrite\Extend\Exception;
+use Appwrite\Messaging\ProviderDefaults;
 use Appwrite\SDK\AuthType;
 use Appwrite\SDK\Method;
 use Appwrite\SDK\Response as SDKResponse;
@@ -90,6 +91,10 @@ class Update extends Action
     ) {
         $locale = $locale ?: System::getEnv('_APP_LOCALE', 'en');
 
+        if ($templateId === 'otpSession' && $message !== null && !\str_contains($message, '{{otp}}')) {
+            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'The message must contain {{otp}}.');
+        }
+
         $templateKey = "email.{$templateId}-{$locale}";
         $changes = [
             'senderName' => $senderName,
@@ -100,17 +105,17 @@ class Update extends Action
             'subject' => $subject,
         ];
 
-        $project = $dbForPlatform->withTransaction(function () use ($dbForPlatform, $authorization, $project, $templateKey, $changes) {
+        $project = $dbForPlatform->withTransaction(function () use ($dbForPlatform, $authorization, $project, $templateId, $templateKey, $changes) {
             $project = $authorization->skip(fn () => $dbForPlatform->getDocument('projects', $project->getId(), forUpdate: true));
 
             if ($project->isEmpty()) {
                 throw new Exception(Exception::PROJECT_NOT_FOUND);
             }
 
-            // Prevent template update if custom SMTP is not configured
             $smtp = $project->getAttribute('smtp', []);
-            if (($smtp['enabled'] ?? false) !== true) {
-                throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'SMTP must be enabled on the project to configure custom email templates.');
+            $usesMessagingProvider = $templateId === 'otpSession' && ProviderDefaults::selection($project, MESSAGE_TYPE_EMAIL) !== [];
+            if (!$usesMessagingProvider && ($smtp['enabled'] ?? false) !== true) {
+                throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Configure a custom email provider for this template.');
             }
 
             // Fetch current configuration from the locked row so concurrent updates

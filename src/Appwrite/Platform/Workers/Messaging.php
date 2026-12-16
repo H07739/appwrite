@@ -1482,7 +1482,8 @@ class Messaging extends Action
         $data = $message->getAttribute('data', []);
         $providerId = $data['authProviderId'] ?? '';
         $useWhatsApp = ($data['phoneLoginTransport'] ?? '') === 'whatsapp-web';
-        if (($useWhatsApp || $providerId !== '') && !$this->hasLiveLoginToken($dbForProject, $message->getId(), TOKEN_TYPE_PHONE)) {
+        $phoneLogin = ($data['phoneLogin'] ?? false) || $useWhatsApp || $providerId !== '';
+        if ($phoneLogin && !$this->hasLiveLoginToken($dbForProject, $message->getId(), TOKEN_TYPE_PHONE)) {
             Span::add('message.skipped', 'phone_token_expired');
             return;
         }

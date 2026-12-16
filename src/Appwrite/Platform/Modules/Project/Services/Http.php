@@ -134,6 +134,8 @@ use Appwrite\Platform\Modules\Project\Http\Project\SMTP\Update as UpdateSMTP;
 use Appwrite\Platform\Modules\Project\Http\Project\Templates\Email\Get as GetTemplate;
 use Appwrite\Platform\Modules\Project\Http\Project\Templates\Email\Update as UpdateTemplate;
 use Appwrite\Platform\Modules\Project\Http\Project\Templates\Email\XList as ListTemplates;
+use Appwrite\Platform\Modules\Project\Http\Project\Templates\Sms\Get as GetSmsTemplate;
+use Appwrite\Platform\Modules\Project\Http\Project\Templates\Sms\Update as UpdateSmsTemplate;
 use Appwrite\Platform\Modules\Project\Http\Project\Variables\Create as CreateVariable;
 use Appwrite\Platform\Modules\Project\Http\Project\Variables\Delete as DeleteVariable;
 use Appwrite\Platform\Modules\Project\Http\Project\Variables\Get as GetVariable;
@@ -177,6 +179,8 @@ class Http extends Service
         $this->addAction('listProjectEmailTemplates', ListTemplates::class);
         $this->addAction('getProjectEmailTemplate', GetTemplate::class);
         $this->addAction('updateProjectEmailTemplate', UpdateTemplate::class);
+        $this->addAction('getProjectSmsTemplate', GetSmsTemplate::class);
+        $this->addAction('updateProjectSmsTemplate', UpdateSmsTemplate::class);
 
         // Variables
         $this->addAction('createProjectVariable', CreateVariable::class);

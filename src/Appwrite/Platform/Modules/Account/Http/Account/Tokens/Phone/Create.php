@@ -4,6 +4,7 @@ namespace Appwrite\Platform\Modules\Account\Http\Account\Tokens\Phone;
 
 use Appwrite\Abuse\Limit;
 use Appwrite\Auth\Key;
+use Appwrite\Auth\PhoneLoginTemplate;
 use Appwrite\Auth\Validator\Phone;
 use Appwrite\Event\Context\Audit as AuditContext;
 use Appwrite\Event\Event;
@@ -17,7 +18,6 @@ use Appwrite\SDK\AuthType;
 use Appwrite\SDK\ContentType;
 use Appwrite\SDK\Method;
 use Appwrite\SDK\Response as SDKResponse;
-use Appwrite\Template\Template;
 use Appwrite\Usage\Context;
 use Appwrite\Utopia\Database\Validator\CustomId;
 use Appwrite\Utopia\Request;
@@ -237,26 +237,18 @@ class Create extends Action
 
         $sms = null;
         if ($sendSMS) {
-            $message = Template::fromFile(APP_CE_CONFIG_DIR . '/locale/templates/sms-base.tpl');
-
             $projectName = $project->getAttribute('name');
             if ($project->getId() === 'console') {
                 $projectName = $platform['platformName'];
             }
 
-            $messageContent = Template::fromString($locale->getText("sms.verification.body"));
-            $messageContent
-                ->setParam('{{project}}', $projectName)
-                ->setParam('{{secret}}', $secret);
-            $messageContent = \strip_tags($messageContent->render());
-            $message = $message->setParam('{{token}}', $messageContent);
-
-            $message = $message->render();
+            $message = PhoneLoginTemplate::render($project, $locale, $projectName, $secret);
 
             $messageDoc = new Document([
                 '$id' => $token->getId(),
                 'data' => [
                     'content' => $message,
+                    'phoneLogin' => true,
                     ...($useWhatsApp ? ['phoneLoginTransport' => 'whatsapp-web'] : []),
                     ...($providerId !== '' ? ['authProviderId' => $providerId] : []),
                 ],
@@ -271,22 +263,21 @@ class Create extends Action
             );
         }
 
-        // Store the token and queue its SMS under the user lock the phone update takes, so a code is never issued or sent for a number that just changed
-        $token = $authorization->skip(fn () => $dbForProject->withTransaction(function () use ($dbForProject, $recipient, $phone, $token, $sms, $publisherForMessaging) {
+        // Create the token under the same user lock as phone changes. The worker
+        // can check the token only after this transaction is committed.
+        $token = $authorization->skip(fn () => $dbForProject->withTransaction(function () use ($dbForProject, $recipient, $phone, $token) {
             $current = $dbForProject->getDocument('users', $recipient->getId(), forUpdate: true);
             if ($current->getAttribute('phone') !== $phone) {
                 throw new Exception(Exception::USER_PHONE_NOT_FOUND);
             }
 
-            $created = $dbForProject->createDocument('tokens', $token);
-            if ($sms !== null) {
-                $publisherForMessaging->enqueue($sms);
-            }
-
-            return $created;
+            return $dbForProject->createDocument('tokens', $token);
         }));
 
         $dbForProject->purgeCachedDocument('users', $recipient->getId());
+        if ($sms !== null) {
+            $publisherForMessaging->enqueue($sms);
+        }
 
         if ($sendSMS) {
             $countryCode = CallingCode::fromPhoneNumber($phone);
