@@ -8,8 +8,10 @@ use Appwrite\Messaging\Adapter\Mqtt;
 use Appwrite\Messaging\Adapter\Push\Appwrite as AppwritePush;
 use Appwrite\Messaging\Adapter\WhatsAppWeb;
 use Appwrite\Messaging\Provider;
+use Appwrite\Messaging\ProviderDefaults;
 use Appwrite\Messaging\Status as MessageStatus;
 use Appwrite\Messaging\WhatsAppPhoneLogin;
+use Appwrite\Template\Template;
 use Appwrite\Network\Validator\PublicHostname;
 use Appwrite\PubSub\Adapter\Pool as PubSubPool;
 use Appwrite\Storage\Encryption;
@@ -137,7 +139,11 @@ class Messaging extends Action
                 $message = new Document($payload['message'] ?? []);
                 $recipients = $payload['recipients'] ?? [];
 
-                $this->sendInternalSMSMessage($message, $project, $recipients, $adapterForSMS, $dbForProject);
+                if (($payload['providerType'] ?? '') === MESSAGE_TYPE_EMAIL) {
+                    $this->sendLoginEmail($message, $project, $recipients, $dbForProject);
+                } else {
+                    $this->sendInternalSMSMessage($message, $project, $recipients, $adapterForSMS, $dbForProject);
+                }
                 break;
             case MESSAGE_SEND_TYPE_EXTERNAL:
                 // The project was deleted after the job was queued; dbForProject would be the platform database.
@@ -241,15 +247,18 @@ class Messaging extends Action
 
         Span::add('message.provider_type', $providerType);
 
-        $default = $dbForProject->findOne('providers', [
-            Query::equal('enabled', [true]),
-            Query::equal('type', [$providerType]),
-        ]);
+        $selection = ProviderDefaults::selection($project, $providerType);
+        $default = isset($selection['id'])
+            ? ProviderDefaults::active($dbForProject, $selection)
+            : $dbForProject->findOne('providers', [
+                Query::equal('enabled', [true]),
+                Query::equal('type', [$providerType]),
+            ]);
 
-        if ($default->isEmpty()) {
+        if ($default === null || $default->isEmpty()) {
             $dbForProject->updateDocument('messages', $message->getId(), $message->setAttributes([
                 'status' => MessageStatus::FAILED,
-                'deliveryErrors' => ['No enabled provider found.']
+                'deliveryErrors' => [isset($selection['id']) ? 'The default provider is unavailable.' : 'No enabled provider found.']
             ]));
 
             Span::add('message.skipped', 'no_enabled_provider');
@@ -1391,6 +1400,66 @@ class Messaging extends Action
         return $data;
     }
 
+    private function sendLoginEmail(Document $message, Document $project, array $recipients, Database $dbForProject): void
+    {
+        if ($project->isEmpty() || !$this->hasLiveLoginToken($dbForProject, $message->getId(), TOKEN_TYPE_EMAIL)) {
+            return;
+        }
+
+        $data = $message->getAttribute('data', []);
+        $provider = ProviderDefaults::forAuth($dbForProject, $project, MESSAGE_TYPE_EMAIL, $data['authProviderId']);
+        $adapter = $provider === null ? null : $this->provider->email($provider);
+        if ($adapter === null || \count($recipients) !== 1) {
+            throw new \RuntimeException('The default email provider is unavailable.');
+        }
+
+        $variables = $data['variables'];
+        $variables['host'] = (System::getEnv('_APP_OPTIONS_FORCE_HTTPS', 'disabled') === 'disabled' ? 'http://' : 'https://')
+            . System::getEnv('_APP_CONSOLE_DOMAIN', 'localhost');
+        $variables['year'] = \date('Y');
+        $plain = [];
+        foreach ($variables as $name => $value) {
+            $plain['{{' . $name . '}}'] = (string) $value;
+        }
+
+        $subject = \strip_tags(\strtr($data['subject'], $plain));
+        $plain['{{heading}}'] = \strtr($plain['{{heading}}'] ?: $subject, $plain);
+        $plain['{{subject}}'] = $subject;
+        $escaped = \array_map(static fn (string $value): string => \htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), $plain);
+        $escaped['{{b}}'] = '<strong>';
+        $escaped['{{/b}}'] = '</strong>';
+        $escaped['{{unsubscribeLink}}'] = '';
+        $escaped['{{body}}'] = \strtr($data['body'], $escaped);
+        $escaped['{{preview}}'] = \htmlspecialchars(\strip_tags(\strtr($data['preview'], $plain)), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $escaped['{{previewWhitespace}}'] = '';
+        $layout = Template::fromFile($data['bodyTemplate'])->render();
+        $options = $provider->getAttribute('options', []);
+
+        $email = new Email(
+            to: $recipients,
+            subject: $subject,
+            content: \strtr($layout, $escaped),
+            fromName: $options['fromName'] ?? '',
+            fromEmail: $options['fromEmail'],
+            replyToName: $options['replyToName'] ?? '',
+            replyToEmail: $options['replyToEmail'] ?? '',
+            html: true,
+            headers: $data['headers'],
+        );
+        $email->setOrigin(MESSAGE_SEND_TYPE_INTERNAL);
+        $email->setTemplate(MAIL_TEMPLATE_OTP);
+        if ($adapter->send($email)['deliveredTo'] !== 1) {
+            throw new \RuntimeException('Email login code delivery was not confirmed.');
+        }
+    }
+
+    private function hasLiveLoginToken(Database $dbForProject, string $id, int $type): bool
+    {
+        $token = $dbForProject->getAuthorization()->skip(fn () => $dbForProject->getDocument('tokens', $id));
+
+        return $token->getAttribute('type') === $type && \strtotime($token->getAttribute('expire', '')) > \time();
+    }
+
     private function sendInternalSMSMessage(
         Document $message,
         Document $project,
@@ -1411,28 +1480,28 @@ class Messaging extends Action
         }
 
         $data = $message->getAttribute('data', []);
+        $providerId = $data['authProviderId'] ?? '';
         $useWhatsApp = ($data['phoneLoginTransport'] ?? '') === 'whatsapp-web';
-        if ($useWhatsApp) {
-            $token = $dbForProject->getAuthorization()->skip(
-                fn () => $dbForProject->getDocument('tokens', $message->getId()),
-            );
-            if ($token->getAttribute('type') !== TOKEN_TYPE_PHONE || \strtotime($token->getAttribute('expire', '')) <= \time()) {
-                Span::add('message.skipped', 'phone_token_expired');
-                return;
-            }
-
-            $provider = WhatsAppPhoneLogin::provider($project, $dbForProject);
-            $adapterForSMS = $provider === null ? null : $this->provider->sms($provider);
-            if (!$adapterForSMS instanceof WhatsAppWeb || \count($recipients) !== 1) {
-                throw new \RuntimeException('WhatsApp phone login transport is unavailable.');
-            }
-        }
-
-        if ($adapterForSMS === null) {
-            throw new \Exception('SMS adapter is not set.');
+        if (($useWhatsApp || $providerId !== '') && !$this->hasLiveLoginToken($dbForProject, $message->getId(), TOKEN_TYPE_PHONE)) {
+            Span::add('message.skipped', 'phone_token_expired');
+            return;
         }
 
         $from = System::getEnv('_APP_SMS_FROM', '');
+        if ($providerId !== '') {
+            $provider = ProviderDefaults::forAuth($dbForProject, $project, MESSAGE_TYPE_SMS, $providerId);
+            $adapterForSMS = $provider === null ? null : $this->provider->sms($provider);
+            $from = $provider?->getAttribute('options', [])['from'] ?? null;
+            $useWhatsApp = $adapterForSMS instanceof WhatsAppWeb;
+        } elseif ($useWhatsApp) {
+            $provider = WhatsAppPhoneLogin::provider($project, $dbForProject);
+            $adapterForSMS = $provider === null ? null : $this->provider->sms($provider);
+        }
+
+        if ($adapterForSMS === null || (($useWhatsApp || $providerId !== '') && \count($recipients) !== 1)) {
+            throw new \Exception('SMS adapter is not set.');
+        }
+
         Span::add('message.from', $from);
 
         Span::add('message.country_code', CallingCode::fromPhoneNumber($recipients[0] ?? '') ?? 'unknown');
@@ -1449,13 +1518,13 @@ class Messaging extends Action
         $sms->setMetadata([
             MetadataParameter::UUID->value => $project->getId(),
             ...($useWhatsApp ? [
-                'sendId' => \hash('sha256', "phone-login:{$project->getId()}:{$token->getId()}:{$recipients[0]}"),
+                'sendId' => \hash('sha256', "phone-login:{$project->getId()}:{$message->getId()}:{$recipients[0]}"),
             ] : []),
         ]);
 
         $result = $adapterForSMS->send($sms);
-        if ($useWhatsApp && $result['deliveredTo'] !== 1) {
-            throw new \RuntimeException('WhatsApp phone login code delivery was not confirmed.');
+        if (($useWhatsApp || $providerId !== '') && $result['deliveredTo'] !== 1) {
+            throw new \RuntimeException('Phone login code delivery was not confirmed.');
         }
     }
 

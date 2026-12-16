@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import { useParams, useNavigate, useLocation } from '@tanstack/react-router'
 import { Trash2 } from 'lucide-react'
-import { useProvider, useProject } from '@/lib/react-query/hooks'
+import { useOrganizationScopes, useProvider, useProject } from '@/lib/react-query/hooks'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { ServiceHeader, type Tab } from '../../../shared/ServiceHeader'
 import { CopyableId } from '@/components/global/shared/CopyableId'
@@ -46,6 +46,9 @@ import {
 import { AwsSesRegionSelect } from '../../_components/AwsSesRegionSelect'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
 import type { Models } from '@appwrite.io/console'
+import { canShowProjectSettings } from '@/lib/console-access-checks'
+import { useConsoleProfile } from '@/hooks/use-console-profile'
+import { ProviderDefaultCard } from '../_components/ProviderDefaultCard'
 import { WhatsAppWebPairingPanel } from '../_components/WhatsAppWebPairingPanel'
 import { ProviderDeliveriesCard } from '../../_components/ProviderDeliveriesCard'
 
@@ -94,6 +97,9 @@ export function View({
     strict: false,
   })
   const { project } = useProject(projectId)
+  const { features } = useConsoleProfile()
+  const { access } = useOrganizationScopes(project?.teamId)
+  const canEditDefaults = canShowProjectSettings(access, features)
   const navigate = useNavigate()
   const location = useLocation()
   const queryClient = useQueryClient()
@@ -1051,6 +1057,15 @@ export function View({
 
         {showSettings && (
           <div className="space-y-6">
+            {projectId && (provider.type === 'email' || provider.type === 'sms') && (
+              <ProviderDefaultCard
+                projectId={projectId}
+                providerId={provider.$id}
+                channel={provider.type}
+                enabled={provider.enabled}
+                canEdit={canEditDefaults}
+              />
+            )}
             <div className="rounded-xl border border-border bg-card/50 overflow-hidden">
               <div className="px-6 py-4">
                 <h3 className="text-[15px] font-semibold text-foreground">{t('Details')}</h3>

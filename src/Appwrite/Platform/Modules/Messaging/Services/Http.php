@@ -12,6 +12,8 @@ use Appwrite\Platform\Modules\Messaging\Http\Messages\Sms\Create as CreateSms;
 use Appwrite\Platform\Modules\Messaging\Http\Messages\Sms\Update as UpdateSms;
 use Appwrite\Platform\Modules\Messaging\Http\Messages\Targets\XList as ListTargets;
 use Appwrite\Platform\Modules\Messaging\Http\Messages\XList as ListMessages;
+use Appwrite\Platform\Modules\Messaging\Http\ProviderDefaults\Get as GetProviderDefaults;
+use Appwrite\Platform\Modules\Messaging\Http\ProviderDefaults\Update as UpdateProviderDefaults;
 use Appwrite\Platform\Modules\Messaging\Http\Providers\Apns\Create as CreateApnsProvider;
 use Appwrite\Platform\Modules\Messaging\Http\Providers\Apns\Update as UpdateApnsProvider;
 use Appwrite\Platform\Modules\Messaging\Http\Providers\Appwrite\Create as CreateAppwriteProvider;
@@ -66,6 +68,8 @@ class Http extends Service
         $this->type = Service::TYPE_HTTP;
 
         // Providers
+        $this->addAction('getMessagingProviderDefaults', GetProviderDefaults::class);
+        $this->addAction('updateMessagingProviderDefaults', UpdateProviderDefaults::class);
         $this->addAction('createMailgunProvider', CreateMailgunProvider::class);
         $this->addAction('updateMailgunProvider', UpdateMailgunProvider::class);
         $this->addAction('createSendgridProvider', CreateSendgridProvider::class);

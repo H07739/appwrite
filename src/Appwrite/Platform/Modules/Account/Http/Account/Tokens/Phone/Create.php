@@ -10,6 +10,7 @@ use Appwrite\Event\Event;
 use Appwrite\Event\Message\Messaging as MessagingMessage;
 use Appwrite\Event\Publisher\Messaging as MessagingPublisher;
 use Appwrite\Extend\Exception;
+use Appwrite\Messaging\ProviderDefaults;
 use Appwrite\Messaging\WhatsAppPhoneLogin;
 use Appwrite\Platform\Action;
 use Appwrite\SDK\AuthType;
@@ -115,8 +116,10 @@ class Create extends Action
         ?Key $apiKey,
         AuditContext $auditContext,
     ): void {
-        $useWhatsApp = WhatsAppPhoneLogin::isConfigured($project);
-        if (!$useWhatsApp && empty(System::getEnv('_APP_SMS_PROVIDER'))) {
+        $default = ProviderDefaults::selection($project, MESSAGE_TYPE_SMS);
+        $providerId = $default['id'] ?? '';
+        $useWhatsApp = $providerId === '' && WhatsAppPhoneLogin::isConfigured($project);
+        if ($providerId === '' && !$useWhatsApp && empty(System::getEnv('_APP_SMS_PROVIDER'))) {
             throw new Exception(Exception::GENERAL_PHONE_DISABLED, 'Phone provider not configured');
         }
 
@@ -131,8 +134,13 @@ class Create extends Action
             }
         }
 
-        if ($sendSMS && $useWhatsApp && WhatsAppPhoneLogin::provider($project, $dbForProject) === null) {
-            throw new Exception(Exception::GENERAL_PHONE_DISABLED, 'Link and enable WhatsApp Web before using phone login.');
+        if ($sendSMS) {
+            if ($providerId !== '' && ProviderDefaults::active($dbForProject, $default) === null) {
+                throw new Exception(Exception::GENERAL_PHONE_DISABLED, 'The default SMS provider is unavailable.');
+            }
+            if ($useWhatsApp && WhatsAppPhoneLogin::provider($project, $dbForProject) === null) {
+                throw new Exception(Exception::GENERAL_PHONE_DISABLED, 'Link and enable WhatsApp Web before using phone login.');
+            }
         }
 
         $userId = $userId === 'unique()' ? Id::unique() : $userId;
@@ -250,6 +258,7 @@ class Create extends Action
                 'data' => [
                     'content' => $message,
                     ...($useWhatsApp ? ['phoneLoginTransport' => 'whatsapp-web'] : []),
+                    ...($providerId !== '' ? ['authProviderId' => $providerId] : []),
                 ],
             ]);
 

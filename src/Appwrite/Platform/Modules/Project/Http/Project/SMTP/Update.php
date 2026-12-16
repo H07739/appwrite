@@ -3,6 +3,7 @@
 namespace Appwrite\Platform\Modules\Project\Http\Project\SMTP;
 
 use Appwrite\Extend\Exception;
+use Appwrite\Messaging\ProviderDefaults;
 use Appwrite\Network\Validator\PublicHostname;
 use Appwrite\Platform\Action;
 use Appwrite\SDK\AuthType;
@@ -211,11 +212,12 @@ class Update extends Action
         }
 
         // Save configuration
-        $updates = new Document([
-            'smtp' => $smtp,
-        ]);
+        $project = $authorization->skip(fn () => $dbForPlatform->withTransaction(function () use ($dbForPlatform, $project, $smtp) {
+            $current = $dbForPlatform->getDocument('projects', $project->getId(), forUpdate: true);
+            $smtp[ProviderDefaults::STORAGE_KEY] = $current->getAttribute('smtp', [])[ProviderDefaults::STORAGE_KEY] ?? [];
 
-        $project = $authorization->skip(fn () => $dbForPlatform->updateDocument('projects', $project->getId(), $updates));
+            return $dbForPlatform->updateDocument('projects', $project->getId(), new Document(['smtp' => $smtp]));
+        }));
         $authorization->skip(fn () => $dbForPlatform->purgeCachedDocument('projects', $project->getId()));
 
         $response->dynamic($project, Response::MODEL_PROJECT);

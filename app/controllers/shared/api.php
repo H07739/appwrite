@@ -18,6 +18,7 @@ use Appwrite\Extend\Exception as AppwriteException;
 use Appwrite\Functions\EventProcessor;
 use Appwrite\Locking\Lock;
 use Appwrite\Messaging\Adapter\Mqtt;
+use Appwrite\Messaging\ProviderDefaults;
 use Appwrite\Messaging\WhatsAppPhoneLogin;
 use Appwrite\Platform\Modules\Storage\Config\CacheControl;
 use Appwrite\Platform\Modules\Storage\Config\StorageCacheControl;
@@ -637,8 +638,8 @@ Http::init()
 
         $roles = $authorization->getRoles();
         $abuseEnabled = System::getEnv('_APP_OPTIONS_ABUSE', 'enabled') !== 'disabled'
-            || ($route->getLabel('auth.whatsappPhoneLogin', false) && WhatsAppPhoneLogin::isConfigured($project))
-            || ($route->getLabel('auth.projectSMTPLogin', false) && ($project->getAttribute('smtp', [])['enabled'] ?? false));
+            || ($route->getLabel('auth.whatsappPhoneLogin', false) && (WhatsAppPhoneLogin::isConfigured($project) || ProviderDefaults::selection($project, MESSAGE_TYPE_SMS) !== []))
+            || ($route->getLabel('auth.projectSMTPLogin', false) && (($project->getAttribute('smtp', [])['enabled'] ?? false) || ProviderDefaults::selection($project, MESSAGE_TYPE_EMAIL) !== []));
         // A key or a privileged console caller is trusted with throughput, so the limits that only pace legitimate
         // work are read for its headers and never counted. A limit declared for everyone still counts for it:
         // being trusted to call an endpoint is not the same as being trusted to guess the secret it takes.
@@ -1124,8 +1125,8 @@ Http::shutdown()
         // Shutdown hooks run only when the request did not throw, so it is not a failure: give back the hits its
         // failure limits reserved on arrival. A request that failed never gets here and keeps them.
         if (System::getEnv('_APP_OPTIONS_ABUSE', 'enabled') === 'disabled'
-            && !($route->getLabel('auth.whatsappPhoneLogin', false) && WhatsAppPhoneLogin::isConfigured($project))
-            && !($route->getLabel('auth.projectSMTPLogin', false) && ($project->getAttribute('smtp', [])['enabled'] ?? false))
+            && !($route->getLabel('auth.whatsappPhoneLogin', false) && (WhatsAppPhoneLogin::isConfigured($project) || ProviderDefaults::selection($project, MESSAGE_TYPE_SMS) !== []))
+            && !($route->getLabel('auth.projectSMTPLogin', false) && (($project->getAttribute('smtp', [])['enabled'] ?? false) || ProviderDefaults::selection($project, MESSAGE_TYPE_EMAIL) !== []))
         ) {
             return;
         }

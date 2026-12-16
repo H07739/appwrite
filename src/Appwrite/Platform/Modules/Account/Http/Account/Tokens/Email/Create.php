@@ -9,8 +9,11 @@ use Appwrite\Detector\Detector;
 use Appwrite\Event\Context\Audit as AuditContext;
 use Appwrite\Event\Event;
 use Appwrite\Event\Message\Mail as MailMessage;
+use Appwrite\Event\Message\Messaging as MessagingMessage;
 use Appwrite\Event\Publisher\Mail as MailPublisher;
+use Appwrite\Event\Publisher\Messaging as MessagingPublisher;
 use Appwrite\Extend\Exception;
+use Appwrite\Messaging\ProviderDefaults;
 use Appwrite\Platform\Action;
 use Appwrite\SDK\AuthType;
 use Appwrite\SDK\ContentType;
@@ -90,6 +93,7 @@ class Create extends Action
             ->inject('locale')
             ->inject('queueForEvents')
             ->inject('publisherForMails')
+            ->inject('publisherForMessaging')
             ->inject('plan')
             ->inject('proofForPassword')
             ->inject('proofForCode')
@@ -111,6 +115,7 @@ class Create extends Action
         Locale $locale,
         Event $queueForEvents,
         MailPublisher $publisherForMails,
+        MessagingPublisher $publisherForMessaging,
         array $plan,
         ProofsPassword $proofForPassword,
         ProofsCode $proofForCode,
@@ -120,8 +125,13 @@ class Create extends Action
     ): void {
         $smtp = $project->getAttribute('smtp', []);
         $smtpEnabled = $smtp['enabled'] ?? false;
+        $default = ProviderDefaults::selection($project, MESSAGE_TYPE_EMAIL);
+        $providerId = $default['id'] ?? '';
 
-        if (!$smtpEnabled && empty(System::getEnv('_APP_SMTP_HOST'))) {
+        if ($providerId !== '' && ProviderDefaults::active($dbForProject, $default) === null) {
+            throw new Exception(Exception::GENERAL_SMTP_DISABLED, 'The default email provider is unavailable.');
+        }
+        if ($providerId === '' && !$smtpEnabled && empty(System::getEnv('_APP_SMTP_HOST'))) {
             throw new Exception(Exception::GENERAL_SMTP_DISABLED, 'SMTP disabled');
         }
 
@@ -344,7 +354,7 @@ class Create extends Action
         $replyToName = '';
         $smtpConfig = [];
 
-        if ($smtpEnabled) {
+        if ($smtpEnabled || $providerId !== '') {
             if (!empty($smtp['senderEmail'])) {
                 $senderEmail = $smtp['senderEmail'];
             }
@@ -426,7 +436,27 @@ class Create extends Action
             ]);
         }
 
-        if ($deliverable) {
+        $headers = OTPToken::from($tokenSecret, $request->getOrigin())?->toHeaders() ?? [];
+        if ($deliverable && $providerId !== '') {
+            $publisherForMessaging->enqueue(new MessagingMessage(
+                type: MESSAGE_SEND_TYPE_INTERNAL,
+                project: $project,
+                message: new Document([
+                    '$id' => $token->getId(),
+                    'data' => [
+                        'authProviderId' => $providerId,
+                        'subject' => $subject,
+                        'bodyTemplate' => $bodyTemplate,
+                        'body' => $body,
+                        'preview' => $preview,
+                        'variables' => $emailVariables,
+                        'headers' => $headers,
+                    ],
+                ]),
+                recipients: [$email],
+                providerType: MESSAGE_TYPE_EMAIL,
+            ));
+        } elseif ($deliverable) {
             $publisherForMails->enqueue(new MailMessage(
                 project: $project,
                 recipient: $email,
@@ -439,7 +469,7 @@ class Create extends Action
                 variables: $emailVariables,
                 customMailOptions: $smtpBaseTemplate === APP_BRANDED_EMAIL_BASE_TEMPLATE ? ['senderName' => $platform['emailSenderName']] : [],
                 platform: $platform,
-                headers: OTPToken::from($tokenSecret, $request->getOrigin())?->toHeaders() ?? [],
+                headers: $headers,
             ));
         }
 
