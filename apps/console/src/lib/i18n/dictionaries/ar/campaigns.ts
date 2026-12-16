@@ -4,11 +4,11 @@ export const arCampaignsDictionary: Record<string, string> = {
   'The secret Supabase is hiding from you': 'إنّ Sopabase السري يَختفي عنك',
   'The secret Firebase is hiding from you': 'قاعدة المطافئ السرية تختبئ منك',
   'The fine print on databases, functions, hosting, and billing, with links to their own docs. Then meet the open-source cloud that does it all, and make your own call.':
-    'الطباعة الدقيقة على قواعد البيانات، الوظائف، الاستضافة، والفواتير، مع وصلات إلى وثائقهم الخاصة. ثم قابل سحابة المصدر المفتوح التي تفعل كل شيء، واجعل مكالمتك الخاصة.',
+    'الطباعة الدقيقة على قواعد البيانات، الدوال، الاستضافة، والفواتير، مع وصلات إلى وثائقهم الخاصة. ثم قابل سحابة المصدر المفتوح التي تفعل كل شيء، واجعل مكالمتك الخاصة.',
   'The fine print on Supabase databases, functions, hosting, and pricing, with links to its own docs. Then meet the open-source cloud that does more, and make your own call.':
-    'الطباعة الدقيقة على قواعد بيانات سوباس، الوظائف، الاستضافة، والتسعير، مع وصلات إلى وثائقها الخاصة. ثم قابل سحابة المصدر المفتوح التي تفعل المزيد، واجعل مكالمتك الخاصة.',
+    'الطباعة الدقيقة على قواعد بيانات سوباس، الدوال، الاستضافة، والتسعير، مع وصلات إلى وثائقها الخاصة. ثم قابل سحابة المصدر المفتوح التي تفعل المزيد، واجعل مكالمتك الخاصة.',
   'The fine print on Firebase billing, functions, databases, and lock-in, with links to its own docs. Then meet the open-source cloud you can own, and make your own call.':
-    'البصمة الدقيقة على فواتير قاعدة فايربيلز، الوظائف، قواعد البيانات، و القفل، مع وصلات إلى وثائقها الخاصة. ثم قابل سحابة المصدر المفتوح التي يمكنك امتلاكها، و قم بمكالمة خاصة بك.',
+    'البصمة الدقيقة على فواتير قاعدة فايربيلز، الدوال، قواعد البيانات، و القفل، مع وصلات إلى وثائقها الخاصة. ثم قابل سحابة المصدر المفتوح التي يمكنك امتلاكها، و قم بمكالمة خاصة بك.',
   'Read the fine print, then make your own call.':
     'اقرأي البصمة الجميلة ثم قومي بمكالمتك الخاصة',
   'The secret {suspects} are hiding from you': 'السرّ {suspects} يختبئ منك',
@@ -61,10 +61,10 @@ export const arCampaignsDictionary: Record<string, string> = {
     'بيانات خاصة تعني SQL اتصال، وهي حالة منفصلة من سحابة SQL من 9.37 دولار/مو بعد تجربة لمدة 3 أشهر.',
   'TypeScript, and nothing else': 'TypeScript، ولا شيء آخر',
   'Edge Functions run TypeScript on a Deno runtime. Python, Go, and the rest live somewhere else.':
-    'وظائف الحافة تشغيل TypeScript على وقت تشغيل دينو. Python، الذهاب، والبقية يعيشون في مكان آخر.',
-  'No functions without Blaze': 'لا وظائف بدون بلازي',
+    'دوال الحافة تشغيل TypeScript على وقت تشغيل دينو. Python، الذهاب، والبقية يعيشون في مكان آخر.',
+  'No functions without Blaze': 'لا دوال بدون بلازي',
   'Cloud Functions are not available on the no-cost Spark plan. You need pay-as-you-go Blaze, and you get Node.js or Python.':
-    'وظائف السحاب غير متاحة على خطة سبارك بدون تكلفة. تحتاج إلى دفعات من البداية، و تحصل على Node.js أو Python.',
+    'دوال السحاب غير متاحة على خطة سبارك بدون تكلفة. تحتاج إلى دفعات من البداية، و تحصل على Node.js أو Python.',
   'No web hosting': 'لا يوجد مضيفة على شبكة الإنترنت',
   'Supabase runs your backend only. Your frontend goes on Vercel, Netlify, or another host, with another bill.':
     'قاعدة سوباس تدير جانبك الخلفي فقط. واجهتك الأمامية تذهب على Vercel، Netlifie، أو مضيف آخر، مع فاتورة أخرى.',
@@ -102,7 +102,7 @@ export const arCampaignsDictionary: Record<string, string> = {
   '13+ runtimes, on the Free plan too':
     '13+ وقت التشغيل، على الخطة الحرة أيضاً',
   'Node.js, Bun, Python, Go, Dart, PHP, Ruby, Rust, Deno, and more, with 750K executions a month for free.':
-    'Node.js، Bon، Python، Go، Dart، PHP، روبي، روست، دينو، وأكثر، مع 750K إعدامات شهريا مجانا.',
+    'Node.js، Bon، Python، Go، Dart، PHP، روبي، روست، دينو، وأكثر، مع 750K عمليات تنفيذ شهريا مجانا.',
   'Sites, next to your backend': 'المواقع، بجانب الطرف الخلفي الخاص بك',
   'Static and SSR hosting with Git deploys and previews on every plan, Free included.':
     'Static and SSR hosting with Git deploys and previews on every plan, Free included.',
@@ -115,7 +115,7 @@ export const arCampaignsDictionary: Record<string, string> = {
   '2TB bandwidth and one budget cap':
     'عرض النطاق الترددي 2TB وحد أقصى للميزانية',
   'Pro is $25/mo with 200K monthly active users, 2TB bandwidth, and an organization-wide budget cap.':
-    'وتبلغ تكلفة Pro 25 دولاراً/مروراً مع 200 ألف دولار شهرياً من المستخدمين النشطين، وعرض النطاق الترددي 2TB، وحد أقصى للميزانية على نطاق المنظمة.',
+    'وتبلغ تكلفة Pro 25 دولاراً/مروراً مع 200 ألف دولار شهرياً من المستخدمين النشطين، وعرض النطاق الترددي 2TB، وحد أقصى للميزانية على نطاق المؤسسة.',
   'The code is yours to keep': 'الرمز لك لتحتفظ به',
   'Appwrite is open source, so the backend you build on stays yours to run on Appwrite Cloud or your own servers.':
     'Appwrite هو مصدر مفتوح، لذلك الطرف الخلفي الذي تبني عليه يبقى لك لتشغيل على Appwrite code أو الخوادم الخاصة بك.',
@@ -133,14 +133,14 @@ export const arCampaignsDictionary: Record<string, string> = {
   'The secret is out': 'السرّ خارج',
   'You never had to pick between them': 'لم يكن عليك أن تختار بينهم أبداً',
   'Appwrite is the open-source cloud that brings it all together: auth, five database models, storage, functions in 13+ runtimes, realtime, messaging, and web hosting. Run it on Appwrite Cloud or on your own servers.':
-    'Appwrite هي السحابة المفتوحة المصدر التي تجمعها معاً: apth, 5 نماذج قاعدة بيانات, تخزين, وظائف في 13+ وقت التشغيل, الوقت الحقيقي, الرسائل, واستضافة الويب. تشغيلها على Appwrite code أو على خوادمك الخاصة.',
+    'Appwrite هي السحابة المفتوحة المصدر التي تجمعها معاً: apth, 5 نماذج قاعدة بيانات, تخزين, دوال في 13+ وقت التشغيل, الوقت الحقيقي, الرسائل, واستضافة الويب. تشغيلها على Appwrite code أو على خوادمك الخاصة.',
   'Keep Postgres. Get everything else': 'احتفظي بالبريد واحصلي على كل شيء آخر',
   'Appwrite runs managed PostgreSQL next to four more database models, plus auth, storage, functions in 13+ runtimes, realtime, messaging, and web hosting. All open source, on Appwrite Cloud or your own servers.':
-    'Appwrite يدير PostgreSQL بجانب أربعة نماذج أخرى لقواعد البيانات، بالإضافة إلى aputh، التخزين، الوظائف في 13+ وقت التشغيل، الوقت الحقيقي، الرسائل، واستضافة الويب. كل المصادر مفتوحة، على Appwrite code أو خوادمك الخاصة.',
+    'Appwrite يدير PostgreSQL بجانب أربعة نماذج أخرى لقواعد البيانات، بالإضافة إلى aputh، التخزين، الدوال في 13+ وقت التشغيل، الوقت الحقيقي، الرسائل، واستضافة الويب. كل المصادر مفتوحة، على Appwrite code أو خوادمك الخاصة.',
   'An all-in-one cloud you can actually own':
     'سحابة واحدة يمكنك أن تمتلكها فعلاً',
   'Appwrite gives you the all-in-one experience, with auth, databases, storage, functions, realtime, messaging, and hosting, except it is open source and runs on Appwrite Cloud or your own servers.':
-    'Appwrite يعطيك كل الخبرة في واحد، مع إمتياز قواعد البيانات، التخزين، الوظائف، الوقت الحقيقي، الرسائل، والاستضافة، باستثناء أنها مفتوحة المصدر وتشغل على Appwrite كلاود أو خوادمك الخاصة.',
+    'Appwrite يعطيك كل الخبرة في واحد، مع إمتياز قواعد البيانات، التخزين، الدوال، الوقت الحقيقي، الرسائل، والاستضافة، باستثناء أنها مفتوحة المصدر وتشغل على Appwrite كلاود أو خوادمك الخاصة.',
   'Products in one platform': 'منتجات في منصة واحدة',
   PostgreSQL: 'PostgreSQL',
   'Your call': 'مكالمتك',
@@ -173,7 +173,7 @@ export const arCampaignsDictionary: Record<string, string> = {
   'Firestore collections': 'مجموعات مخازن الحريق',
   'Storage files': 'ملفات التخزين',
   'Bring over users, Firestore collections, and Storage files. Existing passwords keep working.':
-    'أحضر المستخدمين، ومجموعات مخازن الحرائق، وملفات التخزين. كلمات السر الموجودة تعمل باستمرار.',
+    'أحضر المستخدمين، ومجموعات مخازن الحرائق، وملفات التخزين. كلمات المرور الموجودة تعمل باستمرار.',
   'Your verdict': 'حكمكَ',
   'Case closed? That part is up to you': 'القضية أغلقت هذا الجزء يعود لك',
   'Create a free Appwrite project, poke around the Console, and make the call yourself.':

@@ -30,8 +30,8 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'Add at least one native client ID, or set the client ID, so tokens can be matched to your app.',
   native: 'الأصل الأصلي',
   Claims: 'المطالبات المطالبــات',
-  'ID token': 'ID token',
-  'Provider ID token': 'Provider ID token',
+  'ID token': 'رمز الهوية',
+  'Provider ID token': 'رمز الهوية من المزوّد',
   Issuer: 'المصدر',
   Issued: 'صدرت في 31 كانون الأول/ديسمبر 2002',
   'Raw token': 'ألف ألف -',
@@ -68,7 +68,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
     '8 شخصيات، لا تتطلب متطلبات من نوع الشخصية',
   '8 characters, no mandatory complexity': 'ثمانية أحرف، لا يوجد تعقيد إلزامي',
   'A password must contain at least 8 characters.':
-    'كلمة السر يجب أن تحتوي على الأقل 8 محارف.',
+    'كلمة المرور يجب أن تحتوي على الأقل 8 محارف.',
   'A private key is configured. Upload a file or use Paste key to replace it.':
     'مفتاح خاص مُهيّأ. ارفع ملف أو استخدم مفتاح لصق ليحل محله.',
   'A new client secret is created for this app so the value can be filled in securely.':
@@ -122,7 +122,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'الروابط والاتصالات من أجل السوق والامتثال والدعم.',
   'Consent screen': 'أجل، أجل',
   'OAuth2 client settings and consent screen details.':
-    'OAuth2 client settings and consent screen details.',
+    'إعدادات عميل OAuth2 وتفاصيل شاشة الموافقة.',
   'OAuth2 client settings, consent screen, and marketplace details.':
     'OAuth2 client settings, consent screen, and marketplace details.',
   'Update app': 'تحديث تطبيق التطبيق',
@@ -132,7 +132,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Add a role to get started': 'أضف دوراً للبدء',
   'Add by role string': 'إضافة أداء دور سلسلة نصية',
   'Add custom scopes': 'إضافة مخصص نطاقات',
-  'Add member': 'إضافة عضو عضو',
+  'Add member': 'إضافة عضو',
   'Add number': 'إضافة رقم رقم إضافة رقم',
   'Add preference': 'إضافة تفضيل إضافة تفضيل إضافة إضافة تفضيل إضافة',
   'Add roles': 'إضافة دور إضافة',
@@ -148,7 +148,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'All users have been signed out.': 'تم توقيع خروج جميع المستخدمين',
   'Allow RFC 8628 device authorization for TVs and CLIs.':
     'اسمح لـ RFC 8628 ترخيص جهاز لـ تلفزيون و CLIs.',
-  'Allow invalidation on password change': 'اسمحي ببطلان كلمة السر',
+  'Allow invalidation on password change': 'اسمحي ببطلان كلمة المرور',
   'Allow session alerts': 'اسمحوا لتنبيهات الجلسة',
   'Allow unlimited sessions per user': 'اسمحي بجلسات غير محدودة لكل مستخدم',
   'Allow unlimited users (Recommended)':
@@ -170,7 +170,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'تطبيق تحويلات أو مرشحات. جيد للمسامير أو معاينة.',
   Applying: 'تطبيق',
   Apps: 'التطبيقات',
-  'Appwrite default': 'Appwrite default',
+  'Appwrite default': 'الإعداد الافتراضي في Appwrite',
   'Are you sure you want to delete this authentication method? This action cannot be undone.':
     'هل أنت متأكد أنك تريد حذف طريقة التوثيق هذه؟ هذا الإجراء لا يمكن التراجع عنه.',
   'Are you sure you want to delete this bucket? This action cannot be undone.':
@@ -185,7 +185,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'هل أنت متأكد أنك تريد حذف هذه الرمزية؟ هذا العمل لا يمكن التراجع عنه.',
   'Are you sure you want to delete this user? This action cannot be undone.':
     'هل أنت متأكد أنك تريد حذف هذا المستخدم؟ هذا الإجراء لا يمكن التراجع عنه.',
-  'Are you sure you want to remove': 'هل أنت متأكد أنك تريد إزالة',
+  'Are you sure you want to remove': 'هل تريد إزالة',
   'Are you sure you want to remove this membership? This action cannot be undone.':
     'هل أنت متأكد أنك تريد أن تزيل هذه العضوية؟ هذا الإجراء لا يمكن التراجع عنه.',
   'Are you sure you want to reset the email template?':
@@ -212,7 +212,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Between 1 and': 'بين 1 و 1',
   Bitbucket: '(ز) Bitbucket',
   'Block Account': '(ب) حساب مربع',
-  Blocked: 'مقفلة',
+  Blocked: 'محظور',
   'Border color': 'لون الحدود',
   'Border radius (px)': 'نصف قطر الحدود (px)',
   'Border width (px)': 'عرض الحدود (px)',
@@ -221,12 +221,12 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Browser completes the flow with PKCE because JavaScript cannot store a client secret.':
     'المتصفح يكمل التدفق مع PKCE لأن JavaScript لا يستطيع تخزين سر عميل.',
   'Bucket ID': 'معرّف حاوية التخزين',
-  'Bucket ID:': 'Bucket ID:',
+  'Bucket ID:': 'معرّف حاوية التخزين:',
   'Bucket deleted': 'لقد حذفت البكيت',
   'Bucket has been deleted': 'تم حذف البكيت',
   'Bucket has been disabled': 'لقد تم تعطيل "باكيت"',
   'Bucket has been enabled': 'تم تمكين البكيت',
-  'Bucket is disabled': '(باكيت) معطل',
+  'Bucket is disabled': 'حاوية التخزين معطّلة',
   'Bucket limit reached for your plan.': 'حدّ (باكيت) وصل لخطّتك.',
   'Bucket name': 'اسم حاوية التخزين',
   'Bucket name has been updated': 'تم تحديث اسم البكيت',
@@ -255,7 +255,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Choose who can access your bucket and files.':
     'اختر من يستطيع الوصول إلى حاوية التخزين و ملفاتك.',
   'Clear key': 'امسح مفتاح المفتاح',
-  'Clear search': 'امسح البحث',
+  'Clear search': 'مسح البحث',
   'Clear when unused (e.g. transparent PNG).': '(مثل Shite PNG).',
   'Click to upload or drag and drop': 'انقر لرفع أو سحب أو إسقاط',
   'Client ID and secret filled from your Appwrite app':
@@ -267,11 +267,11 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Native or static web apps that cannot store a client secret (iOS, Android, SPA).':
     'تطبيقات الويب الأصلية أو الثابتة التي لا تستطيع تخزين سر العميل (iOS، أندرويد، SPA).',
   'For TVs, CLIs on a remote server, and other devices where typing a password is difficult.':
-    'بالنسبة للتلفزيونات، و CPIs على خادم بعيد، والأجهزة الأخرى حيث كتابة كلمة السر صعبة.',
-  'Close file preview': 'Close file preview',
+    'بالنسبة للتلفزيونات، و CPIs على خادم بعيد، والأجهزة الأخرى حيث كتابة كلمة المرور صعبة.',
+  'Close file preview': 'إغلاق معاينة الملف',
   Code: 'الكود',
-  Compare: 'مقارنة ب‍ 1 كانون الثاني/يناير',
-  Compliance: '1/م الامتثال',
+  Compare: 'مقارنة',
+  Compliance: 'الامتثال',
   Compliant: 'أحسنتِ يا (كـابلانت )',
   Compression: 'الضغط',
   'Compression setting has been updated': 'تم تحديث إطار الضغط',
@@ -284,9 +284,9 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Consumer account minimum of 8 characters at sign-up.':
     'حساب المستهلك كحد أدنى 8 شخصيات عند الاشتراك',
   Contact: 'الاتصال:',
-  'Copied to clipboard': 'تم نسخها إلى الحافظة',
+  'Copied to clipboard': 'تم النسخ إلى الحافظة',
   'Copy File URL': 'انسخ الملف URL',
-  'Copy URL': 'نسخ URL',
+  'Copy URL': 'نسخ الرابط',
   'Copy code example': 'نُسخ الرمز مثال على ذلك',
   'Copy file view URL': 'نسخ ملفّ اعرض URLZ',
   'Copy phone number': 'نُسخ رقم هاتفها',
@@ -314,15 +314,15 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Create an app to register redirect URIs and issue client credentials for this project.':
     'إنشاء تطبيق لتسجيل إعادة توجيه URIs وإصدار وثائق اعتماد العميل لهذا المشروع.',
   'Create an Appwrite app or choose an existing one from your organization. We register the redirect URI and fill client ID and secret for you.':
-    'أنشئ تطبيق Appwrite أو اختر تطبيق موجود من منظمتك. نسجل إعادة توجيه URI ونملأ العميل ID وسرّاً لك.',
+    'أنشئ تطبيق Appwrite أو اختر تطبيق موجود من مؤسستك. نسجل إعادة توجيه URI ونملأ العميل ID وسرّاً لك.',
   'Create and fill credentials': 'إنشاء و ملء أوراق الاعتماد',
-  'Create app': 'ذلك',
+  'Create app': 'إنشاء تطبيق',
   'Create or select an Appwrite app to fill credentials, or enter client ID and secret manually.':
     'أنشئ أو حدد تطبيق Appwrite لملء الإعتمادات، أو أدخل العميل ID و سر يدويا.',
   'Create bucket': 'إنشاء حاوية تخزين',
-  'Create file': 'لا',
+  'Create file': 'إنشاء ملف',
   'Create file token': 'إنشاء',
-  'Create files': 'لا',
+  'Create files': 'إنشاء ملفات',
   'Create membership': 'إنشاء عضوية',
   'Create permission for': 'إنشاء إذن لـ',
   'Create target': 'إنشاء هدف هدف',
@@ -352,26 +352,26 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Default: 30 days when empty.': 'افتراضي: 30 يوما عندما يكون فارغا.',
   'Default: 365 days when empty.': 'افتراضي: 365 يوما عندما يكون فارغا.',
   'Default: 8 hours when empty.': 'افتراضي: 8 ساعات عندما يكون فارغاً.',
-  'Delete Files': 'احذف الملفات',
+  'Delete Files': 'حذف الملفات',
   'Delete OAuth2 app': 'احذف تطبيق OAuth2',
   'Delete Teams': 'احذف الفرق',
   'Delete Users': 'احذف المستخدمون',
   'Delete authentication method': 'تحذف طريقة التوثيق',
   'Delete bucket': 'حذف حاوية التخزين',
-  'Delete file': 'لا',
+  'Delete file': 'حذف الملف',
   'Delete permission for': 'احذف الإذن',
   'Delete session': 'احذف الجلسة',
-  'Delete team': 'احذف الفريق',
+  'Delete team': 'حذف الفريق',
   'Delete token': 'احذف رمز رمز',
-  'Delete user': 'احذف المستخدم',
+  'Delete user': 'حذف المستخدم',
   'Demo sign-up': '(ديمو) سيشارك في العملية',
   'Deny aliased emails': 'الاسم المستعار مرفوض',
-  'Deny common passwords': 'رفض كلمات السر المشتركة',
+  'Deny common passwords': 'رفض كلمات المرور المشتركة',
   'Deny corporate emails': 'رفض البريد الإلكتروني المؤسسي',
   'Deny disposable emails': 'رفض الرسائل الإلكترونية التي يمكن التخلص منها',
   'Deny free emails': 'رفض رسائل البريد الإلكتروني المجانية المجانية',
-  'Deny password reuse': 'رفض إعادة استخدام كلمة السر',
-  'Deny personal data in passwords': 'رفض البيانات الشخصية في كلمات السر',
+  'Deny password reuse': 'رفض إعادة استخدام كلمة المرور',
+  'Deny personal data in passwords': 'رفض البيانات الشخصية في كلمات المرور',
   Design: 'تصميم التصميم',
   'Design canvas mode': 'لا شيء',
   'Device name': 'اسم الجهاز',
@@ -381,7 +381,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'عرض الملف في المتصفح. جيد للصور والوثائق.',
   'Disposable emails': 'رسائل البريد الإلكتروني القابلة للتصرف',
   "Do not allow passwords that contain any part of the user's personal data. This includes the user's":
-    'لا تسمح لكلمات السر التي تحتوي على أي جزء من البيانات الشخصية للمستخدم. وهذا يشمل بيانات المستخدم الشخصية',
+    'لا تسمح لكلمات المرور التي تحتوي على أي جزء من البيانات الشخصية للمستخدم. وهذا يشمل بيانات المستخدم الشخصية',
   'Download from Apple Developer → Keys → Download':
     'تنزيل من مطوّر التفاح   □ المفاتيح □ تنزيل □ تنزيل',
   'Download the file directly. Good for files that need to be saved.':
@@ -394,7 +394,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'اسحب نحو الصورة على طول القطر لزيادة نصف قطر الزاوية (بعيدا عن الصورة للنقصان). لوحة المفاتيح: أعلى أو أسفل السهم (شافت أو ألت لخطوات أكبر).',
   'Drop files to upload': 'أسقط الملفات لتحميلها',
   'Drop your AuthKey .p8 file here': 'أسقط ملفك هنا',
-  'Email OTP': 'البريد الإلكتروني OTP',
+  'Email OTP': 'رمز تسجيل الدخول بالبريد الإلكتروني',
   'Email template has been reset': 'تم إعادة ضبط قالب البريد الإلكتروني',
   'Email template updated:': 'تم تحديث قالب البريد الإلكتروني:',
   'Email templates': 'قوالب البريد الإلكتروني',
@@ -404,7 +404,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   Emails: 'البريد الإلكتروني:',
   'Enable OAuth 2 providers so users can sign in with external accounts. Open a provider to set credentials, control availability for this project, and copy the redirect URI for its developer console.':
     'مكّن OAuth 2 مزودو الخدمات حتى يستطيع المستخدمون التوقيع مع الحسابات الخارجية. افتح مزود لتأهيل الإعتمادات ، التحكم في توافر هذا المشروع ، و نسخ إعادة توجيه URI لـ المطور وحدة التحكم.',
-  'Enable OAuth2 server': 'Enable OAuth2 server',
+  'Enable OAuth2 server': 'تفعيل خادم OAuth2',
   'Enable image transformation features': 'مكّن صورة تحويل خصائص',
   'Enable image transformation features for files in this bucket.':
     'مكّن صورة تحويل خصائص لـ ملفات بوصة حاوية التخزين.',
@@ -412,9 +412,9 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Enable the authentication methods you wish to use.':
     'مكّن من توثيق الأساليب التي ترغب في استخدامها.',
   "Enabling this option prevents users from setting insecure passwords by comparing the user's password with the":
-    'ويمنع تمكين هذا الخيار المستخدمين من وضع كلمات سر غير آمنة بمقارنة كلمة السر الخاصة بالمستخدم بكلمة السر بكلمة السر الخاصة بالمستخدم بكلمة السر',
+    'ويمنع تمكين هذا الخيار المستخدمين من وضع كلمات سر غير آمنة بمقارنة كلمة المرور الخاصة بالمستخدم بكلمة المرور بكلمة المرور الخاصة بالمستخدم بكلمة المرور',
   'Enabling this option will clear all existing sessions when the user changes their password.':
-    'تمكين هذا الخيار سيصفي كل الجلسات الحالية عندما يغير المستخدم كلمة السر الخاصة به.',
+    'تمكين هذا الخيار سيصفي كل الجلسات الحالية عندما يغير المستخدم كلمة المرور الخاصة به.',
   'Enabling this option will send an email to the users when a new session is created.':
     'تمكين هذا الخيار سيرسل بريد إلكتروني للمستخدمين عند إنشاء جلسة جديدة.',
   'Encrypt files stored in this bucket':
@@ -434,7 +434,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Enter email address': 'أدخل عنوان البريد الإلكتروني',
   'Enter extension (e.g., jpg)': 'أدخل الامتداد (مثل، ج ب ج)',
   'Enter label (e.g., admin)': 'أدخل بطاقة التعريف (مثل، الإدارة)',
-  'Enter new password': 'أدخل كلمة السر الجديدة',
+  'Enter new password': 'أدخل كلمة المرور الجديدة',
   'Enter phone number': 'أدخل رقم الهاتف',
   'Enter provider ID': 'أدخل مقدم الخدمة IDZ',
   'Enter push token': 'أدخل إدخال د دفع دفع رمز دفع',
@@ -446,7 +446,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Enter the client ID and secret from your OpenID provider, then the well-known metadata URL. Manual endpoint URLs are only needed under Advanced configuration.':
     'أدخل العميل ID و سر من مزود OpenID الخاص بك، ثم البيانات الفوقية المعروفة جيدا URL. دليل نقطة النهاية لURLs مطلوبة فقط تحت الإعداد المتقدم.',
   'Enter your details to test password rules':
-    'أدخل تفاصيلك لاختبار قواعد كلمة السر',
+    'أدخل تفاصيلك لاختبار قواعد كلمة المرور',
   'Enter your message': 'أدخل رسالتك',
   'Enterprise hardening guidance recommending 14+ characters for privileged access.':
     'توجيه تصلّب المؤسسة يوصي بـ 14+ حرفاً للوصول المميز.',
@@ -501,9 +501,9 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Failed to update labels': 'فشل في تحديث العلامات',
   'Failed to update membership': 'لم تستكمل العضوية',
   'Failed to update mock phone numbers': 'فشل في تحديث أرقام الهاتف المحاكاة',
-  'Failed to update password dictionary': 'فشل في تحديث قاموس كلمة السر',
-  'Failed to update password history': 'فشل في تحديث تاريخ كلمة السر',
-  'Failed to update password strength': 'فشل في تحديث قوة كلمة السر',
+  'Failed to update password dictionary': 'فشل في تحديث قاموس كلمة المرور',
+  'Failed to update password history': 'فشل في تحديث تاريخ كلمة المرور',
+  'Failed to update password strength': 'فشل في تحديث قوة كلمة المرور',
   'Failed to update personal data check': 'فشل في تحديث فحص البيانات الشخصية',
   'Failed to update phone': 'فشل في تحديث الهاتف',
   'Failed to update phone verification': 'فشل في تحديث التحقق من الهاتف',
@@ -514,7 +514,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Failed to update session length': 'فشل في تحديث طول الجلسة',
   'Failed to update sessions limit': 'لم يُحدّث الحد الأقصى للجلسات',
   'Failed to update status': 'لم يُحدّث الوضع الراهن',
-  'Failed to update template': 'فشل في تحديث النموذج',
+  'Failed to update template': 'تعذّر تحديث القالب',
   'Failed to update users limit': 'فشل في تحديث حد المستخدمين',
   'Failed to use selected Appwrite app':
     'فشل إلى استخدام مُنتقى تطبيق Appwrite',
@@ -534,7 +534,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'File not found': 'لم يعثر على ملف',
   'File permissions have been updated': 'وتم تحديث أذونات الملفات',
   'File permissions will be ignored.': 'سيتم تجاهل أذون الملفات.',
-  'File preview': 'File preview',
+  'File preview': 'معاينة الملف',
   'File size exceeds maximum of':
     'يتجاوز حجم الملف الحد الأقصى من الحد الأقصى للعدد',
   'File size exceeds plan limit':
@@ -564,7 +564,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'توازن جيد بين نسبة الضغط والسرعة.',
   Google: '(ز) Google',
   'Grant access using a user, team, or membership ID. Use':
-    'Grant access using a user, team, or membership ID. Use',
+    'امنح الوصول بمعرّف المستخدم أو الفريق أو العضوية. استخدم',
   'Grant this only for trusted operator or support-style accounts. Audit logs still attribute actions to the account that started impersonation, not only the impersonated user.':
     'منح هذا فقط لحسابات المشغل الموثوقة أو حسابات الدعم. لا تزال سجلات مراجعة الحسابات تعزو الإجراءات إلى الحساب الذي بدأ انتحال الشخصية، وليس فقط المستخدم المنتحل.',
   Gravity: 'الجاذبية',
@@ -583,7 +583,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'ينبغي أن تستخدم تطبيقات الضمان الأعلى 12 حرفا على الأقل.',
   History: 'السجل',
   Hours: 'ساعات',
-  Identifier: 'تحديد هوية الأشخاص',
+  Identifier: 'المعرّف',
   'Identity ID': '(ه) الهوية IDZ',
   'If file security is disabled, users can access files':
     'إذا كان أمن الملفات معطلاً، يمكن للمستخدمين الوصول إلى الملفات',
@@ -602,16 +602,16 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Immediately invalidate every active session in the project. Users are signed out of all their clients and can sign in again afterwards. API keys are not affected.':
     'يبطل فورا كل جلسة نشطة في المشروع. يتم توقيع المستخدمين من بين جميع عملائهم ويمكنهم التوقيع مرة أخرى بعد ذلك. مفاتيح API لا تتأثر.',
   'Invalid expiration date': 'تاريخ انتهاء غير صحيح',
-  'Invalidate sessions': 'دورات غير صحيحة',
+  'Invalidate sessions': 'إبطال الجلسات',
   'Invitation not yet accepted': 'لم تقبل الدعوة بعد',
   'Invite User':
     'دعوة المستخدم دعوة المستخدم دعوة المستخدم دعوة المستخدم دعوة المستخدم دعوة المستخدم دعوة المستخدم دعوة',
   'Invite members to this team to get started.': 'دعوة أعضاء هذا الفريق للبدء',
-  Invited: 'دُعيت إلى ذلك',
+  Invited: 'تمت الدعوة',
   JPEG: 'JPEG',
   JWT: 'JWT',
   'John Doe': '(جون دو)',
-  Joined: 'انضممت',
+  Joined: 'تاريخ الانضمام',
   'Joined:': 'انضم:',
   Label: 'تسمية',
   'Label Name': 'اسم الاسم',
@@ -633,12 +633,12 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Loading files...': 'جاري تحميل الملفات...',
   'Loading file…': 'جاري تحميل الملف',
   'Loading members...':
-    '........................................................................................',
+    'جارٍ تحميل الأعضاء...',
   'Loading team...': 'فريق التحميل...',
   'Loading teams...': 'تحميل الفرق...',
   'Loading users...': 'تحميل المستخدمين...',
   'Lowercase letters (a-z)': 'أحرف صغيرة (أ-ض)',
-  'MD5 signature': 'MD5 signature',
+  'MD5 signature': 'توقيع MD5',
   MFA: 'MFA',
   'MFA status': 'MFA حالة',
   'MIME type': '(ز) نوع MIME',
@@ -663,7 +663,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Membership created for team': 'العضوية التي أنشئت للفريق',
   'Membership removed': 'العضوية أُلغيت',
   'Membership updated': 'آخر ما استجد من عضوية العضوية',
-  Memberships: 'العضوية',
+  Memberships: 'العضويات',
   Message: 'رسالة',
   Microsoft: '(مايكروسوفت)',
   'Microsoft Entra ID': 'مايكروسوفت إنترا IDZ',
@@ -671,7 +671,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Minimum 8 characters. No mandatory complexity rules; length is the primary control.':
     'الحد الأدنى 8 محارف. لا توجد قواعد إلزامية للتعقيد؛ الطول هو التحكم الرئيسي.',
   'Minimum length': 'الحد الأدنى للطول',
-  'Minimum password length': 'الحد الأدنى من طول كلمة السر',
+  'Minimum password length': 'الحد الأدنى من طول كلمة المرور',
   Minutes: 'دقائق',
   'Missing project ID or team ID': 'المشروع المفقود ID أو الفريق ID',
   'Missing project ID or user ID': 'المشروع المفقود ID أو المستخدم IDZ',
@@ -681,9 +681,9 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Mock phone numbers have been updated': 'تم تحديث أرقام هواتف الموك',
   More: 'المزيد من المال',
   'Multi-factor authentication enabled':
-    'وتمكّن التوثيق المتعدد العوامل من توثيقه',
+    'المصادقة متعددة العوامل مفعّلة',
   'Multi-factor authentication not enabled':
-    'لم يكن التوثيق المتعدد العوامل ممكناً',
+    'المصادقة متعددة العوامل غير مفعّلة',
   'My Team': 'فريقي',
   'My application': 'طلبي',
   'My project sign-in': 'مُقرّري سيُوقع',
@@ -693,26 +693,26 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'No identities linked to this user.': 'لا هويات مرتبطة بهذا المستخدم.',
   'No OAuth2 apps': 'لا تطبيق OAuth2',
   'Connect with': 'اتصلي بـ (ديب)',
-  'Connect with Appwrite': 'Connect with Appwrite',
+  'Connect with Appwrite': 'الاتصال باستخدام Appwrite',
   'Connect with S3': 'اتصل بـ (إس3)',
   'Connect with this project': 'اتصل بهذا المشروع',
   'Register OAuth2 clients here when you want other products to let users connect with this project. Organization apps serve a different purpose. Create those under your organization when you want your users to connect their Appwrite account with your application.':
-    'سجل عملاء OAuth2 هنا عندما تريد منتجات أخرى أن تسمح للمستخدمين بالاتصال بهذا المشروع. تطبيقات المنظمة تخدم غرضا مختلفا. أنشئ هؤلاء تحت منظمتك عندما تريد من مستخدميك ربط حسابهم Appwrite مع تطبيقك.',
+    'سجل عملاء OAuth2 هنا عندما تريد منتجات أخرى أن تسمح للمستخدمين بالاتصال بهذا المشروع. تطبيقات المؤسسة تخدم غرضا مختلفا. أنشئ هؤلاء تحت مؤسستك عندما تريد من مستخدميك ربط حسابهم Appwrite مع تطبيقك.',
   'No Appwrite apps in this organization yet. Create one from the Create app tab.':
-    'لا تطبيق Appwrite في هذه المنظمة بعد. إنشاء واحد من لسان التطبيق. إنشاء التطبيق.',
+    'لا تطبيق Appwrite في هذه المؤسسة بعد. إنشاء واحد من لسان التطبيق. إنشاء التطبيق.',
   'No activity on': 'لا نشاط في مجال العمل',
   'No authenticator app has been connected yet.':
     'لم يتم بعد ربط أي تطبيق موثق.',
   'No available teams': 'لا توجد فرق متاحة',
   'No available users': 'لا يوجد مستخدمون متاحون',
-  'No buckets found.': 'لم يتم العثور على حاوية التخزين.',
+  'No buckets found.': 'لم يُعثر على حاويات تخزين.',
   'No buckets match your search.':
     'لا يوجد حاوية التخزين مطابق للبحث الذي قمت به',
-  'No buckets yet.': 'لا حاوية التخزين بعد',
+  'No buckets yet.': 'لا توجد حاويات تخزين بعد.',
   'No compression applied. Files are stored as-is.': 'لا ضغط تطبيق ملفات هو.',
   'No expiration date.': 'لا تاريخ انتهاء.',
   'No file selected': 'لا ملف مُنت مُنت',
-  'No files found': 'لم يعثر على أي ملفات',
+  'No files found': 'لم يُعثر على ملفات',
   'No files match your filters': 'لا ملفات تطابق مرشحاتك',
   'No identities available': 'لا هويات متاحة',
   'No language found.': 'لم نجد لغة',
@@ -725,11 +725,11 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'لا رسائل هدف مُهيّأة لهذا المستخدم.',
   'No mock phone numbers configured': 'لا توجد أرقام هواتف سخرية مُهيأة',
   'No name': 'لا اسمَ',
-  'No providers match': 'لا يوجد مزودون يطابقون ذلك',
+  'No providers match': 'لم يُعثر على مزوّدين مطابقين',
   'No results for': 'لم تظهر أي نتائج',
   'No targets available': 'لا توجد أهداف متاحة',
   'No team presets yet. Owners and developers can add presets for everyone in the organization using':
-    'لا يوجد فريق يجهز مسبقاً بعد المالكون والمطورون يمكنهم إضافة مجموعات مسبقة لكل فرد في المنظمة باستخدام',
+    'لا يوجد فريق يجهز مسبقاً بعد المالكون والمطورون يمكنهم إضافة مجموعات مسبقة لكل فرد في المؤسسة باستخدام',
   'No teams yet': 'لا فرق بعد',
   'No template found.': 'لم يتم العثور على قالب.',
   'No tokens found. Create a token to share this file publicly.':
@@ -747,18 +747,18 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'OAuth2 app deleted': 'OAuth2 حذف التطبيق',
   "OAuth2 clients registered against this project. These apps authenticate users through your project's authorization server.":
     'عملاء OAuth2 مسجلون ضد هذا المشروع. هذه التطبيقات توثق المستخدمين من خلال خادم ترخيص مشروعك.',
-  'OAuth2 providers': 'OAuth2 providers',
-  'OAuth2 server': 'OAuth2 server',
+  'OAuth2 providers': 'مزوّدو OAuth2',
+  'OAuth2 server': 'خادم OAuth2',
   'OAuth2 server docs': '(ز) خادم OAuth2',
   'OAuth2 server navigation': '(ز) خادوم الملاحة OAuth2',
-  'OAuth2 server section': 'OAuth2 server section',
-  'OAuth2 settings': 'OAuth2 settings',
+  'OAuth2 server section': 'قسم خادم OAuth2',
+  'OAuth2 settings': 'إعدادات OAuth2',
   'OAuth app for Sign in with Appwrite on this project.':
     'تطبيق OAuth للإشارة مع Appwrite على هذا المشروع.',
   'OAuth secret was created but the plaintext value was empty':
     'تم إنشاء سر OAuth لكن قيمة النص البسيط كانت فارغة',
   OIDC: 'OIDC',
-  'OIDC discovery': 'OIDC discovery',
+  'OIDC discovery': 'اكتشاف إعدادات OIDC',
   'OIDC discovery URL': 'اكتشاف OIDC URLZ',
   'Authorization endpoint': 'إذن نهاية نقطة',
   'Token endpoint': 'لقد انتهى الأمر',
@@ -774,17 +774,17 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'وجه شاشة موافقتك على الترخيص URL واختر أي منظارات يمكن أن يطلبها العملاء.',
   'OTP Session': '(ز) جلسة OTP',
   Okta: 'أوكاتا',
-  'Organization app': 'المنظمة',
+  'Organization app': 'المؤسسة',
   'Organization context is required to create or select an Appwrite app. Enter client ID and secret manually below.':
-    'سياق المنظمة مطلوب لإنشاء أو تحديد تطبيق Appwrite. أدخل العميل ID و سرّي يدوياً تحت.',
-  'One-time password code': 'كلمة السر الرمزية لمرة واحدة',
+    'سياق المؤسسة مطلوب لإنشاء أو تحديد تطبيق Appwrite. أدخل العميل ID و سرّي يدوياً تحت.',
+  'One-time password code': 'كلمة المرور الرمزية لمرة واحدة',
   Only: 'فقط',
   'Only alphanumeric characters are allowed':
     'فقط الشخصيات الألفا العددية مسموح بها',
   Opacity: 'عت العتام',
   'Open in Connect': 'افتح في الاتصال',
   'Open in Videos': 'افتح في الفيديوهات',
-  'Open preview': 'افتح معاينة',
+  'Open preview': 'فتح المعاينة',
   'Open your': 'افتحي فمكِ',
   'Operating system name': 'اسم نظام التشغيل',
   'Optional custom ID': 'Optional custom ID',
@@ -799,14 +799,14 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'المضرب و معاينة التكبير. استخدم عجلة اللفافة لتكبيرها ، اسحبها إلى المقلاة. المفاتيح: + أو = تكبيرها في ، - تكبيرها ، إعادة ضبط 0.',
   'Partner "Sign in with your product"': 'شريك "وقع مع منتجك"',
   'Password must include at least one lowercase letter (a-z)':
-    'ويجب أن تتضمن كلمة السر حرفاً واحداً على الأقل من حرف (a-z) في أسفل الحاوية',
+    'ويجب أن تتضمن كلمة المرور حرفاً واحداً على الأقل من حرف (a-z) في أسفل الحاوية',
   'Password must include at least one number (0-9)':
-    'ويجب أن تتضمن كلمة السر رقما واحدا على الأقل (0-9)',
+    'ويجب أن تتضمن كلمة المرور رقما واحدا على الأقل (0-9)',
   'Password must include at least one symbol (non-alphanumeric character)':
-    'ويجب أن تتضمن كلمة السر رمزا واحدا على الأقل (محرف غير فانوميومي) (محرف غير فانومي)',
+    'ويجب أن تتضمن كلمة المرور رمزا واحدا على الأقل (محرف غير فانوميومي) (محرف غير فانومي)',
   'Password must include at least one uppercase letter (A-Z)':
-    'ويجب أن تتضمن كلمة السر حرفاً أعلى حرفاً واحداً على الأقل (A-Z)',
-  Passwords: 'كلمات السر',
+    'ويجب أن تتضمن كلمة المرور حرفاً أعلى حرفاً واحداً على الأقل (A-Z)',
+  Passwords: 'كلمات المرور',
   'Paste key': 'ألصق المفتاح',
   'Paste the URI below exactly and save. Mismatched URLs will cause sign-in to fail.':
     'لصق URI أسفل و حفظ. URLs غير متطابقة سوف تتسبب في فشل التوقيع.',
@@ -844,7 +844,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Preset removed': 'المجموعة المسبقة الإزالة',
   'Preset saved': '(أ) ما قبل تعيين الخزن',
   'Preset saved for team': 'تم حفظها للفريق',
-  Presets: 'يُعيّنُ مسبقاً',
+  Presets: 'الإعدادات المسبقة',
   'Presets adjust the fields below. Review and click Update to save.':
     'قبل المجموعات يعدل الحقول أدناه. مراجعة و نقر تحديث إلى حفظ.',
   'Preview URL copied': 'نسخت معاينة URL',
@@ -875,15 +875,15 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'S3 Storage access': 'S3 الوصول إلى التخزين',
   'The AWS CLI cannot attach X-Appwrite-Api-Key. Use the same project ID and API key for SigV4 signing.':
     'الـ AWS CLI لا يمكن أن يلصق X-Appwrite-Api-Key. استخدم نفس المشروع ID و API مفتاح لـ SigV4 توقيع.',
-  'Provider ID': 'مزود IDZ',
+  'Provider ID': 'معرّف المزوّد',
   'Provider ID, identifier, and name are required for push targets':
     'مزود ID، معرّف، والاسم مطلوبان لأهداف الدفع',
   'Provider Type': 'نوع نوع مقدم نوع نوع مقدم مورد توريد نوع نوع مقدم الإمداد',
   'Public clients': 'عملاء عموميون',
-  Push: 'دفعة',
+  Push: 'إشعارات فورية',
   'Quick setup': 'إعدادات سريعة',
   'Quick setup registers this callback URL on your Appwrite app automatically. Verify it matches if you configure credentials manually.':
-    'Quick setup registers this callback URL on your Appwrite app automatically. Verify it matches if you configure credentials manually.',
+    'يسجّل الإعداد السريع رابط معاودة الاتصال هذا تلقائيًا في تطبيق Appwrite. تحقّق من مطابقته إذا ضبطت بيانات الاعتماد يدويًا.',
   'Quality & format': 'الجودة و التنسيق',
   'Quality & format reset': 'جودة و تنسيق إعادة ضبط',
   Read: 'قراءة',
@@ -891,7 +891,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Redirect URI': 'أعيد توجيه URIZ',
   'Redirect URIs': 'إعادة توجيه URISs',
   'Redirect URL': 'أعيد توجيه URLZ',
-  'Refresh token TTL': 'Refresh token TTL',
+  'Refresh token TTL': 'مدة صلاحية رمز التجديد',
   'Regenerate phone number': 'رقم الهاتف المعاد تعيينه',
   'Regenerate verification code': 'إعادة تأكيد رمز التحقق',
   "Register a client that can authenticate users through this project's OAuth2 server.":
@@ -900,13 +900,13 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Reject sign-ups and email updates from free providers such as Gmail, Yahoo, and Outlook. Useful when seats should tie to a work organization. Applies at sign-up and email change only - not to existing sessions.':
     'رفض التوقيع وتحديثات البريد الإلكتروني من مقدمي الخدمات الحرة مثل Gmail و Yahoo و Outlook. مفيد عندما ينبغي ربط المقاعد بمنظمة عمل. ينطبق عند التوقيع وتغيير البريد الإلكتروني فقط - ليس للجلسات الحالية.',
   'Reject sign-ups and email updates that use corporate or organization-managed domains. Useful when your project should only accept personal email addresses.':
-    'رفض التوقيع وتحديثات البريد الإلكتروني التي تستخدم مجالات تديرها الشركات أو المنظمات. مفيد عندما لا يقبل مشروعك إلا عناوين البريد الإلكتروني الشخصية.',
+    'رفض التوقيع وتحديثات البريد الإلكتروني التي تستخدم نطاقات تديرها الشركات أو المؤسسات. مفيد عندما لا يقبل مشروعك إلا عناوين البريد الإلكتروني الشخصية.',
   'Reject sign-ups and email updates that use disposable or temporary inbox providers (e.g. Mailinator). Appwrite validates each address against a provider database maintained by the Appwrite team, built from public blocklists and other trusted online sources, and refreshed on a regular cadence.':
     'رفض عمليات التوقيع وتحديثات البريد الإلكتروني التي تستخدم مزودي البريد المتاحين أو المؤقتين (مثل Maylinator). Appwrite يصادق على كل عنوان مقابل قاعدة بيانات مزودة يحتفظ بها فريق Appwrite، التي بنيت من قوائم عامة غير مسجلة وغيرها من المصادر الموثوقة على الإنترنت، وعادت إلى الظهور على بطاقة منتظمة.',
   'Reject sign-ups and email updates that use subaddresses, tags, or other provider-specific variations of the same inbox (e.g. user+folder@outlook.com, user+tag@yahoo.com).':
     'رفض التوقيع وتحديثات البريد الإلكتروني التي تستخدم العناوين الفرعية أو البطاقات أو غيرها من التغييرات الخاصة بالجهة الموردة لنفس الصندوق (مثل user+folder@outlook.com، user+tag@yahoo.com).',
   'Remove authenticator': 'احذف موثق',
-  'Remove from team': 'أزل من الفريق',
+  'Remove from team': 'إزالة من الفريق',
   'Remove metadata from uploaded images':
     'أزل البيانات الفوقية من الصور المُحمّلة',
   "Remove metadata such as location, device, and capture time from images uploaded to this bucket. The color profile and orientation are kept. For file size above 20MB metadata is not removed even if it's enabled. This change will only apply to new files uploaded after the update.":
@@ -915,8 +915,8 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Remove private key': 'أزل المفتاح الخاص',
   'Remove this membership. The user will lose access to this team. This action cannot be undone.':
     'أزل هذه العضوية. المستخدم سيفقد الوصول إلى هذا الفريق. هذا الإجراء لا يمكن التراجع عنه.',
-  'Replace file': 'لا',
-  'Reply to': 'الرد على السؤال',
+  'Replace file': 'استبدال الملف',
+  'Reply to': 'عنوان الرد',
   'Require PKCE': 'يتطلب PKCEZ',
   'Required character types': 'أنواع أنواع الشخصيات المطلوب أنواعها',
   'Reset Password': 'إعادة تعيين كلمة المرور',
@@ -926,7 +926,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Reset quality and format': 'إعادة تعيين الجودة والنسق',
   'Reset size and crop': 'إعادة تعيين الحجم والمحاصيل',
   'Reset style and effects': 'إعادة تعيين الأسلوب والتأثيرات',
-  'Reset to default': 'أعيد الضبط إلى الإفتراضي',
+  'Reset to default': 'استعادة الإعداد الافتراضي',
   Resize: 'أعيدي تحجيمه',
   'Resize file table and preview': 'أعد تحجيم جدول الملفات و معاينة',
   'Resize from': 'تُحَدَّد من حجمه',
@@ -951,9 +951,9 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'تم حفظها لحسابك. الفريق يحتاج إلى وصول المالك أو المطور.',
   'Search OAuth2 server...': 'ابحث في خادم OAuth2...',
   'Search buckets...':
-    '..............................................................................................',
-  'Search languages...': '.... ابحث عن اللغات',
-  'Search members...': '... أعضاء البحث ... أعضاء البحث',
+    'البحث في حاويات التخزين...',
+  'Search languages...': 'البحث في اللغات...',
+  'Search members...': 'البحث في الأعضاء...',
   'Search providers...': '...مزودو البحث',
   'Search teams by name or ID...': 'فرق البحث بالاسم أو ID...',
   'Search teams...': 'فرق البحث...',
@@ -962,7 +962,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Search users...': 'ابحث في المستخدمين...',
   Seconds: 'الثواني',
   'See whether your current settings meet widely used password guidance. Stricter policies than a standard still count as compliant.':
-    'انظر ما إذا كانت الإعدادات الحالية تُقابل توجيه كلمة السر المستخدم على نطاق واسع. سياسات أكثر صرامة من معيار ما زالت تعد ممتثلة.',
+    'انظر ما إذا كانت الإعدادات الحالية تُقابل توجيه كلمة المرور المستخدم على نطاق واسع. سياسات أكثر صرامة من معيار ما زالت تعد ممتثلة.',
   'Select Teams': 'اختر الفرق',
   'Select Users': 'اختر المستخدمين',
   'Select a .p8 file downloaded from Apple Developer.':
@@ -985,11 +985,11 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Select template...': 'انتقِ قالب.',
   'Select users': 'اختر المستخدمين المختارين',
   'Send a recovery email to users that forget their password.':
-    'أرسل بريد إلكتروني للاسترجاع للمستخدمين الذين ينسون كلمة السر الخاصة بهم.',
+    'أرسل بريد إلكتروني للاسترجاع للمستخدمين الذين ينسون كلمة المرور الخاصة بهم.',
   'Send a two-factor authentication email to a user.':
     'أرسل بريد إلكتروني لتوثيق المعلومات من عاملين إلى مستخدم.',
   'Send a verification email to users that sign in with their email and password.':
-    'أرسل بريد إلكتروني للتحقق إلى المستخدمين الذين يوقعون مع بريدهم الإلكتروني و كلمة السر.',
+    'أرسل بريد إلكتروني للتحقق إلى المستخدمين الذين يوقعون مع بريدهم الإلكتروني و كلمة المرور.',
   'Send an email to users that sign in with a magic URL.':
     'أرسل بريد إلكتروني إلى المستخدمين الذين يوقعون مع سحر URL.',
   'Send an email to users that sign in with an email OTP.':
@@ -998,7 +998,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'أرسل بريد إلكتروني للمستخدمين عند إنشاء جلسة جديدة.',
   'Send an invitation email to become a member of your project.':
     'أرسل رسالة دعوة إلى البريد الإلكتروني لتصبح عضوا في مشروعك.',
-  'Sender email': 'بريد إلكتروني للمرسل',
+  'Sender email': 'البريد الإلكتروني للمرسل',
   'Sender name': 'اسم المرسل',
   'Server status': 'حالة الخادم',
   'Server status has been updated.': 'تم تحديث حالة الخادم.',
@@ -1008,9 +1008,9 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Session alerts': 'تنبيهات الجلسة',
   'Session length': 'طول الجلسة',
   'Session length cannot exceed 365 days (1 year)':
-    'ولا يمكن أن تتجاوز مدة الدورة 365 يوماً (سنة واحدة)',
-  'Sessions limit': 'الحد الأقصى للدورات',
-  'Sessions limit has been updated': 'وقد تم تحديث الحد الأقصى للدورات',
+    'لا يمكن أن تتجاوز مدة الجلسة 365 يومًا (سنة واحدة)',
+  'Sessions limit': 'الحد الأقصى للجلسات',
+  'Sessions limit has been updated': 'وقد تم تحديث الحد الأقصى للجلسات',
   'Set an authorization URL below, then click Update.':
     'ضبط تفويض URL أسفل، ثم انقر تحديث.',
   'Set authorization, token, and user info URLs manually only when your provider does not expose a well-known metadata URL.':
@@ -1054,13 +1054,13 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Submit a PR': 'أرسلي رسالة PR',
   'Suggested:': 'المقترح:',
   'Symbols (non-alphanumeric)': 'رموز (غير أنومية)',
-  Target: 'الرقم المستهدف',
-  'Target ID': 'Target ID',
+  Target: 'الوجهة',
+  'Target ID': 'معرّف الوجهة',
   'Target has been created': 'وقد تم تحديد الهدف',
-  Targets: 'الأهداف',
+  Targets: 'وجهات الإرسال',
   Team: 'الفريق',
   'Team ID:': 'فريق ID:',
-  'Team ID is required': 'الفريق ID مطلوب',
+  'Team ID is required': 'معرّف الفريق مطلوب',
   'Team Invites': 'الفريق يدعو',
   'Team created successfully': 'لقد نجح الفريق في إنشاءه',
   'Team deleted': 'الفريق حذف',
@@ -1080,12 +1080,12 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'The preview reflects opacity when the output format supports transparency.':
     'معاينة تعكس غموضا عندما يدعم شكل المخرجات الشفافية.',
   'This bucket is disabled and not accessible to end users through the API. Console actions remain available.':
-    'هذا حاوية التخزين معطل ولا يمكن للمستخدمين النهائيين الوصول إليه من خلال API. ولا تزال الإجراءات المُقَوَّمة متاحة.',
-  'This password does not meet your policy.': 'هذه كلمة السر لا تفي بسياستك.',
+    'حاوية التخزين معطّلة. يتعذّر على المستخدمين الوصول إليها عبر واجهة API، وتظل إجراءات لوحة التحكم متاحة.',
+  'This password does not meet your policy.': 'هذه كلمة المرور لا تفي بسياستك.',
   'This password meets your current policy settings.':
-    'هذه كلمة السر تقابل إعدادات السياسة الحالية.',
+    'هذه كلمة المرور تقابل إعدادات السياسة الحالية.',
   'This provider can be used for new sessions':
-    'ويمكن استخدام هذا المورد في الدورات الجديدة',
+    'ويمكن استخدام هذا المورد في الجلسات الجديدة',
   'This provider is turned off for this project':
     'هذا مقدمِ الخدمة هذا مُغلق لهذا المشروعِ',
   "This token doesn't expire. Be cautious when sharing links.":
@@ -1114,11 +1114,11 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Token lifetimes have been updated.': 'تم تحديث حياة (تكن)',
   Tokens: 'الرموز',
   'Total active days:': 'مجموع أيام العمل:',
-  'Total sessions:': 'مجموع الدورات:',
+  'Total sessions:': 'مجموع الجلسات:',
   Transform: 'احوّل',
   'Transform image': 'تحويل صورة تحويل صورة صورة تحويل صورة صورة',
   'Try a different search.': 'جربي بحث مختلف',
-  'Try a password...': 'جرب كلمة السر...',
+  'Try a password...': 'جرب كلمة المرور...',
   'Try adjusting or clearing filters. You can also drop files anywhere here to upload new ones.':
     'حاول ضبط أو تصفية المرشحات. يمكنك أيضاً إسقاط الملفات في أي مكان هنا لتحميل الملفات الجديدة.',
   'Try adjusting your search': 'حاول تعديل بحثك',
@@ -1134,8 +1134,8 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Unblock Account': 'حساب غير مربع الر مربع',
   Unit: 'الوحدة',
   'Unknown error':
-    'خطأ خطأ مجهول خطأ خطأ مجهول مجهول خطأ مجهول مجهول خطأ مجهول مجهول خطأ مجهول مجهول خطأ مجهول مجهول',
-  Unlimited: 'غير محدود لا لا محدود محدود',
+    'خطأ غير معروف',
+  Unlimited: 'غير محدود',
   Unverified: '2 فـي عـ',
   'Unverify Email': 'لا تتحقق من البريد الإلكتروني',
   'Unverify Phone': 'لا تُتحقق من الهاتف',
@@ -1146,7 +1146,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Update preferences': 'تحديث الأفضليات',
   'Update team preferences as key-value pairs.':
     'تحديث تفضيلات الفريق كزوجين من قيمة المفتاح.',
-  'Update template': 'هذا',
+  'Update template': 'تحديث القالب',
   "Update the team's display name.": 'تحديث اسم العرض للفريق.',
   "Update the user's display name.": 'تحديث مستخدم s عرض الاسم.',
   "Update the user's email address.": 'تحديث بريد المستخدم الإلكتروني عنوان.',
@@ -1155,7 +1155,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Update user preferences as key-value pairs.':
     'تحديث تفضيلات المستخدم كزوجين من قيمة المفتاح.',
   "Update your bucket's display name. This will be visible to all organization members.":
-    'تحديث اسم عرض حاوية التخزين الخاص بك. هذا سيكون مرئياً لجميع أعضاء المنظمة.',
+    'تحديث اسم عرض حاوية التخزين الخاص بك. هذا سيكون مرئياً لجميع أعضاء المؤسسة.',
   'Updated deny aliased emails policy':
     'تم تحديثها وإنكارها لسياسة البريد الإلكتروني المستعار',
   'Updated deny corporate emails policy':
@@ -1164,15 +1164,15 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'تحديث رفض الرسائل الإلكترونية القابلة للتصرف سياسة البريد الإلكتروني المتاح',
   'Updated deny free emails policy':
     'تحديث رفض مجانية البريد الإلكتروني سياسة البريد الإلكتروني',
-  'Updated password dictionary check.': 'تم تحديث قاموس كلمة السر.',
-  'Updated password history limit.': 'تحديث كلمة السر التاريخ الحدّ.',
-  'Updated password strength requirements': 'تحديث الاحتياجات من قوة كلمة السر',
+  'Updated password dictionary check.': 'تم تحديث قاموس كلمة المرور.',
+  'Updated password history limit.': 'تحديث كلمة المرور التاريخ الحدّ.',
+  'Updated password strength requirements': 'تحديث الاحتياجات من قوة كلمة المرور',
   'Updated privacy': 'تحديث الخصوصية',
   'Updated project users limit successfully':
     'يحد مستعملو المشروع المستكملون بنجاح من النجاح في الحد من استخدامهم للمشروع',
   'Updated session alerts.': 'تحديث تنبيهات الجلسة.',
   'Updated session invalidation check.': 'تحديث جلسة التّدقيق.',
-  'Updated session length successfully': 'تم تحديث طول الدورة بنجاح',
+  'Updated session length successfully': 'تم تحديث طول الجلسة بنجاح',
   'Upload a new .p8 file to replace the current key':
     'ارفع ملف جديد P8 لاستبدال المفتاح الحالي',
   'Upload files to this bucket.': 'ارفع الملفات إلى هذا حاوية التخزين.',
@@ -1216,7 +1216,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   Users: 'المستخدمون',
   'Users limit': 'حد المستخدمين الأقصى',
   'Using templates in your app': 'باستخدام قوالب في تطبيقك',
-  'Validate password': 'صدّق كلمة السر',
+  'Validate password': 'صدّق كلمة المرور',
   Verification: 'التحقّق',
   'Verify Email': 'تحقق من البريد الإلكتروني',
   'Verify Phone': 'تحقق من الهاتف',
@@ -1225,7 +1225,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'View token': 'اعرض رمز رمز العرض',
   WebP: '(ويب ب)',
   "When enabled, this user may use the Appwrite client SDK's impersonation support in your app: you designate which other project user a session should run as, and the SDK applies that context on outgoing requests so the API treats each call like it came from the impersonated user - permissions, data access, and limits follow that identity.":
-    "When enabled, this user may use the Appwrite client SDK's impersonation support in your app: you designate which other project user a session should run as, and the SDK applies that context on outgoing requests so the API treats each call like it came from the impersonated user - permissions, data access, and limits follow that identity.",
+    "عند التفعيل، يمكن لهذا المستخدم استخدام ميزة الدخول بصفة مستخدم آخر عبر حزمة Appwrite SDK للعميل. تحدّد المستخدم الذي تعمل الجلسة باسمه، وتطبّق حزمة SDK هويته على الطلبات الصادرة بما في ذلك صلاحياته وبياناته وحدوده.",
   'When file security is enabled, users can access a file if they have':
     'عندما يتم تمكين أمن الملفات، يمكن للمستخدمين الوصول إلى ملف إذا كان لديهم ملف',
   Why: 'لماذا؟',
@@ -1233,7 +1233,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   Write: 'كتابة',
   'Write permission for': 'اكتبي إذناً',
   "You don't have permission to create buckets.":
-    'ليس لديك إذن لصنع حاوية التخزين',
+    'ليس لديك إذن لإنشاء حاويات تخزين.',
   "You don't have permission to create teams.": 'ليس لديك إذن لإنشاء فرق',
   "You don't have permission to create users.": 'ليس لديك إذن لإنشاء مستخدمين.',
   "You don't have permission to remove team presets.":
@@ -1248,7 +1248,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'Your API is the OAuth client; mobile or SPA apps get a session without holding secrets.',
   'Your consent screen URL. Users are redirected here during authorization.':
     'شاشة موافقتك URL. المستخدمون يعاد توجيههم هنا خلال الإذن.',
-  'all sessions of': 'جميع دورات اللجنة',
+  'all sessions of': 'جميع جلسات اللجنة',
   'always require bucket-level permissions, regardless of file security settings.':
     'دائماً ما يتطلب إذناً من مستوى حاوية التخزين بغض النظر عن إعدادات أمن الملفات.',
   'and more.': 'وأكثر.',
@@ -1276,9 +1276,9 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'email has been verified': 'تم التحقق من البريد الإلكتروني',
   enabled: 'ممكّن ممكّن',
   fictional: 'خيالي',
-  'file selected': 'لا',
+  'file selected': 'ملف محدّد',
   'files allowed': 'ملفات مسموحة بملفات مسموحة',
-  'files selected': 'انتِقت ملفات مُنتِِِِِِِِِِِِ',
+  'files selected': 'من الملفات المحدّدة',
   'for your plan': 'من أجل خطتك',
   'for your plan.': 'من أجل خطتك',
   'from execute list': 'من قائمة التنفيذ',
@@ -1289,7 +1289,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   hours: 'ساعات العمل',
   'in SDKs or the': 'في SDKs أو SDKs أو SDKS',
   'is not available on this server.': 'غير متوفر على هذا الخادم.',
-  member: 'عضو في اللجنة المعنية',
+  member: 'عضو',
   'member selected': 'عضو مختار',
   members: 'الأعضاء',
   'members deleted successfully': 'حذف الأعضاء بنجاح',
@@ -1304,7 +1304,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'only if they have bucket permissions': 'فقط إذا كان لديهم إذن حاوية التخزين',
   'openid, profile, email, and phone are always included. Add up to':
     'الفتح، ملفّ، بريد إلكتروني، و هاتف دائماً مُضمّن إضافة إلى إلى',
-  passwords: 'كلمات السر/ كلمة السر',
+  passwords: 'كلمات المرور/ كلمة المرور',
   permissions: 'الإذن',
   'phone has been unverified': 'الهاتف لم يتم التحقق منه',
   'phone has been verified': 'تم التحقق من الهاتف',
@@ -1312,15 +1312,15 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'scopes total, each up to': 'مجموع النطاقات، كل منها يصل إلى حده',
   seconds: 'ثوانٍ من الثواني',
   'session on': 'أجل، أجل',
-  sessions: 'الدورات',
-  'sessions on': 'دورات بشأن الدورات',
+  sessions: 'الجلسات',
+  'sessions on': 'جلسات بشأن الجلسات',
   team: 'فريق',
   'team selected': 'فريق مُنتقى',
   teams: 'الفرق',
   'teams deleted successfully': 'تم حذف الفرق بنجاح',
   'teams selected': 'الفرق المختارة',
   templates: 'قوالب',
-  'this member': 'هذا العضو العضو',
+  'this member': 'هذا العضو',
   'this preset': 'هذا set مُسبقاً',
   'this project': 'هذا المشروع',
   'this team': 'هذا الفريق',
@@ -1348,7 +1348,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Copy SVG': 'نسخ SVG',
   'Download SVG': 'نزّلْ SVGZ',
   'Download PNG': 'نزّلْ PNGZ',
-  'Client SDK': 'Client SDK',
+  'Client SDK': 'حزمة SDK للعميل',
   Web: 'الويب',
   Flutter: 'Flutter',
   'React Native': 'React Native',
@@ -1367,62 +1367,62 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Failed to download provider icon': 'فشل في تحميل أيقونة مقدم الخدمة',
   'Provider icon downloaded': 'أيقونة مقدّم الخدمات تم تنزيلها',
   'View prompt': 'عرض العجلات',
-  'Breached passwords': 'كلمة السر المخترقة',
+  'Breached passwords': 'كلمة المرور المخترقة',
   'Check every password your users sign up, sign in, or reset with against the Have I Been Pwned breach database and record the result on the user. Only the first five characters of the password hash are ever shared.':
-    'تحقق من كل كلمة سر يسجلها مستخدموك أو يوقعون عليها أو يعيدون ضبطها مع قاعدة بيانات الإختراق الممزوجة و يسجل النتيجة على المستخدم. فقط أول خمسة رموز لـ كلمة السر يتم تقاسمها.',
+    'تحقق من كل كلمة سر يسجلها مستخدموك أو يوقعون عليها أو يعيدون ضبطها مع قاعدة بيانات الإختراق الممزوجة و يسجل النتيجة على المستخدم. فقط أول خمسة رموز لـ كلمة المرور يتم تقاسمها.',
   'Check passwords against known data breaches':
-    'تحقق من كلمات السر مقابل مخالفات البيانات المعروفة',
-  'Reject breached passwords': 'رفض كلمة السر المخترقة',
+    'تحقق من كلمات المرور مقابل مخالفات البيانات المعروفة',
+  'Reject breached passwords': 'رفض كلمة المرور المخترقة',
   'A password found in a known breach cannot be set when a user signs up or changes their password.':
     'كلمة مرور وجدت في خرق معروف لا يمكن تعيينها عندما يقوم المستخدم بالتوقيع أو يغير كلمة مروره.',
   'Block sign-in with a breached password': 'توقيع الدخول مع كلمة مرور مخترقة',
   'Users whose password appears in a known breach cannot sign in until they reset it.':
-    'المستخدمون الذين تظهر كلمة السر في خرق معروف لا يمكنهم التوقيع حتى يعيدوا ضبطها.',
-  'Updated breached password policy': 'تحديث سياسة كلمة السر المخترقة',
+    'المستخدمون الذين تظهر كلمة المرور في خرق معروف لا يمكنهم التوقيع حتى يعيدوا ضبطها.',
+  'Updated breached password policy': 'تحديث سياسة كلمة المرور المخترقة',
   'Failed to update breached password policy':
-    'فشل في تحديث سياسة كلمة السر المخترقة',
+    'فشل في تحديث سياسة كلمة المرور المخترقة',
   'Password found in a known data breach':
-    'كلمة السر موجودة في خرق معروف للبيانات',
+    'كلمة المرور موجودة في خرق معروف للبيانات',
   'Password not found in known data breaches':
-    'كلمة السر غير موجودة في البيانات المعروفة التي تنتهك',
+    'كلمة المرور غير موجودة في البيانات المعروفة التي تنتهك',
   'Password not checked against known data breaches':
-    'كلمة السر غير مثبتة على ضوء مخالفات البيانات المعروفة',
+    'كلمة المرور غير مثبتة على ضوء مخالفات البيانات المعروفة',
   'breached password': 'كلمة مرور مرور مخترق',
   'Periodic password change': 'نعم',
   'Require users to set a new password once the one they have reaches the maximum age. An email/password sign-in with a password past that age is refused until the user resets it through password recovery. Sign-ins with other methods are not affected.':
-    'اطلب من المستخدمين أن يضعوا كلمة سر جديدة بمجرد أن يصل الرقم إلى الحد الأقصى للعمر. لا تتأثر الإشارة إلى البريد الإلكتروني/ كلمة المرور مع كلمة مرور قبل ذلك العمر إلى أن يعيد المستخدم ضبطها من خلال استعادة كلمة السر. لا تتأثر الإشارات مع طرق أخرى.',
-  'Require a periodic password change': 'إطلب تغيير كلمة السر دورياً',
-  'Maximum password age': 'الأقصى عمر لكلمة السر',
+    'اطلب من المستخدمين أن يضعوا كلمة سر جديدة بمجرد أن يصل الرقم إلى الحد الأقصى للعمر. لا تتأثر الإشارة إلى البريد الإلكتروني/ كلمة المرور مع كلمة مرور قبل ذلك العمر إلى أن يعيد المستخدم ضبطها من خلال استعادة كلمة المرور. لا تتأثر الإشارات مع طرق أخرى.',
+  'Require a periodic password change': 'إطلب تغيير كلمة المرور دورياً',
+  'Maximum password age': 'الأقصى عمر لكلمة المرور',
   'Between 1 day and 10 years': 'بين يوم واحد و 10 سنوات',
   'Minimum is 1 day': 'الحد الأدنى هو يوم واحد على الأقل',
   'Maximum is 10 years': 'والحد الأقصى هو 10 سنوات',
   'Updated periodic password change policy':
-    'تحديث دورية سياسة تغيير كلمة السر',
+    'تحديث دورية سياسة تغيير كلمة المرور',
   'Failed to update periodic password change policy':
-    'فشل في تحديث دورية سياسة تغيير كلمة السر',
-  Passkey: 'لا، لا',
+    'فشل في تحديث دورية سياسة تغيير كلمة المرور',
+  Passkey: 'مفتاح المرور',
   'Relying party': 'تعوّل على الحزب',
   'Passkeys are bound to the domain of your app. Users can only sign in with a passkey once a relying party ID and at least one origin are set, and the Passkey auth method is enabled.':
-    'مفاتيح المرور مرتبطة بمجال تطبيقك. المستخدمون يمكنهم التوقيع مع مفتاح المرور فقط بمجرد أن يتم تعيين طرف معتمد ID و على الأقل مصدر واحد، و يتم تمكين طريقة فتح ممر.',
+    'مفاتيح المرور مرتبطة بنطاق تطبيقك. المستخدمون يمكنهم التوقيع مع مفتاح المرور فقط بمجرد أن يتم تعيين طرف معتمد ID و على الأقل مصدر واحد، و يتم تمكين طريقة فتح ممر.',
   'Relying party ID': 'حفلة إعادة تنظيم IDZ',
   'The domain of the app where users sign in, not your Appwrite endpoint. Use localhost for local development.':
-    'مجال التطبيق حيث يوقع المستخدمون فيه، وليس نقطة نهاية Appwrite. استخدم المضيف المحلي للتنمية المحلية.',
+    'نطاق التطبيق حيث يوقع المستخدمون فيه، وليس نقطة نهاية Appwrite. استخدم المضيف المحلي للتنمية المحلية.',
   'Allowed origins': 'الأصول المسموح بها',
   'The exact origins your app is served from, on the relying party ID or one of its subdomains.':
     'المصدر الدقيق لتطبيقك مقدم من، على الطرف المعتمد ID أو أحد مجالاته الفرعية.',
   'Origin URL': '(أ) المصدر: URLZ',
   'This origin is already in the list.': 'هذا الأصل موجود في القائمة.',
   'The relying party ID must be a domain, not an IP address.':
-    'الطرف المعول ID يجب أن يكون مجال، وليس عنوان IP.',
+    'الطرف المعول ID يجب أن يكون نطاق، وليس عنوان IP.',
   'Add origin': 'إضافة المصدر الأصلي مضاف المصدر مضاف المصدر مضاف مضاف المصدر',
   'Remove origin': 'احذف المصدر',
   'Enter a domain without a scheme or path, like example.com.':
-    'أدخل مجال بدون مخطط أو مسار، مثل المثال.com.com.',
+    'أدخل نطاق بدون مخطط أو مسار، مثل المثال.com.com.',
   'The relying party ID must be lowercase.': 'الطرف المعول ID يجب أن يكون أقل.',
   'The relying party ID cannot include a port.':
     'الطرف المعول ID لا يمكن أن يشمل ميناء.',
   'Enter a domain like example.com, or localhost.':
-    'أدخل مجال مثل المثال.com أو المضيف المحلي.',
+    'أدخل نطاق مثل المثال.com أو المضيف المحلي.',
   'Enter a full origin, like https://example.com.':
     'أدخل أصل كامل، مثل https://example.com.Z',
   'Origins must use https://, or http:// on localhost.':
@@ -1458,7 +1458,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Apps can be installed on teams in this project to act on their behalf. Choose which scopes an installed app may request and how long installation access tokens live.':
     'يمكن تثبيت التطبيقات على أفرقة في هذا المشروع للعمل بالنيابة عنها. اختر النطاقات التي قد يطلبها التطبيق المثبت و كم من الوقت يستمر دخول التركيب.',
   'Authorization details types': 'تفاصيل التفويض أنواع أنواع',
-  'Default scopes': 'لا',
+  'Default scopes': 'نطاقات الصلاحيات الافتراضية',
   'Device authorization endpoint': 'الجهاز إذن نقطة النهاية',
   'Device code lifetime': 'الجهاز رمز عمرِ عمرِ',
   'Device code lifetime must be between 1 and 30 minutes.':
@@ -1473,7 +1473,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Granted when an authorization request omits the scope parameter. Leave empty to require clients to request scopes explicitly.':
     'منح عندما يحذف طلب الإذن معيار النطاق. ترك فارغاً ليطلب العملاء من النطاقات صراحة.',
   'Installation access token TTL': 'رمز دخول تركيبة TTLZ',
-  'Installation redirect URL': 'Installation redirect URL',
+  'Installation redirect URL': 'رابط إعادة التوجيه بعد التثبيت',
   'Installation scopes': 'نطاقات التركيب',
   'Installation settings': 'تَعَيُّنَاتِ ٱلْإِتْمَامِ',
   'Installation token lifetime must be between 1 minute and 1 year.':
@@ -1487,7 +1487,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'No installation scopes are configured for this project. Configure them on the Server tab first.':
     'لا توجد مناظير تثبيت مُهيّأة لهذا المشروع. اضبطها على لسان الخادم أولا.',
   'OAuth authorization server metadata URL':
-    'OAuth authorization server metadata URL',
+    'رابط البيانات الوصفية لخادم تفويض OAuth',
   'OAuth2 app not found': '(ز) لم يعثر على تطبيق OAuth2',
   'Official apps are maintained by Appwrite and cannot be changed here.':
     'التطبيقات الرسمية محفوظة بواسطة Appwrite ولا يمكن تغييرها هنا.',
@@ -1529,24 +1529,24 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'سجل المستخدمين من تطبيقك مع الـ Appwrite SDKs أو إخلق واحدا هنا لاختبار تدفقات الأوثث.',
   'Choose sign-in methods': 'اختر طريقة التوقيع',
   'Turn on email and password, magic URL, phone, or anonymous sign-in.':
-    'شغل البريد الإلكتروني و كلمة السر، السحر URL، الهاتف، أو التوقيع المجهول.',
+    'شغل البريد الإلكتروني و كلمة المرور، السحر URL، الهاتف، أو التوقيع المجهول.',
   'Connect OAuth providers': 'Connect OAuth providers',
   'Let people sign in with Google, GitHub, Apple, and more.':
     'دع الناس يوقعون مع Google، GitHub، أبل، وأكثر.',
   'Set security policies': 'تحديد السياسات الأمنية',
   'Control session length, password rules, and limits for your users.':
-    'التحكم في طول الجلسة، قواعد كلمة السر، والحدود لمستخدميك.',
+    'التحكم في طول الجلسة، قواعد كلمة المرور، والحدود لمستخدميك.',
   'Create your first team': 'أنشئ أول فريق لك',
   'Teams let groups of users share access to your data. Use them for multi-tenancy, workspaces, organizations, or any shared space in your app.':
-    'الفرق تسمح لمجموعات من المستخدمين بتقاسم الوصول إلى بياناتك. استخدموها في أماكن متعددة الإيجارات، أماكن العمل، المنظمات، أو أي مساحة مشتركة في تطبيقك.',
+    'الفرق تسمح لمجموعات من المستخدمين بتقاسم الوصول إلى بياناتك. استخدموها في أماكن متعددة الإيجارات، أماكن العمل، المؤسسات، أو أي مساحة مشتركة في تطبيقك.',
   'Group users who share access, like a workspace or an organization in your app.':
-    'مستخدمو المجموعات الذين يتشاركون في الوصول، مثل مساحة العمل أو المنظمة في تطبيقك.',
+    'مستخدمو المجموعات الذين يتشاركون في الوصول، مثل مساحة العمل أو المؤسسة في تطبيقك.',
   'Invite members': 'دعوة أعضاء',
   'Add users by email and give them roles such as owner or editor.':
     'أضف المستخدمين بالبريد الإلكتروني وأعطهم أدواراً مثل المالك أو المحرر.',
   'Grant access': 'أمنحه حقّ الوصول',
   'Use team roles in permissions on rows, files, and functions.':
-    'استخدم أدوار الفريق في التصاريح على الصفوف والملفات والوظائف.',
+    'استخدم أدوار الفريق في التصاريح على الصفوف والملفات والدوال.',
   'Store images, videos, documents, and any other files. Control who can access them and serve them anywhere.':
     'تخزين الصور و الفيديوهات والوثائق وأي ملفات أخرى. التحكم في من يستطيع الوصول إليها وخدمتها في أي مكان.',
   'Each bucket has its own permissions, size limit, and allowed file types.':
@@ -1567,7 +1567,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'يبادل العميل رمز الترخيص بالرمز ويقرأ المستخدم الموقع من نقطة نهاية المستخدم info.',
   'Let other apps sign in with your project': 'دع تطبيقات أخرى توقع مع مشروعك',
   'Register OAuth2 clients so other products can let users connect with this project. To let your users connect their Appwrite account with your application, create an app under your organization instead.':
-    'سجل عملاء OAuth2 حتى تتمكن منتجات أخرى من السماح للمستخدمين بالاتصال بهذا المشروع. لتسمح لمستخدميك بربط حساب Appwrite مع تطبيقك ، إنشاء تطبيق تحت منظمتك بدلا من ذلك.',
+    'سجل عملاء OAuth2 حتى تتمكن منتجات أخرى من السماح للمستخدمين بالاتصال بهذا المشروع. لتسمح لمستخدميك بربط حساب Appwrite مع تطبيقك ، إنشاء تطبيق تحت مؤسستك بدلا من ذلك.',
   Guests: 'ضيوف',
   'Deny guests': 'نرفض الضيوف',
   'Require a session to subscribe to realtime channels. Guest connections that list channels are refused, and other guests must sign in before subscribing. Channels readable by any role stop updating for signed-out users. Applies to new subscriptions.':
@@ -1581,18 +1581,18 @@ export const arAuthStorageDictionary: Record<string, string> = {
     'تطبيق إجراء على كل مستخدم في المشروع في آن واحد، على سبيل المثال عند الاستجابة لحادث أمني.',
   'Force password reset': 'فرض إعادة تعيين كلمة المرور',
   'Require every user to set a new password before they can sign in with email and password again. Existing sessions stay active, and users without a password are not affected.':
-    'اطلب من كل مستخدم أن يضع كلمة سر جديدة قبل أن يوقع عليها مع البريد الإلكتروني و كلمة السر مرة أخرى. الجلسات الحالية تبقى نشطة، والمستخدمون بدون كلمة سر لا يتأثرون.',
-  'Reset all passwords': 'أعد تعيين كل كلمات السر',
+    'اطلب من كل مستخدم أن يضع كلمة سر جديدة قبل أن يوقع عليها مع البريد الإلكتروني و كلمة المرور مرة أخرى. الجلسات الحالية تبقى نشطة، والمستخدمون بدون كلمة سر لا يتأثرون.',
+  'Reset all passwords': 'أعد تعيين كل كلمات المرور',
   'Every user will have to set a new password through password recovery before they can sign in with email and password again. Existing sessions stay active, so sign out all users as well if sessions may be compromised. This action cannot be undone.':
-    'كل مستخدم عليه أن يضع كلمة سر جديدة من خلال استعادة كلمة السر قبل أن يتمكنوا من التوقيع مع البريد الإلكتروني و كلمة السر مرة أخرى. الجلسات الحالية تبقى نشطة ، لذلك وقع على جميع المستخدمين ، كذلك إذا كان من الممكن تعريض الجلسات للخطر. هذا الإجراء لا يمكن التراجع عنه. لا يمكن إلغاءه.',
+    'كل مستخدم عليه أن يضع كلمة سر جديدة من خلال استعادة كلمة المرور قبل أن يتمكنوا من التوقيع مع البريد الإلكتروني و كلمة المرور مرة أخرى. الجلسات الحالية تبقى نشطة ، لذلك وقع على جميع المستخدمين ، كذلك إذا كان من الممكن تعريض الجلسات للخطر. هذا الإجراء لا يمكن التراجع عنه. لا يمكن إلغاءه.',
   'All users must now reset their password.':
-    'يجب على جميع المستخدمين الآن إعادة ضبط كلمة السر الخاصة بهم.',
-  'Failed to reset passwords': 'فشل في إعادة ضبط كلمات السر',
+    'يجب على جميع المستخدمين الآن إعادة ضبط كلمة المرور الخاصة بهم.',
+  'Failed to reset passwords': 'فشل في إعادة ضبط كلمات المرور',
   'The Free plan includes {count} monthly active users.':
     'وتشمل الخطة الحرة مستعملين نشطين شهريين من {count}.',
   'Upgrade for more': 'ترقية من أجل المزيد',
   '1 social provider': '1 مقدم خدمات اجتماعية واحد',
-  '{count} social providers': '{count} social providers',
+  '{count} social providers': 'عدد مزوّدي تسجيل الدخول الاجتماعي: {count}',
   'Recent users': 'المستخدمون الجدد',
   'Users will appear here when they sign up':
     'وسيظهر المستخدمون هنا عندما يسجلون أسماءهم في السجل',
@@ -1604,7 +1604,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Configure methods': 'اضبط طرائق',
   'Configure providers': 'اضبطوا المزودين',
   'Configure policies': 'اضبط السياسات',
-  'Sessions, passwords and limits': 'الجلسات وكلمات السر والحدود',
+  'Sessions, passwords and limits': 'الجلسات وكلمات المرور والحدود',
   'No active users yet': 'لا يوجد مستخدمون نشطون بعد',
   "Couldn't load active users": 'لم أستطع تحميل المستخدمين النشطين',
   'No sign-ups yet': 'لا يوجد توقيعات بعد',
@@ -1612,19 +1612,19 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'sign-ups': 'التوقيعات',
   second: 'ثانيـة -',
   "Prove the domains this team owns. The team's identity providers sign in only users with an email on a verified domain.":
-    'أثبت المجالات التي يملكها هذا الفريق. يقوم مزودو الهوية التابعون للفريق بالتوقيع على المستخدمين فقط مع بريد إلكتروني على مجال تم التحقق منه.',
+    'أثبت النطاقات التي يملكها هذا الفريق. يقوم مزودو الهوية التابعون للفريق بالتوقيع على المستخدمين فقط مع بريد إلكتروني على نطاق تم التحقق منه.',
   "Add the domain of your users' emails, then connect an identity provider so they sign in to your app with single sign-on.":
-    'أضف مجال رسائل مستخدميك الإلكترونية، ثم أوصل مزود الهوية حتى يوقعوا على تطبيقك مع توقيع واحد على.',
+    'أضف نطاق رسائل مستخدميك الإلكترونية، ثم أوصل مزود الهوية حتى يوقعوا على تطبيقك مع توقيع واحد على.',
   "Users with an email on it can no longer sign in through the team's identity providers. Users who already joined stay members.":
     'المستخدمون الذين لديهم بريد إلكتروني عليه لم يعد بإمكانهم التوقيع من خلال مزودي الهوية للفريق. المستخدمون الذين انضموا بالفعل إلى أعضاء البقاء.',
   "Require SSO is on and this is the team's only verified domain: deleting it pauses Require SSO, and members keep the team's roles however they sign in.":
-    "Require SSO is on and this is the team's only verified domain: deleting it pauses Require SSO, and members keep the team's roles however they sign in.",
+    "تسجيل الدخول الموحّد إلزامي، وهذا هو النطاق الوحيد الذي تحقّق منه الفريق. يؤدي حذفه إلى تعليق الإلزام، ويحتفظ الأعضاء بأدوارهم مهما كانت طريقة تسجيل الدخول.",
   "Prove this team owns this domain with a DNS record. The team's identity providers then sign in users with an email on it.":
-    'أثبت أن هذا الفريق يملك هذا المجال بسجل DNS. مزودي هوية الفريق ثم يوقعون في المستخدمين مع بريد إلكتروني عليه.',
+    'أثبت أن هذا الفريق يملك هذا النطاق بسجل DNS. مزودي هوية الفريق ثم يوقعون في المستخدمين مع بريد إلكتروني عليه.',
   "Users on the team's verified domains sign in to your app through an identity provider, like Okta, Microsoft Entra ID, Google Workspace or Keycloak, and join the team with its roles.":
-    'مستخدمون في مجالات الفريق المتحقق منها يوقعون على تطبيقكم من خلال مزود الهوية مثل أوكتا وميكروسوفت إنترا ID و Google وركس الفضاء أو كيكلوك وانضموا إلى الفريق بأدواره.',
+    'مستخدمون في نطاقات الفريق المتحقق منها يوقعون على تطبيقكم من خلال مزود الهوية مثل أوكتا وميكروسوفت إنترا ID و Google وركس الفضاء أو كيكلوك وانضموا إلى الفريق بأدواره.',
   "Connect an identity provider so users on the team's domains sign in to your app with single sign-on.":
-    'أوصل مزود الهوية حتى يوقع مستخدمو مجال الفريق على تطبيقك مع توقيع واحد على.',
+    'أوصل مزود الهوية حتى يوقع مستخدمو نطاق الفريق على تطبيقك مع توقيع واحد على.',
   'Users can no longer sign in through it. Users who already joined stay members.':
     'المستخدمون لم يعد بإمكانهم التوقيع من خلال ذلك. المستخدمون الذين انضموا بالفعل إلى الأعضاء في الإقامة.',
   "Require SSO is on and this is the team's only enabled identity provider: deleting it pauses Require SSO, and members keep the team's roles however they sign in.":
@@ -1639,13 +1639,13 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Use letters, numbers, periods, hyphens and underscores, starting with a letter or number.':
     'استخدم الحروف، الأرقام، الفترات، الوصلات و الخطوط، بدءاً بحرف أو رقم.',
   "Members with an email on the team's verified domains keep their account, but get the team's roles only after signing in through one of its identity providers. Team owners keep their roles however they sign in, so a broken identity provider never locks the team out. Members on other domains are not affected.":
-    'يحتفظ الأعضاء الذين لديهم بريد إلكتروني في مجالات الفريق المتحقق منها بحساباتهم، ولكن لا يحصلون على أدوار الفريق إلا بعد التوقيع على أحد مقدمي هوياتهم. يحتفظ أصحاب الفريق بأدوارهم مهما وقعوا عليها، لذا فإن مقدم الهوية المحطم لا يغلق الفريق أبدا. الأعضاء في المجالات الأخرى لا يتأثرون.',
+    'يحتفظ الأعضاء الذين لديهم بريد إلكتروني في نطاقات الفريق المتحقق منها بحساباتهم، ولكن لا يحصلون على أدوار الفريق إلا بعد التوقيع على أحد مقدمي هوياتهم. يحتفظ أصحاب الفريق بأدوارهم مهما وقعوا عليها، لذا فإن مقدم الهوية المحطم لا يغلق الفريق أبدا. الأعضاء في النطاقات الأخرى لا يتأثرون.',
   "Enabled - members on the team's verified domains get its roles only through single sign-on.":
-    'تم تمكينه - أعضاء في مجالات الفريق المتحقق منها يحصلون على أدوارهم فقط من خلال توقيع واحد فقط.',
+    'تم تمكينه - أعضاء في نطاقات الفريق المتحقق منها يحصلون على أدوارهم فقط من خلال توقيع واحد فقط.',
   "Disabled - members get the team's roles however they sign in.":
     'معوقون - أعضاء يحصلون على أدوار الفريق مهما وقعوا عليه.',
   "Members on the team's verified domains who signed in another way keep their account but lose the team's roles until they sign in through one of its identity providers. Their other teams are not affected. Team owners keep their roles, so a broken identity provider never locks the team out.":
-    'أعضاء الفريق في المجالات التي تم التحقق منها والذين وقعوا بطريقة أخرى يحتفظون بحساباتهم ولكنهم يفقدون أدوار الفريق حتى يوقعوا على أحد مقدمي هوياتهم. فرقهم الأخرى لا تتأثر. أصحاب الفريق يحتفظون بأدوارهم، لذا مقدم الهوية المحطم لا يغلق الفريق أبدا.',
+    'أعضاء الفريق في النطاقات التي تم التحقق منها والذين وقعوا بطريقة أخرى يحتفظون بحساباتهم ولكنهم يفقدون أدوار الفريق حتى يوقعوا على أحد مقدمي هوياتهم. فرقهم الأخرى لا تتأثر. أصحاب الفريق يحتفظون بأدوارهم، لذا مقدم الهوية المحطم لا يغلق الفريق أبدا.',
   'Add sign-in to your app': 'أضف توقيعاً إلى تطبيقك',
   'Declare the API key': 'أعلن مفتاح API',
   'SvelteKit reads it from the environment when the app starts. Put it in .env locally.':
@@ -1688,7 +1688,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Any language works: two requests and one browser redirect. With an API key, the session response includes its secret for your own cookie.':
     'أي لغة تعمل: طلبان ومتصفح واحد إعادة توجيه. مع مفتاح API، تتضمن استجابة الجلسة سرها للكعكة الخاصة بك.',
   'Add to your app': 'أضف إلى تطبيقك',
-  'Select step': 'انت',
+  'Select step': 'اختر خطوة',
   'Users can sign in through this identity provider.':
     'المستخدمون يمكنهم التوقيع من خلال مزود الهوية هذا.',
 }

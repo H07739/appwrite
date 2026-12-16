@@ -29,7 +29,7 @@ export const arReviewsDictionary: Record<string, string> = {
   'View comment': 'عرض تعليق تعليق',
   'Filter findings by severity': 'نتائج المرشح حسب الخطورة',
   Reviewing: 'استعراض',
-  'Changes requested': 'التغييرات المطلوبة',
+  'Changes requested': 'تغييرات مطلوبة',
   Commented: 'تعليق',
   'Pull request opened': 'سحب الطلب فتح فتح',
   'New commits': 'الخطوبة الجديدة',
@@ -38,7 +38,7 @@ export const arReviewsDictionary: Record<string, string> = {
   Critical: 'هذا أمر بالغ الأهمية',
   Major: 'الرائد أونير',
   Minor: '3 مساعد بسيط/ رجل معلـاة معلـاً صغيراً',
-  Installation: 'تركيب تركيب التركيبات التركيبة تركيب التركيبة',
+  Installation: 'التثبيت',
   'Already added': 'لقد سبق أن أضيفت',
   'Remove repository': 'احذف مستودع المستودع',
   'Pull requests in the repository are reviewed when they are opened or get new commits.':
@@ -110,7 +110,7 @@ export const arReviewsDictionary: Record<string, string> = {
     '{count} نتائج ({subagents} من العوامل الفرعية)',
   '{count} finding': '{count} finding',
   '{count} findings': '(ز) استنتاجات {count}',
-  '{count} resolved': '{count} resolved',
+  '{count} resolved': 'عدد الحالات التي تم حلّها: {count}',
   '{count} comment posted, {dropped} dropped, {open} still open':
     '{count} comment posted, {dropped} dropped, {open} still open',
   '{count} comments posted, {dropped} dropped, {open} still open':
@@ -119,7 +119,7 @@ export const arReviewsDictionary: Record<string, string> = {
   'review submitted': 'الاستعراض المقدم',
   'comment only': 'التعليق فقط',
   'head moved': 'تحرك الرأس',
-  '{count} dismissed': '{count} dismissed',
+  '{count} dismissed': 'عدد الحالات المتجاهلة: {count}',
   'The repository config is invalid': 'ملف المستودع غير صحيح',
   'Started in {time}': 'بدأت في {time}Z',
   '{count} file omitted': 'ملف {count} أُغفل',
@@ -132,7 +132,7 @@ export const arReviewsDictionary: Record<string, string> = {
   '{count} files in the prompt': 'ملفات {count} في السرعة',
   '{count} too large to show': '{count} كبيرة جداً لتظهر',
   base: 'القاعدة',
-  'last {count}': 'last {count}',
+  'last {count}': 'آخر {count}',
   'with patches': 'مع رقع ذات رقع',
   'all refs': 'كل الحكماء',
   '{count} ref': '{count} reff',
@@ -145,11 +145,11 @@ export const arReviewsDictionary: Record<string, string> = {
     '{unattached} من {count} العثور لا يمكن وضعه على Diff على Diff',
   '{unattached} of {count} findings could not be placed on the diff':
     '{unattached} من {count} النتائج لا يمكن وضعها على Diff Diff',
-  'skipped: {reason}': 'skipped: {reason}',
+  'skipped: {reason}': 'سبب التخطّي: {reason}',
   'timed out': 'موقوتة',
-  'exit {code}': 'exit {code}',
+  'exit {code}': 'رمز الخروج: {code}',
   'Subagent {agent}': 'عامل فرعي {agent}Z',
-  '{count} step': '{count} step',
+  '{count} step': 'عدد الخطوات: {count}',
   '{count} steps': '(ز) خطوات {count}',
   running: 'جاري التشغيل',
   repositories: '1 - مستودعات المستودعات',
@@ -214,8 +214,8 @@ export const arReviewsDictionary: Record<string, string> = {
   'Reviews queued before authors were recorded':
     'عمليات المراجعة التي كانت تُجرى قبل تسجيل المؤلفين',
   Bot: '(أ) مبلغ قدره 000 1 دولار',
-  '{rate} first try': '{rate} first try',
-  '{count} critical': '{count} critical',
+  '{rate} first try': 'نسبة النجاح من أول محاولة: {rate}',
+  '{count} critical': 'عدد الحالات الحرجة: {count}',
   '{count} fixed': '(ز) {count} ثابت',
   '{count} reviews': '(ز) استعراض نظام {count}',
   'Date range': 'مدى التاريخ',
@@ -230,7 +230,7 @@ export const arReviewsDictionary: Record<string, string> = {
   '{count} authors': 'مؤلفون {count}',
   authors: 'صاحبا البلاغ',
   'Search authors...':
-    '..............................................................................................',
+    'البحث في المؤلفين...',
   'No authors match your search': 'لا يوجد مؤلفين يطابقون بحثك',
   '{count} pull request': '{count} سحب الطلب',
   '{count} pull requests': '{count} سحب طلبات سحب',
@@ -257,7 +257,7 @@ export const arReviewsDictionary: Record<string, string> = {
   'Review time is the median from a review being queued to it completing.':
     'وقت المراجعة هو الوسيط من الاستعراض الذي يتمّ ترتيبه حتى الانتهاء منه.',
   '{resolved} fixed, {open} open, {dismissed} dismissed':
-    '{resolved} fixed, {open} open, {dismissed} dismissed',
+    'تمّ الحل: {resolved}، مفتوحة: {open}، تمّ التجاهل: {dismissed}',
   Noisy: 'ضجيج',
   'Most settled findings in this category were dismissed. A learning can tell the reviewer to flag fewer of them.':
     'وقد رفضت معظم النتائج المستقرة في هذه الفئة، ويمكن أن يُطلب من المستعرض أن يُعلم عدداً أقل منها.',
@@ -274,7 +274,7 @@ export const arReviewsDictionary: Record<string, string> = {
   'Critical and major': 'يا لها من أهمية بالغة وكبيرة',
   'Minor and info': 'صغير ومعلومات',
   'Useful findings': 'النتائج المفيدة',
-  Useful: 'فائدة فائدة مفيدة فائدة فائدة مفيدة',
+  Useful: 'مفيد',
   Dismissed: 'انصرف عن العمل',
   'Findings by category': 'النتائج حسب الفئة',
   'Categories that are often dismissed are candidates for a learning that tells the reviewer to flag them less.':
@@ -290,7 +290,7 @@ export const arReviewsDictionary: Record<string, string> = {
   'Appwrite reviews each pull request when it is opened or gets new commits, and comments on it.':
     'Appwrite يستعرض كل طلب سحب عندما يفتح أو يحصل على التزام جديد، ويعلق عليه.',
   "Reviews use your organization's review credits.":
-    'المراجعات تستخدم حسابات مراجعة منظمتك',
+    'المراجعات تستخدم حسابات مراجعة مؤسستك',
   'Review pull requests to the connected repository and comment on them. The setting applies to the whole repository.':
     'مراجعة سحب الطلبات إلى المستودع المتصل والتعليق عليها. وينطبق الإعداد على المستودع بأكمله.',
   'Each pull request is reviewed when it is opened or gets new commits.':
@@ -300,7 +300,7 @@ export const arReviewsDictionary: Record<string, string> = {
     'كيف يتم استعراض طلبات السحب الصعبة، وما هي تكاليف كل استعراض.',
   'View reviews': 'استعراضات عرض',
   'Connect a repository to this function to review its pull requests.':
-    'أوصل مستودعاً بهذه الوظيفة لمراجعة طلبات سحبه.',
+    'أوصل مستودعاً بهذه الدالة لمراجعة طلبات سحبه.',
   'Connect a repository to this site to review its pull requests.':
     'أوصل مستودعاً بهذا الموقع لمراجعة طلبات سحبه',
   'Code review does not run on this provider':
@@ -338,7 +338,7 @@ export const arReviewsDictionary: Record<string, string> = {
   'What the reviewer was asked to remember in pull request conversations. Later reviews and answers of the repository follow them.':
     'ما طلب من المستعرض تذكره في محادثات طلب سحب. لاحقاً الاستعراضات و الأجوبة من المستودع تتبعهم.',
   'Show this repository only': 'اعرض هذا المستودع فقط',
-  'Open conversation': 'افتح حوار مفتوح',
+  'Open conversation': 'فتح المحادثة',
   'Open on {provider}': 'افتح على {provider}Z',
   'Most severe: {severity}': 'أشدها: {severity}',
   'Review credits this cycle (this project)':
@@ -349,7 +349,7 @@ export const arReviewsDictionary: Record<string, string> = {
   'All included credits are used. New pull requests are not reviewed until the next billing cycle or an upgrade.':
     'تستخدم جميع الأرصدة الدائنة، ولا يتم استعراض طلبات السحب الجديدة إلا بعد دورة إعداد الفواتير القادمة أو رفع مستواها.',
   '{extra} extra credits so far, about ${cost} on your next invoice.':
-    '{extra} extra credits so far, about ${cost} on your next invoice.',
+    'الرصيد الإضافي المستخدم حتى الآن: {extra}، بتكلفة تقارب ${cost} في فاتورتك القادمة.',
   'Extra credits past the allowance are billed with your usage, up to your budget cap.':
     'الاعتمادات الإضافية التي تجاوزت البدلة تُدفع بدولاراتك، حتى سقف الميزانية.',
   'Reviews stop when the included credits are used, so you are never billed for extra credits.':
@@ -359,9 +359,9 @@ export const arReviewsDictionary: Record<string, string> = {
   'Manage budget': 'إدارة الميزانية',
   'Upgrade for more credits': 'رفع مستوى زيادة الائتمانات',
   'Copy text': 'نسخ نص النص',
-  'Copy title': 'انت',
+  'Copy title': 'نسخ العنوان',
   'Open profile on {provider}': 'افتح ملفّة على {provider}Z',
-  'Open file': 'هذا',
+  'Open file': 'فتح الملف',
   'Open comment': 'تعليق مفتوح',
   'Coding agents': 'العميلان الترميزان',
   'Install the Appwrite plugin to give your coding agent the review skills. It can then read the review on a pull request, fix the findings, and teach the reviewer rules for later reviews.':

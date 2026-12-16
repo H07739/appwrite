@@ -18,4 +18,14 @@ describe('language dictionaries', () => {
     expect(translateText('Error', 'he')).toBe('שגיאה')
     expect(translateText('Error', 'en')).toBe('Error')
   })
+
+  test('Arabic uses the shared labels and preserves unknown text', async () => {
+    await ensureLanguageDictionary('ar')
+    expect(translateText('Verify', 'ar')).toBe('التحقّق')
+    expect(translateText('Advanced settings', 'ar')).toBe('الإعدادات المتقدمة')
+    expect(translateText('Leave blank to auto-generate', 'ar')).toBe(
+      'اتركه فارغًا للإنشاء تلقائيًا',
+    )
+    expect(translateText('constructor', 'ar')).toBe('constructor')
+  })
 })

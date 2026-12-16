@@ -44,7 +44,7 @@ export const arPricingDictionary: Record<string, string> = {
   '0.5 CPUs - 512MB RAM': '0.5 وحدات معالجة مكيفة - 512 ميغابايت RAMZ',
   '1 (Dedicated resources)': '1 (الموارد المخصصة)',
   '1 Database, 1 Bucket, 2 Functions per project':
-    'قاعدة بيانات واحدة، باكت واحد، 2 وظائف لكل مشروع',
+    'قاعدة بيانات واحدة، باكت واحد، 2 دوال لكل مشروع',
   '1 GB': '1 غيغا بايت',
   '1 per project': '1 لكل مشروع',
   '1,000 GB-hour / month': '000 1 جي ساعة/شهر',
@@ -67,8 +67,8 @@ export const arPricingDictionary: Record<string, string> = {
   '100K monthly active users': '100 ألف دولار شهرياً من المستخدمين النشطين',
   '100K MAU': '100K MAUZ',
   '10 databases, 10 buckets, and 10 functions per project':
-    '10 قواعد بيانات، و 10 حاوية التخزين، و 10 وظائف لكل مشروع',
-  '1.5M executions': '1-5 ميم عمليات الإعدام',
+    '10 قواعد بيانات، و 10 حاوية التخزين، و 10 دوال لكل مشروع',
+  '1.5M executions': '1-5 ميم عمليات التنفيذ',
   '1.5M / month': '1.5 مليون/شهر',
   '1,000 per project': '000 1 لكل مشروع',
   '1000K / month': 'ألف كيلوفولت/شهر',
@@ -111,7 +111,7 @@ export const arPricingDictionary: Record<string, string> = {
   '3 MB': '3 ميغابايت',
   '3 per project': '3 لكل مشروع',
   '3.5M / month': '3.5 مليون/شهر',
-  '3.5M executions': '3-5 ميم عمليات الإعدام',
+  '3.5M executions': '3-5 ميم عمليات التنفيذ',
   '32 GB': '32 غيغا بايت',
   '4 GB': '4 GB',
   '4-core (dedicated)': '4 - الموارد الأساسية (المخصصة)',
@@ -130,16 +130,16 @@ export const arPricingDictionary: Record<string, string> = {
   '7 days retention': 'فترة استبقاء 7 أيام',
   '75,000 monthly active users': '000 75 مستخدم نشط شهريا',
   '750K / month': '٧٥٠ كلفن/شهر',
-  '750K executions': '750K إعدامات',
+  '750K executions': '750K عمليات تنفيذ',
   '75K monthly active users': '75 ألف مستخدم نشط شهريا',
   '8 GB': '8 GBB',
   '8-core (dedicated)': '8 - الموارد الأساسية (المخصصة)',
-  'Add-on': 'إضافة على',
+  'Add-on': 'إضافة',
   'Add-ons': 'إضافة-أونز',
   'Additional messages': 'رسائل إضافية',
   'Additional embedding tokens': 'إضافة إضافية تُدمج الرموز الرمزية الإضافية',
   'Available across all Appwrite services, with 200+ global PoP locations for low-latency delivery across Backend API, Serverless Functions, Storage files, and hosted websites.':
-    'متاحة عبر جميع خدمات Appwrite، مع 200+ مواقع عالمية لـ POP لتسليم منخفض السرعة عبر الواجهة الخلفية API، وظائف بلا خادم، ملفات تخزين، واستضافت مواقع على الإنترنت.',
+    'متاحة عبر جميع خدمات Appwrite، مع 200+ مواقع عالمية لـ POP لتسليم منخفض السرعة عبر الواجهة الخلفية API، دوال بلا خادم، ملفات تخزين، واستضافت مواقع على الإنترنت.',
   'Best value': 'أفضل قيمة',
   'Billed for disk storage and database operations.':
     'تم إرسال فواتير لتخزين الأقراص وعمليات قاعدة البيانات.',
@@ -155,16 +155,16 @@ export const arPricingDictionary: Record<string, string> = {
   'Domain pricing':
     'تسعتسع نطاق تسع تسعتسع نطاق النطاق (ستسع نطاق النطاق تسع تسعي نطاق النطاق (متسع',
   'Domain registration': 'تسجيل النطاقات المسجلة في سجل النطاقات',
-  'Domains per organization': 'نطاقات لكل منظمة',
+  'Domains per organization': 'نطاقات لكل مؤسسة',
   'Register or transfer domains through Appwrite at registry pricing. Quotes appear before checkout.':
     'تسجيل أو نقل نطاقات من خلال Appwrite بسعر التسجيل. تظهر الاقتباسات قبل الخروج.',
   'Register, transfer, and renew domains through Appwrite at registry rates. Prices depend on the TLD, registration period, and whether the name is premium. Organization plans set how many domains you can manage.':
-    'تسجيل، نقل، وتجديد المجالات من خلال Appwrite بأسعار التسجيل. الأسعار تعتمد على TLD، فترة التسجيل، وما إذا كان الاسم علاوة. خطط المنظمة حددت عدد المجالات التي يمكنك إدارتها.',
+    'تسجيل، نقل، وتجديد النطاقات من خلال Appwrite بأسعار التسجيل. الأسعار تعتمد على TLD، فترة التسجيل، وما إذا كان الاسم علاوة. خطط المؤسسة حددت عدد النطاقات التي يمكنك إدارتها.',
   'Registration and transfer': 'التسجيل والنقل',
   'Quoted before checkout': 'اقتبس قبل الخروج',
   Renewal: 'تجديد الموارد',
   'Charged at the domain renewal price': 'مُحمّلة على سعر تجديد النطاق',
-  'Premium domains': 'مجالات القِبَيْض',
+  'Premium domains': 'نطاقات القِبَيْض',
   'Registry premium pricing': 'سعر علاوة قلم المحكمة',
   Billing: 'الفوترة',
   See: 'انظر:',
@@ -172,9 +172,9 @@ export const arPricingDictionary: Record<string, string> = {
   'for quotes, premium names, and registration periods.':
     'لاقتباسات، أسماء الأقساط، وفترات التسجيل.',
   'Organization domain limits are in':
-    'حدود نطاقات المنظمة موجودة في الوقت الحاضر',
+    'حدود نطاقات المؤسسة موجودة في الوقت الحاضر',
   'Limit for Appwrite-registered, transferred, and external domains with Appwrite DNS in an organization.':
-    'الحد الأقصى للمجالات التي سجلت أو نقلت أو الخارجية في إطار Appwrite مع Appwrite DNS في منظمة.',
+    'الحد الأقصى للنطاقات التي سجلت أو نقلت أو الخارجية في إطار Appwrite مع Appwrite DNS في مؤسسة.',
   'Private WHOIS': 'Private WHOIS',
   'DocumentsDB, VectorsDB,\nPostgreSQL, MySQL,\nor upgraded TablesDB':
     'DocumentsDB أو VctursDB أو PostgreSQL أو MySQL أو مرقّم جداول DBB أو مرقّمة',
@@ -196,9 +196,9 @@ export const arPricingDictionary: Record<string, string> = {
   '200K MAU': '200K MAUZ',
   'From $10/mo per database': 'من 10 دولارات/مقطوع لكل قاعدة بيانات',
   "Go to the Appwrite Console and select the organization you wish to view. Here, you will find a usage tab with an overview of all your project's usage stats.":
-    'اذهب إلى Appwrite Console واختر المنظمة التي ترغب في عرضها. هنا ستجد لسان استخدام مع لمحة عامة عن كل إحصائيات استخدام مشروعك.',
+    'اذهب إلى Appwrite Console واختر المؤسسة التي ترغب في عرضها. هنا ستجد لسان استخدام مع لمحة عامة عن كل إحصائيات استخدام مشروعك.',
   'If you want to upgrade to a paid plan, you can do so in your Appwrite dashboard, select your organization, and change your plan in the Billing section.':
-    'إذا كنت تريد ترقية إلى خطة مدفوعة، يمكنك القيام بذلك في لوحة القيادة Appwrite، اختيار منظمتك، وتغيير خطتك في قسم بيلنغ.',
+    'إذا كنت تريد ترقية إلى خطة مدفوعة، يمكنك القيام بذلك في لوحة القيادة Appwrite، اختيار مؤسستك، وتغيير خطتك في قسم بيلنغ.',
   'How can I apply credits to my organization?':
     'كيف يمكنني تقديم ائتمانات لمنظمتي؟',
   'How can I join the OSS program?': 'كيف يمكنني الانضمام لبرنامج OSS؟',
@@ -210,7 +210,7 @@ export const arPricingDictionary: Record<string, string> = {
   'Included in compute tier': 'مُدرج في حساب المستوى',
   Large: 'كبير',
   'Maximum time available for each Sites or Functions build':
-    'أقصى وقت متاح لكل موقع أو مبنى وظائف',
+    'أقصى وقت متاح لكل موقع أو مبنى دوال',
   Medium: 'متوسط',
   Micro: '(ج) الموارد البالغة الصغر',
   'Monthly base tier + add-ons': 'المستوى الأساسي الشهري + الإضافات - الإضافات',
@@ -222,7 +222,7 @@ export const arPricingDictionary: Record<string, string> = {
   'No project pausing': 'لا مشروع يتوقف عن العمل',
   'Not needed': 'لا حاجة إلى ذلك',
   'Number of execution logs retained per function/site':
-    'عدد سجلات التنفيذ المحتفظ بها لكل وظيفة/موقع',
+    'عدد سجلات التنفيذ المحتفظ بها لكل دالة/موقع',
   'Tokens processed by the MiniLM (384 dim) text embedding model. Each model has its own monthly allowance.':
     'المكعبات التي يعالجها نص الميني إلم (384 dim) الذي يدمج النموذج. لكل نموذج بدله الشهري الخاص به.',
   'Tokens processed by the Nomic (768 dim) text embedding model. Each model has its own monthly allowance.':
@@ -246,7 +246,7 @@ export const arPricingDictionary: Record<string, string> = {
     'اشتراكات منفصلة وفواتير ودورات تجديد منفصلة',
   'Serverless CPU, memory, and connections': 'بدون خادم CPU، ذاكرة، وصلات',
   SLA: 'SLA',
-  SSO: 'SSO',
+  SSO: 'الدخول الموحّد',
   Small: 'صغير القُلْل الصغير',
   'Start for free': 'ابدأوا من أجل الحرية',
   'Start on Pro': 'ابدأ على Pro Pro',
@@ -258,7 +258,7 @@ export const arPricingDictionary: Record<string, string> = {
   'TablesDB default': 'جدول - دي - بي',
   'Tier allowance + overage': 'بدل المستوى + تجاوز السن القانونية',
   'Unlimited Databases, Buckets, and Functions':
-    'قواعد البيانات، البكتات، والوظائف غير المحدودة',
+    'قواعد البيانات، البكتات، والدوال غير المحدودة',
   '1 member': 'عضو واحد',
   '3 members': '3 أعضاء',
   'Unlimited members': 'أعضاء غير محدودي العضوية',
@@ -286,9 +286,9 @@ export const arPricingDictionary: Record<string, string> = {
   'TablesDB, DocumentsDB, and VectorsDB':
     'الجداول DB، الوثائق DocumentDB، وVctersDBBB وVictorsDB',
   'Unlimited databases, buckets, and functions':
-    'قواعد بيانات، حاويات التخزين، ووظائف غير محدودة',
+    'قواعد بيانات، حاويات التخزين، ودوال غير محدودة',
   '10 databases, buckets, and functions':
-    '10 قواعد بيانات، ودلو، ووظائف، و 10 قواعد بيانات، ودلوات، ووظائف',
+    '10 قواعد بيانات وحاويات تخزين ودوال',
   'Dedicated database compute': 'قاعدة بيانات مخصصة محسوبة',
   'Unlimited members and roles': 'أعضاء غير محدودين وأدوار غير محدودة',
   '1 bucket per project': 'حاوية التخزين واحد لكل مشروع',
@@ -300,7 +300,7 @@ export const arPricingDictionary: Record<string, string> = {
     'يتم تقاسم حدود الاستخدام عبر مشاريعك. تتوقف المشاريع بعد أسبوع من التوقف عن النشاط.',
   'Unlimited databases': 'قواعد بيانات غير محدودة',
   'Unlimited buckets': 'حاويات التخزين غير محدودة',
-  'Unlimited functions': 'الوظائف غير المحدودة',
+  'Unlimited functions': 'الدوال غير المحدودة',
   '1.75M database reads': 'قاعدة بيانات 1.75M تقرأ',
   '750K database writes': '750K قاعدة بيانات تكتب',
   '3 environments per project': '3 بيئات لكل مشروع',
@@ -314,7 +314,7 @@ export const arPricingDictionary: Record<string, string> = {
   '1M database reads': 'قاعدة بيانات 1M تقرأ',
   '500K database writes': '500K قاعدة بيانات تكتب',
   'Add-on, $150 / month per project': 'إضافة، 150 دولاراً شهرياً لكل مشروع',
-  'Function schedules': 'جداول الوظائف',
+  'Function schedules': 'جداول الدوال',
   'Every 60 minutes or more': 'كل 60 دقيقة أو أكثر',
   'Any cron schedule': 'أي جدول عمل لـ (كرون)',
 }

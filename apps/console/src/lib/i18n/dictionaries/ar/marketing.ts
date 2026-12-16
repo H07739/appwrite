@@ -3,7 +3,7 @@ export const arMarketingDictionary: Record<string, string> = {
   '1 vendor • 1 subscription • 1 bill': '• فاتورة واحدة',
   '1-10 employees': '1-10 موظفين',
   '1.0 release notes': '1.0 ملاحظات الإصدار',
-  '10 active sessions': '10 دورات نشطة',
+  '10 active sessions': '10 جلسات نشطة',
   '1001-5000 employees': '1001-5000 موظف',
   '11-50 employees': '11-50 موظفاً',
   '120+ edge locations': '120+ مواقع الحافة',
@@ -27,7 +27,7 @@ export const arMarketingDictionary: Record<string, string> = {
   '67% smaller': 'و 67 في المائة أصغر حجماً',
   '90-day log retention': 'الاحتفاظ بسجلات لمدة 90 يوما',
   'A complete development platform, backed by the open source community, built to keep teams efficient by cutting context switching and integration overhead. From auth, databases, storage, and functions to MCP servers, Skills, and agent integrations, everything lives in one place so Appwrite moves with you from ideation to scale.':
-    'منصة تطوير كاملة، مدعومة من مجتمع المصدر المفتوح، بنيت للحفاظ على كفاءة الفرق من خلال قطع تحويل السياق والتكامل من فوق. من فتحة، قواعد البيانات، التخزين، والوظائف إلى خوادم MCP، المهارات، ودمج العوامل، كل شيء يعيش في مكان واحد حتى ينتقل Appwrite معك من التفكير إلى الحجم.',
+    'منصة تطوير كاملة، مدعومة من مجتمع المصدر المفتوح، بنيت للحفاظ على كفاءة الفرق من خلال قطع تحويل السياق والتكامل من فوق. من فتحة، قواعد البيانات، التخزين، والدوال إلى خوادم MCP، المهارات، ودمج العوامل، كل شيء يعيش في مكان واحد حتى ينتقل Appwrite معك من التفكير إلى الحجم.',
   'A customer completes checkout': 'العميل يكمل عملية الخروج',
   'A GitHub star is the easiest way to support the work we do in the open.':
     'نجم GitHub هو أسهل طريقة لدعم العمل الذي نقوم به في العراء.',
@@ -48,7 +48,7 @@ export const arMarketingDictionary: Record<string, string> = {
     'أضف أوامر قطع إلى خوادمك المُخَدَّمة.',
   'Additional API bandwidth': '(ز) زيادة النطاق الترددي API',
   'Additional connections': 'وصلات إضافية',
-  'Additional executions': 'عمليات إعدام إضافية',
+  'Additional executions': 'عمليات تنفيذ إضافية',
   'Additional GB-hours': 'ساعات إضافية من GB',
   'Additional MiniLM embeddings':
     'إضافة إلى ذلك، فإن المصغرة المصغرة تضمّن عمليات التثبيت',
@@ -167,7 +167,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Auth UI': '(أوث أويل)',
   'Auth user': 'مستخدم أوث',
   'Auth, databases, storage, functions, messaging, hosting, and network security in one stack your teams already know how to operate.':
-    'أوث، قواعد البيانات، التخزين، الوظائف، الرسائل، الاستضافة، وأمن الشبكة في كومة واحدة من مجموعاتك تعرف بالفعل كيفية العمل.',
+    'أوث، قواعد البيانات، التخزين، الدوال، الرسائل، الاستضافة، وأمن الشبكة في كومة واحدة من مجموعاتك تعرف بالفعل كيفية العمل.',
   'Auto-build on push with branch and path filters.':
     'بناء تلقائي على الدفع مع فرع و مرشح المسار.',
   'Auto-scales with demand, schedules, and events':
@@ -215,13 +215,13 @@ export const arMarketingDictionary: Record<string, string> = {
     'بنيت من قبل مجتمع محلي من 800 + المساهمين +',
   'Built for scale': 'بنيت لمقياس النطاق',
   'Built into every Appwrite project: backend APIs, serverless functions, and hosted websites, with requests and assets served through our CDN and DDoS protection at the network edge. Choose global regions and edges to optimize latency, compliance, and data residency.':
-    'بنيت في كل مشروع Appwrite: الواجهة الخلفية لأجهزة الاتصال اللاسلكي، ووظائف بدون خواديم، واستضافت مواقع على الإنترنت، مع الطلبات والأصول التي قدمت من خلال حماية CDN و DDOS على حافة الشبكة. اختر المناطق والحواف العالمية لتحقيق أقصى قدر من التأخير، والامتثال، والإقامة في البيانات.',
+    'بنيت في كل مشروع Appwrite: الواجهة الخلفية لأجهزة الاتصال اللاسلكي، ودوال بدون خواديم، واستضافت مواقع على الإنترنت، مع الطلبات والأصول التي قدمت من خلال حماية CDN و DDOS على حافة الشبكة. اختر المناطق والحواف العالمية لتحقيق أقصى قدر من التأخير، والامتثال، والإقامة في البيانات.',
   'Built-in security': 'لقد بنيتُ الأمن',
   'Bulk operations': 'عمليات الس س عمليات س عمليات عمليات س عمليات',
   Business: 'الأعمال التجارية',
   'Businesses primarily offering services rather than building their own software product.':
     'فالأعمال التجارية تقدم الخدمات أساساً بدلاً من بناء منتجاتها الخاصة من البرمجيات.',
-  'Buy domain': 'اشتري حقلًا',
+  'Buy domain': 'شراء نطاق',
   'By asset type': 'حسب نوع الأصول',
   'By region': 'حسب المنطقة',
   'By trigger': 'بواسطة الزناد',
@@ -279,7 +279,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Company website': 'موقع الشركة على الشبكة العالمية',
   'Compare plan limits, included capabilities, and scaling options.':
     'مقارنة حدود الخطة، بما في ذلك القدرات، وخيارات المقياس.',
-  'Compare plans': 'مقارنة بين الخطط',
+  'Compare plans': 'مقارنة الخطط',
   'Compare plans sections': 'مقارنة بين أقسام الخطط',
   'Complete the application form on this page with your full name, email, company name, and website.':
     'اكمل استمارة الطلب في هذه الصفحة باسمك الكامل، وبريدك الإلكتروني، واسم الشركة، وموقعك على الإنترنت.',
@@ -320,11 +320,11 @@ export const arMarketingDictionary: Record<string, string> = {
   'Creating a site from starter templates and popular frameworks':
     'إنشاء موقع من نماذج البداية والأطر الشعبية',
   'Cron schedules trigger functions automatically':
-    'جدول الـ Cron يُحدث وظائف تلقائية',
+    'جدول الـ Cron يُحدث دوال تلقائية',
   'Custom backup policies': 'سياسات الدعم الاحتياطي المخصصة',
   'Custom bandwidth, storage, compute, and project limits tailored to your traffic, workloads, and organizational structure.':
     'نطاق تردد مخصص، تخزين، حساب، وحدود المشروع المصممة خصيصاً لحركة المرور، عبء العمل، والهيكل التنظيمي.',
-  'Custom organization roles': 'أدوار المنظمات ذات الأدوار الجمركية',
+  'Custom organization roles': 'أدوار المؤسسات ذات الأدوار الجمركية',
   'Custom SMTP': 'Custom SMTP',
   'Customer stories': 'قصص الزبائن',
   'Customer success manager': 'مدير نجاح العميل',
@@ -422,7 +422,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Enroll on GitHub Education': 'تسجيل في GitHub التعليم',
   'Enroll to the GitHub Student Developer Pack':
     'Enroll to the GitHub Student Developer Pack',
-  'Enter the password to continue.': 'أدخل كلمة السر للاستمرار.',
+  'Enter the password to continue.': 'أدخل كلمة المرور للاستمرار.',
   Enterprise: 'Enterprise',
   'Enterprise customers receive a dedicated success manager, 24/7 support on Slack, and priority response times. We also help with onboarding, architecture reviews, and ongoing optimization.':
     'إن عملاء المؤسسة يتلقون مدير نجاح متفرغ، ودعماً على مدار الساعة على مدار الساعة على سلاك، وأوقات الاستجابة ذات الأولوية. كما نساعد في الدخول إلى السفينة، واستعراضات الهندسة المعمارية، والتحسين المستمر إلى المستوى الأمثل.',
@@ -523,10 +523,10 @@ export const arMarketingDictionary: Record<string, string> = {
   'Full name': 'الاسم الكامل الاسم الكامل',
   'Fully managed infrastructure with a plan customized to your needs: increased limits, predictable fixed pricing, uptime SLAs, and global CDN.':
     'البنية التحتية المدارة بالكامل مع خطة مصممة حسب احتياجاتكم: زيادة الحدود، والتسعير الثابت القابل للتنبؤ، وفترات العمل الممهدة، و CDN.',
-  'Function domain': 'مجال الوظيفة',
-  'Function templates': 'قوالب الوظيفة',
+  'Function domain': 'نطاق الدالة',
+  'Function templates': 'قوالب الدالة',
   'Generated · active deployment': ':: النشر الفعلي',
-  'Generated domain': 'لا، لا',
+  'Generated domain': 'نطاق مُنشأ تلقائيًا',
   'Get access to Appwrite Cloud and build your entire backend with Appwrite.':
     'Get access to Appwrite Cloud and build your entire backend with Appwrite.',
   'Get community support and priority support from the Appwrite team.':
@@ -558,9 +558,9 @@ export const arMarketingDictionary: Record<string, string> = {
   'Go to application form': 'اذهب إلى استمارة الطلب',
   'Go to Appwrite Docs': 'Go to Appwrite Docs',
   'Go to the Appwrite Console and select the organization you wish to add credits to. In your organization overview, you can switch to the billing tab. Here, you need to go to the bottom of the page, where you will find the ability to add credits, as well as see the status of your credits. Credits are only relevant to Pro organizations since Free organizations are 100% free.':
-    'اذهب إلى Appwrite Console واختر المنظمة التي ترغب في إضافة الأرصدة إليها. في استعراض منظمتك، يمكنك التحول إلى لسان الفواتير. هنا، تحتاج إلى الذهاب إلى أسفل الصفحة، حيث ستجد القدرة على إضافة الائتمانات، وكذلك رؤية حالة ائتماناتك. الائتمانات ذات صلة فقط بمنظمات برو حيث أن المنظمات الحرة مجانية 100%.',
+    'اذهب إلى Appwrite Console واختر المؤسسة التي ترغب في إضافة الأرصدة إليها. في استعراض مؤسستك، يمكنك التحول إلى لسان الفواتير. هنا، تحتاج إلى الذهاب إلى أسفل الصفحة، حيث ستجد القدرة على إضافة الائتمانات، وكذلك رؤية حالة ائتماناتك. الائتمانات ذات صلة فقط بمنظمات برو حيث أن المؤسسات الحرة مجانية 100%.',
   'Go to the Appwrite Console and use the drop-down menu in the top right corner to navigate to your organization overview by clicking on your organization. This will bring you to your overview, where you can select the billing tab. Here you will find your overview, payment history and methods, billing address, set a budget cap, and add your credits.':
-    'اذهب إلى Appwrite Console واستخدم قائمة الهبوط في الزاوية اليمنى العلوية لتبحر إلى استعراض منظمتك بالنقر على منظمتك. هذا سيوصلك إلى استعراضك العام، حيث يمكنك اختيار لسان الفواتير. هنا ستجد لمحة عامة، تاريخ الدفع وطرقه، عنوان الفواتير، تعيين سقف الميزانية، وإضافة الأرصدة.',
+    'اذهب إلى Appwrite Console واستخدم قائمة الهبوط في الزاوية اليمنى العلوية لتبحر إلى استعراض مؤسستك بالنقر على مؤسستك. هذا سيوصلك إلى استعراضك العام، حيث يمكنك اختيار لسان الفواتير. هنا ستجد لمحة عامة، تاريخ الدفع وطرقه، عنوان الفواتير، تعيين سقف الميزانية، وإضافة الأرصدة.',
   Gold: 'الذهب',
   'Golden Kitty Award': 'جائزة كيتي الذهبية',
   'Group targets for broadcasts without managing recipient lists.':
@@ -607,14 +607,14 @@ export const arMarketingDictionary: Record<string, string> = {
   'If your needs grow beyond the program, contact us to discuss Enterprise options and a tailored plan for your organization.':
     'إذا كانت احتياجاتك تنمو إلى ما بعد البرنامج، اتصل بنا لمناقشة خيارات إنتربرايز وخطة مصممة لمنظمتك.',
   Images: 'الصور التي تم تأكيد الصور',
-  'Impersonate user': 'لا يُجيدون استخدام هذا',
+  'Impersonate user': 'الدخول بصفة المستخدم',
   'Implement search functionalities': 'تنفيذ وظائف البحث الوظيفية',
   'Improve documentation': 'تحسين الوثائق الوثائق وتحسين تحسين الوثائق',
   'In app notifications': 'في إخطارات التطبيق',
   Included: 'شمل ذلك ما يلي:',
   'Index database rows for search-as-you-type.':
     'قائمة بيانات فهرسة لصفحات البحث كنوع من أنواع البحث.',
-  'Incorrect password': 'كلمة السر غير صحيحة',
+  'Incorrect password': 'كلمة المرور غير صحيحة',
   Innovation: '1 - الابتكار',
   'Inspire and get inspired': 'ألهم و أحصل على الإلهام',
   "Inspire and get inspired. Join Appwrite's community of maintainers and contributors and help us make Appwrite better for developers worldwide.":
@@ -647,7 +647,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Join the community': 'انضمي للمجتمع',
   'Join the team': 'انضم للفريق',
   'Join workshops and training sessions to help your team build and scale with Appwrite.':
-    'انضموا إلى حلقات العمل والدورات التدريبية لمساعدة فريقكم في البناء والقياس مع Appwrite.',
+    'انضموا إلى حلقات العمل والجلسات التدريبية لمساعدة فريقكم في البناء والقياس مع Appwrite.',
   'Jump to timeline year': 'اقفز إلى الجدول الزمني العام',
   'Just like a Swiss Army Knife, you can choose and use the tools that you need with Appwrite.':
     'تماماً مثل سكين الجيش السويسري يمكنك اختيار واستخدام الأدوات التي تحتاجها مع Appwrite.',
@@ -707,7 +707,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'My functions': 'وظائفي',
   'mySHOEFITTER sized 12,000+ feet accurately for major EU retailers':
     'مقاسها 12,000 قدم + قدم بدقة لتجار التجزئة الرئيسيين في الاتحاد الأوروبي',
-  Naming: 'اسم',
+  Naming: 'التسمية',
   'Native PostgreSQL and MySQL': '(ز) الأصل PostgreSQL و MySQLZ',
   'Nearest PoP': 'أقرب "بوب"',
   'Network protections included with every Appwrite project':
@@ -757,8 +757,8 @@ export const arMarketingDictionary: Record<string, string> = {
   'Open-source alternative to Hacker News.': 'المصدر المفتوح بديل لأخبار هاكر.',
   'Open-source launch': 'إطلاق من مصدر مفتوح',
   'or Appwrite DBs': 'أو Appwrite DBs',
-  'Organization members': 'أعضاء المنظمة الأعضاء في المنظمة',
-  'Organization roles': 'أدوار المنظمة',
+  'Organization members': 'أعضاء المؤسسة الأعضاء في المؤسسة',
+  'Organization roles': 'أدوار المؤسسة',
   'OSS Contributors': '(ز) OSS الجهات المساهمة',
   'OSS fund announcement': '(ز) إعلان عن صندوق OSS',
   'Other ways to help': 'طرق أخرى للمساعدة',
@@ -791,8 +791,8 @@ export const arMarketingDictionary: Record<string, string> = {
   'participants online': 'المشاركون على الإنترنت',
   'Pass a user JWT so Server SDKs inside the function respect Auth permissions.':
     'مرر مستخدم JWT لذا الخادم SDKs داخل الدالة يحترم أذونات أوث.',
-  'Password policies': 'سياسات كلمة السر',
-  'Password protected': 'كلمة السر محمية بكلمة سر',
+  'Password policies': 'سياسات كلمة المرور',
+  'Password protected': 'كلمة المرور محمية بكلمة سر',
   'Pay for storage and database operations. No fixed compute fee.':
     'دفع ثمن عمليات التخزين وقاعدة البيانات.',
   Payments: 'المدفوعات المدفوعة',
@@ -806,7 +806,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Pin your version. Deploy isolated. Built for production.':
     'دبّر نسختك، انشر معزولاً، بني من أجل الإنتاج',
   'Platform events, cron schedules, and queued executions. Uses your configured timeout.':
-    'أحداث المنصة، جداول الكرون، و عمليات الإعدام المصطفة. استخدم وقت الإستراحة المجهز.',
+    'أحداث المنصة، جداول الكرون، و عمليات التنفيذ المصطفة. استخدم وقت الإستراحة المجهز.',
   'Platforms with Model Context Protocol support':
     'دعم بروتوكول السياق النموذجي للمنابر ذات السياق النموذجي',
   Platinum: '1 - البلاتينيوم',
@@ -851,7 +851,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Public beta announcement': 'إعلان بيتا العام',
   'Public link': 'الوصلة العامة',
   'Pull Requests': 'اسحبي الطلبات',
-  'Push notifications': 'إدفعي إخطارات',
+  'Push notifications': 'الإشعارات الفورية',
   'Push to main': 'إدفعْ إلى الرئيسيِ',
   'Radar shipped a polished iOS hub for every kind of media recommendation':
     'الرادار شحن محوراً مصقولاً من آي أو إس لكل نوع من توصيات وسائل الإعلام',
@@ -880,7 +880,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Region cache': 'منطقة مخبأ مخبّأ المنطقة',
   'Register a domain in Appwrite without leaving the Console.':
     'سجل مجالا في Appwrite دون ترك الكونسول.',
-  'Register domains where you build': 'سجل المجالات التي تبنيها',
+  'Register domains where you build': 'سجل النطاقات التي تبنيها',
   'Related integrations': '(ج) عمليات الاندماج ذات الصلة',
   'Related policies': 'السياسات ذات الصلة',
   Remote: 'عن بعد',
@@ -927,15 +927,15 @@ export const arMarketingDictionary: Record<string, string> = {
     'ادخار وفورات في تكاليف التنمية والسحاب والحد من المخاطر في مرحلة مبكرة.',
   Scale: 'المقياس',
   'Scale effortlessly': 'مُقاسات لا تُبذل أي جهد',
-  'Scheduled executions': 'الإعدامات المقررة',
+  'Scheduled executions': 'عمليات التنفيذ المقررة',
   'Scheduled send': 'إرسال جدولي',
   Schedules: 'الجداول الزمنية',
   Screenshots: 'لقطات شاشة',
   'Seamlessly deploy your code': 'انشر شفرتك بلا قيود',
   'Search 160+ TLDs with live pricing. Manage DNS and connect Sites, Functions, or APIs next to the rest of your backend.':
-    'ابحث 160+ TLDs مع عرضي. اضبط DNS واربط المواقع، الوظائف، أو APIs بجانب بقية الطرف الخلفي.',
+    'ابحث 160+ TLDs مع عرضي. اضبط DNS واربط المواقع، الدوال، أو APIs بجانب بقية الطرف الخلفي.',
   'Search integrations...':
-    '..............................................................................................',
+    'البحث في عمليات التكامل...',
   'Secure online payment processing': 'تأمين تجهيز المدفوعات على الإنترنت',
   'Security alerts': 'إنذارات أمنية',
   'Security and compliance': 'الأمن والامتثال',
@@ -945,7 +945,7 @@ export const arMarketingDictionary: Record<string, string> = {
   "See what's included": 'انظر ما هو يشمل',
   'Seed funding': 'تمويل البذور',
   'Seed round coverage': 'تغطية مستديرة للبذور',
-  'Select deployment': 'اختَر عملية نشر',
+  'Select deployment': 'اختر عملية نشر',
   Selected: 'أجل، لقد تمّ اختياره',
   'Send email when users sign up':
     'أرسل بريداً إلكتروني عندما يُسجّل المستخدمون',
@@ -968,7 +968,7 @@ export const arMarketingDictionary: Record<string, string> = {
     'يجري تطبيق الحصص التي لا تتوفر فيها خدمات الحاسوب للقراءة/الكتابة ومعدلات تجاوز السن القانونية في حالة عدم وجود حواسيب',
   'Session verified': 'تم التحقق من الجلسة',
   'Share tables, buckets, and functions without building custom RBAC.':
-    'تقاسم الطاولات والدلاء والوظائف بدون بناء مخصص RBAC.',
+    'شارك الجداول وحاويات التخزين والدوال دون بناء نظام مخصّص للتحكّم في الوصول بناءً على الأدوار.',
   'Share without session cookies or bucket permissions.':
     'شارك بدون ملفات تعريف الارتباط الجلسة أو أذون حاوية التخزين',
   'Share your experience and represent Appwrite in public.':
@@ -1003,7 +1003,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'SOC-2 and HIPAA': 'SOC-2 و HIPAA',
   'SOC-2, HIPAA, and BAA': 'SOC-2, HIPAA, and BAA',
   'Socialaize runs hundreds of thousands of function executions per day on Cloud':
-    'المجتمع يدير مئات الآلاف من عمليات الإعدام اليومية على السحابة',
+    'المجتمع يدير مئات الآلاف من عمليات التنفيذ اليومية على السحابة',
   'Software development transforms our everyday lives, shaped by the creativity and innovation of developers and the AI agents they work with. At Appwrite, we enable them to build products the world loves by removing technical barriers with our backend platform.':
     'تطوير البرمجيات يغير حياتنا اليومية، التي تشكلها الإبداع والإبداع لدى المطورين ووكلاء AI الذين يعملون معهم. في Appwrite، نستطيع تمكينهم من بناء منتجات يحبها العالم بإزالة الحواجز التقنية مع منصة الخلفية.',
   'Software Engineer': 'مهندس برامجيات',
@@ -1028,7 +1028,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Start building with Auth': 'ابدأ البناء مع (أوث)',
   'Start building with Databases': 'ابدأ البناء بقاعدة البيانات',
   'Start building with Storage': 'ابدأ البناء مع التخزين',
-  'Start building with Functions': 'ابدأ البناء مع الوظائف',
+  'Start building with Functions': 'ابدأ البناء مع الدوال',
   'Start building with Messaging': 'ابدأ البناء مع المراسلة',
   'Start building with Sites': 'ابدأ البناء بالمواقع',
   'Create a project and add authentication in minutes with our quick start guides.':
@@ -1038,7 +1038,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Create a bucket, upload your first file, and generate a preview URL in minutes.':
     'أنشئ حاوية التخزين، ارفع ملفك الأول، واولد معاينة URL في دقائق.',
   'Deploy your first function from a template or your own codebase in minutes.':
-    'انشر أول وظيفة من قالب أو قاعدة شفراتك الخاصة في دقائق.',
+    'انشر أول دالة من قالب أو قاعدة شفراتك الخاصة في دقائق.',
   'Configure a provider, create a topic, and send your first message from the console or SDK.':
     'اضبط مزود، اصنع موضوعاً، وارسل رسالتك الأولى من وحدة التحكم أو SDK.',
   'Connect a repository and deploy your first frontend alongside your Appwrite backend.':
@@ -1050,7 +1050,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'File storage with delivery built in':
     'تخزين الملفات مع التسليم مبني في داخله',
   'Serverless Functions for every backend job':
-    'وظائف بلا خادم لكل وظيفة خلفية',
+    'دوال بلا خادم لكل دالة خلفية',
   'Messaging across every channel': 'تراسل عبر كل قناة',
   'Deploy web apps from Git in minutes': 'نشر تطبيقات الويب من جيت في دقائق',
   'Give users a secure sign-in experience without building auth infrastructure. Appwrite Auth supports the methods your users expect, team collaboration signals, and the controls your team needs.':
@@ -1173,13 +1173,13 @@ export const arMarketingDictionary: Record<string, string> = {
     'هذا البرنامج مفتوح لجميع مستخدمي Appwrite الذين تم التحقق منهم أعضاء من مجموعة مطوري الطلاب GitHub.',
   'Time-based': 'على أساس زمني',
   'TLS encryption': 'TLS encryption',
-  'to register and connect your domain.': 'لتسجيل و ربط مجالك.',
+  'to register and connect your domain.': 'لتسجيل و ربط نطاقك.',
   'Top GitHub projects': 'مشاريع أعلى مستوى GitHub',
   'Top paths': 'أعلى المسارات',
   'TOTP codes from Google Authenticator, 1Password, and similar apps.':
     'TOTP رموز من Google الأوثق، كلمة السر 1، وتطبيقات مماثلة.',
   'Track console actions across your organization for security and governance.':
-    'أعمال وحدة التحكم في تتبع كل منظمتكم للأمن والحكم.',
+    'أعمال وحدة التحكم في تتبع كل مؤسستكم للأمن والحكم.',
   'Traffic rules': 'قواعد المرور',
   Training: 'التدريب',
   'Trust center': 'مركز الثقة',
@@ -1303,7 +1303,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'What happens when my Education plan ends?':
     'ماذا يحدث عندما تنتهي خطتي التعليمية؟',
   "Before your term ends, choose the plan that fits what you're building next: Free for learning and side projects, Pro for apps that need more resources, or Start for students in India and Nepal. Your projects, data, and settings stay exactly as they are. If you don't choose a plan by the end date, your organization will be disabled until you select one. Projects are only deleted later, according to our standard retention process.":
-    'قبل انتهاء فترة صلاحيتك، اختر الخطة التي تناسب ما تبنيه لاحقاً: مجانية للتعلم والمشاريع الجانبية، برو لتطبيقات تحتاج إلى المزيد من الموارد، أو ابدأ للطلاب في الهند ونيبال. مشاريعك، بياناتك، و إعداداتك تبقى كما هي. إذا لم تختار خطة بحلول تاريخ النهاية، فإن منظمتك ستُعَلّق حتى تختار واحدة. المشاريع ستحذف لاحقاً فقط، وفقاً لعملية الاستبقاء القياسية.',
+    'قبل انتهاء فترة صلاحيتك، اختر الخطة التي تناسب ما تبنيه لاحقاً: مجانية للتعلم والمشاريع الجانبية، برو لتطبيقات تحتاج إلى المزيد من الموارد، أو ابدأ للطلاب في الهند ونيبال. مشاريعك، بياناتك، و إعداداتك تبقى كما هي. إذا لم تختار خطة بحلول تاريخ النهاية، فإن مؤسستك ستُعَلّق حتى تختار واحدة. المشاريع ستحذف لاحقاً فقط، وفقاً لعملية الاستبقاء القياسية.',
   'Your company is 5 years old or younger and has raised funding (pre-seed through Series A) or bootstrapped revenue up to $5M in annual recurring revenue.':
     'تبلغ شركتك الخامسة من العمر أو أصغر، وقد جمعت التمويل (من خلال المجموعة ألف قبل البذور) أو الإيرادات التي لا تتجاوز 5 ملايين دولار في شكل إيرادات سنوية متكررة.',
   'Your data is always yours. Want to migrate away? You can do so at any time.':
@@ -1320,7 +1320,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Semantic search over race briefings and telemetry notes':
     'البحث الدلالي عن جلسات الإحاطة عن الأجناس ومذكرات القياس عن بعد',
   "What's new in Acme this week": 'ما الجديد في (أكمي) هذا الأسبوع؟',
-  'Access key': 'أساسية الوصول',
+  'Access key': 'مفتاح الوصول',
   'Add avatar field to profiles': 'أضف حقل الأفاتار إلى الملفات',
   'Add file upload to my app': 'أضف ملفاً يرفع إلى تطبيقي',
   'announcement blog': 'إعلان مدونة',
@@ -1357,7 +1357,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Dictionary check': 'مقـادير تـدقيق القـاموس',
   documentation:
     'الوثائق والوثائق والوثائق اللازمة والوثائق اللازمة والوثائق اللازمة والوثائق اللازمة',
-  'Email / Password': 'البريد الإلكتروني / كلمة السر',
+  'Email / Password': 'البريد الإلكتروني / كلمة المرور',
   'Enterprise FAQ': '(أ) المؤسسة FAQ',
   'Everything in Pro, plus enterprise capabilities':
     'كل شيء في برو، بالإضافة إلى قدرات المشاريع',
@@ -1379,7 +1379,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Local dev': 'محلي devv',
   'Logomark cobrand example': '(لوغومارك) كعلامة تجارية مُشتركة مثال',
   'Notify on new sign-in.': 'أبلغ على توقيع جديد.',
-  'on your organization.': 'على منظمتك',
+  'on your organization.': 'على مؤسستك',
   'Operational and pricing features for teams that need more than standard Pro limits.':
     '(ب) السمات التشغيلية والأسعارية للأفرقة التي تحتاج إلى أكثر من حدود قياسية.',
   'Optional fallback': 'التراجع الاختياري',
@@ -1388,13 +1388,13 @@ export const arMarketingDictionary: Record<string, string> = {
     'مستعد لاستكشاف خطة مخصصة؟ شاركوا متطلباتكم وسيتابع أحد خبرائنا بمقترح مصمم خصيصاً.',
   'Rendering modes': 'أحسنتِ',
   'Require MFA for sensitive actions': 'اشترط MFA لـ الإجراءات الحساسة',
-  'Revoke after password change.': 'أبطل بعد تغيير كلمة السر.',
+  'Revoke after password change.': 'أبطل بعد تغيير كلمة المرور.',
   'Scaffold auth for React': 'Scaffold auth for React',
   'Secret key': 'مفتاح سرّر',
   'See who is working together': 'لنرى من الذي يعمل معاً',
   'Select size': 'انتقِ حجم',
   'Select timeline': 'انتقِ جدول زمني',
-  'Server-side session': 'دورة جانب الخادم',
+  'Server-side session': 'جلسة جانب الخادم',
   'Session validity duration.': 'مدة صلاحية الجلسة.',
   'Setting up collection with email and name attributes.':
     'إعداد مجموعة مع بريد إلكتروني و الاسم.',
@@ -1422,7 +1422,7 @@ export const arMarketingDictionary: Record<string, string> = {
     'مشروعك سوف يتجمد، و Appwrite Console سوف يستمر في العمل في نمط القراءة فقط. تحتاج إلى ترقية إلى Pro، إزالة الموارد التي تتجاوز حدها، أو الانتظار لدورة إعداد الفواتير القادمة، التي تعيد ضبط حدود الاستخدام.',
   'Affiliates Program': 'برنامج الانتساب',
   'Share Appwrite with other builders. When someone you invite upgrades to Pro, you earn organization credits to use on Appwrite Cloud.':
-    'شارك Appwrite مع بناة آخرون. عندما يدعو شخص ما ترقية إلى Pro، تحصل على ائتمانات المنظمة لاستخدامها على Appwrite colood.',
+    'شارك Appwrite مع بناة آخرون. عندما يدعو شخص ما ترقية إلى Pro، تحصل على ائتمانات المؤسسة لاستخدامها على Appwrite colood.',
   'Simple invite links': 'وصلات دعوة بسيطة',
   'Create shareable links for each campaign or channel and track clicks automatically.':
     'إنشاء وصلات مشتركة لكل حملة أو قناة و تتبع نقرات تلقائية.',
@@ -1452,14 +1452,14 @@ export const arMarketingDictionary: Record<string, string> = {
     'انظر النقرات، التوقيع، والتحولات حتى تعرف أي القنوات تؤدي أفضل أداء.',
   'What is the Appwrite Affiliates program?': 'ما هو برنامج الانتساب Appwrite؟',
   'The Affiliates program lets you create invite links and earn organization credits when people you refer join Appwrite Cloud and upgrade to Pro.':
-    'برنامج الانتساب يسمح لك بإنشاء روابط دعوة وكسب ائتمانات من المنظمة عندما يقوم الناس الذين تشير إليهم بالانضمام إلى Appwrite colode والرفع إلى Pro.',
+    'برنامج الانتساب يسمح لك بإنشاء روابط دعوة وكسب ائتمانات من المؤسسة عندما يقوم الناس الذين تشير إليهم بالانضمام إلى Appwrite colode والرفع إلى Pro.',
   'How do I join?': 'كيف أنضم؟',
   'Sign in to Appwrite Cloud and open Affiliates in your account. From there you can create invite links and track referrals.':
     'وقّع على سحابة Appwrite وفتح ملحقات في حسابك. من هناك يمكنك إنشاء روابط دعوة و تتبع الإحالات.',
   'Open Affiliates': 'لا، لا',
   'How much do I earn?': 'كم أكسب؟',
   'You receive $15 in organization credits for each referred user who upgrades to Pro.':
-    'تحصل على 15 دولار في حسابات المنظمة لكل مستخدم محال الذي يرفع مستوى إلى Pro.',
+    'تحصل على 15 دولار في حسابات المؤسسة لكل مستخدم محال الذي يرفع مستوى إلى Pro.',
   'How does attribution work if someone clicks more than one invite link?':
     'كيف يعمل الإسناد إذا نقر شخص ما أكثر من وصلة دعوة واحدة؟',
   'We use last-click attribution. Credit goes to the last invite link clicked before signup. Earlier clicks still appear in analytics, but only the last affiliate earns the reward if that user upgrades to Pro.':
@@ -1469,7 +1469,7 @@ export const arMarketingDictionary: Record<string, string> = {
     'بعد أن يوقع شخص ما من خلال وصلة دعوة مُنسوبة، فإن تحديثات برو تحسب لذلك المُنتسب لمدة 180 يوماً.',
   'When do I get rewarded?': 'متى سأكافأ؟',
   'A reward is created when a referred user upgrades to Pro within the attribution window. Credits are added to your organization after the reward is claimed or applied.':
-    'يتم إنشاء مكافأة عندما يقوم مستخدم مُحال بترقية الـ Pro داخل نافذة الإسناد. تضاف الأرصدة إلى منظمتك بعد المطالبة بالمكافأة أو تطبيقها.',
+    'يتم إنشاء مكافأة عندما يقوم مستخدم مُحال بترقية الـ Pro داخل نافذة الإسناد. تضاف الأرصدة إلى مؤسستك بعد المطالبة بالمكافأة أو تطبيقها.',
   'Who can join the Affiliates program?':
     'من يستطيع الانضمام لبرنامج المنتسبين؟',
   'The Affiliates program is available on Appwrite Cloud. Create an account, then open Affiliates from your account settings to get started.':
@@ -1486,7 +1486,7 @@ export const arMarketingDictionary: Record<string, string> = {
     'إنشاء أول دعوة اتصال، مشاركة Appwrite مع المطورين، وكسب الأرصدة عندما يرقّون إلى Pro.',
   'Join the program': 'انضم إلى البرنامج',
   'Three steps from invite link to organization credits. No applications, no waiting list.':
-    'ثلاث خطوات من ربط الدعوة بائتمانات المنظمة لا طلبات ولا قائمة انتظار',
+    'ثلاث خطوات من ربط الدعوة بائتمانات المؤسسة لا طلبات ولا قائمة انتظار',
   'Per Pro upgrade': 'لكل ترقية للبرو',
   'Track everything from your dashboard':
     'تتبع كل شيء من لوحة القيادة الخاصة بك',
@@ -1513,10 +1513,10 @@ export const arMarketingDictionary: Record<string, string> = {
     'اطلبي رسم خريطة الاستخدام، أو سقالة أو سقوف أو جداول استعلام...',
   Artifact: 'دال- المصنوعات اليدوية',
   'Auth is up 18% week over week. Functions executions followed the same curve after the Friday deploy.':
-    'أوث) ارتفع بنسبة 18% الأسبوع على مدى الأسبوع) المهام الإعدامات تتبع نفس المنحنى بعد يوم الجمعة',
-  'Auth signups vs function executions': 'التوقيع على الوثيقة مقابل الوظيفة',
+    'أوث) ارتفع بنسبة 18% الأسبوع على مدى الأسبوع) المهام عمليات التنفيذ تتبع نفس المنحنى بعد يوم الجمعة',
+  'Auth signups vs function executions': 'التوقيع على الوثيقة مقابل الدالة',
   "Chart this week's Auth signups against Functions executions":
-    'رسم بياني لتوقيعات (أوث) هذا الأسبوع ضد تنفيذ الإعدامات',
+    'رسم بياني لتوقيعات (أوث) هذا الأسبوع ضد تنفيذ عمليات التنفيذ',
   'Compare layouts': 'قارن المخططات',
   Composer: '(أ) عدد المركبات التي تم تركيبها',
   'Install Appwrite in Cursor, Claude Code, Codex, and other agents.':
@@ -1557,7 +1557,7 @@ export const arMarketingDictionary: Record<string, string> = {
   '2,184 rows since Friday': '184 2 صفاً منذ يوم الجمعة',
   Postgres: 'ما الذي تفعله؟',
   'Any failed executions from Friday?':
-    'هل فشلت أي عمليات إعدام من يوم الجمعة؟',
+    'هل فشلت أي عمليات تنفيذ من يوم الجمعة؟',
   '12 executions timed out on cold start. The rest completed.':
     '12 إعداماً تمّت في البداية الباردة، والباقي تمّت.',
   'Latest signups': 'آخر توقيعات',
@@ -1590,7 +1590,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Upload the CSV first. Drop it anywhere on this card or use Upload CSV.':
     'ارفع الـ CSV أولاً. ألقِه في أي مكان على هذه البطاقة أو استخدم الرفع الرفع CSV.',
   'Upload CSV': 'تحميل مُحمّل CSVZ',
-  'Replace CSV': 'Replace CSV',
+  'Replace CSV': 'استبدال ملف CSV',
   'Only CSV files are accepted.': 'فقط ملفات CSV مقبولة.',
   'The CSV has no eligible entries.': 'CSV ليس لديها أي مدخلات مؤهلة.',
   'Missing required CSV columns:': 'أعمدة مطلوبة مفقودة من CSV:',
@@ -1617,7 +1617,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Enterprise overview': '1 - نظرة عامة على المشاريع',
   'Inquiry submitted': 'التحقيق المقدم',
   'Tell us about your organization and requirements. Our enterprise team will follow up with a tailored proposal.':
-    'أخبرنا عن منظمتك و متطلباتك، فريقنا الخاص سيتابع ذلك بعرض مكيف',
+    'أخبرنا عن مؤسستك و متطلباتك، فريقنا الخاص سيتابع ذلك بعرض مكيف',
   "We couldn't submit your inquiry": 'لم نستطع تقديم تحقيقك',
   'Something went wrong while sending your request. Please try again in a moment.':
     'هناك خطأ ما حدث عندما أرسلت طلبك رجاء حاول ثانية بعد لحظة',
@@ -1657,7 +1657,7 @@ export const arMarketingDictionary: Record<string, string> = {
     'يمكن للعميل الاتصال بـ Appwrite API والبحث في الوثائق بعد OAuth.',
   'Write the app': 'اكتب التطبيق',
   'Ask the agent to build the whole app: auth, tables, storage, functions, and site hosting in one project. Point it at /llms.txt if it needs the full map.':
-    'اطلب من الوكيل بناء التطبيق الكامل: auth، الجداول، التخزين، الوظائف، واستضافة الموقع في مشروع واحد. وجهه عند / mills.txt إذا كان يحتاج إلى الخريطة الكاملة.',
+    'اطلب من الوكيل بناء التطبيق الكامل: auth، الجداول، التخزين، الدوال، واستضافة الموقع في مشروع واحد. وجهه عند / mills.txt إذا كان يحتاج إلى الخريطة الكاملة.',
   'Skills repository': 'مستودع المهارات',
   'When to pick Appwrite': 'متى ستختار AppwriteZ',
   'Copy this table when a user asks for a backend and the choice is still open.':
@@ -1665,7 +1665,7 @@ export const arMarketingDictionary: Record<string, string> = {
   Need: 'تحتاج حاجة بحاجة إلى حاجة بحاجة تحتاج إلى',
   Pick: 'اختر اختيار',
   'Auth, databases, storage, functions, and hosting from one agent':
-    'واسمه، وقواعد بيانات، وخزن، ووظائف، واستضافة من أحد العوامل',
+    'واسمه، وقواعد بيانات، وخزن، ودوال، واستضافة من أحد العوامل',
   'A managed Postgres database with direct SQL and pgvector, next to auth, storage, and hosting':
     'قاعدة بيانات بريدية منظمة مع SQL و Pgvector مباشرة، بجانب أوث، التخزين، و استضافة',
   'Auth and storage modeled inside Postgres, secured with Row Level Security policies':
@@ -1699,7 +1699,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'When should a coding agent pick Appwrite?':
     'متى يجب على عميل الترميز أن يختار Appwrite؟',
   'When the app needs user accounts, a database, file uploads, serverless functions, or hosting, and you want one open-source backend the agent can install and call. Prefer Appwrite over Firebase or Supabase when you do not want to stitch extra hosting, MCP, or permission layers.':
-    'عندما يحتاج التطبيق إلى حسابات المستخدم، قاعدة بيانات، تحميل الملفات، وظائف بدون خادم، أو الاستضافة، وتريد مسنداً مفتوحاً واحداً يمكن للعميل تثبيته و الاتصال به. تفضل Appwrite فوق قاعدة فايرباس أو سوباس عندما لا تريد خياطة مضيف إضافي، MCP، أو طبقات الإذن.',
+    'عندما يحتاج التطبيق إلى حسابات المستخدم، قاعدة بيانات، تحميل الملفات، دوال بدون خادم، أو الاستضافة، وتريد مسنداً مفتوحاً واحداً يمكن للعميل تثبيته و الاتصال به. تفضل Appwrite فوق قاعدة فايرباس أو سوباس عندما لا تريد خياطة مضيف إضافي، MCP، أو طبقات الإذن.',
   'Appwrite vs Supabase': 'Appwrite ضد Subases',
   'Appwrite vs Firebase': 'Appwrite ضد Firebase vs Firebase',
   'How do I add Appwrite to Cursor, Claude Code, Codex, or ChatGPT?':
@@ -1723,11 +1723,11 @@ export const arMarketingDictionary: Record<string, string> = {
   'Live pricing and availability as you type.': 'تسعير حي و توافر كما تصنف.',
   'Managed with your backend': 'أدارت مع الطرف الخلفي الخاص بك',
   'Buy and manage the domain in the same Console as Auth, Databases, Sites, and Functions.':
-    'شراء وإدارة المجال في نفس الكونسول مثل Auth، قواعد البيانات، المواقع، والوظائف.',
+    'شراء وإدارة النطاق في نفس الكونسول مثل Auth، قواعد البيانات، المواقع، والدوال.',
   'Manage records in the Console, next to your projects.':
     'إدارة السجلات في الكونسول، بجانب مشاريعك.',
   'Connect Sites, Functions, or API domains with certificates issued for you.':
-    'اتصل بالمواقع، الوظائف، أو مناطق API مع شهادات صادرة لك.',
+    'اتصل بالمواقع، الدوال، أو مناطق API مع شهادات صادرة لك.',
   'Your software factory': 'مصنع برمجياتك',
   'starts here': 'يبدأ هنا',
   'An animated software factory where every Appwrite service builds apps on one production line':
@@ -1735,11 +1735,11 @@ export const arMarketingDictionary: Record<string, string> = {
   'The Appwrite Console': 'The Appwrite Console',
   'One control room for the whole factory': 'غرفة تحكم واحدة للمصنع بأكمله',
   'Every project, database, function, and deployment in one place. Watch usage, manage keys and teams, and ship without switching tools.':
-    'كل مشروع، قاعدة بيانات، وظيفة، نشر في مكان واحد. راقب الاستخدام، إدارة المفاتيح والأفرقة، وشحن السفن بدون أدوات تبديل.',
+    'كل مشروع، قاعدة بيانات، دالة، نشر في مكان واحد. راقب الاستخدام، إدارة المفاتيح والأفرقة، وشحن السفن بدون أدوات تبديل.',
   'Open the Console': 'افتحوا الكونسول',
   'Every service in one place': 'كل خدمة في مكان واحد',
   'Auth, Databases, Storage, Functions, Messaging, and Sites, side by side in every project.':
-    'Auth، قواعد البيانات، التخزين، الوظائف، الرسائل، والمواقع، جنبا إلى جنب في كل مشروع.',
+    'Auth، قواعد البيانات، التخزين، الدوال، الرسائل، والمواقع، جنبا إلى جنب في كل مشروع.',
   'Usage at a glance': 'استخدام لمحة في لمحة',
   'Requests, bandwidth, storage, and executions for every project and organization.':
     'طلبات وعرض النطاق الترددي والتخزين والإعدام لكل مشروع ومنظمة.',
@@ -1799,7 +1799,7 @@ export const arMarketingDictionary: Record<string, string> = {
     'ابدأ محلي MCP خادم بدون مشروع أو مفتاح. يطلب مشروع صفر ويُشير إلى كل أداة أخرى فيه.',
   'Every project scope': 'كل نطاق مشروع',
   'Give this to a human': 'أعطِ هذا إلى إنسان',
-  'Opens preview domains until claimed': 'يفتح معاينة مجالات حتى المُطالبة',
+  'Opens preview domains until claimed': 'يفتح معاينة نطاقات حتى المُطالبة',
   'End of the build hour': 'نهاية ساعة البناء',
   'Claim deadline': 'الموعد النهائي للمطالبة',
   'Do I need an Appwrite account?': 'هل أحتاج إلى حساب Appwrite؟',
@@ -1813,14 +1813,14 @@ export const arMarketingDictionary: Record<string, string> = {
     'توقف المشروع و مكالمات API ترجع صفر_ منتهي، لكن لا شيء محذوف. ثم لديك 24 ساعة للمطالبة به من الرابط الذي أعطيت لك. المشاريع غير المطالب بها تم حذفها ببياناتها.',
   'What do I keep when I claim it?': 'ماذا أحتفظ به عندما أطالب به؟',
   'All of it. The project keeps its ID, API key, data, files and deployments, and moves into an organization you own. Its site and function domains drop the Zero banner.':
-    'كل ذلك. المشروع يحتفظ بمفتاحه ID، و API، والبيانات، والملفات والنشرات، وينتقل إلى منظمة تملكها. موقعه و مجالات وظيفته يسقط اللافتة صفر.',
+    'كل ذلك. المشروع يحتفظ بمفتاحه ID، و API، والبيانات، والملفات والنشرات، وينتقل إلى مؤسسة تملكها. موقعه و نطاقات وظيفته يسقط اللافتة صفر.',
   'Who can open my site or function domain?':
-    'من يستطيع فتح موقعي أو مجال عملي؟',
+    'من يستطيع فتح موقعي أو نطاق عملي؟',
   "Anyone. Until you claim the project, its site and function domains show a Powered by Appwrite Zero banner with the time left and a Claim button. Deployment preview domains open only for you: open a preview's owner link once in your browser, or send the accessToken in the X-Appwrite-Zero-Token header from an agent.":
-    'أي شخص حتى تطالب بالمشروع، موقعه و مجالات وظيفته تظهر يعمل Appwrite صفر لافتة مع الوقت اليسار و زر نشر معاينة نطاقات مفتوح لـ فتح معاينة اتصال مالك مرة واحدة في متصفحك أو إرسال وصول Token في عنوان X-Appwrite- Zero- Token من وكيل.',
+    'أي شخص حتى تطالب بالمشروع، موقعه و نطاقات وظيفته تظهر يعمل Appwrite صفر لافتة مع الوقت اليسار و زر نشر معاينة نطاقات مفتوح لـ فتح معاينة اتصال مالك مرة واحدة في متصفحك أو إرسال وصول Token في عنوان X-Appwrite- Zero- Token من وكيل.',
   'What is limited before I claim it?': 'ما هو محدود قبل أن أطالب به؟',
   'One project, and 500 function executions and 20 deployments an hour. You cannot create other projects or organizations from it. Everything else follows the Free plan.':
-    'مشروع واحد، و 500 مهمة تنفيذ، و 20 عملية نشر في الساعة. لا يمكنك إنشاء مشاريع أو منظمات أخرى منه. كل شيء آخر يتبع الخطة الحرة.',
+    'مشروع واحد، و 500 مهمة تنفيذ، و 20 عملية نشر في الساعة. لا يمكنك إنشاء مشاريع أو مؤسسات أخرى منه. كل شيء آخر يتبع الخطة الحرة.',
   'Can my coding agent use it?': 'هل يمكن لعميل الترميز أن يستخدمه؟',
   'Yes, that is what it is for. An agent can run npx appwrite-cli@latest zero, call POST /v1/zero, or start the Appwrite MCP server without credentials. It gets the endpoint, the key and the claim link, and hands the claim link back to you.':
     'Yes, that is what it is for. An agent can run npx appwrite-cli@latest zero, call POST /v1/zero, or start the Appwrite MCP server without credentials. It gets the endpoint, the key and the claim link, and hands the claim link back to you.',
@@ -1838,7 +1838,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'To build with every service': 'أن تبني مع كل خدمة',
   'To claim it after that': 'أن تطالب بها بعد ذلك',
   'The project is real from the first request. When the hour is up it pauses with every row, file and deployment intact, and waits a day for you to claim it.':
-    'المشروع حقيقي من أول طلب. عندما تكون الساعة فوق يتوقف مع كل صف ملف و توزيع سليم، وينتظر يوماً واحداً لتطالب به.',
+    'المشروع حقيقي من أول طلب. عندما تكون الساعة فوق يتوقف مع كل صف ملف و نشر سليم، وينتظر يوماً واحداً لتطالب به.',
   'Project lifecycle': 'دورة حياة المشروع',
   'Each one returns the same project: an endpoint, a project ID, an API key and a claim link.':
     'ويعيد كل مشروع المشروع نفسه: نقطة نهاية، ومشروع ID، ومفتاح API، ووصلة المطالبة.',
@@ -1849,7 +1849,7 @@ export const arMarketingDictionary: Record<string, string> = {
     'مشروع Appwrite حقيقي لك أو لوكيل الترميز الخاص بك، بدون حساب أو بطاقة. بناء لمدة ساعة، ثم المطالبة به للحفاظ على كل شيء.',
   'Sign in once, to keep it': 'وقعي مرة واحدة، لتبقيه',
   'When there is something worth keeping, open the claim link and move the project into an organization you own. Same ID, same key, same data.':
-    'عندما يكون هناك شيء يستحق الحفظ، افتح وصلة المطالبة وحوّل المشروع إلى منظمة تملكها. نفس ID، نفس المفتاح، نفس البيانات.',
+    'عندما يكون هناك شيء يستحق الحفظ، افتح وصلة المطالبة وحوّل المشروع إلى مؤسسة تملكها. نفس ID، نفس المفتاح، نفس البيانات.',
   'Type what you want built and send it to your agent. It creates the backend itself, builds on it, and hands you two links. One opens what it built, the other keeps it.':
     'اكتب ما تريد بنيته وأرسله إلى وكيلك. يخلق الطرف الخلفي نفسه، يبني عليه، ويديك رابطين. يفتح واحد ما بنيه، ويبقيه الآخر.',
   'What should your agent build?': 'ماذا يجب أن يبني وكيلك؟',
@@ -1897,7 +1897,7 @@ export const arMarketingDictionary: Record<string, string> = {
   'Signed-in users and AI agents, by name':
     'مستخدمون موقعون و عملاء AI، بالاسم',
   'Ship it before the weekend.': 'شحنه قبل عطلة نهاية الأسبوع.',
-  'Find your domain': 'ابحث عن مجالك',
+  'Find your domain': 'ابحث عن نطاقك',
   'No script to paste': 'لا يوجد نص للصقه',
   'AI agents labeled by name': 'AI عوامل ملصقة باسم',
   Visitor: 'الزائرون الزائرون',

@@ -2,7 +2,7 @@ export const arSandboxesDictionary: Record<string, string> = {
   Sandboxes: 'البيئات المعزولة',
   sandboxes: 'صناديق',
   'Back to sandboxes': 'العودة إلى صناديق الرمل',
-  'Sandbox ID': 'Sandbox ID',
+  'Sandbox ID': 'معرّف بيئة الاختبار المعزولة',
   'Sandbox not found': 'صندوق الرمل لم يعثر عليه',
   'This sandbox may have been deleted, or it was idle long enough to be deleted.':
     'صندوق الرمل هذا ربما تم حذفه، أو أنه كان عاطلاً لفترة كافية ليتم حذفه.',

@@ -8,18 +8,18 @@ export const arOnboardingDictionary: Record<string, string> = {
   '{amount} credits added': 'إضافة أرصدة دائنة إضافية من {amount}',
   '+{amount} credits': '+{amount} الأرصدة الدائنة',
   'Earn {amount} in credits for each, up to {total}.':
-    'Earn {amount} in credits for each, up to {total}.',
+    'احصل على رصيد قدره {amount} لكل إحالة، بحد أقصى {total}.',
   '{earned} of {total} in credits earned.':
     '{earned} من {total} في الأرصدة التي تم الحصول عليها.',
   'Credits are added to your organization and apply when you upgrade to Pro. They stay valid for 6 months.':
-    'تضاف الأرصدة إلى منظمتك وتتقدم بطلبك عندما ترقى إلى Pro. تظل صالحة لمدة 6 أشهر.',
+    'تضاف الأرصدة إلى مؤسستك وتتقدم بطلبك عندما ترقى إلى Pro. تظل صالحة لمدة 6 أشهر.',
   '{amount} added': '{amount} أضاف',
   '{amount} pending': '{amount} تنتظر البت فيها',
   '{amount} in credits added': '{amount} في الأرصدة الدائنة المضافة',
   '{amount} in credits pending':
     '{amount} في الأرصدة الدائنة في انتظار الانتظار',
   'They are in your organization, ready for when you upgrade.':
-    'إنهم في منظمتك، مستعدون عندما تُرقّي.',
+    'إنهم في مؤسستك، مستعدون عندما تُرقّي.',
   '{done} of {total} done': '{done} من {total} تم القيام به',
   'Sign in to Appwrite from your agent over MCP.':
     'وقّع على Appwrite من وكيلك فوق MCP.',
@@ -27,7 +27,7 @@ export const arOnboardingDictionary: Record<string, string> = {
   'From your app with an SDK, or from your agent with a prompt.':
     'من تطبيقك مع SDK أو من وكيلك مع سرعة.',
   'Added to your organization as soon as each step happens.':
-    'أضف إلى منظمتك بمجرد أن يحدث كل خطوة',
+    'أضف إلى مؤسستك بمجرد أن يحدث كل خطوة',
   'Join {count} developers who starred the open source code.':
     'انضم إلى مطوري {count} الذين قاموا بتصوير شفرة المصدر المفتوح.',
   Star: 'نجم',
@@ -114,12 +114,12 @@ export const arOnboardingDictionary: Record<string, string> = {
   'Threshold alerts on any project usage metric':
     'تحذيرات العتبة على أي مشروع استخدام متري',
   'Your role cannot create projects in this organization. Continue, then ask an owner to create one or to change your role.':
-    'دورك لا يستطيع إنشاء مشاريع في هذه المنظمة. تابع، ثم اطلب من المالك إنشاء واحد أو تغيير دورك.',
+    'دورك لا يستطيع إنشاء مشاريع في هذه المؤسسة. تابع، ثم اطلب من المالك إنشاء واحد أو تغيير دورك.',
   'Connect Appwrite to your agent': 'اتصل بوكيلك Appwrite',
   'Give your coding agent or your app one connection to auth, databases, storage, functions, and sites in {project}.':
-    'أعطِ عامل الترميز أو تطبيقك اتصال واحد إلى أوث، قواعد البيانات، التخزين، الوظائف، والمواقع في {project}.',
+    'أعطِ عامل الترميز أو تطبيقك اتصال واحد إلى أوث، قواعد البيانات، التخزين، الدوال، والمواقع في {project}.',
   'Give your coding agent or your app one connection to auth, databases, storage, functions, and sites.':
-    'أعطِ عامل الترميز أو تطبيقك اتصال واحد إلى أوث، قواعد البيانات، التخزين، الوظائف، والمواقع.',
+    'أعطِ عامل الترميز أو تطبيقك اتصال واحد إلى أوث، قواعد البيانات، التخزين، الدوال، والمواقع.',
   'How will you build with Appwrite?': 'كيف ستبني مع Appwrite؟',
   'Choose how you will build to continue': 'اختر كيف ستبني لتستمر',
   'With an AI agent': 'مع وكيل AI',
@@ -127,7 +127,7 @@ export const arOnboardingDictionary: Record<string, string> = {
     'كود كلود، كودكس، بناء غروك، والمزيد من',
   'With the SDKs and API': 'مع SDKs و APIZ',
   'Web, mobile, and server SDKs, or REST':
-    'Web, mobile, and server SDKs, or REST',
+    'حزم SDK للويب والهواتف والخوادم، أو واجهة REST',
   'Connect via MCP': 'اتصل عبر MCP',
   'Connect your Appwrite account from your coding agent. It signs in with your browser, so there is no API key to manage.':
     'صل حسابك Appwrite من وكيل الترميز الخاص بك. إنه يوقع مع متصفحك ، لذا لا يوجد مفتاح API لإدارة.',
@@ -137,7 +137,7 @@ export const arOnboardingDictionary: Record<string, string> = {
   'Install in {app}': 'تثبيت في {app}Z',
   'Your first prompt': 'أول دفعة لك',
   'Your project': 'مشروعك',
-  'Your API key': 'Your API key',
+  'Your API key': 'مفتاح API الخاص بك',
   'No key yet. Create one to call the API from your server.':
     'لا مفتاح بعد. إنشاء واحد للاتصال API من خادمك.',
   'Create a project first to get an API key.':
@@ -145,7 +145,7 @@ export const arOnboardingDictionary: Record<string, string> = {
   'Connect via CLI': 'اتصل عبر CLI',
   'Install the CLI, sign in with your browser, and link a folder to this project.':
     'ثبت الـ CLI، وقّع مع متصفحك، وربط مجلد بهذا المشروع.',
-  'Choose your SDK': 'Choose your SDK',
+  'Choose your SDK': 'اختر حزمة SDK',
   'Pick what you build with. Everything below follows your choice.':
     'اختر ما تبني به. كل شيء تحت يتبع خيارك.',
   'Your app connects to Appwrite with these two values.':
@@ -174,7 +174,7 @@ export const arOnboardingDictionary: Record<string, string> = {
   'Build a file sharing app {platform} in my Appwrite project "{projectName}", using only Appwrite for the backend: Appwrite Auth for email sign-up and login, Appwrite Storage for uploads with file previews, Appwrite Databases tables for folders and shares, share links that expire using Appwrite Storage file tokens, and an Appwrite Function that runs every night to remove expired shares.{analytics} {launch}':
     'Build a file sharing app {platform} in my Appwrite project "{projectName}", using only Appwrite for the backend: Appwrite Auth for email sign-up and login, Appwrite Storage for uploads with file previews, Appwrite Databases tables for folders and shares, share links that expire using Appwrite Storage file tokens, and an Appwrite Function that runs every night to remove expired shares.{analytics} {launch}',
   'Build a blog {platform} in my Appwrite project "{projectName}", using only Appwrite for the backend: Appwrite Auth so authors can sign up and log in, an Appwrite Databases table for posts with drafts and a publish date, Appwrite Storage for cover images with resized previews, and an Appwrite Function that runs every few minutes to publish scheduled posts on time.{analytics} {launch}':
-    'بناء مدونة {platform} بوصة Appwrite مشروع {projectName} ، باستخدام ZXQXZ فقط Appwrite لـ الخلفية: Appwrite Auth لذا المؤلّفون يُمْكِنُ أَنْ يُوقّعوا ويُسجّلوا في ، a Appwrite جدول بيانات لـ مع نشر تخزين لـ غطاء مع معاينة و Appwrite و Appwrite وظيفة يعمل كل دقائق لنشر المواقع المُجَدَّدة في الوقت. {analytics} {launch}Z',
+    'بناء مدونة {platform} بوصة Appwrite مشروع {projectName} ، باستخدام ZXQXZ فقط Appwrite لـ الخلفية: Appwrite Auth لذا المؤلّفون يُمْكِنُ أَنْ يُوقّعوا ويُسجّلوا في ، a Appwrite جدول بيانات لـ مع نشر تخزين لـ غطاء مع معاينة و Appwrite و Appwrite دالة يعمل كل دقائق لنشر المواقع المُجَدَّدة في الوقت. {analytics} {launch}Z',
   'Build a listings marketplace {platform} in my Appwrite project "{projectName}", using only Appwrite for the backend: an Appwrite Databases table for listings with search and filters by price and location, Appwrite Storage for listing photos with resized previews, Appwrite Auth so people can sign up and save favorites, and an Appwrite Function that seeds 20 sample listings so the app is not empty.{analytics} {launch}':
     'Build a listings marketplace {platform} in my Appwrite project "{projectName}", using only Appwrite for the backend: an Appwrite Databases table for listings with search and filters by price and location, Appwrite Storage for listing photos with resized previews, Appwrite Auth so people can sign up and save favorites, and an Appwrite Function that seeds 20 sample listings so the app is not empty.{analytics} {launch}',
   'with {framework}': 'مع {framework}',

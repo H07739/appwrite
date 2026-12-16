@@ -13,7 +13,7 @@ export const arSolutionsDictionary: Record<string, string> = {
   'Prove the idea': 'إثبات الفكرة',
   'on a real backend.': 'على خلفية حقيقية.',
   'Auth, databases, storage, functions, messaging, and hosting in one project. Start on the Free plan. Move to Pro when people are using the product. The APIs stay the same.':
-    'اوث، قواعد البيانات، التخزين، الوظائف، الرسائل، و الاستضافة في مشروع واحد. ابدأ على الخطة الحرة. انتقل إلى Pro عندما يستخدم الناس المنتج. تبقى APIs كما هي.',
+    'اوث، قواعد البيانات، التخزين، الدوال، الرسائل، و الاستضافة في مشروع واحد. ابدأ على الخطة الحرة. انتقل إلى Pro عندما يستخدم الناس المنتج. تبقى APIs كما هي.',
   'Project live': 'مشروع حي',
   'Same APIs on Free and Pro':
     'نفس الأرقام القياسية لأسعار الفائدة على الحرية والمصلحة',
@@ -31,7 +31,7 @@ export const arSolutionsDictionary: Record<string, string> = {
     'النسخة الأولى تعني عادة أسلاك أوث، قاعدة بيانات، تخزين الملفات، و الاستضافة قبل وجود المنتج. Appwrite هي تلك الخدمات، التي سبق أن تم توصيلها، مع مجموعة واحدة من APIs.',
   'One stack': 'كومة واحدة',
   'Auth, databases, storage, functions, messaging, and sites. One vendor for the first version, and the one after it.':
-    'Auth، قواعد البيانات، التخزين، الوظائف، الرسائل، والمواقع. بائع واحد للنسخة الأولى، والذي يليها.',
+    'Auth، قواعد البيانات، التخزين، الدوال، الرسائل، والمواقع. بائع واحد للنسخة الأولى، والذي يليها.',
   'A working API the same day': 'A working API the same day',
   'Create a project, add a platform, and call the API. There is no cluster to provision first.':
     'إنشاء مشروع إضافة منصة و نداء API ليس تجميع إلى توفير أولا.',
@@ -96,7 +96,7 @@ export const arSolutionsDictionary: Record<string, string> = {
   'Start on the Free plan. Move to Pro in the Console when the business needs higher limits.':
     'ابدأ بخطة الحرية. انتقل إلى برو في الكونسول عندما تحتاج الأعمال التجارية لحدود أعلى.',
   'Each client gets a project with auth, data, files, functions, and hosting. Your team keeps one Console and one way of working. When the engagement ends, the client can run it.':
-    'كل عميل يحصل على مشروع مع إمساك البيانات الملفات الوظائف و الاستضافة فريقك يحتفظ بـ كونسول واحد و طريقة واحدة للعمل عندما تنتهي الخطوبة يستطيع العميل تشغيله',
+    'كل عميل يحصل على مشروع مع إمساك البيانات الملفات الدوال و الاستضافة فريقك يحتفظ بـ كونسول واحد و طريقة واحدة للعمل عندما تنتهي الخطوبة يستطيع العميل تشغيله',
   '3 projects active': '3 مشاريع نشطة عاملة',
   'Your team': 'فريقك',
   'The client': 'العميل',
@@ -105,7 +105,7 @@ export const arSolutionsDictionary: Record<string, string> = {
   'A project per client': 'مشروع لكل عميل',
   'Handoff included': 'وشمل التسليم التسليم',
   'Stack for every client': 'ستيك لكل عميل',
-  'Pricing on the organization': 'تسعير المنظمة',
+  'Pricing on the organization': 'تسعير المؤسسة',
   'Invite the client at handoff': 'دعوة العميل عند التسليم',
   'Host the product you ship': 'استضيف المنتج الذي تشحنه',
   'The client can leave with it': 'يمكن للعميل أن يغادر معها',
@@ -124,7 +124,7 @@ export const arSolutionsDictionary: Record<string, string> = {
     'ولكل عميل مشروعه الخاص به، مع مستخدميه ومفاتيحه وبياناته الخاصة به.',
   'A handoff the client can run': 'تسليم العميل يمكنه تشغيله',
   'Invite them into the organization, or give them the project. They are not stuck on a tool only your team can operate.':
-    'دعهم إلى المنظمة أو أعطهم المشروع. لا يعلقون على أداة فقط فريقك يستطيع العمل.',
+    'دعهم إلى المؤسسة أو أعطهم المشروع. لا يعلقون على أداة فقط فريقك يستطيع العمل.',
   'Hosting in the same project': 'استضافة في نفس المشروع',
   'Ship the site on Appwrite Sites, next to the API the product calls.':
     'شحن الموقع في مواقع Appwrite، بجانب API، يدعو المنتج.',
@@ -135,7 +135,7 @@ export const arSolutionsDictionary: Record<string, string> = {
   'How agencies use it': 'كيف تستخدمه الوكالات',
   'From the first commit to the handoff': 'من الأول يلتزم بتسليمها',
   'Build in your organization. Leave the client with a project they can operate.':
-    'بناء في منظمتك. ترك العميل مع مشروع يمكنهم تشغيله.',
+    'بناء في مؤسستك. ترك العميل مع مشروع يمكنهم تشغيله.',
   'Client work': 'عمل العميل',
   'Project per client': 'المشروع لكل عميل',
   'Users, data, and files stay inside that project.':
@@ -167,14 +167,14 @@ export const arSolutionsDictionary: Record<string, string> = {
   'Can we run many clients on one account?':
     'هل يمكننا تشغيل العديد من العملاء على حساب واحد؟',
   'Yes. Create a project per client. Keep the projects in your organization while you build, and move or share a project when you hand it over.':
-    'نعم. إنشاء مشروع لكل عميل. الاحتفاظ بالمشاريع في منظمتك أثناء بنائه، و التحرك أو المشاركة في مشروع عند تسليمه.',
+    'نعم. إنشاء مشروع لكل عميل. الاحتفاظ بالمشاريع في مؤسستك أثناء بنائه، و التحرك أو المشاركة في مشروع عند تسليمه.',
   'Does the client need their own Appwrite account?':
     'Does the client need their own Appwrite account?',
   'They can. Invite them as members, or have them create an organization and take the project. They use the same Console you do.':
-    'يمكنهم ذلك. دعوتهم كأعضاء، أو جعلتهم ينشئون منظمة ويأخذون المشروع. يستخدمون نفس الكونسول الذي تستخدمه.',
+    'يمكنهم ذلك. دعوتهم كأعضاء، أو جعلتهم ينشئون مؤسسة ويأخذون المشروع. يستخدمون نفس الكونسول الذي تستخدمه.',
   'What do we pay Appwrite?': 'What do we pay Appwrite?',
   'You pay for the plan on the organization that owns the projects. What you charge the client is between you and them.':
-    'تدفع ثمن الخطة على المنظمة التي تملك المشاريع، ما تتقاضىه من العميل هو بينك وبينهم.',
+    'تدفع ثمن الخطة على المؤسسة التي تملك المشاريع، ما تتقاضىه من العميل هو بينك وبينهم.',
   'What if a client needs Enterprise?':
     'ماذا لو كان العميل يحتاج إلى شركة إنتربرايز؟',
   'The project does not need a rewrite. Contact sales with them, or send them to the Enterprise page, when they need SSO, an SLA, or a self-hosted edition.':

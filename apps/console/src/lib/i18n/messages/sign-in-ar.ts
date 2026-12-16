@@ -18,7 +18,7 @@ export const signInArabicMessages: Readonly<Record<string, string>> = {
   'Terms of Service': 'شروط الخدمة',
   and: 'و',
   'Privacy Policy': 'سياسة الخصوصية',
-  'Last used': 'آخر طريقة مستخدمة',
+  'Last used': 'آخر استخدام',
   Or: 'أو',
   'Or continue with': 'أو تابع باستخدام',
   'Sign in with Google': 'تسجيل الدخول باستخدام Google',

@@ -1103,7 +1103,7 @@ export function View({
                         />
                       ) : (
                         <span className="text-[13px] text-muted-foreground/50 italic">
-                          N/A
+                          {t('N/A')}
                         </span>
                       )}
                     </div>

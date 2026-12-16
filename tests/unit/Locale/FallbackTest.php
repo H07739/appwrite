@@ -50,4 +50,24 @@ final class FallbackTest extends TestCase
             $locale->getText('emails.verification.preview')
         );
     }
+
+    public function testArabicEmailAndSmsTemplatesMatchEnglishPlaceholders(): void
+    {
+        $translationsDir = __DIR__ . '/../../../app/config/locale/translations';
+        $english = \json_decode(\file_get_contents($translationsDir . '/en.json'), true, flags: JSON_THROW_ON_ERROR);
+        $arabic = \json_decode(\file_get_contents($translationsDir . '/ar.json'), true, flags: JSON_THROW_ON_ERROR);
+
+        foreach ($english as $key => $source) {
+            if (!\str_starts_with($key, 'emails.') && !\str_starts_with($key, 'sms.')) {
+                continue;
+            }
+
+            $this->assertArrayHasKey($key, $arabic);
+            \preg_match_all('/\{\{[^{}]+\}\}/', $source, $sourcePlaceholders);
+            \preg_match_all('/\{\{[^{}]+\}\}/', $arabic[$key], $arabicPlaceholders);
+            \sort($sourcePlaceholders[0]);
+            \sort($arabicPlaceholders[0]);
+            $this->assertSame($sourcePlaceholders[0], $arabicPlaceholders[0], $key);
+        }
+    }
 }

@@ -7,6 +7,13 @@ import {
   subscribeLanguageDictionaries,
 } from '@/lib/i18n/dictionaries/load'
 
+function lookupTranslation(
+  dictionary: Record<string, string> | undefined,
+  text: string,
+): string {
+  return dictionary && Object.hasOwn(dictionary, text) ? dictionary[text] : text
+}
+
 /**
  * Translate an English source string to the given language.
  * English is the source of truth: unknown strings fall back to English.
@@ -17,8 +24,7 @@ export function translateText(
   language: SupportedLanguage,
 ): string {
   if (language === 'en') return text
-  const dictionary = getLanguageDictionary(language)
-  return dictionary?.[text] ?? text
+  return lookupTranslation(getLanguageDictionary(language), text)
 }
 
 export type Translator = (text: string) => string
@@ -38,7 +44,10 @@ export function useT(): Translator {
     getDictionary,
     getDictionary,
   )
-  return useCallback((text: string) => dictionary?.[text] ?? text, [dictionary])
+  return useCallback(
+    (text: string) => lookupTranslation(dictionary, text),
+    [dictionary],
+  )
 }
 
 /**

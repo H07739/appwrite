@@ -1,10 +1,10 @@
 export const arAdditionalDictionary: Record<string, string> = {
   'Clerk Pro': 'كاتب برو',
-  'Appwrite Pro': 'Appwrite برو برو',
+  'Appwrite Pro': 'Appwrite Pro',
   'Appwrite Free': 'Appwrite Free',
   'Clerk Hobby': '(الكاتب (هوبي',
   'error-handling': 'معالجة الأخطاء',
-  'Appwrite Messaging': 'Appwrite مُراسلة',
+  'Appwrite Messaging': 'Appwrite Messaging',
   'Same privacy model': 'نفس نموذج الخصوصية',
   'Where they differ': 'حيث يختلفون',
   'Bots and AI crawlers removed. No report of what they read.':
@@ -23,7 +23,7 @@ export const arAdditionalDictionary: Record<string, string> = {
   'Plausible counts pageviews and Appwrite counts events, which include pageviews and custom events. Appwrite Pro includes 100K events and five properties, then $3 per additional 100K events.':
     'Plausible counts pageviews and Appwrite counts events, which include pageviews and custom events. Appwrite Pro includes 100K events and five properties, then $3 per additional 100K events.',
   'Appwrite Analytics counts visitors the way Plausible does: no cookies, no stored IP addresses, identifiers that expire daily. Then it adds a free plan, bots and AI agents in plain view, and analytics that live next to your hosting, backend, and Firewall.':
-    'Appwrite التحليلات تحسب الزوار بالطريقة التي يمكن أن تكون قابلة للمسح: لا كعكات، لا عناوين IP المخزنة، محددات تنتهي صلاحيتها يوميا. ثم تضيف خطة مجانية، وروبوتات و AI عوامل في الرؤية الواضحة، و تحليلات تعيش بجانب مضيفك، و الطرف الخلفي، و الجدار الناري.',
+    'Appwrite التحليلات تحسب الزوار بالطريقة التي يمكن أن تكون قابلة للمسح: لا ملفات تعريف الارتباط، لا عناوين IP المخزنة، محددات تنتهي صلاحيتها يوميا. ثم تضيف خطة مجانية، وروبوتات و AI عوامل في الرؤية الواضحة، و تحليلات تعيش بجانب مضيفك، و الطرف الخلفي، و الجدار الناري.',
   'One pageview, default settings': 'عرض صفحة واحد، إعدادات افتراضية',
   'PostHog can be configured for cookieless tracking and IP discarding. Appwrite Analytics works this way out of the box, with no setting to forget.':
     'يمكن تجهيز ما بعد الهوج لتتبع بلا كعك و IP التخلّص. Appwrite Analytics تعمل بهذه الطريقة للخروج من الصندوق، دون إعداد للنسيان.',
@@ -31,7 +31,7 @@ export const arAdditionalDictionary: Record<string, string> = {
   'Appwrite answers traffic questions without identifying anyone. Questions about individual users need identity, which is what PostHog is built around.':
     'Appwrite يجيب على أسئلة حركة المرور دون تحديد أي شخص. الأسئلة عن المستخدمين الأفراد تحتاج إلى هوية، وهذا هو ما بنيت عليه بوست هوغ.',
   'PostHog is a product toolkit built around identifying users. Appwrite Analytics answers the traffic questions most sites actually ask, cookieless and anonymous by default, with bots and AI agents in plain view and your backend and hosting in the same project.':
-    'Posthog هو مجموعة أدوات منتجة بنيت حول تحديد المستخدمين. Appwrite Analytics تجيب على أسئلة حركة المرور معظم المواقع في الواقع تسأل، بدون كعكات و مجهول من الناحية الافتراضية، مع البوتات و AI العملاء في الرؤية الواضحة و الخلفية و الاستضافة في نفس المشروع.',
+    'Posthog هو مجموعة أدوات منتجة بنيت حول تحديد المستخدمين. Appwrite Analytics تجيب على أسئلة حركة المرور معظم المواقع في الواقع تسأل، بدون ملفات تعريف الارتباط و مجهول من الناحية الافتراضية، مع البوتات و AI العملاء في الرؤية الواضحة و الخلفية و الاستضافة في نفس المشروع.',
   'Cloudinary Plus': 'كلاّ، بلّا بدّل',
   'Auth0 B2C Essentials': 'Auth0 B2C أساسيات',
   'Netlify Pro': 'اخبريني بالجديد',
@@ -151,25 +151,25 @@ export const arAdditionalDictionary: Record<string, string> = {
     'لا توجد صفوف مُحمّلة تطابق مع هذا المرشّح',
   'loaded rows': 'تمّ تحميل الصفوف',
   'all loaded': 'كل شيء تم تحميله',
-  'Organization not found for this project': 'لم توجد منظمة لهذا المشروع',
+  'Organization not found for this project': 'لم توجد مؤسسة لهذا المشروع',
   'Access removed': 'أزيلت إمكانية الوصول',
   'Failed to remove access': 'لم يُلغِ الوصول',
   'Apps with access': 'تطبيقات مع الوصول إليها',
   'Marketplace apps installed on your organization that can reach this project.':
-    'تطبيقات سوقية مثبتة على منظمتك والتي يمكنها الوصول إلى هذا المشروع.',
+    'تطبيقات سوقية مثبتة على مؤسستك والتي يمكنها الوصول إلى هذا المشروع.',
   'Failed to load apps with access.': 'فشل تحميل التطبيقات مع وصول.',
   'No apps can access this project.': 'لا تطبيقات يمكنها الوصول لهذا المشروع.',
   'Remove access': 'أزل الوصول',
   'The app can no longer reach this project. It stays installed on the organization and keeps access to its other projects.':
-    'لم يعد بالإمكان الوصول إلى هذا المشروع، فهو يبقى ثابتاً في المنظمة ويحتفظ بإمكانية الوصول إلى مشاريعه الأخرى.',
+    'لم يعد بالإمكان الوصول إلى هذا المشروع، فهو يبقى ثابتاً في المؤسسة ويحتفظ بإمكانية الوصول إلى مشاريعه الأخرى.',
   'This project': 'هذا المشروع',
   'Not verified yet. Verify again once the records are in place.':
-    'لم يتم التحقق بعد تحقق مرة أخرى بمجرد أن يتم وضع السجلات في مكانها',
+    'لم يكتمل التحقّق بعد. أعِد التحقّق بعد ضبط السجلات.',
   'Another project tried to add this domain. Add a TXT record {name} with the value {value}, then verify the domain again.':
-    'مشروع آخر حاول إضافة هذا المجال. أضف سجل TXT {name} مع قيمة {value}، ثم تحقق المجال مرة أخرى.',
+    'حاول مشروع آخر إضافة هذا النطاق. أضف سجل TXT باسم {name} وقيمة {value}، ثم أعِد التحقّق من النطاق.',
   'This domain was added more than 3 days ago, so Appwrite no longer checks it automatically.':
-    'هذا المجال أضيف قبل أكثر من 3 أيام، لذا Appwrite لم يعد يفحصه تلقائياً.',
-  'Prove you own the domain': 'أثبت أنك تملك المجال',
+    'أُضيف هذا النطاق قبل أكثر من 3 أيام، لذلك توقّف Appwrite عن التحقّق التلقائي.',
+  'Prove you own the domain': 'إثبات ملكية النطاق',
   'Import all messaging providers and topics. Subscribers are included when Users is selected, since each subscriber belongs to a user.':
     'استيراد الكل رسائل مورّدي و موضوعات مُدرج مستخدمون اختيار مستخدمون لأن كل مشترك ينتمي إلى مستخدم.',
   'Include messages': 'اضمِن الرسائل',
@@ -218,7 +218,7 @@ export const arAdditionalDictionary: Record<string, string> = {
   'Notified once when the monitor fires and again when it resolves. Pick an escalation instead to notify step by step until someone acknowledges.':
     'تم إخطاره مرة عندما تطلق الشاشة النار ومرة أخرى عندما تحل. اختر تصعيدا بدلا من ذلك للإخطار خطوة خطوة حتى يعترف شخص ما.',
   'No alerts in the {range}': 'لا يوجد إنذار في {range}Z',
-  'Fired {count}× in the {range}': 'Fired {count}× in the {range}',
+  'Fired {count}× in the {range}': 'عدد مرات التفعيل: {count} خلال {range}',
   'Alerts fired': 'لقد أطلقت إنذارات',
   alerts: 'تنبيهات',
   "Couldn't load alerts usage": 'لم أستطع تحميل تنبيهات استخدام الاستخدام',
@@ -258,16 +258,16 @@ export const arAdditionalDictionary: Record<string, string> = {
     'اختر أي العوامل التي يمكن لمستخدميك استخدامها لاستكمال تحدي التوثيق متعدد العوامل. شفرات الاستعادة تبقى دائما متاحة كتراجع.',
   'Enable passkeys': 'مكّن مفاتيح المرور',
   'Passkeys are bound to the domain of your app. Users can sign in with them on that domain and all of its subdomains.':
-    'مفاتيح المرور مرتبطة بمجال تطبيقك. المستخدمون يمكنهم التوقيع معهم على هذا المجال وجميع مجالاته الفرعية.',
-  'Another domain': 'مجال آخر',
-  'Your app domain': 'مجال تطبيقك',
+    'مفاتيح المرور مرتبطة بنطاق تطبيقك. المستخدمون يمكنهم التوقيع معهم على هذا النطاق وجميع مجالاته الفرعية.',
+  'Another domain': 'نطاق آخر',
+  'Your app domain': 'نطاق تطبيقك',
   'Passkeys will work on': 'سيعمل على مفاتيح المرور',
   'No web platform on this domain yet. Add your app as a web platform so users can sign in.':
-    'لا يوجد منصة على هذا المجال بعد. أضف تطبيقك كمنصة على الإنترنت حتى يستطيع المستخدمون التوقيع عليها.',
+    'لا يوجد منصة على هذا النطاق بعد. أضف تطبيقك كمنصة على الإنترنت حتى يستطيع المستخدمون التوقيع عليها.',
   'Add your app as a web platform to suggest its domain.':
-    'أضف تطبيقك كمنصة ويب لتقترح مجاله.',
+    'أضف تطبيقك كمنصة ويب لتقترح نطاقه.',
   "The domain can't be changed once users have created passkeys. Pick the broadest domain you control.":
-    'المجال لا يمكن تغييره بمجرد أن يقوم المستخدمون بإنشاء مفاتيح المرور. اختر أوسع مجال تتحكم به.',
+    'النطاق لا يمكن تغييره بمجرد أن يقوم المستخدمون بإنشاء مفاتيح المرور. اختر أوسع نطاق تتحكم به.',
   '(Android app)': '(تطبيق الروبوت)',
   '(any port)': '(أي ميناء)',
   'Account switching': 'تحويل الحساب',
@@ -278,12 +278,12 @@ export const arAdditionalDictionary: Record<string, string> = {
   'Failed to update account switching policy':
     'فشل في تحديث سياسة تبديل الحسابات',
   'Passkeys are bound to the domain of your app, and work on your web platforms on that domain or its subdomains. A localhost web platform works without a domain for local development.':
-    'مفاتيح المرور مرتبطة بمجال تطبيقك وتعمل على منصات الويب الخاصة بك في ذلك المجال أو مجالاته الفرعية. منصة شبكية محلية تعمل بدون مجال للتنمية المحلية.',
+    'مفاتيح المرور مرتبطة بنطاق تطبيقك وتعمل على منصات الويب الخاصة بك في ذلك النطاق أو مجالاته الفرعية. منصة شبكية محلية تعمل بدون نطاق للتنمية المحلية.',
   'The domain of the app where users sign in, not your Appwrite endpoint. It cannot change once users have passkeys.':
-    'مجال التطبيق حيث يوقع المستخدمون فيه، وليس نقطة النهاية الخاصة بك Appwrite. لا يمكن تغييره بمجرد أن يكون لدى المستخدمين مفاتيح مرور.',
+    'نطاق التطبيق حيث يوقع المستخدمون فيه، وليس نقطة النهاية الخاصة بك Appwrite. لا يمكن تغييره بمجرد أن يكون لدى المستخدمين مفاتيح مرور.',
   'From your platforms:': 'من منصاتكم:',
   'Where passkeys work': 'حيث تعمل مفاتيح المرور',
-  'No web platform on this domain yet.': 'لا يوجد منصة على هذا المجال بعد.',
+  'No web platform on this domain yet.': 'لا يوجد منصة على هذا النطاق بعد.',
   'Set a relying party ID to see where passkeys work.':
     'ضبط اعتماد حزب ID إلى رؤية حيث يعمل.',
   'Manage platforms': 'إدارة منصات',
@@ -387,7 +387,7 @@ export const arAdditionalDictionary: Record<string, string> = {
   'Analytics disabled': 'التحليلات تعطلت',
   'Failed to update analytics': 'فشل في تحديث التحليلات',
   'Track pageviews and visitors without adding a script. Appwrite adds the analytics tracker to pages served on your production domains, and reports them on an analytics property named after the site. Preview deployments are not tracked.':
-    'تتبع الصفحات و الزوار دون إضافة نص. Appwrite يضيف متتبع التحليل إلى الصفحات التي قدمت في مجالات الإنتاج الخاص بك، ويبلغ عنها على خاصية التحليل التي سميت بعد الموقع. لم يتم تتبع نشرات المعاينة. لم يتم تتبع عمليات المعاينة.',
+    'تتبع الصفحات و الزوار دون إضافة نص. Appwrite يضيف متتبع التحليل إلى الصفحات التي قدمت في نطاقات الإنتاج الخاص بك، ويبلغ عنها على خاصية التحليل التي سميت بعد الموقع. لم يتم تتبع نشرات المعاينة. لم يتم تتبع عمليات المعاينة.',
   'Web analytics': 'تحليلات الويب',
   'Enabled - production pages include the tracker.':
     'صفحات الانتاج الممكَّنة تشمل المتعقب .',
@@ -420,12 +420,12 @@ export const arAdditionalDictionary: Record<string, string> = {
     'أعد ربط تثبيت Get قبل أن يمكنك نشر هذا المستودع.',
   'Enter a site name to continue.': 'أدخل اسم موقع ليكمل.',
   'Select a framework to continue.': 'انتقِ إطار إلى متابعة.',
-  'Enter a valid domain to continue.': 'أدخل مجال صالح للاستمرار.',
+  'Enter a valid domain to continue.': 'أدخل نطاق صالح للاستمرار.',
   'Repository unavailable': 'الوديع غير متاح',
   'Configuration incomplete': 'إعدادات غير كاملة',
   'This repository could not be read, so its branches, directories and framework are unavailable and the site cannot be deployed yet.':
     'ولم يتسن قراءة هذا المستودع، ولذلك فإن فروعه وأدلةه وإطاره غير متاحة ولا يمكن بعد نشر الموقع.',
-  'Filter organizations...': 'منظمات تصفية...',
+  'Filter organizations...': 'مؤسسات تصفية...',
   'No matches': 'لا يوجد تطابق',
   'View analytics for this source': 'اعرض تحليلات لهذا المصدر',
   'Not tracking this site yet': 'لم نتعقب هذا الموقع بعد',
@@ -464,19 +464,19 @@ export const arAdditionalDictionary: Record<string, string> = {
   'Catch bugs and security issues before they merge. Choose the repositories to review, and every pull request in them gets a review where it is opened.':
     'اضبط الحشرات و المسائل الأمنية قبل دمجها. اختر المستودعات لمراجعتها، وكل طلب سحب فيها يحصل على مراجعة حيث تم فتحها.',
   'Checking installation…': '.... التحقق من التركيب',
-  'Screenshot {number} of {name}': 'Screenshot {number} of {name}',
+  'Screenshot {number} of {name}': 'لقطة الشاشة رقم {number} من {name}',
   'App uninstalled': 'لم يُجمع أصل لا',
   'Failed to uninstall app': 'فشل في إلغاء تثبيت التطبيق',
-  'Installed apps': 'التطبيقات المثبتة في التطبيقات المثبتة',
+  'Installed apps': 'التطبيقات المثبّتة',
   'Apps installed on this organization and the scopes they were granted. Uninstalling an app revokes its access tokens.':
-    'التطبيقات المثبتة على هذه المنظمة والنطاقات التي منحت لها. إلغاء تطبيق يلغي رموز الدخول.',
+    'التطبيقات المثبتة على هذه المؤسسة والنطاقات التي منحت لها. إلغاء تطبيق يلغي رموز الدخول.',
   'Failed to load installed apps': 'فشل تحميل التطبيقات المثبتة',
   'No installed apps': 'لا تطبيقات مثبتة',
   'Apps you install from the marketplace appear here.':
     'التطبيقات التي قمت بتركيبها من السوق تظهر هنا.',
   'Uninstall app': 'إلغاء تثبيت التطبيق',
   'The app loses access to this organization immediately and its installation tokens stop working. You can install it again later.':
-    'التطبيق يفقد الوصول إلى هذه المنظمة فوراً وتوقف رموز تركيبها عن العمل. يمكنك تثبيتها مرة أخرى لاحقاً.',
+    'التطبيق يفقد الوصول إلى هذه المؤسسة فوراً وتوقف رموز تركيبها عن العمل. يمكنك تثبيتها مرة أخرى لاحقاً.',
   'Installed by': 'تم تجميعها بواسطة',
   'No project access': 'لا يمكن الوصول إلى المشاريع',
   'View in marketplace': 'نظرة في السوق',
@@ -485,19 +485,19 @@ export const arAdditionalDictionary: Record<string, string> = {
   'Failed to update access': 'لم يُحدّث الوصول إلى الموقع',
   'Choose which projects this app can reach. Saving also grants any scopes the app added since it was installed, and signs it out so it picks up the new access.':
     'اختر أي مشاريع يمكن لهذا التطبيق أن يصل إليها. حفظ أي نطاقات أيضاً يعطي التطبيق الذي أضيف منذ تثبيته، ويوقع عليه ليلتقط الوصول الجديد.',
-  'This organization has no projects yet.': 'هذه المنظمة ليس لديها مشاريع بعد',
+  'This organization has no projects yet.': 'هذه المؤسسة ليس لديها مشاريع بعد',
   'Add who step {step} notifies': 'أضف من سيخطو خطوة {step} يُخطرُ',
   'This organization is managed by Appwrite. Contact support to change plans.':
-    'تتولى إدارة هذه المنظمة Appwrite. الاتصال لدعم تغيير الخطط.',
+    'تتولى إدارة هذه المؤسسة Appwrite. الاتصال لدعم تغيير الخطط.',
   'Select a plan to continue.': 'اختر خطة للاستمرار.',
   'Add a payment method.': 'أضف طريقة للدفع',
   'Finish adding your payment method.': 'أنهي إضافة طريقة الدفع.',
-  'You already have a free organization.': 'لديك بالفعل منظمة حرة.',
+  'You already have a free organization.': 'لديك بالفعل مؤسسة حرة.',
   'Select a different plan to continue.': 'اختر خطة مختلفة للاستمرار.',
   'Resolve the issues listed above to continue.':
     'حل المسائل المذكورة أعلاه على أن تستمر.',
   'Finish adjusting your organization for the target plan.':
-    'أنهي تعديل منظمتك لخطة الهدف',
+    'أنهي تعديل مؤسستك لخطة الهدف',
   'Tell us why you are downgrading.': 'أخبرنا لماذا أنت تُقلل من مستوى التخرج.',
   'This plan change is blocked': 'هذا التغيير في الخطة تم حجبه',
   'The selected plan does not support the':
@@ -513,7 +513,7 @@ export const arAdditionalDictionary: Record<string, string> = {
     'ويجب أن يتلقى دور واحد على الأقل تنبيهات بشأن الميزانية.',
   'Nothing is removed yet, you can still edit this selection before the plan change.':
     'لا شيء أزيل بعد، يمكنك تحرير هذا الاختيار قبل تغيير الخطة.',
-  'Client URL': 'Client URL',
+  'Client URL': 'رابط العميل',
   'Token has been revoked': '(لقد تم إلغاء (توكين',
   'Failed to revoke token': 'فشل في إلغاء الرمز الرمزي',
   'Loading tokens': 'جاري تحميل الرموز الرمزية',
@@ -530,11 +530,11 @@ export const arAdditionalDictionary: Record<string, string> = {
   'Ask Claude': 'اسأل كلود',
   'Case closed? That part is up to you.': 'القضية أغلقت هذا الجزء يعود لك',
   'view your identity': 'اعرض هويتك',
-  'fully manage your Appwrite account': 'fully manage your Appwrite account',
+  'fully manage your Appwrite account': 'إدارة حسابك في Appwrite بالكامل',
   'access the projects you choose': 'الوصول إلى المشاريع التي تختارها',
-  'manage the organizations you choose': 'إدارة المنظمات التي تختارها',
+  'manage the organizations you choose': 'إدارة المؤسسات التي تختارها',
   'is requesting access to your Appwrite account.':
-    'is requesting access to your Appwrite account.',
+    'يطلب الوصول إلى حسابك في Appwrite.',
   'Allow all': 'اسمحي لكل شخص',
   'Allow access to': 'السماح بالوصول إلى',
   'Read + Write': 'إقرأْ + إكتبْ',
@@ -560,11 +560,11 @@ export const arAdditionalDictionary: Record<string, string> = {
   'Pick at least one project, or':
     'اختر على الأقل مشروعاً واحداً أو على الأقل مشروع واحد',
   'gets no project access.': 'لا تحصل على أي وصول إلى المشروع.',
-  'Organization access': 'وصول المنظمة إلى الخدمات',
-  'Choose which organizations': 'اختر أي المنظمات تختار؟',
+  'Organization access': 'وصول المؤسسة إلى الخدمات',
+  'Choose which organizations': 'اختر أي المؤسسات تختار؟',
   'Pick at least one organization, or':
-    'اختر على الأقل منظمة واحدة، أو اختيار منظمة واحدة على الأقل، أو',
-  'gets no organization access.': 'لا تحصل على أي وصول من المنظمة.',
+    'اختر على الأقل مؤسسة واحدة، أو اختيار مؤسسة واحدة على الأقل، أو',
+  'gets no organization access.': 'لا تحصل على أي وصول من المؤسسة.',
   "You'll be returned to": 'سوف تعودين إلى حياتك',
   'After authorizing, return to your device': 'بعد التصريح، عد إلى جهازك',
   'You can revoke access anytime': 'يمكنك إلغاء الدخول في أي وقت',
@@ -584,14 +584,14 @@ export const arAdditionalDictionary: Record<string, string> = {
     'إذا لم يعاد توجيهكم، يرجى النقر على ما يلي:',
   link: 'وصلة وصل',
   'Your OAuth login flow is missing a proper redirect URL. Please check the':
-    'Your OAuth login flow is missing a proper redirect URL. Please check the',
+    'يلزم رابط إعادة توجيه صالح لإتمام تسجيل الدخول عبر OAuth. راجع',
   'OAuth docs': 'دساتير OAuth',
   'and send request for new session with a valid callback URL.':
     'وأرسل طلب جلسة جديدة مع دعوة صالحة URL.',
   'Allow browser notifications to hear about build completion, even from another tab.':
     'اسمح لإخطارات المتصفح أن تسمع عن اكتمال البناء، حتى من لسان آخر.',
   'Appwrite Beep pushes your alerts as they fire, with Acknowledge, Snooze and Mute.':
-    'Appwrite Beep pushes your alerts as they fire, with Acknowledge, Snooze and Mute.',
+    'يرسل Appwrite Beep التنبيهات فور تفعيلها ويتيح تأكيد استلامها أو تأجيلها أو كتمها.',
   'Get these alerts on your phone': 'ضع هذه التحذيرات على هاتفك',
   'Appwrite Beep pushes alerts as they fire, so you can acknowledge one from anywhere. Critical alerts ring through silent mode.':
     'Appwrite بيب يدفع تنبيهات بينما تطلق النار، لذا يمكنك التعرف على واحد من أي مكان. تنبيهات حرجة تدق خلال وضع صامت.',
@@ -603,7 +603,7 @@ export const arAdditionalDictionary: Record<string, string> = {
   'View full changelog': 'عرض كامل لغّة التغيير',
   'Remove {name}': 'أزلْ {name}',
   'Search roles and members...':
-    '..........................................................................................................',
+    'البحث في الأدوار والأعضاء...',
   'Every member with this role': 'كل عضو له هذا الدور',
   'Could not switch account.': 'يمكن أن ليس تغيير حساب.',
   'Could not add an account.': 'لا يمكن إضافة حساب.',
@@ -625,7 +625,7 @@ export const arAdditionalDictionary: Record<string, string> = {
   'Notification actions': 'إجراءات الإخطار',
   'Snooze pushes': 'يدفع القُمم المُغفوة',
   'Pause mobile pushes from every organization':
-    'دفعات متنقلة مؤقتة من كل منظمة',
+    'دفعات متنقلة مؤقتة من كل مؤسسة',
   'Resume pushes': 'استمر في الدفع',
   'Filter notifications': 'أخطرت بالمرشحين',
   'Could not update the notification': 'لم أتمكن من تحديث الإخطار',
@@ -657,7 +657,7 @@ export const arAdditionalDictionary: Record<string, string> = {
   'Get a push when an alert stops firing':
     'احصل على دفعة عندما يتوقف الإنذار عن إطلاق النار',
   'Muted organizations send no pushes, including budget alerts.':
-    'المنظمات المُستَعَدّة لا ترسل أي دفعات، بما في ذلك تنبيهات الميزانية.',
+    'المؤسسات المُستَعَدّة لا ترسل أي دفعات، بما في ذلك تنبيهات الميزانية.',
   'Snoozed until': 'غفو حتى الآن',
   'Pushes from': 'دفعات من',
   'Muted projects': 'مشاريع تجري تجري تحتها مشاريع',
@@ -698,7 +698,7 @@ export const arAdditionalDictionary: Record<string, string> = {
   'The magic URL is missing required parameters.':
     'السحر URL مفقود البارامترات المطلوبة.',
   'The email or password is incorrect.':
-    'البريد الإلكتروني أو كلمة السر غير صحيح.',
+    'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
   'Too many attempts. Try again later.':
-    'الكثير من المحاولات حاول مرة أخرى لاحقاً',
+    'محاولات كثيرة. حاول مرة أخرى لاحقًا.',
 }

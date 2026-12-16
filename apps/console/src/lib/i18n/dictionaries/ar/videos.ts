@@ -26,7 +26,7 @@ export const arVideosDictionary: Record<string, string> = {
   videos: 'فيديوهات الفيديو',
   'this video': 'هذا الفيديو',
   optional: 'اختياري اختياري',
-  'Create video': 'إنشاء ملف هذا',
+  'Create video': 'إنشاء فيديو',
   'No videos yet': 'لا فيديوهات بعد',
   'Create a video from a Storage file to encode adaptive HLS, DASH, and CMAF streams.':
     'إنشاء فيديو من تخزين ملفّ إلى تكيّف HLS و DASH و CMAF تيارات.',
@@ -58,7 +58,7 @@ export const arVideosDictionary: Record<string, string> = {
   Encoded: 'تم تشفرد',
   Uploading: 'جاري التحميل',
   'Create profile': 'إنشاء ملفّ التوصيف',
-  'Custom profile': 'لا، لا',
+  'Custom profile': 'ملف تعريف مخصّص',
   'Create custom profile': 'إنشاء مخصص التوصيف',
   'Choose a preset to add a rendition quality. Video codec is chosen by the server when encoding.':
     'اختر إلى إضافة تسليم جودة فيديو رمز هو مُنتقى أداء خادم ترميز.',
@@ -166,7 +166,7 @@ export const arVideosDictionary: Record<string, string> = {
     'إضافة أو SRT ملفات من تخزين كل HLS و DASH و CMAF قائمة البيانات',
   'Attach a WebVTT or SRT file from Storage. Subtitles are segmented to match the stream and listed in every manifest.':
     'Attach a WebVTT or SRT file from Storage. Subtitles are segmented to match the stream and listed in every manifest.',
-  'Subtitle file': 'hath / / / /',
+  'Subtitle file': 'ملف الترجمة',
   'Subtitle files must be WebVTT (text/vtt), SRT (application/x-subrip), or plain text.':
     'يجب أن تكون ملفات الترجمة الفرعية WebVTT (نص/vtt)، SRT (تطبيق/x- subrip)، أو النص البسيط.',
   'Select subtitle file': 'انتقِ مَلَفَّةً مُنتَقى',
@@ -176,7 +176,7 @@ export const arVideosDictionary: Record<string, string> = {
   'Select language': 'اختر لغة',
   'No languages found': 'لم توجد لغات',
   "Shown in the player's subtitle menu. Letters, numbers, spaces, and - . , ( ) _ ' only.":
-    'تظهر في قائمة المشغل الفرعية للعنوان. رسائل، أرقام، فراغات، و --------',
+    'يظهر في قائمة الترجمة في المشغّل. الأحرف والأرقام والمسافات والرموز - . , ( ) _ \' مسموح بها.',
   'Default subtitle': 'افتراضي العنوان الفرعي الافتراضي',
   'Players turn this subtitle on automatically.':
     'اللاعبون يشغّلون هذا العنوان على تلقائي.',
@@ -197,9 +197,9 @@ export const arVideosDictionary: Record<string, string> = {
   'Available once a rendition is ready.': 'متاح بمجرد أن يكون التسليم جاهزاً',
   'Stream format': 'شكل الإطارات',
   'Original file': 'الأصل',
-  'No ready HLS renditions': 'No ready HLS renditions',
-  'No ready DASH renditions': 'No ready DASH renditions',
-  'No ready CMAF renditions': 'No ready CMAF renditions',
+  'No ready HLS renditions': 'لا توجد صيغ HLS جاهزة',
+  'No ready DASH renditions': 'لا توجد صيغ DASH جاهزة',
+  'No ready CMAF renditions': 'لا توجد صيغ CMAF جاهزة',
   'No ready renditions': 'لا تسليمات جاهزة',
   'Processing renditions': 'تجهيز عمليات التسليم',
   'View renditions': 'عرض عمليات التسليم',
@@ -250,7 +250,7 @@ export const arVideosDictionary: Record<string, string> = {
   'Show remaining time': 'أظهر الوقت المتبقي',
   'Show elapsed time': 'أظهر الوقت المنقضي',
   Mute: '(ميوت)',
-  Unmute: 'غيرماط غير د غير د غير د غير دون غير د غير د غير د',
+  Unmute: 'إلغاء الكتم',
   Volume: 'المجلد',
   'Playing the original Storage file. Switch to HLS, DASH, or CMAF to test adaptive streaming.':
     'تشغيل ملف التخزين الأصلي. بدّل إلى HLS أو DASH أو CMAF لاختبار التدفق التكيفي.',
@@ -374,7 +374,7 @@ export const arVideosDictionary: Record<string, string> = {
   Debugger: 'ديبوغر',
   'Encoding profiles': 'لمحات عن الترميز',
   'Select a video': 'اختر فيديو',
-  'Stream video with Appwrite': 'Stream video with Appwrite',
+  'Stream video with Appwrite': 'بثّ الفيديو باستخدام Appwrite',
   'Pick a video from the list to play it, encode renditions, add subtitles, and get streaming URLs.':
     'اختر فيديو من القائمة لتشغله، تشفير عمليات التسليم، إضافة ترجمات، والحصول على مسارات البث.',
   'Turn files in Storage into adaptive streams that play smoothly on any device and connection.':
@@ -419,7 +419,7 @@ export const arVideosDictionary: Record<string, string> = {
     'حفظ إطار معاينة ليس متوفر. الفيديو API لا يستطيع تعيين إطار ملصق فيديو.',
   'Sprite sheet': '(سبريت) ورقة',
   'Ready to stream': 'جاهز لتَنْسيب',
-  'HLS manifest URL': 'HLS manifest URL',
+  'HLS manifest URL': 'رابط ملف بيان HLS',
   'Copy HLS manifest URL': 'نسخ HLS بيان URL',
   chunks: 'قطع أو قطع أو',
   'Choose a video or audio file from Storage. The file stays in its bucket, and you can encode renditions for adaptive streaming.':
@@ -493,7 +493,7 @@ export const arVideosDictionary: Record<string, string> = {
   'Timeline file': 'الوقت الذي لا يليه',
   'A WebVTT file that maps time ranges to sprite sheet regions. Point your player thumbnail option at this URL.':
     'ملف WebVTT الذي يرسم حدود الوقت إلى مناطق الصفائح. وجه خيار الظفر المصغر للاعبك في هذا URL.',
-  'Timeline URL': 'Timeline URL',
+  'Timeline URL': 'رابط الخط الزمني',
   'First lines': 'الخطوط الأولى',
   'Preview image': 'معاينة صورة صورة',
   'Give a master manifest URL to any HLS or DASH player. It lists every ready rendition and subtitle, and the player picks the best quality for each viewer.':
@@ -533,7 +533,7 @@ export const arVideosDictionary: Record<string, string> = {
   'Advanced. Players reach these from the master manifest. Use them to debug one quality level or fetch a single segment.':
     'متقدم اللاعبون يصلون هذه من قائمة بيانات المُعلم. استخدمهم لتنقية مستوى جودة واحد أو جلب جزء واحد.',
   'Stream index': 'مُدّرسة الإطارات',
-  'Segment ID': 'Segment ID',
+  'Segment ID': 'معرّف المقطع',
   'From the media playlist': 'من قائمة تشغيل وسائل الإعلام',
   'Media playlist': '(أ) لا توجد قائمة تشغيل لوسائط الإعلام',
   'DASH has no per-stream playlist. Segments are listed in the MPD.':
@@ -648,7 +648,7 @@ export const arVideosDictionary: Record<string, string> = {
   '{seconds} s is downloaded ahead of the playhead, enough to ride out network hiccups.':
     '{seconds} s تم تحميلها قبل رأس اللعب، بما يكفي لركوب من الحازوقات الشبكة.',
   'Only {seconds} s is downloaded ahead. Playback may stall if the network slows down.':
-    'Only {seconds} s is downloaded ahead. Playback may stall if the network slows down.',
+    'حُمّلت {seconds} ثانية فقط مسبقًا. قد يتوقّف التشغيل مؤقتًا إذا تباطأ اتصال الشبكة.',
   'Almost nothing is downloaded ahead of the playhead. Playback is likely to stall.':
     'لا شيء تقريباً يتم تحميله قبل لعبة الرأس. من المحتمل أن يماطل.',
   'Ready to play': 'مستعد للعب',
@@ -729,7 +729,7 @@ export const arVideosDictionary: Record<string, string> = {
   Lines: 'الخطوط',
   'Copy contents': 'ن',
   'Filter events...':
-    '............................................................................',
+    'ترشيح الأحداث...',
   Info: 'معلومات عن المعلومات',
   Warnings: 'تحذيرات',
   'Copy log': 'نُسخ سجل سجل',
@@ -751,7 +751,7 @@ export const arVideosDictionary: Record<string, string> = {
   'Codec support': 'مُدَعِّمُ مُشَوَّدَةِ الدعمِ',
   'Playback capabilities': 'قدرات ال_ تشغيل ال_ تشغيل',
   'Media Source Extensions': 'مُوسّع مصادر وسائل الإعلام',
-  'Native HLS': 'Native HLS',
+  'Native HLS': 'دعم HLS المدمج',
   'Picture in picture': 'صورة في الصورة',
   'Display and network': 'العرض والشبكة',
   Screen: 'شاشة الشاشة',
@@ -777,7 +777,7 @@ export const arVideosDictionary: Record<string, string> = {
   'Export session': 'جلسة تصدير',
   Native: 'السكان الأصليون',
   'Press 1 to 6 to switch sections': 'اضغط من 1 إلى 6 لتبديل الأقسام',
-  Snapshot: 'مُطلقاً طلقة طلقة طلق نارياً على مَمْسِِِِِِ',
+  Snapshot: 'لقطة',
   Seek: 'أبحثي عني',
   Play: 'تلعب',
   'Reset session data': 'أعد تعيين بيانات الجلسة',
@@ -837,7 +837,7 @@ export const arVideosDictionary: Record<string, string> = {
     'ملف المصدر لا يزال قيد التحقيق. حاول مرة أخرى عند بدء الترميز أو الانتهاء.',
   'Encoding settings': 'إعدادات الترميز',
   Demo: '(دمو)',
-  'Advanced settings': 'لا، لا',
+  'Advanced settings': 'الإعدادات المتقدمة',
   'Serves both HLS and DASH.': 'يخدم كلا من HLS و DASH.',
   'Plays natively on Safari and iOS.':
     'يلعبون في الوطن في رحلات سفاري و آي أو إس.',
@@ -880,9 +880,9 @@ export const arVideosDictionary: Record<string, string> = {
   'Up to': 'حتى الآن',
   'Choose a video or audio file.': 'اختر فيديو أو صوت ملفّ.',
   'The file stays in its bucket. Nothing is copied.':
-    'الملف يبقى في دلوه. لا شيء نسخ.',
+    'يبقى الملف في حاوية التخزين دون نسخه.',
   'Loading file...': 'جاري تحميل الملف...',
-  'Too large for the selected bucket.': 'كبير جداً للدلو المختار.',
+  'Too large for the selected bucket.': 'يتجاوز الحجم الحدّ المسموح في حاوية التخزين المحدّدة.',
   'Open movies by Blender Studio, served from Wikimedia Commons. The file is downloaded in your browser and uploaded to the selected bucket.':
     'افلام مفتوحة من قبل استوديو بلندر، قدمت من ويكيميديا كومنز. الملف تم تحميله في متصفحك وتم تحميله إلى حاوية التخزين المختار.',
   'Create Videos bucket': 'إنشاء فيديوهات حاوية التخزين',
@@ -892,7 +892,7 @@ export const arVideosDictionary: Record<string, string> = {
     'الملف المُحمّل مُخزّن هنا و سيبقى في المخزن.',
   'Drop a video or audio file from your computer.':
     'أسقطْ فيديو أَو ملفّ صوت من حاسوبكَ.',
-  'Choose from Storage': 'اختر من المخزن',
+  'Choose from Storage': 'اختيار من التخزين',
   'Use a file that is already in a bucket.':
     'استخدم ملفاً موجود بالفعل في حاوية التخزين.',
   'Try a demo video': 'جربي فيديو عرضي',
@@ -969,21 +969,21 @@ export const arVideosDictionary: Record<string, string> = {
   'No cues': 'لا توجد إشارات',
   'No cues match your search': 'لا توجد إشارات تطابق بحثك',
   'Search cues...':
-    '......................................................................',
+    'البحث في مقاطع الترجمة...',
   'Only cues with issues': 'فقط الإشارات مع القضايا',
   'No cues yet. Play the video and press N to add a cue at the playhead, or import a WebVTT or SRT file.':
     'لا توجد إشارات بعد. شغل الفيديو و اضغط على N لإضافة إشارة في لعبة الرأس، أو استيراد ملف أو ملف SRT.',
   'Select a cue in the list or on the timeline to update it.':
     'انتقِ إشارة بوصة قائمة أو يعمل جدول زمني إلى تحديث الإيطالية.',
   '{count} cues selected': '{count} الإشارات المنتقاة',
-  'Cue {index} of {total}': 'Cue {index} of {total}',
+  'Cue {index} of {total}': 'مقطع الترجمة {index} من {total}',
   'Merge with next cue': 'ادمج مع التالي تزامر',
-  'Delete cue': 'هذا',
+  'Delete cue': 'حذف مقطع الترجمة',
   'Set start to playhead': 'ضبط تشغيل إلى تشغيل رئيس',
   'Set end to playhead': 'ضبط إلى لعبة رأس',
   'Use playhead': 'إستعمل لعبة الرئيس',
   'Cue text': 'نصّكَ مُنتَج',
-  '{value} chars/sec': '{value} Chars/sec',
+  '{value} chars/sec': '{value} حرف/ثانية',
   'Longest line: {value}': 'أطول خط: {value}Z',
   'Lines: {value}': 'الخطوط: {value}Z',
   'Empty cue': 'فارغ',
@@ -1016,7 +1016,7 @@ export const arVideosDictionary: Record<string, string> = {
   'Seconds or a timestamp. Use a negative value to show cues earlier, e.g. -1.5 or -0:02.000.':
     'ثوان أو وقت الوقت الوقت خانة استخدام سالب قيمة إلى إظهار أو',
   'All cues': 'كلّ الإشارات',
-  'Selected cues': 'لا، لا',
+  'Selected cues': 'مقاطع الترجمة المحدّدة',
   Shift: 'نقل نقل',
   'Cue timings shifted': 'تم تحويل التوقيت',
   'Fix overlaps': 'اضبط التداخلات',
@@ -1130,8 +1130,8 @@ export const arVideosDictionary: Record<string, string> = {
     'اللاعبون يشغّلون هذا العنوان تلقائياً.',
   'Select caption file': 'انتقِ عنوان ملفّ',
   'Attach a WebVTT or SRT file from Storage. Captions are segmented to match the stream and listed in every manifest.':
-    'Attach a WebVTT or SRT file from Storage. Captions are segmented to match the stream and listed in every manifest.',
-  'Caption URL': 'Caption URL',
+    'أرفق ملف WebVTT أو SRT من التخزين. تُقسّم الترجمة لتتوافق مع مقاطع البث وتُدرج في كل ملف بيان.',
+  'Caption URL': 'رابط الترجمة',
   'Copy HLS caption URL': 'نسخ HLS عنوان الرأس URLZ',
   'Copy DASH caption URL': 'نسخ DASH عنوان الرأس URLZ',
   'Copy CMAF caption URL': 'نسخ CMAF عنوان الرأس URLZ',

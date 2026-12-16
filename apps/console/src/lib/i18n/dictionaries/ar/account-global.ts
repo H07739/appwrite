@@ -1,10 +1,10 @@
 export const arAccountGlobalDictionary: Record<string, string> = {
-  'Join an organization': 'انضم إلى منظمة',
-  'No organizations for this account': 'ولا توجد منظمات لهذا الحساب',
+  'Join an organization': 'انضم إلى مؤسسة',
+  'No organizations for this account': 'ولا توجد مؤسسات لهذا الحساب',
   'This account is not a member of any organization. Exit impersonation to return to your operator session, or ask an organization owner to invite this user.':
-    'هذا الحساب ليس عضو من أي من خروج إلى إلى أو منظمة مالك دعوة مستخدم.',
+    'هذا الحساب ليس عضو من أي من خروج إلى إلى أو مؤسسة مالك دعوة مستخدم.',
   'This account is not a member of any organization. Ask an organization owner to invite you, or use Account in the menu to manage your profile.':
-    'هذا الحساب ليس عضو في أي منظمة. اسأل مالك المؤسسة أن يدعوك أو استخدام الحساب في القائمة لإدارة ملفك الشخصي.',
+    'هذا الحساب ليس عضو في أي مؤسسة. اسأل مالك المؤسسة أن يدعوك أو استخدام الحساب في القائمة لإدارة ملفك الشخصي.',
   'Your account is ready. Ask an organization owner to invite you, then accept the invitation in your email to access existing projects.':
     'حسابك جاهز. اسأل مالك المؤسسة أن يدعوك، ثم تقبل الدعوة في بريدك الإلكتروني للدخول إلى المشاريع القائمة.',
   '123 Main St': '123 سانت رئيسية',
@@ -19,11 +19,11 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Add payment method': 'إضافة طريقة الدفع',
   Address: 'العنوان',
   'Address Line 2': 'العنوان الخط 2',
-  'All sessions have been deleted': 'حُذفت جميع الدورات',
+  'All sessions have been deleted': 'تم حذف جميع الجلسات',
   'Apt, suite, etc. (optional)': 'ملائمة، جناح، الخ. (اختياري)',
   Application: 'تطبيق',
   'Application access has been revoked': 'تم إلغاء الوصول إلى الطلب',
-  Applications: 'لا',
+  Applications: 'التطبيقات',
   "Applications you've authorized to access your Appwrite account.":
     'الطلبات التي قمت بتفويضها للدخول إلى حسابك Appwrite.',
   Affiliates: 'الشركاء بالعمولة',
@@ -51,36 +51,36 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Time after signup during which a Pro upgrade still counts for you':
     'الوقت بعد الاشتراك الذي لا يزال فيه ترقية المحترفين يحسب لك',
   'When a referred user upgrades to Pro, you receive $15 in organization credits.':
-    'عندما يقوم مستخدم بإحالة ترقية إلى Pro، تحصل على 15 دولاراً في حسابات المنظمة.',
+    'عندما يقوم مستخدم بإحالة ترقية إلى Pro، تحصل على 15 دولاراً في حسابات المؤسسة.',
   'All links': 'كلّ الروابط',
   'Attribution window': 'أسند النافذة',
   Attributed: 'تم توزيعه',
   Claim: 'المطالبة',
   Claimed: 'المطالبون',
   'Claim credits': 'مبالغ دائنة المطالبــة',
-  Clicks: 'إنقرات',
+  Clicks: 'النقرات',
   clicks: 'ينقر',
   'Choose an organization you own to receive these affiliate credits.':
-    'اختر منظمة تملكها لتحصل على هذه القروض المنتسبة.',
+    'اختر مؤسسة تملكها لتحصل على هذه القروض المنتسبة.',
   'Could not load affiliate analytics': 'لا يمكن تحميل تحليل تابع',
   Converted: 'حوّل إلى',
-  Conversions: 'التحويلات التحويلات',
+  Conversions: 'التحويلات',
   conversions: 'التحويلات',
   'Copy invite': 'انسخ نسخ دعوة دعوة',
   'Create link': 'إنشاء وصلة',
   'Create a shareable invite link. The link ID is your referral code.':
     'أنشئ وصلة دعوة يمكن المشاركة فيها. الرابط ID هو رمز الإحالة.',
   'Create or join an organization you own to claim credits.':
-    'إنشاء أو الانضمام إلى منظمة تمتلكها للمطالبة بالائتمانات.',
+    'إنشاء أو الانضمام إلى مؤسسة تمتلكها للمطالبة بالائتمانات.',
   'Create shareable links and earn $15 in credits when a referred user upgrades to Pro. Attribution lasts 180 days.':
     'إنشاء روابط مشتركة و كسب 15 دولاراً كائتمانات عندما يقوم مستخدم محول بالترقيات إلى Pro. الإسناد يدوم 180 يوماً.',
-  'Credits claimed for organization': 'الأرصدة الدائنة المطالب بها للمنظمة',
+  'Credits claimed for organization': 'الأرصدة الدائنة المطالب بها للمؤسسة',
   '1 pending reward': 'واحد في انتظار المكافأة',
   'Credits earned from converted referrals. Claim pending rewards to an organization you own.':
-    'الأرصدة التي كسبتها من تحويلات الإحالات، مطالبة بمكافآت إلى حين وصولك إلى منظمة تملكها',
+    'الأرصدة التي كسبتها من تحويلات الإحالات، مطالبة بمكافآت إلى حين وصولك إلى مؤسسة تملكها',
   'Delete link': 'تحذف الوصلة',
   'Existing referrals and rewards keep their history. New visits to this invite URL will stop working.':
-    'Existing referrals and rewards keep their history. New visits to this invite URL will stop working.',
+    'يبقى سجل الإحالات والمكافآت الحالية محفوظًا. سيتوقّف رابط الدعوة عن استقبال الزيارات الجديدة.',
   'Expires at': 'تنتهي صلاحيته في الوقت المحدد',
   'Failed to claim credits': 'لم يطالب بائتمانات',
   'Failed to copy invite link': 'فشل نسخ من دعوة الوصلة',
@@ -90,7 +90,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Invite link': 'الحلقة الدعائية',
   'Invite link copied': 'ادعى أنّكِ نُسختِ الوصلة',
   'Invite link visits': 'زيارات الاتصال مع الدعوة',
-  'Leave blank to auto-generate': 'اترك فراغاً للتملق الآلي',
+  'Leave blank to auto-generate': 'اتركه فارغًا للإنشاء تلقائيًا',
   'Link ID': '(أ) الوصلة ID',
   Link: 'وصلة الوصل',
   Links: 'الروابط',
@@ -129,7 +129,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'أنشئ أول وصلة دعوة إلى بدء إحالة المستخدمين.',
   'Signups attributed to your invite links. Converted referrals earn you credits.':
     'تُعزى إلى وصلات الدعوة. الإحالات المحولة تكسبك رصيداً.',
-  Signups: 'توقيع',
+  Signups: 'عمليات إنشاء الحساب',
   signups: 'توقيع',
   Untitled: 'غير عنوان',
   'Are you sure you want to delete this billing address? This action cannot be undone.':
@@ -157,7 +157,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   authorizations: 'أذ أذونات',
   'authorizations. You may need to authorize it again to use it.':
     'إذن، قد تحتاج إلى الإذن له مرة أخرى لاستخدامه.',
-  'Client ID': 'Client ID',
+  'Client ID': 'معرّف العميل',
   'Hide authorizations': 'إخفاء الأذون',
   'Revoke all': 'أبطل كل شيء',
   'Revoking will remove all': 'سوف يزيل التراجع كل شيء',
@@ -166,43 +166,43 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'تعذر إلغاء بعض الأذونات. رجاء حاول مرة أخرى.',
   'This application has been authorized multiple times, likely because it registers a new OAuth client on each connection.':
     'تم الإذن بهذا التطبيق عدة مرات، على الأرجح لأنه يسجل عميلاً جديداً من OAuth على كل اتصال.',
-  'Authenticator app': 'أحقّيّة؟',
+  'Authenticator app': 'تطبيق المصادقة',
   'Authenticator app has been connected': 'تم ربط تطبيق الأصالة',
   'Authenticator app has been deleted': 'تم حذف تطبيق الأصالة',
   'Billing address created': 'تم إنشاء عنوان الفواتير',
   'Billing address deleted': 'حذف عنوان الفواتير',
   'Billing address has been added to your organization':
-    'تم إضافة عنوان الفواتير إلى منظمتكم',
+    'تم إضافة عنوان الفواتير إلى مؤسستكم',
   'Billing address updated': 'تحديث عنوان الفواتير',
   'Billing addresses': 'عناوين الفواتير',
   Card: 'بطاقة',
   Cardholder: 'حامل البطاقة',
   'Change your account password. Includes link to password recovery if forgotten.':
-    'غيّر كلمة مرور حسابك. يشمل الرابط إلى استعادة كلمة السر إذا كان منسيا.',
-  City: '(أ) المدينة',
+    'غيّر كلمة مرور حسابك. يشمل الرابط إلى استعادة كلمة المرور إذا كان منسيا.',
+  City: 'المدينة',
   Country: 'البلد',
   'Created At': 'أنشئت في وقت',
-  Current: 'حاليًا',
+  Current: 'الحالي',
   'Delete account': 'تحذف عبارة " حساب الحساب "',
-  'Delete identity': 'احذف الهوية',
-  'Delete all sessions': 'احذف كلّ الدورات',
+  'Delete identity': 'حذف الهوية',
+  'Delete all sessions': 'حذف جميع الجلسات',
   'Delete authenticator app': 'احذف الموثق تطبيق التطبيق',
   'Delete billing address': 'تحذف عبارة "عنوان الفواتير"',
   'Delete payment method': 'تحذف طريقة الدفع',
   'Deleting it will remove it from those organizations.':
-    'وحذفها منه سيزيلها من تلك المنظمات.',
+    'وحذفها منه سيزيلها من تلك المؤسسات.',
   'Device & Auth': 'الجهاز و السوث',
-  'Device flow': 'تدفق تدفق الجهاز',
+  'Device flow': 'مسار مصادقة الأجهزة',
   'Each code can only be used once.': 'كل رمز يمكن استخدامه مرة واحدة فقط',
-  Email: 'البريد البريد الإلكتروني',
+  Email: 'البريد الإلكتروني',
   'Email has been updated': 'وتم تحديث البريد الإلكتروني',
   "Enhance your account's security by requiring a second sign-in method":
     'تعزيز أمن حسابك عن طريق طلب طريقة ثانية للتوقيع',
   'Enter the 6-digit one-time code generated by the app.':
     'أدخل رمز الـ 6 خانات الذي يولده التطبيق لمرة واحدة.',
   'Enter verification code': 'أدخل رمز التحقق',
-  Expired: 'انتهى أجله',
-  Expires: 'تنتهي صلاحية هذا الأخير',
+  Expired: 'منتهي الصلاحية',
+  Expires: 'انتهاء الصلاحية',
   'Expiring soon': 'سينتهي قريباً',
   'Expiry Date': 'تاريخ انتهاء الصلاحية',
   'Failed to create authenticator': 'فشل في إنشاء موثق',
@@ -222,18 +222,18 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Failed to update email': 'فشل في تحديث البريد الإلكتروني',
   'Failed to update MFA': 'فشل في تحديث MFAZ',
   'Failed to update name': 'فشل في تحديث الاسم',
-  'Failed to update password': 'فشل في تحديث كلمة السر',
+  'Failed to update password': 'فشل في تحديث كلمة المرور',
   'Failed to update payment method': 'لم تستكمل طريقة الدفع',
   'Failed to verify authenticator': 'لم يتحقق من الموثق',
   'Failed to verify code': 'لم يُتحقق من الرمز',
   General: 'عام',
-  Identities: 'ثانيا - الهويات',
+  Identities: 'الهويات',
   'Identity has been deleted': 'حذفت الهوية',
   'Install an authenticator app on your mobile device, open it and scan the provided QR code or enter it manually.':
     'ثبت تطبيق موثق على جهازك المحمول، افتحه وامسح رمز QR أو أدخله يدوياً.',
   'IP Address': 'IP العنوان',
-  'Last used': 'آخر مُستخدِم مُستخدِم آخر مرة مُستخدِم',
-  'Linked Organizations': 'المنظمات المرتبطة',
+  'Last used': 'آخر استخدام',
+  'Linked Organizations': 'المؤسسات المرتبطة',
   'Linked To': 'متصلة بـ',
   'Linked to:': 'مرتبطة بما يلي:',
   'Loading addresses...': 'جاري تحميل العناوين...',
@@ -254,7 +254,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'أدخل الرمز التالي يدوياً في تطبيق الموثق',
   'MFA is currently disabled': 'MFA معوق حاليا',
   'MFA is currently enabled': 'MFA هو حالياً ممكن',
-  'MFA QR Code': 'MFA QR Code',
+  'MFA QR Code': 'رمز QR للمصادقة متعددة العوامل',
   Month: 'شهر',
   'Multi-factor authentication': 'المصادقة متعددة العوامل',
   'Multi-factor authentication has been disabled':
@@ -263,8 +263,8 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'وقد أمكن توثيق العوامل المتعددة',
   'Name has been updated': 'تم تحديث الاسم',
   'Name must be at least 2 characters': 'يجب أن يتكون الاسم من حرفين على الأقل',
-  'New password': 'كلمة مرور جديدة جديدة',
-  'No active sessions': 'لا توجد دورات نشطة',
+  'New password': 'كلمة مرور جديدة',
+  'No active sessions': 'لا توجد جلسات نشطة',
   'No applications connected': 'لا توجد تطبيقات متصلة بهذا الأمر',
   'When you authorize an application through OAuth, it will appear here.':
     'عندما تأذن بطلب عبر OAuth، سوف يظهر هنا.',
@@ -273,14 +273,14 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'No identities are currently available.': 'لا توجد حالياً هويات متاحة.',
   'No payment methods': 'عدم وجود طرق للدفع',
   'Not linked': 'غير مرتبط',
-  'Old password': 'كلمة السر القديمة',
+  'Old password': 'كلمة المرور القديمة',
   "Once you sign in via GitHub, you'll see it here.":
     'بمجرد أن توقع عبر GitHub، سترى ذلك هنا.',
   'One-time codes will be sent to:': 'وسترسل الرموز لمرة واحدة إلى:',
-  organization: 'منظمة منح منح',
-  organizations: 'المنظمات غير الحكومية',
-  Password: 'كلمة السر',
-  'Password has been updated': 'تم تحديث كلمة السر',
+  organization: 'مؤسسة منح منح',
+  organizations: 'المؤسسات غير الحكومية',
+  Password: 'كلمة المرور',
+  'Password has been updated': 'تم تحديث كلمة المرور',
   'Password must be at least 8 characters':
     'يجب أن تتكون كلمة المرور من ٨ أحرف على الأقل',
   'Payment method deleted': 'حذفت حذفت طريقة الدفع التي حذفت منها طريقة الدفع',
@@ -296,15 +296,15 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Recovery codes copied': 'أنسخت رموز الاستعادة',
   Regenerate: '(أ) إعادة تعيين الرئيس',
   'Regenerate recovery codes': 'إعادة تعيين رموز الاسترداد',
-  'Revoke session': 'أبطل الجلسة',
+  'Revoke session': 'إنهاء الجلسة',
   Revoke: 'أبطلتُ الأمر',
   'Revoke application access': 'إلغاء تطبيق الوصول إلى الوصول',
   "Save these recovery codes now. They won't be shown again.":
     'احفظ رموز الاستعادة هذه الآن. لن تظهر مرة أخرى.',
   'Search countries...': '.... ابحثوا عن دول',
-  'Select a country': 'اختر بلداً',
+  'Select a country': 'اختر بلدًا',
   'Select a state': 'اختر حالة',
-  'Session has been deleted': 'حُذفت الدورة',
+  'Session has been deleted': 'تم حذف الجلسة',
   Sessions: 'الجلسات',
   State: 'الدولة: الدولة',
   'State/Province': 'الدولة/المقاطعة',
@@ -325,14 +325,14 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   unverified: 'لم يُتحقق منه',
   'Update billing address': 'تحديث عنوان الفواتير',
   'Update email': 'تحديث البريد الإلكتروني',
-  'Update name': 'لا',
+  'Update name': 'تحديث الاسم',
   'Update password': 'كلمة',
   'Update payment method': 'تحديث طريقة الدفع',
   'Update the expiration date for this payment method.':
     'تحديث تاريخ انتهاء صلاحية طريقة الدفع هذه.',
   'Update your account display name.': 'حدّث اسم عرض حسابك.',
   'Update your account email address. Requires password verification when changing email.':
-    'تحديث حسابك البريد الإلكتروني عنوان. يتطلب التحقق من كلمة السر عند تغيير البريد الإلكتروني.',
+    'تحديث حسابك البريد الإلكتروني عنوان. يتطلب التحقق من كلمة المرور عند تغيير البريد الإلكتروني.',
   'Update your billing address information.': 'تحديث عنوان معلومات.',
   'Use a recovery code instead': 'استخدم رمز استعادة بدلاً من ذلك',
   'Use an authentication app to generate two-factor authentication codes.':
@@ -353,7 +353,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'سيتم حذف حسابك بشكل دائم وسيفقد الوصول لأي من فرقك وبياناتك. هذا الإجراء لا رجعة فيه.',
   'Your email': 'بريدك الإلكتروني',
   'Your name': 'اسمك',
-  'Your password': 'كلمة سرك',
+  'Your password': 'كلمة المرور',
   'A 6-digit verification code was sent to your email. Enter it below.':
     'تم إرسال رمز تحقق من 6 أرقام إلى بريدك الإلكتروني. أدخله أدناه.',
   'A 6-digit verification code was sent to your phone. Enter it below.':
@@ -365,11 +365,11 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Authorizing…': 'Authorizing…',
   'Back to sign in': 'عودي للتوقيع',
   'Check your email': 'تحقق من بريدك الإلكتروني',
-  'Confirm Password': 'أكّد كلمة السر',
+  'Confirm Password': 'أكّد كلمة المرور',
   connected: '1 ف-3 1 ف-3',
   Continue: 'متابعة',
   'Create an account': 'إنشاء حساب',
-  "Don't have an account?": 'أليس لديك حساب؟',
+  "Don't have an account?": 'ليس لديك حساب؟',
   'Email verification': 'التحقق من البريد الإلكتروني',
   'Enter a 6-digit one-time code from your authenticator app.':
     'أدخل رمزاً من ستة أرقام من تطبيق الموثق.',
@@ -377,38 +377,38 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Enter name': 'إدخال الاسم',
   'Enter one of the recovery codes you received when enabling MFA.':
     'أدخل أحد رموز الإستعادة التي تلقيتها عندما تمكّن MFA.',
-  'Enter password': 'أدخل كلمة السر',
+  'Enter password': 'أدخل كلمة المرور',
   'Enter recovery code': 'أدخل رمز الاستعادة',
   'Enter your details to create a new account': 'أدخل بياناتك لإنشاء حساب جديد',
   "Enter your email address and we'll send you a link to reset your password.":
-    'أدخل عنوان بريدك الإلكتروني وسنرسل لك وصلة لإعادة ضبط كلمة السر.',
-  'Enter your new password below.': 'أدخل كلمة السر الجديدة أسفل.',
+    'أدخل عنوان بريدك الإلكتروني وسنرسل لك وصلة لإعادة ضبط كلمة المرور.',
+  'Enter your new password below.': 'أدخل كلمة المرور الجديدة أسفل.',
   'Failed to authorize the application': 'لم يأذن بالطلب',
   'Failed to send verification email': 'فشل في إرسال بريد إلكتروني للتحقق',
-  'Forgot your password?': 'نسيت كلمة السر الخاصة بك؟',
+  'Forgot your password?': 'هل نسيت كلمة المرور؟',
   'Go to console': 'انتقل إلى لوحة التحكم',
-  'Login to your account': 'الدخول إلى حسابك',
-  'Login with Bitbucket': 'الدخول مع BitbucketZ',
-  'Login with GitHub': 'الدخول مع GitHubZ',
-  'Login with GitLab': 'الدخول مع GitLabZ',
-  'Sign in with Google': 'وقّع مع GoogleZ',
-  Login: 'الدخول إلى الداخل',
+  'Login to your account': 'سجّل الدخول إلى حسابك',
+  'Login with Bitbucket': 'تسجيل الدخول باستخدام Bitbucket',
+  'Login with GitHub': 'تسجيل الدخول باستخدام GitHub',
+  'Login with GitLab': 'تسجيل الدخول باستخدام GitLab',
+  'Sign in with Google': 'تسجيل الدخول باستخدام Google',
+  Login: 'تسجيل الدخول',
   'New Password': '(أ) لا ينطبق على النص العربي',
   'No verification methods are available for this account. Contact support if you need help signing in.':
     'لا توجد طرق للتحقق لهذا الحساب. اتصل بالدعم إذا احتجت إلى مساعدة في التوقيع.',
-  'Or continue with': 'أو أكملي',
-  'Password is required': 'كلمة المرور مطلوبة',
+  'Or continue with': 'أو تابع باستخدام',
+  'Password is required': 'أدخل كلمة المرور',
   'Password reset': 'كلمة المرور',
-  "Passwords don't match": 'كلمات السر لا تتطابق',
+  "Passwords don't match": 'كلمات المرور لا تتطابق',
   Phone: 'هاتف',
   'Phone verification': 'التحقق من الهواتف',
-  'Please confirm your password': 'رجاءً أكد كلمة السر',
+  'Please confirm your password': 'رجاءً أكد كلمة المرور',
   'Please enter a valid email address': 'أدخل عنوان بريد إلكتروني صالحًا',
   'Please wait while we confirm your email address.':
     'من فضلك انتظر بينما نؤكد عنوان بريدك الإلكتروني',
   'Preparing verification...': 'إعداد التحقق...',
   'Privacy Policy': 'سياسة الخصوصية',
-  'Remember your password?': 'هل تذكر كلمة السر الخاصة بك؟',
+  'Remember your password?': 'هل تذكر كلمة المرور الخاصة بك؟',
   'Requested resources': 'الموارد المطلوبة والموارد المطلوبة وتفويض',
   'Resend verification email': 'إعادة إرسال بريد إلكتروني للتحقق',
   'Resend email in {seconds}s': 'بريد إلكتروني مرسل في {seconds}ss',
@@ -416,7 +416,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Reset your password': 'أعد تعيين كلمة المرور',
   'Send recovery link': 'أرسل وصلة استعادة',
   'Sign in': 'تسجيل الدخول',
-  'Sign up': 'إنشاء حساب',
+  'Sign up': 'أنشئ حسابًا',
   'Sign up with Bitbucket': 'إنشاء حساب باستخدام Bitbucket',
   'Sign up with GitHub': 'إنشاء حساب باستخدام GitHub',
   'Sign up with GitLab': 'إنشاء حساب باستخدام GitLab',
@@ -433,7 +433,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Change email': 'تغيير غير',
   'Change your email': 'غيّر بريدك الإلكتروني',
   'Enter the right address and your password. We will send a new verification link there.':
-    'أدخل العنوان الصحيح و كلمة السر الخاصة بك. سنرسل رابط تحقق جديد هناك.',
+    'أدخل العنوان الصحيح و كلمة المرور الخاصة بك. سنرسل رابط تحقق جديد هناك.',
   'Wrong email?': 'البريد الإلكتروني الخطأ؟',
   'Verify your email': 'تحقّق من بريدك الإلكتروني',
   'Verifying your email': 'تحقق من بريدك الإلكتروني',
@@ -445,10 +445,10 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'لقد أرسلنا رابط استعادة كلمة مرور إلى عنوان بريدك الإلكتروني',
   "We've sent a verification link to your email address. Click the link to verify your account and access the console.":
     'لقد أرسلنا رابط تحقق إلى عنوان بريدك الإلكتروني. انقر الرابط للتحقق من حسابك والوصول إلى وحدة التحكم.',
-  'Welcome back': 'مرحباً بعودتك مرحباً بعودتك مرحباً بعودتك',
+  'Welcome back': 'مرحبًا بعودتك',
   "You'll be redirected to": 'سوف يعاد توجيهك إلى',
   'Your password has been successfully reset. You can now sign in with your new password.':
-    'كلمة السر الخاصة بك تم إعادة ضبطها بنجاح. يمكنك الآن التوقيع عليها بكلمة مرور جديدة.',
+    'كلمة المرور الخاصة بك تم إعادة ضبطها بنجاح. يمكنك الآن التوقيع عليها بكلمة مرور جديدة.',
   'Account access blocked': 'الدخول إلى الحساب ممنوع',
   'This account cannot use the Appwrite Console - access is blocked or restricted, which may include a Terms of Service violation. For questions about this restriction or to request a review of your account, contact support@appwrite.io.':
     'This account cannot use the Appwrite Console - access is blocked or restricted, which may include a Terms of Service violation. For questions about this restriction or to request a review of your account, contact support@appwrite.io.',
@@ -480,7 +480,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Allow browser notifications to hear about build completion even when this tab is in the background.':
     'اسمح لإخطارات المتصفح أن تسمع عن اكتمال البناء حتى عندما يكون هذا اللسان في الخلفية.',
   'Not now': 'ليس الآن',
-  Enable: 'هذا',
+  Enable: 'تفعيل',
   'Browser alerts': 'إنذارات المتصفح',
   'Receive desktop alerts from the Console when this tab is in the background or another app has focus.':
     'تلقي تنبيهات سطح المكتب من الكونسول عندما يكون هذا اللسان في الخلفية أو أن هناك تطبيق آخر يركز عليه.',
@@ -492,7 +492,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Included alerts': 'بما في ذلك الإنذارات',
   'Build completion': 'بناء اتمام العمل',
   'Site and function builds that finish while you are away.':
-    'الموقع و الوظيفة يبنيان تلك النهاية بينما أنت بعيد.',
+    'الموقع و الدالة يبنيان تلك النهاية بينما أنت بعيد.',
   'Browser alerts test': 'تنبيهات متصفح اختبار اختبار',
   'If you can read this, browser alerts are working correctly.':
     'إذا كنت تستطيع قراءة هذا، تنبيهات المتصفح تعمل بشكل صحيح.',
@@ -520,10 +520,10 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Site build failed': 'فشل بناء الموقع',
   'Site build timed out': 'بناء الموقع قد انتهى في وقت محدد',
   'Site build canceled': 'تم إلغاء بناء الموقع',
-  'Function build ready': 'الوظيفة تبنى جاهزة',
-  'Function build failed': 'لقد فشل بناء الوظيفة',
-  'Function build timed out': 'بناء الوظيفة تمّ تحديد الوقت المحدد لها',
-  'Function build canceled': 'بناء الوظيفة ألغى',
+  'Function build ready': 'الدالة تبنى جاهزة',
+  'Function build failed': 'لقد فشل بناء الدالة',
+  'Function build timed out': 'بناء الدالة تمّ تحديد الوقت المحدد لها',
+  'Function build canceled': 'بناء الدالة ألغى',
   'build completed successfully.': 'تمّ البناء بنجاح.',
   'build failed.': 'فشل البناء.',
   'build timed out.': 'بناء الوقت.',
@@ -531,9 +531,9 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Introducing Imagine': 'أقدم لكِ تخيلي',
   'The most complete AI builder to date': 'أكثر بناية AI اكتمالاً حتى الآن',
   'Try it now': 'جربها الآن',
-  'Edge Functions': 'وظائف الحافة',
+  'Edge Functions': 'دوال الحافة',
   'Deploy serverless functions at the edge for ultra-low latency':
-    'نشر وظائف بدون خادم على حافة لـ منخفض جداً تأخير',
+    'نشر دوال بدون خادم على حافة لـ منخفض جداً تأخير',
   'New Database Regions': 'مناطق جديدة لقواعد البيانات',
   "We've expanded to 12 new regions worldwide":
     'لقد توسعنا إلى 12 منطقة جديدة في جميع أنحاء العالم',
@@ -593,7 +593,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Run history': 'تشغيل التاريخ التاريخ',
   'Agent instructions': 'اوامر العميل',
   By: 'من قبل',
-  Succeeded: 'لقد نجحت',
+  Succeeded: 'نجح',
   Scheduled: 'مجدول',
   Trigger: 'الزنجي',
   Triggered: 'لقد قمت بإثارة الأمر',
@@ -621,7 +621,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Weekly review': 'الاستعراض الأسبوعي',
   'Manage models': 'إدارة النماذج',
   'Search models...':
-    '..................................................................................',
+    'البحث في النماذج...',
   'Run this automation on its schedule.':
     'تشغيل هذا التشغيل الآلي في جدوله الزمني.',
   Models: 'النماذج',
@@ -638,7 +638,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'أضف مزودك الخاص ومفتاح API لاختيار نموذج مختلف.',
   'Select a model': 'اختر نموذجاً',
   'Custom model ID': 'نموذج مخصص IDZ',
-  'Display name': 'اسم',
+  'Display name': 'اسم العرض',
   'Model created': 'النموذج الذي أنشئ',
   'Model updated': 'النموذج المستكمل',
   'Model deleted': 'النموذج النموذجي المح حذف منه',
@@ -646,14 +646,14 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Failed to update model': 'فشل في تحديث النموذج',
   'Failed to delete model': 'فشل حذف النموذج',
   'My OpenAI key': 'مفتاحي OpenAI',
-  'Model ID': 'Model ID',
+  'Model ID': 'معرّف النموذج',
   'Enter API key': 'أدخل مفتاح API',
   'Leave blank to keep the existing key.':
     'اترك فراغاً للاحتفاظ بالمفتاح الحالي.',
   'Base URL (optional)': 'قاعدة URL (اختياري)',
   'Allow this model in the agent composer.':
     'اسمح لهذا النموذج في المؤلف الوكيل.',
-  'Add memory': 'هذا',
+  'Add memory': 'إضافة إلى الذاكرة',
   'Update memory': 'حدّث الذاكرة',
   'Preferences, instructions, and facts the Appwrite Agent can reuse across conversations.':
     'تفضيلات، تعليمات، وحقائق يمكن لعميل Appwrite إعادة استخدام عبر المحادثات.',
@@ -767,7 +767,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Thinking...': '... أفكر ... أفكر',
   'Answering...': 'الإجابة...',
   'Running...':
-    '......................................................................',
+    'جارٍ التشغيل...',
   'Working...': '.... العمل ....',
   Stop: 'توقف',
   'Failed to stop response': 'لم يتوقف عن الاستجابة',
@@ -789,17 +789,17 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Planner agent': 'العميل المخطّط',
   'Appwrite agent': 'Appwrite وكيل',
   'Untitled agent': 'وكيل غير معنون',
-  'Upload failed': 'لا',
+  'Upload failed': 'تعذّر الرفع',
   'Uploading...': 'رفع...',
-  'Zoom in': 'كبّر الصورة',
-  'Zoom out': 'تكبير خارج',
+  'Zoom in': 'تكبير',
+  'Zoom out': 'تصغير',
   MCP: 'MCP',
   'MCP connections': 'اتصالات MCP',
   'No MCP connections': 'لا يوجد اتصالات MCP',
   'Connect Appwrite MCP to give the agent tools for your projects.':
     'اتصل Appwrite MCP لإعطاء الوكيل أدوات لمشاريعك.',
   'Servers available to the agent': 'الخوادم متاحة للوكيل',
-  'Appwrite MCP': '(ز) Appwrite MCPZ',
+  'Appwrite MCP': 'Appwrite MCP',
   'Let the agent take actions in your Appwrite projects through the hosted MCP server.':
     'دع الوكيل يتخذ إجراءات في مشاريعك Appwrite من خلال خادم MCP المستضاف.',
   'Open MCP settings': 'افتح MCP إعدادات',
@@ -816,15 +816,15 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'هذا يحذف بشكل دائم نماذج الإعتمادات.',
   'Delete model': 'تحذف الصيغة النموذجية',
   'Failed to resolve project': 'لم يتمكن من حل المشروع',
-  'Appwrite MCP connected': 'Appwrite MCP connected',
-  'Appwrite MCP disconnected': 'Appwrite MCP disconnected',
-  'MCP disconnected': 'MCP disconnected',
+  'Appwrite MCP connected': 'تم ربط Appwrite MCP',
+  'Appwrite MCP disconnected': 'تم قطع الاتصال بـ Appwrite MCP',
+  'MCP disconnected': 'تم قطع اتصال MCP',
   'Failed to connect Appwrite MCP': 'فشل في الاتصال بـ Appwrite MCP',
   'Failed to disconnect Appwrite MCP': 'فشل في فصل Appwrite MCP',
   'Failed to disconnect MCP': 'فشل في فصل MCPZ',
   'Failed to update MCP connection': 'فشل في تحديث الاتصال MCP',
   'Not connected': 'لا توجد صلة بين هذه المعلومات',
-  Reconnect: 'أعد الاتصال',
+  Reconnect: 'إعادة الاتصال',
   'Enable MCP': 'مكّن MCP',
   'OAuth required': 'OAuth مطلوبة',
   'Refresh OAuth credentials': 'تحديث OAuth',
@@ -838,13 +838,13 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Appwrite endpoint': 'Appwrite نقطة النهاية',
   'Project ID': 'معرّف المشروع',
   'Project name': 'اسم المشروع',
-  'Team ID': 'فريق ID',
+  'Team ID': 'معرّف الفريق',
   'Organization ID': 'معرّف المؤسسة',
   'User ID': 'معرّف المستخدم',
   'How do I create a new database?': 'كيف يمكنني إنشاء قاعدة بيانات جديدة؟',
   'How do I set up authentication?': 'كيف يمكنني أن أجهز عملية التوثيق؟',
   'How do I upload files to storage?': 'كيف أرفع الملفات إلى المخزن؟',
-  'How do I deploy a function?': 'كيف يمكنني نشر وظيفة؟',
+  'How do I deploy a function?': 'كيف يمكنني نشر دالة؟',
   'List the databases and tables in this project':
     'يرجى إدراج قواعد البيانات والجداول في هذا المشروع',
   'Show me Auth users created this week':
@@ -861,7 +861,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'أضف شرط استعلام واحد من Appwrite لهذا المدخل.',
   'Add to draft': 'إضافة إلى مشروع النص',
   'API key': 'مفتاح API',
-  'API platform': 'API platform',
+  'API platform': 'منصّة API',
   'API services': '(ز) خدمات API',
   'API specification unavailable.': 'مواصفات API غير متاحة.',
   APIs: 'APIsس',
@@ -872,11 +872,11 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'بناء إذن سلسلة نص لـ خانة تغييرات تطبيق عند نقر إنتهيت.',
   'Build permission': 'بناء إذن الإذن',
   'Cancelling…': 'إلغاء',
-  'Clear all': 'امسح كلّ البيانات',
+  'Clear all': 'مسح الكل',
   'Clear method search': 'امسح طريقة بحث البحث',
-  'Client API': 'Client API',
+  'Client API': 'واجهة API للعميل',
   'Collapse key scopes': 'إنسداد المفاتيح نطاقات',
-  Condition: 'شرط مُرَكِز',
+  Condition: 'الشرط',
   'Copied headers': 'أُعدّت ترويسات مُنسّجة',
   'Copy all': 'انسخ كلّ نسخ كلّ نسخ',
   'Copy as cURL': 'نسخ كـ كورل',
@@ -909,13 +909,13 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Generate key': 'أوجد مفتاح المفتاح',
   Guest: 'ضيف الضيف',
   'Hide API key': 'أخفي مفتاح API',
-  'Hide password': 'إخفاء كلمة',
+  'Hide password': 'إخفاء كلمة المرور',
   'Invalid JSON in request body.': 'غير صحيح JSON في الجسم المطلوب.',
   'Invalid JSON. Fix the payload before switching to form view.':
     'غير صحيح JSON. أصلح الحمولة قبل التحول إلى شكل عرض.',
   'Invalid request body': 'طلب غير صحيح الجسم الجسمِ الطلبِ الغير صحيحِ',
   'Key scopes': 'المُنَظَر الرئيسيّة',
-  'Link copied': 'جاري النّسخ',
+  'Link copied': 'تم نسخ الرابط',
   'Loading API specification…': 'تحميل مواصفات API',
   'Loading users…': 'تحميل المستخدمين',
   'Match endpoint': 'نقطة النهاية المطابقة',
@@ -976,20 +976,20 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Send delete request': 'أرسل طلب حذف',
   'Send request': 'أرسل الطلب',
   'Send update request': 'أرسل طلب التحديث',
-  'Server API': 'Server API',
+  'Server API': 'واجهة API للخادم',
   'Server API key source': 'الخادم API مصدر المفتاح المصدر المصدر',
   'Session authentication': 'هل أنت متأكد؟',
   'Set parent ID': 'ضبط الأب ID',
   'Set parent resource IDs first': 'ضبط أمّ مورد IDs أوّل',
   'Show API key': 'أظهر مفتاح API',
-  'Show password': 'كلمة',
+  'Show password': 'إظهار كلمة المرور',
   scope: 'نطاق النطاق',
-  scopes: 'لا، لا',
+  scopes: 'نطاقات الصلاحيات',
   Methods: 'الأساليب التي ينبغي أن تتبعها الطرق',
   User: 'المستخدم',
   'Remove item': 'احذف عنصر',
-  'Choose file': 'لا',
-  'Clear file': 'لا',
+  'Choose file': 'اختيار ملف',
+  'Clear file': 'مسح اختيار الملف',
   'Clear output': 'امسح المخرجات',
   'Close search': 'أغلق البحث أغلق البحث',
   'Close terminal search': 'إغلاق فتحة البحث الطرفية',
@@ -1012,7 +1012,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Open terminal': 'فتح محطة طرفية مفتوحة',
   Output: 'الناتج',
   'Output actions': 'إجراءات إجراءات عمل نواتج الناتج',
-  'Rename terminal session': 'إعادة تسمية دورة طرفية',
+  'Rename terminal session': 'إعادة تسمية جلسة الطرفية',
   Reorder: 'إعادة الطلب',
   'Resize terminal': 'إعادة تحجيم المحطة الطرفية',
   'Retry setup': 'إعادة المحاولة إعداد',
@@ -1025,7 +1025,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   Terminal: 'محطة طرفية',
   'terminal output': 'الناتج النهائي النهائي',
   'Terminal output downloaded': 'مخرجات المحطة الطرفية تم تنزيلها',
-  'Terminal sessions': 'الدورات النهائية',
+  'Terminal sessions': 'جلسات الطرفية',
   'terminal sessions.': 'جلسات نهائية.',
   Dismiss: 'إخفاء',
   'Export completed': 'التصدير المستكمل',
@@ -1039,9 +1039,9 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Preparing export...': 'إعداد التصدير...',
   'rows exported': 'الصفوف المصدرة',
   'View details': 'اعرض تفاصيل',
-  'Successfully joined the organization!': 'لقد انضموا بنجاح للمنظمة!',
+  'Successfully joined the organization!': 'لقد انضموا بنجاح للمؤسسة!',
   'Failed to accept invitation': 'لم يقبل الدعوة',
-  'Welcome to the organization!': 'مرحباً بكم في المنظمة!',
+  'Welcome to the organization!': 'مرحباً بكم في المؤسسة!',
   "You've successfully joined. Redirecting you now...":
     'لقد نجحت في الانضمام، وإعادة توجيهك الآن...',
   'Unable to accept invitation': 'لا يمكن قبول الدعوة',
@@ -1057,7 +1057,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Could not sign out. Try switching accounts again.':
     'لا يمكن التوقيع على الخروج. حاول تبديل الحسابات مرة أخرى.',
   'Signing out...':
-    '............................................................................',
+    'جارٍ تسجيل الخروج...',
   'Invalid invitation link': 'اتصال اتصال دعوة غير صالح',
   'This invitation link is missing required parameters. Please use the link from your invitation email.':
     'هذا هو مفقود مطلوب مؤمّرات رجاء استخدام رابط من دعوة بريد إلكتروني.',
@@ -1067,16 +1067,16 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   "You've been invited to join an organization. Accept the invitation to get started.":
     'لقد دعيت للانضمام لمنظمة، تقبل الدعوة للبدء',
   'By clicking continue, you agree to our':
-    'بمواصلة النقر، أنت توافق على أن نكمل',
+    'بالمتابعة، فإنك توافق على',
   'By continuing, you agree to our': 'بالاستمرار، أنت توافق على موافقتنا',
-  'Failed to initiate Bitbucket login': 'فشل في بدء دخول Bitbucket',
-  'Failed to initiate GitHub login': 'فشل في بدء دخول GitHub',
-  'Failed to initiate GitLab login': 'فشل في بدء دخول GitLab',
-  'Failed to initiate Google login': 'فشل في بدء دخول Google',
+  'Failed to initiate Bitbucket login': 'تعذّر بدء تسجيل الدخول باستخدام Bitbucket',
+  'Failed to initiate GitHub login': 'تعذّر بدء تسجيل الدخول باستخدام GitHub',
+  'Failed to initiate GitLab login': 'تعذّر بدء تسجيل الدخول باستخدام GitLab',
+  'Failed to initiate Google login': 'تعذّر بدء تسجيل الدخول باستخدام Google',
   'Signed in but could not open the console':
-    'وقعت عليها ولكن لم أستطع فتح لوحة التحكم',
-  'Could not open MFA verification': 'لم أتمكن من فتح نظام التحقق MFA',
-  'Failed to sign in': 'فشل في التوقيع في',
+    'تم تسجيل الدخول، لكن تعذّر فتح لوحة التحكم',
+  'Could not open MFA verification': 'تعذّر فتح التحقّق متعدد العوامل',
+  'Failed to sign in': 'تعذّر تسجيل الدخول. حاول مرة أخرى.',
   'Account created but verification email could not be sent':
     'تم إنشاء الحساب ولكن لم يمكن إرسال بريد إلكتروني للتحقق',
   'Account created but could not open the console':
@@ -1089,8 +1089,8 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'وصلة التحقق غير صالحة أو انتهت صلاحيتها.',
   'Verification email sent':
     'بريد إلكتروني للتحقق من التحقق المرسل بالبريد الإلكتروني المُرسل',
-  'Password reset successfully': 'كلمة المرور إعادة ضبط كلمة السر بنجاح',
-  'Failed to reset password': 'فشل في إعادة ضبط كلمة السر',
+  'Password reset successfully': 'كلمة المرور إعادة ضبط كلمة المرور بنجاح',
+  'Failed to reset password': 'فشل في إعادة ضبط كلمة المرور',
   'Invalid reset link': 'لا يمكن إعادة تعيين اتصال',
   'This password reset link is invalid or has expired. Please request a new one.':
     'هذا كلمة مرور إعادة ضبط وصلة هو غير صالح أو هو منتهي. الرجاء طلب واحد جديد.',
@@ -1101,7 +1101,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Could not start authorization.': 'لا يمكن بدء الإذن.',
   'Missing authorization request. Open this page from an application sign-in.':
     'طلب الترخيص المفقود. افتح هذه الصفحة من طلب التوقيع.',
-  'Authorization failed': 'لقد فشل الإذن',
+  'Authorization failed': 'تعذّر التفويض',
   'That code is invalid or has expired. Check your device and try again.':
     'هذا الرمز غير صالح أو انتهى صلاحيته. تحقق من جهازك وحاول مرة أخرى.',
   'Could not verify that code.': 'لم أستطع التحقق من ذلك الرمز',
@@ -1176,11 +1176,11 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   '1 result': 'أجل، أنا بخير',
   results: 'النتائج المحققة في إطار تحقيق النتائج',
   'Filter...':
-    '..............................................................................................',
+    'ترشيح...',
   'No results match your filter': 'لا نتائج تطابق مرشحك',
-  Showing: 'يُظهرونَ ما يُشوّفونه من',
+  Showing: 'عرض',
   of: 'من',
-  'View usage': 'عرض استخدام الاستخدام',
+  'View usage': 'عرض الاستخدام',
   'No chart data': 'لا توجد بيانات بيانية',
   'Search docs': 'بحث في الوثائق',
   'Contact support': 'دعم الاتصال المتصل لدعم الاتصال',
@@ -1198,7 +1198,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Read about the program': 'اقرأ عن البرنامج',
   'Checking your account...': '...أتحقق من حسابك',
   'Setting up your Education plan organization...':
-    'إنشاء منظمة خطة التعليم...',
+    'إنشاء مؤسسة خطة التعليم...',
   'Continue to Appwrite': 'تابع إلى AppwriteZ',
   'GitHub did not complete the sign in. Try again to join the program.':
     'GitHub لم يكمل الإشارة في. حاول مرة أخرى الانضمام إلى البرنامج.',
@@ -1209,7 +1209,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   "You've already joined the Education program.":
     'لقد انضممت بالفعل إلى برنامج التعليم.',
   'Continue to Appwrite, then use the organization switcher to find your Education plan.':
-    'تابع إلى Appwrite، ثم استخدم محول المنظمة لإيجاد خطتك التعليمية.',
+    'تابع إلى Appwrite، ثم استخدم محول المؤسسة لإيجاد خطتك التعليمية.',
   "You've already used the Education program.":
     'لقد استخدمت برنامج التعليم بالفعل',
   'Each account can join once. Choose a plan to keep building with Appwrite.':
@@ -1240,21 +1240,21 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'An error occurred during the OAuth login flow.':
     'حدث خطأ أثناء تدفق الدخول OAuth.',
   'Error type:': 'خطأ نوع:',
-  'Missing redirect URL': 'Missing redirect URL',
+  'Missing redirect URL': 'رابط إعادة التوجيه مفقود',
   'Preview only': 'معاينة فقط',
   'Demo credentials filled in. Submit does not sign in here.':
     'تم ملء وثائق تفويض demo. لا يوجد توقيع هنا.',
-  'Creating demo user': 'إنشاء مستخدم المعاينة',
-  'Failed to create demo user': 'فشل في إنشاء مستخدم التجريب',
+  'Creating demo user': 'جارٍ إنشاء مستخدم تجريبي',
+  'Failed to create demo user': 'تعذّر إنشاء المستخدم التجريبي',
   'MFA verification is disabled on this preview route.':
     'التحقق من MFA معطل على هذا المسار المعاينة.',
   breached: 'خرق خرق',
   'This password was found in a known data breach. Change it as soon as possible.':
-    'تم العثور على كلمة السر هذه في خرق معروف للبيانات. غيرها بأسرع ما يمكن.',
+    'تم العثور على كلمة المرور هذه في خرق معروف للبيانات. غيرها بأسرع ما يمكن.',
   'Your password was found in a data breach':
-    'كلمة السر الخاصة بك وجدت في خرق البيانات',
+    'كلمة المرور الخاصة بك وجدت في خرق البيانات',
   'Your security is important to us. We continuously check console passwords against known data breaches, and yours was found in one, which means others may be able to sign in as you.':
-    'نحن نتحقق باستمرار من كلمات السر الخاصة بجهاز التحكم ضد مخالفات البيانات المعروفة،',
+    'نحن نتحقق باستمرار من كلمات المرور الخاصة بجهاز التحكم ضد مخالفات البيانات المعروفة،',
   'Set a new password': 'ضبط جديد كلمة مرور',
   "Pick a strong password you don't use anywhere else.":
     'اختر كلمة سر قوية لا تستخدمها في أي مكان آخر',
@@ -1268,11 +1268,11 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'عرض بجانب اسمك عبر الكونسول و إلى أعضاء منظماتك.',
   'PNG, JPEG, or WebP up to 5MB. Without a photo, the picture from your connected sign-in provider, Gravatar, or your initials is used.':
     'PNG أو JPEG أو WebP حتى 5MB. بدون صورة، الصورة من مزود التوقيع الموصول، Gravatar، أو حروف اسمك الأولى تستخدم.',
-  'Upload photo': 'تحميل الصورة',
-  'Remove photo': 'احذف صورة صورة',
+  'Upload photo': 'رفع الصورة',
+  'Remove photo': 'إزالة الصورة',
   'Photo must be a PNG, JPEG, or WebP image':
-    'يجب أن تكون الصورة صورة PNG أو JPEG أو صورة WebP أو صورة WebP',
-  'Photo must be at most 5MB': 'يجب أن تكون الصورة على الأكثر 5 ميغابايت',
+    'يجب أن تكون الصورة بصيغة PNG أو JPEG أو WebP',
+  'Photo must be at most 5MB': 'يجب ألا يتجاوز حجم الصورة 5 ميغابايت',
   'Profile photo updated': 'صورة محدثة عن ملف الملف الشخصي',
   'Failed to update profile photo': 'فشل في تحديث صورة التوصيف',
   'Profile photo removed': 'الصورة أزيلت',
@@ -1280,19 +1280,19 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Remove profile photo': 'احذف ملف ملف',
   'Your avatar goes back to the picture from your connected sign-in provider, Gravatar, or your initials. You can upload a new photo at any time.':
     'تعود الأفاتار إلى الصورة من مزود التوقيع الموصول، Gravatar، أو حروفك الأولى. يمكنك تحميل صورة جديدة في أي وقت.',
-  'Sign in with a passkey': 'وقعي مع مفتاح مرور',
-  'Failed to sign in with a passkey': 'فشل في التوقيع مع مفتاح مرور',
+  'Sign in with a passkey': 'تسجيل الدخول باستخدام مفتاح مرور',
+  'Failed to sign in with a passkey': 'تعذّر تسجيل الدخول باستخدام مفتاح مرور',
   'Passkeys are not set up for this domain.':
-    'لم يتم إعداد مفاتيح المرور لهذا المجال.',
+    'مفاتيح المرور غير مفعّلة لهذا النطاق.',
   'That passkey is not recognized. It may have been removed from your account.':
-    'هذا المفتاح غير معروف ربما تم نقله من حسابك',
+    'مفتاح المرور غير معروف. ربما أُزيل من حسابك.',
   'The passkey sign-in expired. Please try again.':
-    'التوقيع على مفتاح المرور انتهى من فضلك حاول مرة أخرى',
+    'انتهت مهلة تسجيل الدخول بمفتاح المرور. حاول مرة أخرى.',
   'Passkey sign-in is not available right now.':
-    'توقيع مفتاح المرور غير متاح الآن',
-  'This account has been blocked.': 'تمّ إغلاق هذا الحساب.',
+    'تسجيل الدخول بمفتاح مرور غير متاح حاليًا.',
+  'This account has been blocked.': 'هذا الحساب محظور.',
   'Your browser could not use a passkey. Please try again.':
-    'متصفحك لا يستطيع استخدام مفتاح مرور. من فضلك حاول مرة أخرى.',
+    'تعذّر على متصفحك استخدام مفتاح المرور. حاول مرة أخرى.',
   'For your security, sign in again before changing your passkeys.':
     'من أجل أمنك، وقع مرة أخرى قبل أن تغير مفاتيحك',
   'You can add up to 10 passkeys. Remove one to add another.':
@@ -1311,7 +1311,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Passkey deleted': 'مفتاح المرور محذوف',
   'Failed to delete passkey': 'فشل في حذف مفتاح المرور',
   'Sign in with your fingerprint, face or device PIN instead of a password.':
-    'Sign in with your fingerprint, face or device PIN instead of a password.',
+    'سجّل الدخول باستخدام بصمة الإصبع أو التعرّف على الوجه أو رمز PIN للجهاز بدلًا من كلمة المرور.',
   'Add passkey': 'إضافة مفتاح مرور',
   'Passkeys are not supported in this browser.':
     'مفاتيح المرور غير مدعومة في هذا المتصفح.',
@@ -1320,13 +1320,13 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'No passkeys yet': 'لا مفاتيح مرور حتى الآن',
   'Add a passkey to sign in without your password.':
     'أضف مفتاح مرور للتوقيع بدون كلمة مرورك',
-  Added: 'أُضيفت مبالغ إضافية',
+  Added: 'تمت الإضافة',
   'Passkey name': 'اسم مفتاح المرور',
-  'Save name': 'اسم',
+  'Save name': 'حفظ الاسم',
   'Rename passkey': 'إعادة تسمية مفتاح المرور',
-  'Delete passkey': 'احذف مفتاح المرور',
+  'Delete passkey': 'حذف مفتاح المرور',
   'Your browser will ask you to create a passkey on this device or in your password manager.':
-    'المتصفح الخاص بك سوف يطلب منك إنشاء مفتاح مرور على هذا الجهاز أو في مدير كلمة السر الخاص بك.',
+    'المتصفح الخاص بك سوف يطلب منك إنشاء مفتاح مرور على هذا الجهاز أو في مدير كلمة المرور الخاص بك.',
   'You will no longer be able to sign in with this passkey. This action cannot be undone.':
     'لن تكون قادراً على التوقيع مع مفتاح المرور هذا العمل لا يمكن التراجع عنه',
   'Set up auto-pay': 'جهزوا سيارات الدفع',
@@ -1335,15 +1335,15 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Build window ended': 'بناء نافذة منتهي',
   'Build window ended.': 'بناء نافذة انتهى.',
   'Claim it to keep it': 'إطالبْه لإبْقائه',
-  'Claim project': 'مشروع المطالبة',
+  'Claim project': 'ضمّ المشروع إلى حسابك',
   'Claim this project to create more projects':
-    'إطالب بهذا المشروع لإنشاء المزيد من المشاريع',
+    'ضمّ هذا المشروع إلى حسابك لإنشاء مشاريع أخرى',
   'Claim this project to create organizations':
-    'إطالب بهذا المشروع لإنشاء منظمات',
+    'ضمّ هذا المشروع إلى حسابك لإنشاء مؤسسات',
   'Claim this project to set a password': 'إطالب بهذا المشروع لتحديد كلمة سر',
   'Claim this project to set an email': 'ادعي هذا المشروع لوضع بريد إلكتروني',
   'Claim within {time} or the project is deleted.':
-    'Claim within {time} or the project is deleted.',
+    'ضمّ المشروع إلى حسابك خلال {time} قبل حذفه.',
   'This project is paused and its data is kept until the claim deadline. Claim it to keep building.':
     'هذا المشروع توقف و البيانات يحتفظ بها حتى الموعد النهائي للمطالبة، واطلب منه مواصلة البناء.',
   'Claim your project': 'إطالب بمشروعك',
@@ -1356,11 +1356,11 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'This project was not claimed in time, so it and its data were deleted.':
     'ولم يُطالب بهذا المشروع في الوقت المناسب، ولذلك فقد حذف المشروع وبياناته.',
   'Zero project': 'مشروع صفر',
-  '{time} left to build': '{time} left to build',
+  '{time} left to build': 'الوقت المتبقي للعمل على المشروع: {time}',
   'A project moves into one of your organizations. Create one to receive it.':
     'المشروع ينتقل إلى إحدى منظماتك. إنشاء واحد لتلقيه.',
-  'Could not create the organization': 'لا يمكن إنشاء المنظمة',
-  'Create a free organization': 'إنشاء منظمة حرة',
+  'Could not create the organization': 'لا يمكن إنشاء المؤسسة',
+  'Create a free organization': 'إنشاء مؤسسة حرة',
   'Create an account to keep this project, with everything already built in it.':
     'إنشاء حساب للحفاظ على هذا المشروع، مع كل شيء مبني فيه.',
   'Sign in or create an account to claim this project.':
@@ -1372,14 +1372,14 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'هذا المشروع الآن ملك لحساب. وقع على هذا الحساب لفتحه.',
   'Owner role required': 'دور المالك المطلوب',
   'Only an owner of the organization can claim a project into it.':
-    'ولا يمكن إلا لمالك المنظمة أن يطالب بمشروع فيها.',
+    'ولا يمكن إلا لمالك المؤسسة أن يطالب بمشروع فيها.',
   'Only an owner of the organization can claim a project into it. Create an organization you own to receive it.':
-    'فقط مالك المنظمة يمكنه المطالبة بمشروع فيه. إنشاء منظمة تملكها لتستلمها.',
+    'فقط مالك المؤسسة يمكنه المطالبة بمشروع فيه. إنشاء مؤسسة تملكها لتستلمها.',
   'Until the project is claimed, the site opens on any device under a Powered by Appwrite Zero banner.':
     'وحتى يتم المطالبة بالمشروع، يفتح الموقع على أي جهاز تحت جهاز تعمل به Appwrite صفر.',
-  'Sign in with SSO': 'وقّع مع SSOZ',
+  'Sign in with SSO': 'تسجيل الدخول الموحّد',
   'This organization requires single sign-on. Sign in with SSO to continue.':
-    'هذه المنظمة تحتاج إلى توقيع واحد. وقّع مع SSO لمواصلة.',
+    'هذه المؤسسة تحتاج إلى توقيع واحد. وقّع مع SSO لمواصلة.',
   'Taking you to your identity provider...': 'أخذك إلى مزود هويتك...',
   'Taking you to {provider}...': 'يأخذك إلى {provider}...',
   'Finish signing in with your identity provider.':
@@ -1389,8 +1389,8 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Work email': 'العمل البريد الإلكتروني للعمل الإلكتروني',
   'Continuing...': '...الاستمرار ...الاستمرار',
   "Single sign-on isn't set up for {domain}.":
-    "Single sign-on isn't set up for {domain}.",
-  'Sign in with email and password': 'وقعي مع البريد الإلكتروني وكلمة السر',
+    "لم يُضبط تسجيل الدخول الموحّد للنطاق {domain}.",
+  'Sign in with email and password': 'وقعي مع البريد الإلكتروني وكلمة المرور',
   'Failed to look up single sign-on for this email':
     'فشل في البحث عن توقيع واحد على هذا البريد الإلكتروني',
   'Back to the Console': 'العودة إلى الكونسول',
@@ -1410,7 +1410,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
   'Enter your work email to continue with single sign-on.':
     'أدخل بريدك الإلكتروني للعمل لتكمل مع توقيع واحد.',
   "Your identity provider returned an email that isn't on a domain your organization verified. Sign in with your work email account.":
-    'مقدم هويتك أعاد بريد إلكتروني ليس على مجال تحقق منه منظمتك. وقع مع حساب بريدك الإلكتروني.',
+    'مقدم هويتك أعاد بريد إلكتروني ليس على نطاق تحقق منه مؤسستك. وقع مع حساب بريدك الإلكتروني.',
   "Your identity provider didn't share your email address. Ask your administrator to release the email to Appwrite.":
     'لم يشارك مزود هويتك عنوان بريدك الإلكتروني. اطلب من مديرك أن ينشر البريد الإلكتروني إلى Appwrite.',
   'Why are you deleting your account?': 'لماذا تمسح حسابك؟',
@@ -1418,28 +1418,28 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'هذا يحذف حسابك بشكل دائم. لا يمكن التراجع عنه.',
   'Your profile, sessions, and sign-in methods are deleted.':
     'تم حذف ملفك الشخصي و جلساتك و طرق التوقيع',
-  'You lose access to your organization.': 'أنت تفقد صلاحية الدخول إلى منظمتك',
+  'You lose access to your organization.': 'أنت تفقد صلاحية الدخول إلى مؤسستك',
   'You lose access to {count} organizations.':
-    'لقد فقدت صلاحية الوصول إلى منظمات {count}.',
+    'لقد فقدت صلاحية الوصول إلى مؤسسات {count}.',
   'Deleted accounts cannot be recovered.':
     'الحسابات المحذوفة لا يمكن استردادها.',
   'Checking your organizations...': '.... تفحص منظماتك',
-  "Organizations you're the only owner of": 'المنظمات أنت المالك الوحيد لـ',
+  "Organizations you're the only owner of": 'المؤسسات أنت المالك الوحيد لـ',
   'Deleting your account does not delete them. They stay behind without an owner, and no one can manage them or their billing. Delete them first, or make another member an owner.':
     'حذف حسابك لا يحذفهم. يبقون في الخلف بدون مالك، ولا يستطيع أحد إدارة حساباتهم أو فواتيرهم. احذفها أولاً، أو اجعل عضو آخر مالكاً.',
   'Keeps billing after your account is deleted.':
     'يبقي الفواتير بعد حذف حسابك.',
   Downgrade: 'انخفاض الرتبة',
   'Downgrade or delete paid organizations first':
-    'تخفيض الرتبة أو حذف المنظمات المدفوعة الأجر أولا',
+    'تخفيض الرتبة أو حذف المؤسسات المدفوعة الأجر أولا',
   "You're the only owner of organizations on a paid plan. After your account is gone they would keep billing, with no one able to sign in and stop it.":
     'بعد أن ينتهى حسابك سيحتفظون بالفواتير',
   "Couldn't check your organizations": 'لم أستطع التحقق من منظماتك',
   'Your account can only be deleted once we know no paid organization is left without an owner.':
-    'حسابك يمكن حذفه فقط عندما نعرف أنه لا توجد منظمة مدفوعة الأجر بدون مالك',
+    'حسابك يمكن حذفه فقط عندما نعرف أنه لا توجد مؤسسة مدفوعة الأجر بدون مالك',
   'Get alerts on your phone': 'احصل على تنبيهات على هاتفك',
   'The free Appwrite Cloud app for iPhone, iPad and Android.':
-    'The free Appwrite Cloud app for iPhone, iPad and Android.',
+    'تطبيق Appwrite Cloud المجاني لأجهزة iPhone وiPad وAndroid.',
   'A push when a monitor fires': 'دفعة عندما يطلق مراقب النار',
   'Usage and budget monitors, plus HTTP, DNS, TCP and SMTP checks. Acknowledge, snooze or mute right from the push.':
     'Usage and budget monitors, plus HTTP, DNS, TCP and SMTP checks. Acknowledge, snooze or mute right from the push.',
@@ -1448,7 +1448,7 @@ export const arAccountGlobalDictionary: Record<string, string> = {
     'الطلبات، وعرض النطاق الترددي، والتخزين، والإعدام، والحساب على مدى 24 ساعة أو 7 أو 30 يوما.',
   'Snooze during an incident': 'غفوة أثناء حادثة',
   "Quiet an organization's pushes while you fix things, from a push or the app icon.":
-    'هدوء المنظمة تدفع بينما تصلح الأشياء من دفع أو أيقونة التطبيق',
+    'هدوء المؤسسة تدفع بينما تصلح الأشياء من دفع أو أيقونة التطبيق',
   'Scan to install': 'ماسح لتثبيته',
   'Sign in with your Console account.': 'وقعي مع حسابكِ في الكونسول',
 }

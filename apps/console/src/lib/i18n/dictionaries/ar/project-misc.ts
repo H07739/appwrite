@@ -1,76 +1,76 @@
 export const arProjectMiscDictionary: Record<string, string> = {
-  "Set up a service, run a test, and see how each provider performs.": "اربط مزوّدي الخدمة وجرّبها وتابع أداءها.",
+  "Set up a service, run a test, and see how each provider performs.": "اضبط الخدمة وجرّبها وتابع أداء كل مزوّد.",
   "New service": "خدمة جديدة",
   "External service details": "تفاصيل الخدمة الخارجية",
   "Try service": "تجربة الخدمة",
   "Performance": "الأداء",
   "Setup": "الإعداد",
   "Service environment": "بيئة الخدمة",
-  "Choose a test provider to run your first request.": "اختار مزوّد في بيئة التجربة حتى ترسل أول طلب.",
-  "Set up a test provider": "إعداد مزوّد التجربة",
-  "Return to setup to save changes": "ارجع للإعداد حتى تحفظ التغييرات",
-  "View test timing": "عرض وقت التنفيذ",
+  "Choose a test provider to run your first request.": "اختر مزوّدًا في البيئة التجريبية لإرسال طلبك الأول.",
+  "Set up a test provider": "إعداد مزوّد للبيئة التجريبية",
+  "Return to setup to save changes": "العودة إلى الإعداد لحفظ التغييرات",
+  "View test timing": "عرض مدة التجربة",
   "Service name": "اسم الخدمة",
-  "These functions run when you try the service from the Console.": "تشتغل هالوظائف لما تجرّب الخدمة من اللوحة.",
-  "These functions run when your app calls the production URL.": "تشتغل هالوظائف لما تطبيقك يستدعي رابط الإنتاج.",
-  "Provider function": "وظيفة المزوّد",
-  "Choose a function": "اختيار وظيفة",
-  "No filter": "بلا فلتر",
-  "Enter function ID": "إدخال معرّف الوظيفة",
-  "Generated automatically": "يتولّد تلقائيًا",
-  "Choose a function for each provider or remove the empty row.": "اختار وظيفة لكل مزوّد أو احذف الحقل الفارغ.",
+  "These functions run when you try the service from the Console.": "تعمل هذه الدوال عند تجربة الخدمة من لوحة التحكم.",
+  "These functions run when your app calls the production URL.": "تعمل هذه الدوال عندما يرسل تطبيقك طلبًا إلى رابط الإنتاج.",
+  "Provider function": "دالة المزوّد",
+  "Choose a function": "اختر دالة",
+  "No filter": "بلا مرشّح",
+  "Enter function ID": "أدخل معرّف الدالة",
+  "Generated automatically": "يُنشأ تلقائيًا",
+  "Choose a function for each provider or remove the empty row.": "اختر دالة لكل مزوّد أو أزل الصف الفارغ.",
   "Create service": "إنشاء الخدمة",
-  "Use example result schema": "استخدام مخطط نتائج كمثال",
-  "Request data (optional)": "بيانات الطلب (اختياري)",
-  "Advanced settings": "الإعدادات المتقدّمة",
+  "Use example result schema": "استخدام نموذج لمخطط النتائج",
+  "Request data (optional)": "بيانات الطلب (اختيارية)",
+  "Advanced settings": "الإعدادات المتقدمة",
   "Unsaved changes": "تغييرات غير محفوظة",
   "Provider performance": "أداء المزوّدين",
   "Refresh metrics": "تحديث الإحصاءات",
   "Loading performance metrics…": "جارٍ تحميل إحصاءات الأداء…",
   "Could not load performance metrics.": "تعذّر تحميل إحصاءات الأداء.",
   "Endpoint requests": "طلبات نقطة النهاية",
-  "Failed calls": "الاستدعاءات الفاشلة",
+  "Failed calls": "الاستدعاءات التي فشلت",
   "Success rate": "نسبة النجاح",
   "Average duration": "متوسط المدة",
   "Fastest": "أسرع استدعاء",
   "Slowest": "أبطأ استدعاء",
   "Last call": "آخر استدعاء",
-  "Result filter": "فلتر النتائج",
-  "Latest test timing": "مدة آخر تجربة",
-  "{count} items": "عدد العناصر {count}",
+  "Result filter": "مرشّح النتائج",
+  "Latest test timing": "مدد التنفيذ في آخر تجربة",
+  "{count} items": "عدد العناصر: {count}",
   "Succeeded": "نجح",
-  "Provider calls": "الاستدعاءات",
-  "Set a public DNS target on your Appwrite server to see the records to add.": "اضبط عنوان DNS عامًا في إعدادات خادم Appwrite حتى تظهر السجلات المطلوب إضافتها.",
+  "Provider calls": "استدعاءات المزوّد",
+  "Set a public DNS target on your Appwrite server to see the records to add.": "اضبط عنوان DNS عامًا لخادم Appwrite لعرض السجلات المطلوب إضافتها.",
   "Test results": "نتائج التجربة",
   "Rows {first}–{last} of {total}": "الصفوف {first}–{last} من {total}",
-  "No columns to display.": "ماكو أعمدة للعرض.",
-  "The test table follows these properties. Use title to label a column and x-hidden to hide it.": "جدول التجربة يتبع الحقول بهالمخطط. استخدم title لتسمية العمود وx-hidden لإخفائه.",
+  "No columns to display.": "لا توجد أعمدة للعرض.",
+  "The test table follows these properties. Use title to label a column and x-hidden to hide it.": "تحدّد هذه الخصائص أعمدة جدول النتائج. استخدم title لتسمية العمود وx-hidden لإخفائه.",
   "Search complete": "اكتمل البحث",
   "Test external service": "تجربة الخدمة الخارجية",
   "Request input schema": "مخطط مدخلات الطلب",
-  "Define the input fields as a JSON schema. Leave blank to test with raw JSON.": "حدّد الحقول بمخطط JSON. إذا تركته فارغ، تقدر تجرّب بإدخال JSON مباشرة.",
-  "Use example schema": "استخدم مخططًا كمثال",
+  "Define the input fields as a JSON schema. Leave blank to test with raw JSON.": "حدّد حقول الإدخال بمخطط JSON. اترك الحقل فارغًا لإدخال JSON مباشرة عند التجربة.",
+  "Use example schema": "استخدام نموذج للمخطط",
   "Enter valid JSON objects for the endpoint schemas.": "أدخل كائنات JSON صالحة لمخططات نقطة النهاية.",
   "Check the value for {field}.": "تحقّق من قيمة الحقل {field}.",
   "Omit field": "تخطّي الحقل",
   "Yes": "نعم",
   "No": "لا",
-  "The provider returned partial results.": "رجّع المزوّد نتائج جزئية.",
-  "Enter the city name in English.": "اكتب اسم المدينة بالإنجليزي.",
-  "Enter the nationality in English.": "اكتب اسم الجنسية بالإنجليزي.",
-  "This search is for one room.": "البحث لغرفة واحدة.",
+  "The provider returned partial results.": "أعاد المزوّد نتائج جزئية.",
+  "Enter the city name in English.": "أدخل اسم المدينة بالإنجليزية.",
+  "Enter the nationality in English.": "أدخل الجنسية بالإنجليزية.",
+  "This search is for one room.": "يشمل البحث غرفة واحدة.",
   "Destination city":
-    "مدينة الوجهة",
+    "المدينة المقصودة",
   "Guest nationality":
     "جنسية النزيل",
   "Number of adults":
     "عدد البالغين",
   "Check-in date":
-    "تاريخ الدخول",
+    "تاريخ الوصول",
   "Check-out date":
-    "تاريخ الخروج",
+    "تاريخ المغادرة",
   "Save endpoint changes before testing.":
-    "احفظ تغييرات نقطة النهاية حتى تقدر تجرّب البحث.",
+    "احفظ تغييرات نقطة النهاية قبل التجربة.",
   "Hotel search results":
     "نتائج بحث الفنادق",
   "Hotel name":
@@ -78,19 +78,19 @@ export const arProjectMiscDictionary: Record<string, string> = {
   "Nightly price":
     "سعر الليلة",
   "Stay total":
-    "إجمالي الإقامة",
+    "التكلفة الإجمالية للإقامة",
   "View JSON response":
-    "عرض استجابة JSON",
+    "عرض الاستجابة بصيغة JSON",
   "External service providers":
-    "مزودو الخدمات الخارجية",
+    "مزوّدو الخدمات الخارجية",
   "Combine several functions behind one API endpoint.":
-    "اجمع نتائج عدة وظائف من خلال نقطة API واحدة.",
+    "اجمع نتائج عدة دوال عبر نقطة نهاية واحدة في واجهة API.",
   "New endpoint":
     "نقطة نهاية جديدة",
   "Could not load external services.":
     "تعذّر تحميل الخدمات الخارجية.",
   "No external service endpoints yet.":
-    "ماكو نقاط نهاية للخدمات الخارجية بعد.",
+    "لم تُنشأ أي نقاط نهاية للخدمات الخارجية بعد.",
   "External service endpoint saved":
     "تم حفظ نقطة نهاية الخدمة الخارجية",
   "Could not delete the endpoint.":
@@ -100,29 +100,29 @@ export const arProjectMiscDictionary: Record<string, string> = {
   "Endpoint ID":
     "معرّف نقطة النهاية",
   "Provider functions":
-    "وظائف المزودين",
+    "دوال المزوّدين",
   "Add provider function":
-    "إضافة وظيفة مزوّد",
+    "إضافة دالة مزوّد",
   "Provider function ID":
-    "معرّف وظيفة المزوّد",
+    "معرّف دالة المزوّد",
   "Remove provider function":
-    "إزالة وظيفة المزوّد",
+    "إزالة دالة المزوّد",
   "Result filter function":
-    "وظيفة فلترة النتائج",
+    "دالة ترشيح النتائج",
   "Open Functions":
-    "فتح قسم الوظائف",
+    "فتح قسم الدوال",
   "Result item schema":
-    "عقد عنصر النتيجة",
+    "مخطط عناصر النتائج",
   "Provider item schema":
-    "عقد عنصر المزوّد",
+    "مخطط نتائج المزوّد",
   "Leave blank to use the result schema for provider items.":
-    "اتركه فارغًا لاستخدام عقد النتيجة مع عناصر المزودين.",
+    "اترك الحقل فارغًا لتطبيق مخطط النتائج على عناصر المزوّد.",
   "Function payload and response":
-    "مدخلات الوظائف ومخرجاتها",
+    "مدخلات الدوال ومخرجاتها",
   "Providers receive input, environment and endpointId. The filter also receives the combined data array.":
-    "تستلم وظائف المزودين input وenvironment وendpointId. ويستلم الفلتر أيضًا مصفوفة data المجمّعة.",
+    "تستقبل دوال المزوّدين الحقول input وenvironment وendpointId. وتستقبل دالة الترشيح أيضًا مصفوفة data بعد دمج النتائج.",
   "Each function returns a JSON object with a data array. The endpoint validates every item against its schema.":
-    "ترجع كل وظيفة كائن JSON يحتوي مصفوفة data. تتحقق نقطة النهاية من كل عنصر حسب عقده.",
+    "تُعيد كل دالة كائن JSON يتضمّن مصفوفة data. تتحقّق نقطة النهاية من مطابقة كل عنصر للمخطط.",
   "Delete endpoint":
     "حذف نقطة النهاية",
   "Delete this endpoint?":
@@ -136,13 +136,13 @@ export const arProjectMiscDictionary: Record<string, string> = {
   "Could not copy the URL.":
     "تعذّر نسخ الرابط.",
   "Test request input":
-    "مدخلات طلب الاختبار",
+    "مدخلات الطلب التجريبي",
   "Running test…":
-    "جارٍ تشغيل الاختبار…",
+    "جارٍ تشغيل الطلب التجريبي…",
   "The test request failed.":
-    "فشل طلب الاختبار.",
+    "تعذّر إكمال الطلب التجريبي.",
   "Enter a valid JSON object for the test input.":
-    "أدخل كائن JSON صالح لطلب الاختبار.",
+    "أدخل كائن JSON صالحًا لتجربة الخدمة.",
   "API URL":
     "رابط API",
   "Test":
@@ -157,19 +157,19 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Phone code request limits saved': 'تم حفظ حدود طلب رمز الهاتف',
   'Could not save phone code request limits.': 'تعذّر حفظ حدود طلب رمز الهاتف.',
   'Could not load phone code request limits.': 'تعذّر تحميل حدود طلب رمز الهاتف.',
-  'Delete call center employee': 'حذف موظف الكول سنتر',
-  'Delete call center employee?': 'حذف حساب موظف الكول سنتر؟',
-  'This removes the sign-in account and returns its conversations to the shared queue.': 'راح ينحذف حساب الدخول وترجع محادثاته إلى قائمة المحادثات المشتركة.',
-  'Call center sign-in': 'دخول موظفي الكول سنتر',
+  'Delete call center employee': 'حذف موظف مركز الاتصال',
+  'Delete call center employee?': 'هل تريد حذف حساب موظف مركز الاتصال؟',
+  'This removes the sign-in account and returns its conversations to the shared queue.': 'يؤدي هذا إلى حذف حساب الموظف وإعادة محادثاته إلى قائمة الانتظار المشتركة.',
+  'Call center sign-in': 'تسجيل دخول موظفي مركز الاتصال',
   'Your support workspace': 'مساحة عمل الدعم',
   'Respond to customers and take voice or video calls from your assigned support center.':
-    'تواصل ويا الزبائن بالرسائل ومكالمات الصوت والفيديو من مركز الدعم المعيّن إلك.',
-  'Enter a valid phone number with its country code.': 'أدخل رقم هاتف صحيح مع مفتاح الدولة.',
-  'The messaging provider accepted your code.': 'مزوّد الرسائل أكّد الإرسال.',
+    'ردّ على العملاء بالرسائل أو بمكالمات الصوت والفيديو من مركز الدعم المعيّن لك.',
+  'Enter a valid phone number with its country code.': 'أدخل رقم هاتف صالحًا مع رمز الدولة.',
+  'The messaging provider accepted your code.': 'قبِل مزوّد الرسائل طلب إرسال الرمز.',
   'The phone code could not be sent. Try again or use your registered email.':
-    'تعذّر إرسال رمز الهاتف. جرّب مرة ثانية أو استخدم بريدك المسجّل.',
+    'تعذّر إرسال رمز الهاتف. حاول مجددًا أو استخدم بريدك الإلكتروني المسجّل.',
   'Delivery could not be confirmed. Check your messages before asking for another code.':
-    'ما تأكّدنا من الإرسال. شيّك رسائلك قبل طلب رمز ثاني.',
+    'تعذّر تأكيد وصول الرمز. تحقّق من رسائلك قبل طلب رمز آخر.',
   'Sending your code…': 'جارٍ إرسال الرمز…',
   'Verify your sign-in': 'تحقّق من تسجيل دخولك',
   'Enter the code for this phone number': 'أدخل الرمز لهذا الرقم',
@@ -178,24 +178,24 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Send another code': 'إرسال رمز آخر',
   'Please wait…': 'انتظر لحظة…',
   'Open agent sign-in page': 'فتح رابط دخول الموظفين',
-  'Sign in with a registered call center account.': 'سجّل بحساب موظف مسجّل في الكول سنتر.',
-  'Sign in using the email or phone registered by your administrator.': 'سجّل بالإيميل أو رقم الهاتف اللي سجّله الأدمن إلك.',
-  'This is a call center account. Open the agent workspace to assist customers.': 'هذا حساب موظف كول سنتر. افتح واجهة الموظفين حتى تتابع الزبائن.',
-  'Call center accounts': 'حسابات الكول سنتر',
-  'Agents can only view and handle conversations in their assigned support center.': 'الموظف يشوف ويتابع محادثات المركز المعيّن إله فقط.',
+  'Sign in with a registered call center account.': 'سجّل الدخول بحساب مسجّل لموظف في مركز الاتصال.',
+  'Sign in using the email or phone registered by your administrator.': 'سجّل الدخول بالبريد الإلكتروني أو رقم الهاتف الذي سجّله مسؤول النظام لك.',
+  'This is a call center account. Open the agent workspace to assist customers.': 'هذا حساب موظف في مركز الاتصال. افتح مساحة عمل الدعم للرد على العملاء.',
+  'Call center accounts': 'حسابات موظفي مركز الاتصال',
+  'Agents can only view and handle conversations in their assigned support center.': 'يمكن للموظفين عرض ومعالجة المحادثات في مركز الدعم المعيّن لهم فقط.',
   'Add agent': 'إضافة موظف',
   'Agent name': 'اسم الموظف',
   'Create agent account': 'إنشاء حساب الموظف',
-  'No agent accounts yet.': 'ماكو حسابات موظفين بعد.',
+  'No agent accounts yet.': 'لم تُنشأ أي حسابات للموظفين بعد.',
   'Disable agent': 'تعطيل الموظف',
   'Enable agent': 'تفعيل الموظف',
   'Send code': 'إرسال الرمز',
   'One-time code': 'رمز لمرة واحدة',
   'Phone code': 'رمز الهاتف',
-  'Email and password': 'البريد وكلمة المرور',
+  'Email and password': 'البريد الإلكتروني وكلمة المرور',
   'Sign-in method': 'طريقة تسجيل الدخول',
   'Incoming support call': 'مكالمة واردة من الدعم',
-  'Open conversation': 'افتح المحادثة',
+  'Open conversation': 'فتح المحادثة',
   'Load earlier conversations': 'عرض المحادثات الأقدم',
   'Customer support': 'دعم العملاء',
   'Support center': 'مركز الدعم',
@@ -205,63 +205,63 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'New conversation': 'محادثة جديدة',
   'Conversations': 'المحادثات',
   'Open customer support page': 'فتح صفحة دعم العملاء',
-  'No conversations yet.': 'ماكو محادثات بعد.',
-  'Create a support center to start receiving messages.': 'أضف مركز دعم حتى تستقبل رسائل المستخدمين.',
-  'This project has no support centers yet.': 'ماكو مراكز دعم لهذا المشروع حاليًا.',
-  'Select a conversation to view its messages.': 'اختَر محادثة حتى تشوف رسائلها.',
+  'No conversations yet.': 'لا توجد محادثات بعد.',
+  'Create a support center to start receiving messages.': 'أنشئ مركز دعم لبدء استقبال الرسائل.',
+  'This project has no support centers yet.': 'لا توجد مراكز دعم لهذا المشروع بعد.',
+  'Select a conversation to view its messages.': 'اختر محادثة لعرض رسائلها.',
   'Waiting for a support agent': 'بانتظار موظف الدعم',
-  'Release conversation': 'إعادة المحادثة للطابور',
-  'Claim conversation': 'استلام المحادثة',
-  'Audio call': 'اتصال صوتي',
-  'Video call': 'اتصال فيديو',
+  'Release conversation': 'إعادة المحادثة إلى قائمة الانتظار',
+  'Claim conversation': 'تولّي المحادثة',
+  'Audio call': 'مكالمة صوتية',
+  'Video call': 'مكالمة فيديو',
   'Call connected': 'المكالمة متصلة',
   'Incoming video call': 'مكالمة فيديو واردة',
   'Incoming audio call': 'مكالمة صوتية واردة',
   'Calling…': 'جارٍ الاتصال…',
-  'Connecting call…': 'جارٍ ربط المكالمة…',
+  'Connecting call…': 'جارٍ توصيل المكالمة…',
   'Accept call': 'قبول المكالمة',
   'End call': 'إنهاء المكالمة',
   'Conversation messages': 'رسائل المحادثة',
   'Load earlier messages': 'عرض الرسائل الأقدم',
-  'Another agent is handling this conversation.': 'موظف دعم ثاني يتابع هذه المحادثة.',
+  'Another agent is handling this conversation.': 'يتولّى موظف دعم آخر هذه المحادثة.',
   'Write a message': 'اكتب رسالة',
-  'Sign in to contact the support team.': 'سجّل دخولك حتى تتواصل ويا فريق الدعم.',
-  'Email code': 'رمز البريد',
-  'Send email code': 'إرسال رمز للبريد',
+  'Sign in to contact the support team.': 'سجّل الدخول للتواصل مع فريق الدعم.',
+  'Email code': 'رمز البريد الإلكتروني',
+  'Send email code': 'إرسال الرمز بالبريد الإلكتروني',
   'Use password': 'الدخول بكلمة المرور',
-  'Use email code': 'الدخول برمز البريد',
+  'Use email code': 'الدخول برمز البريد الإلكتروني',
   'Support request failed.': 'تعذّر تنفيذ طلب الدعم.',
-  'Configure email delivery to edit this template.': 'اضبط إرسال البريد حتى تتمكن من تعديل هذا القالب.',
-  'Email OTP': 'رمز تسجيل الدخول بالبريد',
+  'Configure email delivery to edit this template.': 'اضبط إعدادات إرسال البريد الإلكتروني لتعديل هذا القالب.',
+  'Email OTP': 'رمز تسجيل الدخول بالبريد الإلكتروني',
   'SMS OTP template': 'قالب رمز الهاتف',
   'Template channel': 'قناة القالب',
   'SMS and WhatsApp sign-in code': 'رمز تسجيل الدخول عبر SMS وواتساب',
   'Appwrite sends this message when a user signs in with a phone number.': 'يرسل Appwrite هذه الرسالة عندما يسجّل المستخدم الدخول برقم الهاتف.',
   'Phone OTP template updated': 'تم تحديث قالب رمز الهاتف',
   'Could not load the phone OTP template.': 'تعذّر تحميل قالب رمز الهاتف.',
-  'The message must contain the OTP placeholder.': 'يجب أن تحتوي الرسالة على متغيّر رمز التحقّق.',
+  'The message must contain the OTP placeholder.': 'يجب أن تتضمن الرسالة المتغيّر المخصّص لرمز التحقّق.',
   'Default sending provider': 'مزوّد الإرسال الافتراضي',
-  'Used for sign-in codes and messages without a provider assigned to the recipient.': 'يُستخدم لرموز تسجيل الدخول وللرسائل التي لم يُعيَّن فيها مزوّد للمستلم.',
+  'Used for sign-in codes and messages without a provider assigned to the recipient.': 'يُستخدم لإرسال رموز تسجيل الدخول والرسائل التي لم يُعيَّن مزوّد لمستلميها.',
   'Could not load the default provider.': 'تعذّر تحميل المزوّد الافتراضي.',
   'This is the default provider.': 'هذا هو المزوّد الافتراضي.',
   'Another provider is the default.': 'يوجد مزوّد آخر معيّن كافتراضي.',
   'No default provider selected.': 'لم يُحدَّد مزوّد افتراضي.',
   'Refresh credentials for Auth': 'تحديث بيانات المزوّد للمصادقة',
-  'Set as default': 'تعيين كافتراضي',
-  'Clear default': 'إلغاء التعيين الافتراضي',
+  'Set as default': 'التعيين كخيار افتراضي',
+  'Clear default': 'إلغاء تعيين المزوّد الافتراضي',
   'Enable this provider before making it the default.': 'فعّل هذا المزوّد قبل تعيينه كافتراضي.',
   'Default provider updated': 'تم تحديث المزوّد الافتراضي',
   'Failed to update default provider': 'تعذّر تحديث المزوّد الافتراضي',
-  'Generate QR code': 'إنشاء QR',
+  'Generate QR code': 'إنشاء رمز QR',
   'Generating QR code…': 'جارٍ إنشاء رمز QR…',
-  'Generate a QR code, then scan it with WhatsApp on your phone.': 'أنشئ رمز QR، ثم امسحه من واتساب على تلفونك.',
+  'Generate a QR code, then scan it with WhatsApp on your phone.': 'أنشئ رمز QR ثم امسحه باستخدام واتساب على هاتفك.',
   'Organization domain': "نطاق المؤسسة",
   'Verify a domain to use its subdomains for project API endpoints.': "تحقّق من ملكية نطاق لاستخدام نطاقاته الفرعية كعناوين API للمشاريع.",
   'Add this TXT record in your DNS provider, then verify ownership.': "أضف سجل TXT هذا عند مزوّد DNS، ثم تحقّق من الملكية.",
   'The ownership TXT record was not found.': "سجل TXT لإثبات الملكية غير موجود.",
   'Domain source': "مصدر النطاق",
-  'Organization subdomain': "نطاق فرعي من المؤسسة",
-  'Set up the organization domain': "أعدّ نطاق المؤسسة",
+  'Organization subdomain': "نطاق فرعي تابع للمؤسسة",
+  'Set up the organization domain': "إعداد نطاق المؤسسة",
   'Verify the organization domain before using a subdomain.': "تحقّق من نطاق المؤسسة قبل استخدام نطاق فرعي.",
   'Enter a single valid subdomain label.': "أدخل اسم نطاق فرعي واحدًا صالحًا.",
   'Create another provider': 'إنشاء مزوّد آخر',
@@ -295,39 +295,39 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'أدخل كلمة مرور تطبيق Google المكوّنة من 16 حرفًا.',
   'Leave blank to keep the current app password.':
     'اترك الحقل فارغًا للاحتفاظ بكلمة مرور التطبيق الحالية.',
-  'Try a different search term.': 'حاول مختلف ابحث مصطلح.',
+  'Try a different search term.': 'جرّب عبارة بحث أخرى.',
   'API key created successfully': 'تم إنشاء مفتاح API بنجاح',
   'Failed to create API key': 'فشل في إنشاء مفتاح API',
-  'API key updated successfully': 'API تم تحديث المفتاح بنجاح',
+  'API key updated successfully': 'تم تحديث مفتاح API',
   'Failed to update API key': 'فشل في تحديث مفتاح API',
-  'API key deleted successfully': 'API تم حذف المفتاح بنجاح',
-  'Failed to delete API key': 'فشل إلى حذف مفتاح API',
-  'API key deleted': 'API حذف مفتاح',
+  'API key deleted successfully': 'تم حذف مفتاح API',
+  'Failed to delete API key': 'تعذّر حذف مفتاح API',
+  'API key deleted': 'تم حذف مفتاح API',
   'API keys': 'مفاتيح API',
-  'Search API keys...': 'ابحث عن مفاتيح API...',
+  'Search API keys...': 'البحث في مفاتيح API...',
   'Create API key': 'إنشاء مفتاح API',
   "You don't have permission to create API keys.":
     'ليس لديك إذن لإنشاء مفاتيح API.',
-  'No API keys created': 'لا يوجد مفاتيح API تم إنشاؤها',
+  'No API keys created': 'لم تُنشأ أي مفاتيح API بعد',
   'Create an API key to authenticate your applications and access Appwrite services. API keys provide secure access to your project resources.':
     'أنشئ مفتاح API لتوثيق تطبيقاتك والوصول إلى خدمات Appwrite. مفاتيح API توفر الوصول الآمن لموارد مشروعك.',
   'Get started with your language of choice': 'ابدأي بلغتكِ المفضلة',
-  'No API keys match your search': 'لا يوجد مفاتيح API مطابقة للبحث الخاص بك',
-  'Delete API key': 'احذف مفتاح API',
+  'No API keys match your search': 'لا توجد مفاتيح API مطابقة للبحث',
+  'Delete API key': 'حذف مفتاح API',
   'this API key': 'هذا مفتاح API',
   'API key created': 'تم إنشاء مفتاح API',
-  'Update API key': 'تحديث API مفتاح',
-  'Your new API key': 'مفتاحك الجديد API',
+  'Update API key': 'تحديث مفتاح API',
+  'Your new API key': 'مفتاح API الجديد',
   'Copy and store it securely. You can view the full key anytime from the API keys list.':
-    'نسخ و تخزينه بأمان. يمكنك مشاهدة المفتاح الكامل في أي وقت من قائمة مفاتيح API.',
+    'انسخ المفتاح واحتفظ به في مكان آمن. يمكنك عرض المفتاح كاملًا في أي وقت من قائمة مفاتيح API.',
   'Enter API key name': 'أدخل اسم المفتاح API',
   'Hide key': 'إخفاء المفتاح',
-  'Show key': 'اعرض مفتاح مفتاح',
-  'Copy key': 'انسخ مفتاح مفتاح',
+  'Show key': 'عرض المفتاح',
+  'Copy key': 'نسخ المفتاح',
   "The full key value isn't shown here. Find this key in the API keys list to view and copy it.":
     'القيمة الكاملة للمفتاح ليست معروضة هنا. جد هذا المفتاح في قائمة مفاتيح API لعرضها و نسخها.',
   'Expiration date': 'تاريخ انتهاء الصلاحية',
-  'Invalid date format': 'لا، لا',
+  'Invalid date format': 'صيغة التاريخ غير صالحة',
   'Expiration date must be in the future':
     'ويجب أن يكون تاريخ انتهاء الصلاحية في المستقبل',
   '1 week': 'أسبوع واحد',
@@ -397,10 +397,10 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Create a function': 'إنشاء الدالة',
   'Add serverless code and choose a runtime.':
     'أضف رمزاً بلا خادم و اختر وقت التشغيل.',
-  'Manage functions': 'أدارة الوظائف',
+  'Manage functions': 'أدارة الدوال',
   'Ship a deployment': 'شحن عملية نشر',
   'Deploy your code so executions can run.':
-    'نشر قانونك حتى يمكن تنفيذ الإعدامات',
+    'نشر قانونك حتى يمكن تنفيذ عمليات التنفيذ',
   'Open deployments': 'عمليات النشر المفتوحة',
   'View function': 'عرض الدالة الدالة',
   'Send email, push, and SMS by routing messages through topics and providers.':
@@ -413,10 +413,10 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Add a provider': 'إضافة مورّد',
   'Connect SMTP, FCM, APNS, or another provider to send messages.':
     'اتصل بـ SMTP، FCM، APNS، أو مزود آخر لإرسال الرسائل.',
-  'Add provider': 'أضف مقدم خدمات',
+  'Add provider': 'إضافة مزوّد',
   'Manage providers': 'إدارة مقدمي الخدمات',
   'Connect a Git repo and ship your frontend with builds, deploys, and custom domains.':
-    'أوصل إعادة شحن جيت واشحن واجهتك مع البنايات و التوزيعات و المجالات المخصصة.',
+    'أوصل إعادة شحن جيت واشحن واجهتك مع البنايات و التوزيعات و النطاقات المخصصة.',
   'Create a site': 'إنشاء موقع',
   'Connect a repository and configure your build.': 'أوصل مستودع و أعدّ بنيتك.',
   'Manage sites': 'إدارة المواقع',
@@ -542,11 +542,11 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Turn on sound': 'شغل الصوت',
   'Skip to console': 'تخطي إلى وحدة التحكم',
   'Project rules that run before traffic reaches your API, Functions, or Sites.':
-    'قواعد المشروع التي تعمل قبل وصول حركة المرور إلى API، الوظائف، أو المواقع.',
+    'قواعد المشروع التي تعمل قبل وصول حركة المرور إلى API، الدوال، أو المواقع.',
   'Deny, rate limit, redirect, or challenge requests before they hit your API, Functions, or Sites.':
-    'رفض أو تحديد المعدل أو إعادة توجيه أو تحدي الطلبات قبل أن تصل إلى API الخاص بك، الوظائف، أو المواقع.',
+    'رفض أو تحديد المعدل أو إعادة توجيه أو تحدي الطلبات قبل أن تصل إلى API الخاص بك، الدوال، أو المواقع.',
   'This one is harmless. Firewall stops the rest before they reach your API, Functions, or Sites.':
-    'This one is harmless. Firewall stops the rest before they reach your API, Functions, or Sites.',
+    'هذا المثال آمن. يوقف جدار الحماية الطلبات الضارة قبل وصولها إلى واجهة API أو الدوال أو المواقع.',
   'Block this crawler': 'امنع هذا الزحف',
   'Blocked by Firewall': 'مُحَدَّد بواسطة جدار النار',
   'Keep unwanted bots out of your app':
@@ -622,8 +622,8 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Firewall disabled': 'معطل عن العمل',
   'Failed to update firewall settings': 'فشل في تحديث إعدادات الجدار الناري',
   Rule: 'المادة 3',
-  Action: 'الإجراء المتخذ في هذا الصدد',
-  Priority: 'أولاً - الأولوية',
+  Action: 'الإجراء',
+  Priority: 'الأولوية',
   Conditions: 'الشروط التي ينبغي أن تُشترط عليها الشروط',
   'Applies to': 'ينطبق على',
   'Project-wide': 'على نطاق المشروع',
@@ -635,7 +635,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   total: 'المجموع المجموع الكلي الكلي',
   allowed: 'مسموح به',
   denied: 'حُرم من الحق في الحصول على إذن',
-  Disable: 'لا يمكن فك عاجز',
+  Disable: 'تعطيل',
   'Rule ID copied': 'القاعدة ID نسخت',
   'Rule name copied': 'اسم القاعدة نُسخ اسم القاعدة',
   Block: 'كتلة',
@@ -669,14 +669,14 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'يخلق قاعدة الإنكار. يمنع حركة المرور عندما لا تكون البلاد في قائمة السماح. غير المحسومة مسموح بها. غير المحسومة.',
   'Creates one deny rule per country. Matching API requests receive a 403 response.':
     'ينشئ قاعدة واحدة لكل بلد. مطابقة طلبات API تتلقى رداً 403.',
-  'Block API': 'Block API',
+  'Block API': 'حظر واجهة API',
   'Enable the Premium Geo DB addon for this project to use connection and ISP conditions in firewall rules.':
     'مكّن إضافة DB لهذا المشروع إلى استخدام اتصال و ISP في قواعد جدار الحماية.',
   'Created from a scraping prevention preset. Requires Premium Geo DB.':
     'تم إنشاؤها من قبل منع الخردة. يتطلب من قبل.',
   'Block network traffic': 'شبكة حركة مرور الشبكة',
   'Last 24 hours of project API traffic that matches these conditions.':
-    'Last 24 hours of project API traffic that matches these conditions.',
+    'طلبات API الواردة إلى المشروع خلال آخر 24 ساعة التي تطابق هذه الشروط.',
   'Last 24 hours. Combined estimate for every rule this preset will create.':
     'آخر 24 ساعة. التقدير المشترك لكل قاعدة سيتم إنشاءها.',
   'Select options above to preview matched traffic.':
@@ -704,7 +704,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Rate limit phone OTP verification':
     'هاتف الحد الأقصى للمعدل OTP التحقق من التحقق',
   'Rate limit email OTP verification':
-    'البريد الإلكتروني الحد الأقصى للمعدل OTP التحقق ZXXXXXXZ',
+    'تحديد معدل محاولات التحقّق من رمز البريد الإلكتروني',
   'Block OTP from countries': 'كتلة OTP من البلدان',
   'Allow OTP only from countries': 'Allow OTP only from countries',
   'Rate limit OTP': 'الحد الأقصى للمعدل OTPZ',
@@ -712,7 +712,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'ضبط a طلب حصة لـ مطابق OTP حركة مرور مراجعة حركة مرور بعد إنشاء قاعدة.',
   'Request limit and interval must be greater than zero.':
     'يجب أن يكون حد الطلب والفترة الزمنية أطول من الصفر.',
-  Interval: 'ما بين الدورات',
+  Interval: 'الفاصل الزمني',
   'Maximum window is 24 hours.': 'أقصى نافذة 24 ساعة',
   'Interval must be between 1 second and 24 hours.':
     'يجب أن يكون الفاصل بين ثانية واحدة و 24 ساعة.',
@@ -734,7 +734,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Cap phone and email OTP send and verification per IP address.':
     'هاتف كاب و بريد إلكتروني OTP إرسال والتحقق من كل عنوان IP.',
   Steps: 'الخطوات المتخذة',
-  'OTP send': 'OTP send',
+  'OTP send': 'إرسال رمز التحقّق',
   'OTP verification': '(ز) التحقق من التحقق من نظام OTP',
   'Select at least one channel and step (phone, email, send, or verification).':
     'اختر على الأقل قناة واحدة وخطوة واحدة (هاتف، بريد إلكتروني، إرسال، أو تحقق).',
@@ -750,9 +750,9 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Creates one deny rule per selected flow. Denies traffic when the country is not in your allow list. Unresolved geo is allowed.':
     'يخلق قاعدة إنكار واحدة لكل تدفق مختار. يرفض حركة المرور عندما لا تكون الدولة في قائمة السماح. غير حلال للجيولوجيا مسموح به.',
   'Last 24 hours of API traffic that would be denied because it is not from an allowed country.':
-    'Last 24 hours of API traffic that would be denied because it is not from an allowed country.',
+    'طلبات API خلال آخر 24 ساعة التي سيُمنع وصولها لأنها وردت من بلدان غير مسموح بها.',
   'Last 24 hours of API traffic from selected countries that would be denied.':
-    'Last 24 hours of API traffic from selected countries that would be denied.',
+    'طلبات API من البلدان المحدّدة خلال آخر 24 ساعة التي سيُمنع وصولها.',
   'Requests that would be denied': 'طلبات من شأنها أن ترفض',
   'Creates one deny rule per country and flow. Matching OTP requests receive a 403 response.':
     'يخلق قاعدة واحدة رفض لكل بلد و تدفق. مطابقة طلبات OTP تتلقى استجابة 403.',
@@ -806,16 +806,16 @@ export const arProjectMiscDictionary: Record<string, string> = {
   '60 (1 minute) to 86400 (24 hours).': '60 (دقيقة واحدة) إلى 86400 (24 ساعة).',
   '{count} guesses / {window}': '{count} تخمينات/{window}Z',
   '1 guess / {window}': '1 تخمين/ {window}Z',
-  '{count} min': '{count} min',
-  '{count} h': '{count} h h',
-  '{count} sec': '{count} sec',
+  '{count} min': '{count} دقيقة',
+  '{count} h': '{count} ساعة',
+  '{count} sec': '{count} ثانية',
   'Challenge type': 'نوع التحدي',
   'Password challenges apply to sites and functions only.':
-    'تحديات كلمة السر تنطبق على المواقع والوظائف فقط.',
+    'تحديات كلمة المرور تنطبق على المواقع والدوال فقط.',
   'Use 8 to 256 bytes. Some characters, like emoji or non-Latin letters, take more than one byte.':
     'استخدم 8 إلى 256 بايت، بعض الشخصيات، مثل الحروف الأيموجية أو غير اللاتينية، تأخذ أكثر من بايت واحد.',
   'Visitors must enter this password before they can continue.':
-    'الزوار يجب أن يدخلوا كلمة السر هذه قبل أن يستمروا.',
+    'الزوار يجب أن يدخلوا كلمة المرور هذه قبل أن يستمروا.',
   'Match requests when all conditions are true.':
     'تطابق الطلبات عندما تكون كل الشروط صحيحة.',
   'Add condition': 'إضافة شرط إضافة شرط',
@@ -826,14 +826,14 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Key, e.g. x-custom-header': 'المفتاح، مثل x-الرسمية-الرسمية-الرسمية',
   'e.g. 203.0.113.10': 'مثلا 203.0.113.10',
   'e.g. 203.0.113.10 or CIDR range 203.0.113.0/24':
-    'e.g. 203.0.113.10 or CIDR range 203.0.113.0/24',
+    'مثل 203.0.113.10 أو نطاق CIDR ‏203.0.113.0/24',
   If: 'إذا كان ذلك ممكنا في حال حدوثه',
   Then: 'ثمّ يَذْكُرُونَ فِي مَجْلَبِيَّةِ ٱلْمَلَكَيْنِ',
   And: 'وا',
   'Choose which traffic this rule should evaluate.':
     'اختر أي حركة مرور يجب أن تقيّم هذه القاعدة.',
   'All API requests for this project': 'جميع طلبات API لهذا المشروع',
-  'Requests to a specific function': 'طلبات إلى وظيفة محددة',
+  'Requests to a specific function': 'طلبات إلى دالة محددة',
   'Requests to a specific site': 'طلبات إلى موقع محدد',
   'Select function': 'انتقِ الدالة',
   'Select site': 'اختر الموقع',
@@ -861,7 +861,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Rate limiting': 'الحد من المعدل المحدد',
   'Limit requests per time window': 'حدّد الطلبات في نافذة الوقت',
   Requests:
-    '8- تطلب إلى الأمين العام أن يقدم إلى اللجنة تقريراً عن تنفيذ هذا القرار',
+    'الطلبات',
   'Window (seconds)': 'النافذة (ثواني)',
   'Rule will be active immediately': 'القاعدة ستكون نشطة فوراً',
   'Update firewall rule': 'تحديث جدار الحماية قاعدة',
@@ -949,7 +949,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Loading apps...': 'جاري تحميل التطبيقات...',
   App: 'تطبيق مخص دعم دعم م',
   Platforms: 'المنصات',
-  apps: 'تطبيقات تطبيقـات في 1 أيلول/',
+  apps: 'تطبيقات',
   'In review': 'قيد الاستعراض',
   Published: 'نُشر على شبكة',
   Rejected: 'رفض الطلب',
@@ -961,7 +961,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'My app': 'تطبيقي التطبيقي الذي أُج التطبيق به',
   'Identifier (optional)': '(اختياري) محدد الهوية',
   'Creating...':
-    '................................................................',
+    'جارٍ الإنشاء...',
   'App not found': 'لم يعثر على أي أثر في هذا التطبيق',
   'This distribution app does not exist or has been removed.':
     'تطبيق التوزيع هذا غير موجود أو تم إزالته.',
@@ -984,7 +984,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   Release: 'الإصدارات',
   Submitted: 'قُدِّمَتْ ورقة مقدمة',
   Actor: 'رابعا - التمثيل',
-  Resource: 'الموارد 1 الموارد 1 الموارد',
+  Resource: 'المورد',
   'Loading activities': 'تحميل الأنشطة',
   'Activity log not found or unavailable.':
     'سجل النشاطات غير موجود أو غير متوفر.',
@@ -1016,7 +1016,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   bucket: 'حاوية التخزين',
   function: 'دالة دالة',
   rule: 'قاعدة',
-  project: 'مشروع مشروع',
+  project: 'مشروع',
   activities: 'الأنشطة والأنشطة المضطلع بها في إطار',
   'No activities yet': 'لا توجد أنشطة حتى الآن',
   'Failed to load activity': 'فشل تحميل النشاط',
@@ -1032,8 +1032,8 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Actor ID': '(د) الممثل IDZ',
   'Actor email': 'البريد الإلكتروني للممثل',
   'Actor type': 'نوع الممثل',
-  'Via MCP': 'Via MCP',
-  'Via CLI': 'Via CLI',
+  'Via MCP': 'عبر MCP',
+  'Via CLI': 'عبر CLI',
   'No matching activities on this page': 'لا يوجد أنشطة مطابقة على هذه الصفحة',
   'Resource type (API)': 'نوع الموارد (API)',
   'Resource path': 'مسار الموارد',
@@ -1053,9 +1053,9 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Hide volume chart': 'إخفاء',
   'Show volume chart': '1 - لا شيء',
   Show: 'إظهار',
-  'No data for this date range': 'لا توجد بيانات لهذا التاريخ مدى المدى',
+  'No data for this date range': 'لا توجد بيانات لهذه الفترة.',
   'Drag on the chart to select a date range':
-    'اسحب على الرسم البياني لاختيار مدى التاريخ',
+    'اسحب على المخطط لتحديد فترة زمنية',
   'Filter activities by': 'أنشطة الترشيح بواسطة',
   Identity: 'الهوية',
   Topic: 'الموضوع',
@@ -1069,7 +1069,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Dedicated backup': 'احتياطي مخصص',
   'Dedicated restoration': 'الترميم المكرس',
   'Git installation': 'تركيب غيت',
-  'Organization API key': 'منظمة API مفتاح',
+  'Organization API key': 'مؤسسة API مفتاح',
   Restoration: 'إعادة الإعادة إلى ما ما كانت من إعادة',
   Threat: 'التهديد',
   Cache: '(كاشي)',
@@ -1086,7 +1086,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Add your first website to start tracking analytics':
     'أضف موقعك الإلكتروني الأول للبدء في تتبع التحليلات',
   Website: 'الموقع الشبكي',
-  Visitors: 'الزوار الذين سيُقلّس',
+  Visitors: 'الزوّار',
   'Page Views': 'الصفحة آراء',
   'Avg. Duration': 'ألف ألف - المدة',
   'Bounce Rate': 'معدل معدل الرسو',
@@ -1109,7 +1109,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'تحقق من أفضل الوثائق و الصفحات الرئيسية لظهور AI لزيادة التوقيعات التي تحركها الاكتشافات',
   'Top AI platforms crawling and accessing your site':
     'Top AI platforms crawling and accessing your site',
-  'Traffic sources': 'مصادر حركة المرور',
+  'Traffic sources': 'مصادر الزيارات',
   Channels: 'القنوات',
   Sources: 'المصادر',
   Campaigns: 'الحملات الانتخابية',
@@ -1127,7 +1127,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   Regions: 'المناطق',
   Cities: 'المدن',
   unique: 'فريد من نوعه',
-  Technology: 'التكنولوجيا',
+  Technology: 'التقنيات',
   Browsers: 'متصفحي التصفح',
   'Operating Systems': 'نظم التشغيل',
   Devices: 'الأجهزة',
@@ -1172,7 +1172,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Same dates, previous year': 'نفس التواريخ، السنة السابقة',
   'Same period last year': 'نفس الفترة من السنة الماضية في السنة الماضية',
   'Same dates, one year ago': 'نفس التواريخ، قبل عام مضى',
-  Property: 'الممتلكات/الميـل',
+  Property: 'الخاصية',
   properties: 'الممتلكات أو الممتلكات أو الممتلكات',
   'Property ID': '(أ) الممتلكات من طراز ID',
   'No properties yet': 'لا توجد ممتلكات بعد',
@@ -1195,14 +1195,14 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Could not load analytics properties': 'لا يمكن تحميل خواص التحليل',
   'Could not load analytics data': 'لا يمكن تحميل بيانات التحليل',
   'Something went wrong': 'حدث خطأ ما',
-  'No domain': 'لا مجال',
+  'No domain': 'لا نطاق',
   'Tracking is disabled': 'التتبع معطل',
   Tracking: 'أتتبعك',
   'Public stats': 'الإحصاءات العامة',
   Private: 'القطاع الخاص',
   'Configuration for this property. These values are read-only in the Console.':
     'إعدادات لهذه الخاصية. هذه القيم مقروءة فقط في الكونسول.',
-  Pageviews: 'الرؤية للصفحات',
+  Pageviews: 'مرات عرض الصفحة',
   'Views per visit': 'آراء لكل زيارة',
   'Scroll depth': 'عمق المكعب',
   Engagement: 'الاشتباك',
@@ -1231,7 +1231,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'لم يتم التعرف على المستخدمين في هذا النطاق',
   'Event properties': 'خواص الحدث',
   'Models and tools': 'النماذج والأدوات',
-  'Calls by model and by tool': 'الدعوات حسب النموذج والأداة',
+  'Calls by model and by tool': 'الاستدعاءات حسب النموذج والأداة',
   'No calls in this range': 'لا مكالمات في هذا المدى',
   'Installs and push': 'تثبيت و دفع',
   'Installs, updates and push notifications from the tracking SDK':
@@ -1240,7 +1240,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Add the latest tracking SDK to your app to count installs, updates and push notifications.':
     'Add the latest tracking SDK to your app to count installs, updates and push notifications.',
   'Add the tracking SDK': 'أضف التتبع SDKZ',
-  Installs: 'تثبيتات',
+  Installs: 'عمليات التثبيت',
   Updates: 'يُحدّثُ',
   'Push received': 'دفعة إستلمت',
   'Push opened': 'فتح فتح الدفع في غير',
@@ -1260,7 +1260,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'سجل المستخدم الموقع على ID على الأحداث المرسلة من جلسة العملاء، حتى تتمكن من العد و تقسيم حركة المرور بواسطة المستخدم. الزوار المجهولون غير متأثرين. IDs هم مستخدم مشروعك IDs، لا يرسلون رسائل البريد الإلكتروني أو الأسماء. شغل هذا فقط إذا كانت سياسة الخصوصية تغطي ربط التحليلات بحسابات المستخدم.',
   'Tracking is enabled': 'التتبع ممكن',
   'Primary domain being tracked. May be empty for mobile and agent properties.':
-    'المجال الرئيسي يتم تعقبه. قد يكون فارغاً لخاصيات الهاتف المحمول و العامل.',
+    'النطاق الرئيسي يتم تعقبه. قد يكون فارغاً لخاصيات الهاتف المحمول و العامل.',
   'Domain updated': 'هل أنت بخير؟',
   'Type updated': 'نوع المستكمل من نوعه',
   'Only changes which panels the dashboard shows.':
@@ -1282,7 +1282,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Pick where you are tracking from. You can change this later.':
     'اختر من أين تتعقب يمكنك تغيير هذا لاحقاً',
   'Pick where you are tracking from.': 'اختر من أين تتعقب',
-  'Name and domain for the site or app.': 'اسم و مجال الموقع أو التطبيق.',
+  'Name and domain for the site or app.': 'اسم و نطاق الموقع أو التطبيق.',
   'Install tracking': 'ثبت تعقبها',
   'No events in the last 24 hours': 'لا أحداث في الـ 24 ساعة الماضية',
   'Tracking may not be installed yet, or it stopped sending. Add the snippet to your app and load a page.':
@@ -1291,17 +1291,17 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Listening for events': 'الاستماع للأحداث',
   'Latest event': 'آخر حدث',
   "Events go through a small proxy on your own domain, so ad blockers don't drop them.":
-    'الأحداث تمر من خلال وكيل صغير في مجالك الخاص، حتى لا تسقطها حاصرات الإعلانات.',
+    'الأحداث تمر من خلال وكيل صغير في نطاقك الخاص، حتى لا تسقطها حاصرات الإعلانات.',
   'Choose it when many visitors use ad blockers. It needs a server route and an API key.':
     'اختره عندما يستخدم العديد من الزوار الإعلانات. يحتاج إلى مسار خادم ومفتاح API.',
   'Ad blockers': 'مُجمِّعات إعلانية',
   'Ad blockers can stop requests to analytics services, so some visits are never counted. Serving tracking from a domain you own recovers most of them.':
-    'يمكن لأجهزة منع الإعلانات أن توقف طلبات خدمات التحليل، لذا بعض الزيارات لا تحسب أبدا. خدمة التتبع من مجال تملكه يسترد معظمهم.',
-  'Custom domain': 'مجال مخصص',
+    'يمكن لأجهزة منع الإعلانات أن توقف طلبات خدمات التحليل، لذا بعض الزيارات لا تحسب أبدا. خدمة التتبع من نطاق تملكه يسترد معظمهم.',
+  'Custom domain': 'نطاق مخصّص',
   'Serve the Appwrite API on your own domain and use it as the endpoint in your tracking code. Visitor locations stay accurate with no extra setup.':
     'خدمة Appwrite API على نطاق الخاص بك واستخدام ذلك كنقطة نهاية في رمز تتبعك. مواقع الزوار تبقى دقيقة مع عدم وجود إعدادات إضافية.',
   'Forward events through a small proxy on your site. Requests never leave your domain, so it holds up best against blocking.':
-    'الأحداث الأمامية من خلال وكيل صغير في موقعك. الطلبات لا تغادر مجالك أبداً، لذا فهي تقف في وجه الحجب.',
+    'الأحداث الأمامية من خلال وكيل صغير في موقعك. الطلبات لا تغادر نطاقك أبداً، لذا فهي تقف في وجه الحجب.',
   'Set up proxy': 'أعدّ الوكيل الوكيل',
   'Identifiers and timestamps for this property.':
     'تحديد واطارات زمنية لهذه الملكية',
@@ -1369,11 +1369,11 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Active users': 'المستخدمون النشطون',
   'Screen views': 'مشاهد الشاشة',
   'Signed-in users': 'مستخدمون موقعون',
-  'Screens/session': 'الشاشة/الدورة',
+  'Screens/session': 'الشاشة/الجلسة',
   'Human visitors versus bots': 'الزائرون البشريون ضد الروبوتات',
-  'AI agents and crawlers': 'AI عملاء وزومبيرز',
+  'AI agents and crawlers': 'وكلاء الذكاء الاصطناعي وبرامج الزحف',
   'Named bots seen in this range, as classified by the API':
-    'Named bots seen in this range, as classified by the API',
+    'برامج الزحف المعروفة التي رُصدت خلال هذه الفترة حسب تصنيف واجهة API',
   'No bot traffic in this range': 'لا حركة مرور آلي في هذا المدى',
   'No data in this range': 'لا توجد بيانات في هذا النطاق',
   'Returning visitors were also seen in the preceding 180 days':
@@ -1435,11 +1435,11 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'المستخدم إ_ نشئ a JWT لـ مُنتقى مشروع مستخدم اتصال اتصال.',
   'Select guest or user': 'اختر ضيفاً أو مستخدماً',
   'Search users or select guest...': 'ابحث عن المستخدمين أو اختر ضيفا...',
-  'SDK code': 'SDK code',
+  'SDK code': 'شفرة SDK',
   Subscriptions: 'الاشتراكات',
   Messages: 'الرسائل',
   'Disconnect all': 'افصل كلّ اتصال',
-  Resume: 'لا، لا',
+  Resume: 'استئناف',
   Pause: 'إيقاف مؤقت',
   'No messages match your filters.': 'لا رسائل تطابق مرشحاتك.',
   'Info message': 'رسالة معلومات',
@@ -1468,12 +1468,12 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'اضبط قناة الآن. أضف استفسارات لكل اشتراك، ثم اتصل.',
   'Add a subscription to configure channels and query filters.':
     'إضافة إشتراك إلى ضبط و استعلام المرشّحات.',
-  Live: 'يعيش على قيد الحياة',
+  Live: 'مباشر',
   'Add query': 'إضافة إضافة:::: لا استفسار',
   'Filter events for this subscription only.':
     'ترشيح الأحداث لهذا الاشتراك فقط.',
   'Remove subscription': 'احذف الاشتراك',
-  'Remove query': 'هذا',
+  'Remove query': 'إزالة الاستعلام',
   'Remove filter': 'احذف المرشّح',
   'Message direction': 'توجيه الرسالة',
   In: 'في (ب)',
@@ -1489,7 +1489,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Select value': 'انتقِ قيمة',
   'Value type': 'نوع القيمة نوع القيمة نوع القيمة نوع نوع القيمة نوع القيمة',
   'Search operators...':
-    '........................................................................................',
+    'البحث في المعاملات...',
   'No operators found': 'ولم يعثر على أي مشغلين',
   String: 'لا، لا',
   Integer: 'عدد صحيح',
@@ -1552,7 +1552,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'الرسائل في الدقيقة على مر الزمن. تتبع المعدل الذي ترسل به الرسائل في الوقت الحقيقي عبر النظام.',
   'Number of active channels over time. Displays how many different realtime channels are currently being listened to.':
     'عدد القنوات النشطة على مر الزمن. يعرض عدد القنوات المختلفة في الوقت الحقيقي التي يتم الاستماع إليها حاليا.',
-  'Add app': 'إضافة تطبيق تطبيق إضافة تطبيق إضافة',
+  'Add app': 'إضافة تطبيق',
   "You don't have permission to add apps.": 'ليس لديك إذن لإضافة تطبيقات.',
   'No apps connected': 'لا توجد تطبيقات متصلة',
   'Connect your first app to start building with Appwrite. Add web apps, mobile apps, or server SDKs to get started.':
@@ -1567,15 +1567,15 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'App updated successfully': 'تم تحديث التقرير بنجاح',
   'Failed to update app': 'فشل في تحديث التطبيق',
   'App deleted successfully': 'احذف التطبيق بنجاح',
-  'App name': 'اسم',
+  'App name': 'اسم التطبيق',
   'The domain your app makes requests from. Use':
-    'المجال الذي يطلب منه تطبيقك الطلبات. استخدمها',
+    'النطاق الذي يطلب منه تطبيقك الطلبات. استخدمها',
   'for development (no port or protocol). Add a separate platform for each origin (e.g. localhost and production).':
     'يضاف منصة منفصلة لكل مصدر (مثل المضيف المحلي والإنتاج).',
-  'Troubleshoot CORS errors': 'Troubleshoot CORS errors',
+  'Troubleshoot CORS errors': 'استكشاف أخطاء CORS وإصلاحها',
   "Any website can send requests to this project. Before going live, replace * with your app's domain, like app.example.com.":
-    'أي موقع على الإنترنت يمكنه إرسال الطلبات لهذا المشروع. قبل أن يبدأ البث المباشر، استبدل * بمجال تطبيقك، مثل التطبيق. مثال.',
-  'Bundle ID': 'Bundle ID',
+    'أي موقع على الإنترنت يمكنه إرسال الطلبات لهذا المشروع. قبل أن يبدأ البث المباشر، استبدل * بنطاق تطبيقك، مثل التطبيق. مثال.',
+  'Bundle ID': 'معرّف الحزمة',
   'Application ID': 'تطبيق ID',
   'Package identifier': 'مُعرّف الرزمة',
   'Package name': 'س',
@@ -1612,7 +1612,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Your project is ready to accept traffic from this app.':
     'مشروعك جاهز لقبول حركة المرور من هذا التطبيق',
   'Set up with AI': 'جهز مع AIZ',
-  Recommended: 'لا يوجد أي سبب يدعو إلى ذلك',
+  Recommended: 'موصى به',
   'Hand off a ready-made prompt with your endpoint and project ID to your favourite AI tool, or copy it anywhere.':
     'سلموا سرعة جاهزة مع نقطة النهاية ومشروع ID إلى أداة AI المفضلة لديكم، أو نسخها في أي مكان.',
   'Copy prompt': 'انسخ سرعة',
@@ -1622,10 +1622,10 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'استنسخ المبدئ، اسقط أوراق اعتمادك، ثم افحص التطبيق وأرسل جهاز اتصال لتأكيد الوصلة.',
   'Clone starter': 'مُدخلة مُنتِج المُستنسخات',
   'Install and run': 'ثبت واركض',
-  'Demo URL': 'Demo URL',
+  'Demo URL': 'رابط العرض التجريبي',
   'Send a ping': 'أرسلوا جهاز اتصال',
   'Ping received - your SDK reached Appwrite.':
-    'Ping received - your SDK reached Appwrite.',
+    'تم استلام إشارة الاتصال. نجحت حزمة SDK في الوصول إلى Appwrite.',
   'Waiting for client.ping() from your app...':
     'تنتظر العميل.. يَنْقِعُ من تطبيقِكَ...',
   'Why register an app?': 'لماذا تسجيل التطبيق؟',
@@ -1638,7 +1638,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Your app talks to Appwrite from the hostname or bundle you register, using the project API endpoint.':
     'تطبيقك يتحدث إلى Appwrite من اسم المضيف أو حزمة تسجيلك، باستخدام مشروع API نقطة النهاية.',
   'Waiting for your app to ping Appwrite…':
-    'Waiting for your app to ping Appwrite…',
+    'بانتظار إشارة اتصال تطبيقك بـ Appwrite…',
   'Connected - your SDK reached this project.':
     'متصل - وصلتك SDK لهذا المشروع.',
   'Keep this tab open while your app is running so Appwrite can confirm the connection.':
@@ -1658,7 +1658,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'No scopes': 'لا مجال',
   'View key': 'اعرض المفتاح',
   'No expiration': 'لا انقضاء',
-  'API Key': 'API Key',
+  'API Key': 'مفتاح API',
   'Copy the full API key below. Keep it secure and never share it publicly.':
     'انسخ مفتاح API الكامل في الأسفل. أبقه آمناً ولا تشاركه علانية.',
   'More info': 'المزيد من المعلومات',
@@ -1685,10 +1685,10 @@ export const arProjectMiscDictionary: Record<string, string> = {
   Using: 'إستخدام استخدام س استخدام',
   'Package manager': 'مدير مجموعة مدير',
   'Server and backend code need an API key with the right scopes. Create and manage keys in your project.':
-    'Server and backend code need an API key with the right scopes. Create and manage keys in your project.',
+    'تحتاج شفرة الخادم إلى مفتاح API بنطاقات الصلاحيات المناسبة. أنشئ المفاتيح وأدرها من مشروعك.',
   'View API keys': 'اعرض API مفاتيح',
   'Server setup guide': 'دليل توجيه إعداد الخادم الخادم',
-  'Read the docs': 'اقرأوا الوثائق',
+  'Read the docs': 'قراءة الوثائق',
   'Use the Appwrite CLI to manage your project from the terminal. Install the CLI, log in, then point it at this project.':
     'استخدم Appwrite CLI لإدارة مشروعك من المحطة الطرفية. ثبت CLI ، سجل الدخول ، ثم اشيره إلى هذا المشروع.',
   'Manage this project from the terminal. Use an interactive browser login on your machine, or an API key in CI/CD.':
@@ -1744,11 +1744,11 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Example commands': '- (أ) - (أ) - (أ) - (ب) أوامر بأمثلة أوامر',
   'Pull resources': 'سحب الموارد',
   'Push resources': 'دفع الموارد إلى الأمام',
-  'Init a function': 'في داخله وظيفة',
-  'Run a function locally': 'تشغيل وظيفة محليا',
+  'Init a function': 'في داخله دالة',
+  'Run a function locally': 'تشغيل دالة محليا',
   'List users': 'قائمة المستخدمين',
   'Create a team': 'إنشاء فريق',
-  'Create a function deployment': 'إنشاء وظيفة نشر وظيفية',
+  'Create a function deployment': 'إنشاء دالة نشر وظيفية',
   'CLI commands': 'أوامر CLI',
   'Give your AI agent accurate Appwrite SDK context: method signatures, patterns, and best practices for your language. Run the setup once; you choose project or global scope in the prompts. Works with Cursor, Claude Code, and other compatible tools.':
     'أعطِ عميلكَ AI بدقة Appwrite SDK سياق: طريقة التوقيع، الأنماط، وأفضل الممارسات لغتك. شغل الإعداد مرة واحدة؛ اختر المشروع أو النطاق العالمي في الحث. يعمل مع Cursor، رمز كلود، وأدوات أخرى متوافقة.',
@@ -1788,11 +1788,11 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Work in progress - nothing to copy yet.': 'العمل جارٍ - لا شيء لننسخه بعد.',
   'Create CLI deployment': 'أنشئ موقع نشر CLI',
   "If it's your first time using the CLI, remember to":
-    "If it's your first time using the CLI, remember to",
+    "إذا كانت هذه أول مرة تستخدم فيها CLI، فتذكّر أن",
   'install the CLI': 'تثبيت CLI',
   and: 'و',
   'log in to your account': 'سجل الدخول إلى حسابك',
-  'before running the deployment command.': 'قبل أن يدير قيادة الانتشار',
+  'before running the deployment command.': 'قبل أن يدير قيادة النشر',
   'Deployment is in progress. It will be automatically activated after build step completes.':
     'النشر جاري. سيتم تفعيله تلقائيا بعد اكتمال خطوة البناء.',
   'Deployment is in progress. You can activate it after build step completes.':
@@ -1852,12 +1852,12 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'قناة "سلاك" الخاصة بك يتم رصدها خلال ساعات العمل (9am-6pm EST). من أجل القضايا العاجلة، يرجى استخدام لدينا من فضلك استخدام لدينا',
   'priority support portal': 'بوابة دعم الدعم ذات الأولوية',
   "Appwrite offers an MCP server that allows LLMs to interact with Appwrite's API and documentation. Install with a single click or view the":
-    "Appwrite offers an MCP server that allows LLMs to interact with Appwrite's API and documentation. Install with a single click or view the",
+    "يوفّر Appwrite خادم MCP يتيح لنماذج اللغة التفاعل مع واجهة API والوثائق. ثبّته بنقرة واحدة أو اطّلع على",
   'Run Appwrite MCP locally with uvx and a project API key. Replace YOUR_API_KEY, then see the':
     'تشغيل Appwrite MCP محليا مع مشروع مفتاح استبدل API ثم انظر YOUR_API_KEY',
   docs: 'الوثائق',
   'for instructions.': 'للتعليمات.',
-  'MCP server': 'MCP server',
+  'MCP server': 'خادم MCP',
   'MCP servers': 'خوادم MCP',
   '1. Install': '1 - تثبيت الوضع',
   'More tools in the docs': 'المزيد من الأدوات في الوثائق',
@@ -1926,7 +1926,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'اختر الاتصال و وقع مع حسابك Appwrite. نفس التطبيق يعمل في مخطوطات.',
   'Or create a connector in developer mode with this URL:':
     'أو إنشاء وصلة في نمط المطور مع URL:',
-  'Point your MCP client at this URL.': 'Point your MCP client at this URL.',
+  'Point your MCP client at this URL.': 'اضبط عميل MCP لاستخدام هذا الرابط.',
   'Clients that support remote MCP servers sign in with your Appwrite account.':
     'العملاء الذين يدعمون الخدمة عن بعد MCP يوقعون مع حسابك Appwrite.',
   'Clients that only support local servers can reach it through mcp-remote:':
@@ -1940,7 +1940,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Add this to your MCP client configuration.':
     'أضف هذا إلى إعدادات عميلك MCP.',
   'More ways and details': 'المزيد من الطرق والتفاصيل',
-  'Server URL': 'Server URL',
+  'Server URL': 'رابط الخادم',
   'Your Appwrite account, through your browser. No API key needed.':
     'حسابك الخاص بـ Appwrite من خلال متصفحك. لا حاجة إلى مفتاح API.',
   'Read the self-hosted MCP guide': 'اقرأ دليل MCP الذي يستضيفه بنفسه',
@@ -1948,7 +1948,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Read the {agent} guide': 'اقرأ دليل {agent}',
   'Or let your agent set it up: copy a prompt that installs Appwrite MCP, the CLI and the SDK for this project.':
     'أو دع وكيلك يجهزها: نسخ من العجلات التي تثبّت Appwrite MCP، CLI و SDK لهذا المشروع.',
-  'Copy setup prompt': 'هذا',
+  'Copy setup prompt': 'نسخ تعليمات الإعداد',
   'Connect your agent': 'اتصل بوكيلك',
   'Manage connection': 'إدارة الاتصال',
   'Run Appwrite MCP on your machine with an API key from this project, and your agent can work with it.':
@@ -1961,7 +1961,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Chat apps': 'تطبيقات دردشة',
   'Any MCP client': 'Any MCP client',
   'Use Appwrite MCP to summarize my Appwrite project "{projectName}": its databases, storage buckets, functions, sites, and users.':
-    'استخدم Appwrite MCP لتلخيص مشروع Appwrite "{projectName}": قواعد بياناته، حاوية التخزين التخزين، الوظائف، المواقع، والمستخدمين.',
+    'استخدم Appwrite MCP لتلخيص مشروع Appwrite "{projectName}": قواعد بياناته، حاوية التخزين التخزين، الدوال، المواقع، والمستخدمين.',
   'In my Appwrite project "{projectName}", create a database with a tasks table that has title, status, and due date columns, then add five sample rows.':
     'في مشروع Appwrite "{projectName}" خاصتي، إنشاء قاعدة بيانات مع جدول مهام مع عنوان، والحالة، وأعمدة التاريخ الواجب، ثم إضافة خمسة صفوف.',
   'In my Appwrite project "{projectName}", create three test users with verified emails, then list every user with the date they signed up.':
@@ -2026,20 +2026,20 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'includes up to': 'بما في ذلك حتى حتى',
   'to unlock more capacity.': 'لفتح المزيد من القدرات.',
   'Remaining:': 'الباقي:',
-  functions: 'المهام الوظيفية المنوطة بها',
+  functions: 'دوال',
   'firewall rule': 'قانون جدار الحماية',
   'firewall rules': 'قوانين جدار الحماية',
   'Firewall rules': 'قواعد الجدار الناري',
   'Select project': 'اختيار المشروع',
-  'Find Organization...': 'ابحث عن المنظمة...',
-  Downgraded: 'انخفاض الرتبة',
-  'Create Organization': 'إنشاء المنظمة',
+  'Find Organization...': 'ابحث عن المؤسسة...',
+  Downgraded: 'تم تخفيض الخطة',
+  'Create Organization': 'إنشاء المؤسسة',
   'Find Project...': 'ابحث عن مشروع...',
-  'No projects found': 'لم يعثر على أي مشاريع',
-  'Select an organization': 'اختر منظمة',
+  'No projects found': 'لم يُعثر على مشاريع',
+  'Select an organization': 'اختر مؤسسة',
   'Create Project': 'إنشاء مشروع مشروع إنشاء مشروع',
   "You've reached the limit for this resource on your plan":
-    'لقد وصلت إلى الحد الأقصى لهذا المورد على خطتك',
+    'بلغت الحد المسموح لهذا المورد في خطتك',
   'List view': 'قائمة عرض عرض',
   'Grid view': 'عرض الشبكة الشبكية',
   Availability: 'التوافر',
@@ -2050,11 +2050,11 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'files instead of clicking through the console - ideal for staging and production parity, code review, and automated pipelines.':
     'ملفات بدلا من النقر من خلال وحدة التحكم - مثالية لتعادل العرض والإنتاج، ومراجعة الرموز، وخطوط الأنابيب الآلية.',
   'Use it when you want repeatable environments, documented changes in Git, or to wire Appwrite into a broader Terraform stack (VPC, DNS, functions, and more) in one workflow. The registry documents resources such as':
-    'استخدمه عندما تريد بيئات قابلة للتكرار، تغييرات موثقة في غيت، أو لتوصيل Appwrite إلى كومة أوسع من التيرافورم (VPC، DNS، وظائف، وأكثر) في تدفق واحد. سجل موارد وثائق مثل موارد مثل سجل الوثائق مثل سجل العمل',
+    'استخدمه عندما تريد بيئات قابلة للتكرار، تغييرات موثقة في غيت، أو لتوصيل Appwrite إلى كومة أوسع من التيرافورم (VPC، DNS، دوال، وأكثر) في تدفق واحد. سجل موارد وثائق مثل موارد مثل سجل الوثائق مثل سجل العمل',
   'and others, with full schemas and imports.':
     'و غيرها، مع مخالب وواردات كاملة',
   'Declare Appwrite resources in .tf files and apply them with Terraform. Use the examples for provider setup, TablesDB, and Functions.':
-    'أعلن عن موارد Appwrite في ملفات tef و طبقها مع Terraform. استخدم الأمثلة لضبط المزود، جداول DB، ووظائف.',
+    'أعلن عن موارد Appwrite في ملفات tef و طبقها مع Terraform. استخدم الأمثلة لضبط المزود، جداول DB، ودوال.',
   'Manage Appwrite resources as code. Copy an example on the right, then run terraform init and apply.':
     'إدارة موارد Appwrite كرمز. نسخ مثال على اليمين ، ثم تشغيل terraform بوصة و تطبيق.',
   'Required for apply. Never commit secrets to Git.':
@@ -2063,7 +2063,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'الاسم بعد TF_VAR_ يجب أن يطابق المتغير (عادة ما يكون أقل.. env ملفات ليس تحميل.',
   'Manage Appwrite with Terraform': 'إدارة Appwrite مع تيرافورم',
   'You can now use our Terraform provider to manage this project as code. Define databases, storage, functions, and sites in .tf files.':
-    'يمكنك الآن استخدام مزودنا لـ إدارة مشروع كرمز تعريف قواعد البيانات تخزين وظائف ومواقع في ملفات tef.',
+    'يمكنك الآن استخدام مزودنا لـ إدارة مشروع كرمز تعريف قواعد البيانات تخزين دوال ومواقع في ملفات tef.',
   'Set up Terraform': 'أعدّ (تييرافورم )',
   'Read docs': 'اقرأوا الوثائق',
   'Terraform loads terraform.tfvars next to your .tf files automatically. Gitignore *.tfvars.':
@@ -2093,9 +2093,9 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Storage example: buckets and a file upload from a local path on the machine running Terraform.':
     'مثال التخزين: حاويات التخزين و ملف تحميل من مسار محلي على الآلة التي تدير Terraform.',
   'Functions example: a basic function, an event-driven function, and an environment variable.':
-    'مثال الوظائف: وظيفة أساسية، ووظيفة مدفوعة بالحدث، ومتغير بيئي.',
+    'مثال الدوال: دالة أساسية، ووظيفة مدفوعة بالحدث، ومتغير بيئي.',
   'Auth example: a team and a user. Pass passwords through variables (see terraform.tfvars), not hard-coded strings.':
-    'مثال أوث: فريق ومستخدم. مرر كلمات السر عبر المتغيرات (انظر terraform.tfvars)، وليس الخيوط ذات الرموز الصلبة.',
+    'مثال أوث: فريق ومستخدم. مرر كلمات المرور عبر المتغيرات (انظر terraform.tfvars)، وليس الخيوط ذات الرموز الصلبة.',
   'Provider docs on Terraform Registry': 'وثائق مقدمة للخدمات عن سجل تيرافورم',
   "Provider uses this project's endpoint and project ID. Run":
     'يستخدم مقدم الخدمات نقطة نهاية هذا المشروع ومشروع ID. تشغيل تشغيل',
@@ -2126,8 +2126,8 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Common filename for provider {} blocks. Example: custom endpoint and self_signed when Appwrite is not at cloud.appwrite.io. Secrets stay in tfvars, env, or CI - not in .tf files. One required_providers block per root module (see main.tf).':
     'اسم الملف الشائع لـ المزوّد {} كتل. مثال: نقطة النهاية المخصصة و موقعة ذاتياً عندما يكون Appwrite ليس عند سحابة. apbuting.io. تبقى الأسرار في Tfvs أو env أو CI - ليس في ملفات. tf. واحد مطلوب من مقدمي الخدمات يحجب وحدة الجذر الواحد (انظر الرئيسية. tf).',
   'About GBH': 'حول GBH',
-  Bandwidth: '(ب) بانداودث',
-  'Bandwidth over time': 'الاندويدث) على مر الزمن)',
+  Bandwidth: 'نطاق التردّد',
+  'Bandwidth over time': 'نطاق التردّد بمرور الوقت',
   'Chart interval': 'الفترة الفاصلة الفاصلة في الفترة التي فاصلة الرسم رسم',
   '1m': '1 م/م',
   '15m': '15 م/م',
@@ -2142,32 +2142,32 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'days or less for this interval.': 'أيام أو أقل لهذه الفترة.',
   'This interval is larger than the selected date range.':
     'هذه الفترة أكبر من نطاق التاريخ المحدد.',
-  'Compute over time': 'احسب على مر الزمن',
+  'Compute over time': 'استخدام موارد الحوسبة بمرور الوقت',
   'Copy API endpoint': 'نسخ API نقطة النهاية',
   'Copy project ID': 'نسخ مشروع ID',
   "Couldn't load bandwidth": 'لم أستطع تحميل النطاق الترددي',
   "Couldn't load compute": 'لم أستطع تحميل الحساب',
-  "Couldn't load executions": 'لم أستطع تحميل الإعدامات',
+  "Couldn't load executions": 'لم أستطع تحميل عمليات التنفيذ',
   "Couldn't load requests": 'لم أستطع تحميل الطلبات',
   "Couldn't load storage": 'لم أستطع تحميل مخزن التخزين',
   "Couldn't load firewall traffic": 'لم أستطع تحميل جدار الحماية المروري',
   "Couldn't load impact estimate": 'لم أستطع تحميل تقدير تأثير الصدمة',
-  'Executions over time': 'عمليات الإعدام مع مرور الوقت',
+  'Executions over time': 'عمليات التنفيذ مع مرور الوقت',
   'GB hours (GBH). Compute time based on memory allocated to functions and sites multiplied by execution duration.':
-    'GB ساعات (GBH) - احسب الوقت استنادا إلى الذاكرة المخصصة للوظائف والمواقع مضروبا في مدة التنفيذ.',
+    'GB ساعات (GBH) - احسب الوقت استنادا إلى الذاكرة المخصصة للدوال والمواقع مضروبا في مدة التنفيذ.',
   'Loading usage data': 'تحميل بيانات الاستخدام',
-  'Requests over time': 'الطلبات مع مرور الوقت',
+  'Requests over time': 'الطلبات بمرور الوقت',
   'Storage breakdown type': 'نوع تصنيف التخزين',
   'Storage over time': 'التخزين مع مرور الوقت',
-  'Top bandwidth consumers': 'أعلى نطاق ترددي للمستهلكين',
-  'Top compute consumers': 'أعلى حساب للمستهلكين',
+  'Top bandwidth consumers': 'أعلى الموارد استهلاكًا لنطاق التردّد',
+  'Top compute consumers': 'أعلى الموارد استهلاكًا للحوسبة',
   'Top consumers': 'كبار المستهلكين',
-  'Top requested endpoints': 'أعلى النقاط النهائية المطلوبة',
+  'Top requested endpoints': 'نقاط النهاية الأكثر تلقّيًا للطلبات',
   'Top requests': 'أعلى الطلبات',
   'View all usage': 'اعرض كلّ استخدامات',
   'vs last week': 'خمسة أسابيع الأسبوع الماضي',
   'Read and write operations': 'اقرأ واكتب العمليات',
-  'API Requests': 'API Requests',
+  'API Requests': 'طلبات API',
   'Approaching limit': 'الاقتراب من الحد الأقصى',
   'Export as CSV': 'صدِّر كـ CSVZ',
   'Export as JSON': 'صدِّر كـ JSONZ',
@@ -2182,35 +2182,35 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Usage Categories': 'فئات الاستخدام',
   'Usage categories': 'فئات الاستخدام',
   'Usage metrics will appear here once your project starts receiving traffic. Deploy your first function or create some data to get started.':
-    'سوف تظهر مقاييس الاستخدام هنا بمجرد أن يبدأ مشروعك في استقبال حركة المرور. قم بنشر أول وظيفة لك أو إنشاء بعض البيانات للبدء.',
+    'سوف تظهر مقاييس الاستخدام هنا بمجرد أن يبدأ مشروعك في استقبال حركة المرور. قم بنشر أول دالة لك أو إنشاء بعض البيانات للبدء.',
   "We couldn't retrieve your usage metrics. This might be a temporary issue. Please try again.":
     'لم نستطع استعادة مقاييس استخدامك. قد تكون هذه مشكلة مؤقتة. حاول مرة أخرى. من فضلك.',
-  'vs previous period': "'5` الفترة السابقة",
+  'vs previous period': "مقارنة بالفترة السابقة",
   'since start of range': 'منذ بداية بداية المدى منذ بداية',
   'Monthly active users': 'المستعملون العاملون شهريا',
-  'OTP attempts': '(ز) محاولات OTP',
-  'Sign-ups': 'لا، لا',
-  'Screenshots generated': 'لقطات الشاشة المتولدة',
-  'Database reads': 'قاعدة البيانات تقرأ',
-  'Database writes': 'قاعدة البيانات تكتب',
-  'Total documents': 'مجموع مجموع الوثائق',
+  'OTP attempts': 'محاولات التحقّق بالرمز',
+  'Sign-ups': 'عمليات إنشاء الحساب',
+  'Screenshots generated': 'لقطات الشاشة التي تم إنشاؤها',
+  'Database reads': 'عمليات القراءة من قاعدة البيانات',
+  'Database writes': 'عمليات الكتابة إلى قاعدة البيانات',
+  'Total documents': 'إجمالي المستندات',
   'Deployment storage': 'نشر تخزين قاعدة نشر تخزين',
   'Build storage': 'بناء بناء تخزين التخزين',
-  'Concurrent connections': 'وصلات متزامنة',
-  'Messages sent': 'رسائل مُرسِلَة',
-  'Realtime bandwidth': 'عرض النطاق الترددي في الوقت الحقيقي',
+  'Concurrent connections': 'الاتصالات المتزامنة',
+  'Messages sent': 'الرسائل المرسلة',
+  'Realtime bandwidth': 'نطاق التردّد للاتصال الفوري',
   Topics: 'المواضيع',
-  'SMS messages': 'SMS messages',
-  'Events sent': 'تم إرسال الأحداث المرسلة',
-  'Events failed': 'باءت الأحداث بالفشل',
+  'SMS messages': 'الرسائل النصية',
+  'Events sent': 'الأحداث المرسلة',
+  'Events failed': 'الأحداث التي تعذّر إرسالها',
   'Streaming bandwidth': 'تمد النطاق الترددي',
-  'Renditions encoded': 'الرؤوف مشفرة',
-  'Failed renditions': 'حالات التسليم الفاشلة',
-  'Encoding GB-hours': 'الترميز GB-ساعه',
-  'Video storage': 'تخزين الفيديو في مخزن',
+  'Renditions encoded': 'الصيغ التي تم ترميزها',
+  'Failed renditions': 'الصيغ التي تعذّر ترميزها',
+  'Encoding GB-hours': 'ساعات غيغابايت الترميز',
+  'Video storage': 'تخزين الفيديو',
   Endpoints: 'نقاط النهاية',
   'Video ID': 'فيديو IDZ',
-  'By status': 'حسب المركز',
+  'By status': 'حسب الحالة',
   'By model': 'حسب النموذج',
   "Couldn't load AI usage": 'لم أستطع تحميل استخدام AI',
   'AI requests and the tokens they used, with breakdowns by status and by model.':
@@ -2226,9 +2226,9 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Output tokens generated by AI requests during the selected period. Only answered requests count.':
     'رمزات مخرجات مُولّدة من AI طلب خلال الفترة المختارة. فقط الطلبات التي تم الرد عليها تعد.',
   Webhooks: '(ويب هوكس)',
-  'Function executions': 'عمليات الإعدام الوظيفية',
-  'Site executions': 'عمليات الإعدام في المواقع',
-  'Function GB-hours': 'الوظيفة GB-ساعة',
+  'Function executions': 'عمليات تنفيذ الدوال',
+  'Site executions': 'عمليات التنفيذ في المواقع',
+  'Function GB-hours': 'ساعات غيغابايت لتشغيل الدوال',
   'Site GB-hours': 'الموقع GB-ساعة',
   'GB-hours': 'جي بي-ساعة',
   attempts: 'محاولات',
@@ -2251,13 +2251,13 @@ export const arProjectMiscDictionary: Record<string, string> = {
   "Couldn't load webhooks usage": 'لم أستطع تحميل استخدام مُنَوِّبِي الإنترنت',
   installs: 'تثبيتات تثبيتات',
   'Organizations that installed this app plus users who authorized it, over the last 30 days.':
-    'المنظمات التي قامت بتركيب هذا التطبيق بالإضافة إلى المستخدمين الذين سمحوا به خلال الـ30 يوماً الماضية',
+    'المؤسسات التي ثبّتت هذا التطبيق والمستخدمون الذين فوّضوه خلال آخر 30 يومًا.',
   "Couldn't load installs": 'لم أستطع تحميل تثبيتها',
   'Organizations that installed this app plus users who authorized it.':
-    'المنظمات التي قامت بتركيب هذا التطبيق بالإضافة إلى المستخدمين الذين أذنوا به.',
+    'المؤسسات التي ثبّتت هذا التطبيق والمستخدمون الذين فوّضوه.',
   "Couldn't load apps usage": 'لم أستطع تحميل التطبيقات المستخدمة',
   'Installs across your OAuth2 apps: organizations that installed an app plus users who authorized one.':
-    'تثبّت عبر تطبيقاتك OAuth2: المنظمات التي ركّبت تطبيق بالإضافة إلى المستخدمين الذين أذنوا بواحد.',
+    'تثبّت عبر تطبيقاتك OAuth2: المؤسسات التي ركّبت تطبيق بالإضافة إلى المستخدمين الذين أذنوا بواحد.',
   'OAuth2 apps registered in your project.':
     'تطبيقات OAuth2 المسجلة في مشروعك.',
   'Installs and registered apps for your OAuth2 server.':
@@ -2265,8 +2265,8 @@ export const arProjectMiscDictionary: Record<string, string> = {
   "Couldn't load agent usage": 'لم أستطع تحميل استخدام الوكيل',
   'Tool calls': 'تُنادِي أداةُ الاتصالات',
   Memories: 'الذاكرة التي تُولدت في الفترة من',
-  'Input tokens': 'رمز إدخال دَدخِل رمزي إدخال رمزي إدخال',
-  'Output tokens': 'رمز المخرجات من المخرجات',
+  'Input tokens': 'رموز الإدخال',
+  'Output tokens': 'رموز الإخراج',
   conversations: 'المحادثات',
   automations: 'التشغيل الآلي',
   'Agent runs finished during the selected period. Each completed, failed, or stopped LLM turn counts as one run.':
@@ -2327,7 +2327,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Total rows stored across all collections in your project.':
     'مجموع الصفوف المخزنة عبر كل المجموعات في مشروعك.',
   'Total bytes stored across all buckets, including uploaded files and versions. Counts toward your plan storage limit.':
-    'مجموع بايتات مخزنة في جميع الدلوات، بما في ذلك الملفات والنسخ المحملة. العدات نحو حدود التخزين الخاصة بخطتك.',
+    'إجمالي البايتات المخزّنة في جميع حاويات التخزين، بما فيها الملفات المرفوعة وإصداراتها. يُحتسب هذا الاستخدام ضمن حدّ التخزين في خطتك.',
   'Storage used by active function and site deployment artifacts. Deployment files count toward your plan storage limit.':
     'التخزين المستخدم بواسطة الدالة النشطة و أثريات نشر الموقع. نشر الملفات يعدّ نحو حدود التخزين الخاصة بخطتك.',
   'Storage used by function and site build artifacts and caches. Build files count toward your plan storage limit.':
@@ -2358,11 +2358,11 @@ export const arProjectMiscDictionary: Record<string, string> = {
   "Couldn't load deliveries": 'لم أستطع تحميل الشحنات',
   'View providers': 'اعرضوا مقدمي الخدمات',
   'No provider sent anything in the last 24 hours':
-    'لم يرسل أي مقدم أي شيء في آخر 24 ساعة',
+    'لم يرسل أي مزوّد رسائل خلال آخر 24 ساعة',
   'Recent messages': 'الرسائل الأخيرة',
   'Last 24 hours, all {service} providers': 'آخر 24 ساعة، كل مزودي {service}',
-  'Failed messages': 'الرسائل الفاشلة',
-  'Top messages': 'رسائل أعلى أعلى الرسائل',
+  'Failed messages': 'الرسائل التي تعذّر إرسالها',
+  'Top messages': 'أبرز الرسائل',
   'Deliveries that did not reach their target during the selected period, such as a provider error, an invalid address or an expired push token.':
     'التسليمات التي لم تصل إلى هدفها خلال الفترة المختارة، مثل خطأ مقدم الخدمة، أو عنوان غير صحيح، أو رمز دفع منتهي الصلاحية.',
   Sending: 'جاري إرسال الرسالة',
@@ -2398,7 +2398,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'الأجهزة لا تظهر إشعاراً لهذه الدفعة. تطبيقك يتلقى البيانات المخصصة بالأسفل ويتعامل معها.',
   'Content available': 'المحتوى المضمون المتاح المتاح',
   '1 character': 'شخص واحد',
-  '{count} characters': '{count} characters',
+  '{count} characters': 'عدد الأحرف: {count}',
   'No recipients': 'لا يوجد متلقون',
   'This message has no topics, users or targets.':
     'هذه الرسالة ليس لها مواضيع أو مستخدمون أو أهداف.',
@@ -2430,16 +2430,16 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Function and site executions during the selected period. Each HTTP trigger, schedule run, event invocation, or site request counts as one execution.':
     'تنفيذ المهام والمواقع خلال الفترة المختارة. كل من HTTP الزناد، الجدول الزمني، الاحتجاج بالحدث، أو طلب الموقع يعتبر إعداما واحدا.',
   'Compute time during the selected period, measured in gigabyte-hours (GBH). Memory allocated to functions and sites multiplied by execution, request handling, and build duration.':
-    'احسب الوقت خلال الفترة المختارة، مقيساً بـ gigabyte-ساعة (GBH) الذاكرة المخصصة للوظائف والمواقع مضروبة في التنفيذ، وطلب المناولة، ومدة البناء.',
+    'احسب الوقت خلال الفترة المختارة، مقيساً بـ gigabyte-ساعة (GBH) الذاكرة المخصصة للدوال والمواقع مضروبة في التنفيذ، وطلب المناولة، ومدة البناء.',
   'Function executions during the selected period. Each HTTP trigger, schedule run, or event invocation counts as one execution.':
-    'عمليات الإعدام الوظيفية خلال الفترة المختارة: كل عملية من عمليات إطلاق أو تنفيذ جدول زمني أو حدث احتج بها HTTP تعد عملية إعدام واحدة.',
+    'عمليات التنفيذ الوظيفية خلال الفترة المختارة: كل عملية من عمليات إطلاق أو تنفيذ جدول زمني أو حدث احتج بها HTTP تعد عملية تنفيذ واحدة.',
   'Site executions during the selected period. Each HTTP request served by your site counts toward execution usage.':
-    'موقع الإعدامات خلال الفترة المختارة. كل طلب من HTTP يخدمه موقعك يعتبر من أجل استخدام الإعدام.',
+    'موقع عمليات التنفيذ خلال الفترة المختارة. كل طلب من HTTP يخدمه موقعك يعتبر من أجل استخدام التنفيذ.',
   'Function compute time during the selected period, measured in gigabyte-hours (GBH). Memory allocated to functions multiplied by execution and build duration.':
-    'الدالة تحسب وقت أثناء الفترة المختارة، مقيسة بـ gigabyte- ساعة (GBH). الذاكرة المخصصة للوظائف مضروبة في التنفيذ ومدة البناء.',
+    'الدالة تحسب وقت أثناء الفترة المختارة، مقيسة بـ gigabyte- ساعة (GBH). الذاكرة المخصصة للدوال مضروبة في التنفيذ ومدة البناء.',
   'Site compute time during the selected period, measured in gigabyte-hours (GBH). Memory allocated to sites multiplied by request handling and build duration.':
     'يُحسب وقت الموقع خلال الفترة المختارة، مقيساً بساعات جيغابايت (GBH) الذاكرة المخصصة للمواقع مضروبة في مدة مناولة الطلب والبناء.',
-  'Video encoding GB-hours': 'تَرميز فيديو GB-ساعات GB',
+  'Video encoding GB-hours': 'ساعات غيغابايت لترميز الفيديو',
   'Video encoding compute during the selected period, measured in gigabyte-hours (GBH). Encoder memory multiplied by encode duration. Included in GB-hours.':
     'تمييز الفيديو يُحسب خلال الفترة المختارة، مقيسة بـ gigabyte- ساعة (GBH). ذاكرة الترميز مضروبة في مدة الترميز. مشمولة في GB- ساعة.',
   'Storage used by video renditions, captions, and thumbnail timelines. Counts toward your plan storage limit.':
@@ -2448,10 +2448,10 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Top buckets by origin images': 'حاويات التخزين العلوي حسب صورة المنشأ',
   'Top executed functions': 'أهم المهام المنفذة',
   'Top executed sites': 'المواقع التي تم تنفيذها على أعلى مستوى',
-  'Top function compute consumers': 'أعلى وظيفة تحسب المستهلكين',
+  'Top function compute consumers': 'أعلى دالة تحسب المستهلكين',
   'Top site compute consumers': 'أعلى موقع يُحسب المستهلكون',
   'Total inbound and outbound network traffic during the selected period. Includes API responses, file transfers, and function I/O.':
-    'مجموع حركة الشبكة الداخلة والخارجة خلال الفترة المختارة، بما في ذلك ردود API، ونقل الملفات، والوظيفة I/O.',
+    'مجموع حركة الشبكة الداخلة والخارجة خلال الفترة المختارة، بما في ذلك ردود API، ونقل الملفات، والدالة I/O.',
   'Total API requests during the selected period. Each call to your project endpoint counts as one request.':
     'مجموع طلبات API خلال الفترة المختارة. كل اتصال إلى نقطة نهاية مشروعك يعتبر طلبا واحدا.',
   Paths: 'المسارات',
@@ -2488,7 +2488,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Request volume grouped by caller connection usage type.':
     'طلب حجم مُجمّع حسب نوع استخدام اتصال المتصل.',
   'Request volume grouped by caller connection organization.':
-    'طلب حجم مُجمّع حسب الاتّصال المتصل منظمة.',
+    'طلب حجم مُجمّع حسب الاتّصال المتصل مؤسسة.',
   'Request volume grouped by caller hostname.':
     'طلب مجلد مُجمّع حسب اسم المضيف.',
   'Request volume grouped by caller IP address.':
@@ -2524,7 +2524,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Bandwidth grouped by caller connection usage type.':
     'تم تجميع الضجة حسب نوع استخدام الاتصال المتصل.',
   'Bandwidth grouped by caller connection organization.':
-    'تم تجميعها حسب منظمة الاتصال المتصل بالمتصل.',
+    'تم تجميعها حسب مؤسسة الاتصال المتصل بالمتصل.',
   'Bandwidth grouped by caller hostname.': 'ضمادة مجمعة حسب اسم المضيف المتصل.',
   'Bandwidth grouped by caller IP address.':
     'ضمّد شريط الضمّة مُجمّع حسب عنوان المُتصل IP.',
@@ -2542,16 +2542,16 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'SDK version': '(ز) إصدار SDK',
   'Caller city': '(أ) مدينة المتصل',
   'AS number': 'رقم AS',
-  'AS organization': 'منظمة AS',
+  'AS organization': 'مؤسسة AS',
   'Connection usage type': 'نوع استخدام اتصال الاتصال',
-  'Connection organization': 'منظمة الاتصال المنظمة',
+  'Connection organization': 'مؤسسة الاتصال المؤسسة',
   ISPs: '(ب) مقدمو خدمات الإنترنت',
   'AS numbers': 'أرقام AS A',
-  'AS organizations': 'منظمات AS',
+  'AS organizations': 'مؤسسات AS',
   'Connection types':
     'أنواع أنواع الاتصال أنواع أنواع الاتصال أنواع أنواع الاتصال أنواع الاتصال أنواع أنواع الاتصال أنواع الاتصال أنواع الاتصال أنواع الاتصال أنواع الاتصال أنواع أنواع الاتصال أنواع الاتصال أنواع',
   'Connection usage types': 'أنواع استخدام استخدام استخدامات استخدام الاتصال',
-  'Connection organizations': 'منظمات الاتصال والمنظمات الاتصالية',
+  'Connection organizations': 'مؤسسات الاتصال والمؤسسات الاتصالية',
   'API paths': 'API paths',
   'Operations grouped by database.': 'العمليات مصنفة حسب قاعدة البيانات.',
   'Operations grouped by resource.': 'العمليات مصنفة حسب الموارد.',
@@ -2603,9 +2603,9 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Combined function and site executions plus compute time across your project.':
     'مهمة مشتركة و تنفيذ موقع بالإضافة إلى حساب الوقت عبر مشروعك',
   'Function executions and compute time during the selected period.':
-    'عمليات الإعدام الوظيفية وحساب الوقت خلال الفترة المختارة.',
+    'عمليات التنفيذ الوظيفية وحساب الوقت خلال الفترة المختارة.',
   'Site executions and compute time during the selected period.':
-    'مواقع الإعدام وحساب الوقت خلال الفترة المختارة.',
+    'مواقع التنفيذ وحساب الوقت خلال الفترة المختارة.',
   'Avatars API usage for webpage screenshots and other generated assets.':
     'استخدام الآفاتار API لقطات الشاشة على صفحات الويب وغيرها من الأصول المولدة.',
   'Push notifications, emails, and SMS messages sent through the messaging service.':
@@ -2631,9 +2631,9 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Events Sent': 'الأحداث أرسلت',
   'Events Failed': 'الأحداث الفاشلة',
   'Function executions and compute resources consumed by your serverless functions.':
-    'تنفيذ المهام و حساب الموارد المستهلكة من قبل وظائفك بدون خادم.',
+    'تنفيذ المهام و حساب الموارد المستهلكة من قبل دوالك بدون خادم.',
   'Total number of function invocations during this billing cycle. Each time a function is triggered (via HTTP, schedule, or event), it counts as one execution. Executions beyond your plan limit are billed at $0.50 per 1,000 executions.':
-    'العدد الإجمالي للوظائف التي يتم الاحتكام إليها خلال دورة إعداد الفواتير هذه. في كل مرة يتم تشغيل الدالة (عبر HTTP، الجدول الزمني، أو الحدث)، فإنها تعد بمثابة عملية إعدام واحدة. التنفيذ خارج حدود خطتك يتم دفع فاتورة بـ 0.50 دولار لكل 000 1 حالة إعدام.',
+    'العدد الإجمالي للدوال التي يتم الاحتكام إليها خلال دورة إعداد الفواتير هذه. في كل مرة يتم تشغيل الدالة (عبر HTTP، الجدول الزمني، أو الحدث)، فإنها تعد بمثابة عملية تنفيذ واحدة. التنفيذ خارج حدود خطتك يتم دفع فاتورة بـ 0.50 دولار لكل 000 1 حالة تنفيذ.',
   'Compute time measured in gigabyte-hours. This represents the memory allocated to your functions multiplied by execution duration. A function using 512MB for 2 hours consumes 1 GB-hour. Additional GB-hours are billed at $0.15 per GB-hour.':
     'احسب الوقت المقيس في gigabayte- ساعة. هذا يمثل الذاكرة المخصصة لوظائفك مضروبة في مدة التنفيذ. الدالة التي تستخدم 512 ميغابايت لمدة ساعتين تستهلك ساعة واحدة. يستهلك ساعات GB الإضافية على أساس 0.15 دولار لكل ساعة.',
   'Authentication metrics including active users, OTP usage, and sign-up activity.':
@@ -2641,7 +2641,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Unique users who have authenticated at least once during the billing cycle. This includes all authentication methods (email, OAuth, phone, etc.). MAU beyond your plan limit are billed at $0.02 per user.':
     'المستخدمون الفريدون الذين صدقوا مرة واحدة على الأقل خلال دورة إعداد الفواتير. وهذا يشمل جميع طرق التوثيق (البريد الإلكتروني، OAuth، الهاتف، الخ.). MAU تتجاوز حدود خطتك، يتم إعداد فواتيرهم بسعر 0.02 دولار لكل مستخدم.',
   'One-time password verification attempts via SMS or email. Each OTP sent counts toward this limit. Additional OTP messages are billed at $0.05 per message for email and $0.10 for SMS.':
-    'محاولات التحقق من كلمة السر لمرة واحدة من خلال SMS أو البريد الإلكتروني. كل من OTP أرسلها يعدّ إلى هذا الحد. رسائل إضافية من OTP تُدفع فواتيرها بـ 0.05 دولار لكل رسالة من أجل البريد الإلكتروني و 0.10 دولار لـ SMS.',
+    'محاولات التحقق من كلمة المرور لمرة واحدة من خلال SMS أو البريد الإلكتروني. كل من OTP أرسلها يعدّ إلى هذا الحد. رسائل إضافية من OTP تُدفع فواتيرها بـ 0.05 دولار لكل رسالة من أجل البريد الإلكتروني و 0.10 دولار لـ SMS.',
   'New user registrations during this billing cycle. This metric helps you track user growth and onboarding patterns. Sign-ups are not directly limited but contribute to your MAU count.':
     'تسجيلات المستخدم الجديدة خلال دورة إعداد الفواتير هذه المتري تساعدك على تتبع نمو المستخدم وأنماط الإلحاق. لا تكون التسجيلات محدودة مباشرة بل تساهم في عد MAU.',
   'Total document read operations across all databases. Each query that retrieves documents counts as reads (one per document returned). Reads beyond your plan limit are billed at $0.30 per 1,000,000 reads.':
@@ -2655,7 +2655,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'File storage usage and operations for your storage buckets.':
     'استخدام ملفات تخزين وعمليات تخزين حاوية التخزين الخاص بك.',
   'Total bytes stored across all buckets. This includes all uploaded files and their versions. Storage beyond your plan limit is billed at $0.03 per GB per month.':
-    'مجموع البايتات المخزنة عبر جميع الدلوات. هذا يشمل جميع الملفات المحملة و نسخها. التخزين خارج حدود خطتك يتم دفع فواتيره بـ 0.03 دولار لكل جي بي شهريا.',
+    'إجمالي البايتات المخزّنة في جميع حاويات التخزين، بما فيها الملفات المرفوعة وإصداراتها. تُحاسَب على المساحة الزائدة عن حدّ الخطة بسعر 0.03 دولار لكل غيغابايت شهريًا.',
   'Total file operations including uploads, downloads, and deletions. Each API call to the storage service counts as one operation. Additional operations are billed at $0.10 per 10,000 operations.':
     'Total file operations including uploads, downloads, and deletions. Each API call to the storage service counts as one operation. Additional operations are billed at $0.10 per 10,000 operations.',
   'Network bandwidth consumption for API requests and file transfers.':
@@ -2683,20 +2683,20 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Number of webhooks configured in your project. Each webhook can subscribe to multiple Appwrite events.':
     'عدد من ويب هوكس مُهيّأة في مشروعك. كل وب هوك يمكنه الاشتراك في العديد من أحداث Appwrite.',
   '(Database name, Username, Password). Admin Secret is used for files.':
-    '(اسم قاعدة البيانات، اسم المستخدم، كلمة السر). سر الإدارة يستخدم للملفات.',
+    '(اسم قاعدة البيانات، اسم المستخدم، كلمة المرور). سر الإدارة يستخدم للملفات.',
   '(Endpoint and API key). Use the':
     '(نقطة النهاية ومفتاح API). استخدم المفتاح',
   '(Host, Port, Username, Password) and':
-    '(الوجه، الميناء، اسم المستخدم، كلمة السر) و',
+    '(الوجه، الميناء، اسم المستخدم، كلمة المرور) و',
   '(Region, Subdomain, Admin Secret) and':
     '(المنطقة، المجال الفرعي، الإدارة السرية) و',
   'A list of domain providers and their DNS settings is available':
-    'وتوجد قائمة بمقدمي النطاقات وإعداداتهم DNS',
+    'يمكنك الاطّلاع على قائمة مزوّدي النطاقات وإعدادات DNS لديهم',
   'API Endpoint': 'API نهاية نقطةِ',
-  'API credentials': 'API',
-  Access: 'الوصول إلى سبل الوصول',
-  'Actions for': 'إجراءات لاتخاذها',
-  'Add API domain': 'أضف نطاق API',
+  'API credentials': 'بيانات اعتماد API',
+  Access: 'الوصول',
+  'Actions for': 'إجراءات',
+  'Add API domain': 'إضافة نطاق لواجهة API',
   'Add a Git installation to your project so you can connect repositories later through your function or site settings.':
     'أضف تثبيت جيت لمشروعك حتى تتمكن من ربط المستودعات لاحقاً من خلال الدالة أو إعدادات الموقع.',
   'Add a custom domain to serve your Appwrite API on your own domain':
@@ -2704,9 +2704,9 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Add an installation to connect repositories': 'أضف تثبيتاً لربط المستودعات',
   'Add installation': 'إضافة تثبيت تثبيت إضافة تثبيت تثبيت',
   'Add the following nameservers on your DNS provider. Note that DNS changes may take up to 48 hours to propagate fully.':
-    'إضافة الاسم التالي يعمل DNS مزود ملاحظة إلى DNS تغيير قد يستغرق 48 ساعة لنشرها بالكامل.',
+    'أضف خوادم الأسماء التالية لدى مزوّد DNS. قد يستغرق انتشار تغييرات DNS بالكامل مدة تصل إلى 48 ساعة.',
   'Add the following record(s) to your DNS provider. Note that DNS changes may take up to 48 hours to propagate fully.':
-    'أضف السجل التالي إلى مزوّد DNS. لاحظ أنّ تغييرات DNS قد تستغرق 48 ساعة لنشرها بالكامل.',
+    'أضف السجلات التالية لدى مزوّد DNS. قد يستغرق انتشار تغييرات DNS بالكامل مدة تصل إلى 48 ساعة.',
   'Adding...': 'إضافة...',
   'Admin secret': 'الإدارة السرية',
   'All project protocols will be enabled.':
@@ -2718,7 +2718,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Are you sure you want to disconnect this git installation?':
     'هل أنت متأكد أنك تريد فصل هذا التركيب؟',
   'Are you sure you want to disconnect this git installation? This will affect future deployments to the following sites and functions:':
-    'هل أنت متأكد أنك تريد فصل هذا التركيب الخيشومي؟ هذا سيؤثر على عمليات النشر المستقبلية للمواقع والوظائف التالية:',
+    'هل أنت متأكد أنك تريد فصل هذا التركيب الخيشومي؟ هذا سيؤثر على عمليات النشر المستقبلية للمواقع والدوال التالية:',
   'Before installing Git in a locally hosted Appwrite project, ensure your environment variables are configured.':
     'قبل تثبيت غيت في مشروع مستضاف محلياً Appwrite، تأكد من أن متغيرات البيئة الخاصة بك مهيأة.',
   'Certificate verification (SSL/TLS)': 'التحقق من الشهادات (SSL/TLS)',
@@ -2726,9 +2726,9 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'اختر الخدمات التي ترغب في تمكينها أو تعطيلها للعميل API. عندما يتم تعطيلها، فإن الخدمات لا تكون متاحة للعميل SDKs ولكنها تظل متاحة للخادم SDKs.',
   'Choose which resources to migrate. You do not need to keep the Console open; the migration continues in the background. After migrating, add platforms in Overview → Integrations → Platforms and set permissions on migrated resources.':
     'اختر الموارد التي ستهاجر. لا تحتاج إلى إبقاء الكونسول مفتوحاً؛ الهجرة مستمرة في الخلفية. بعد الهجرة، أضف منصات في نظرة عامة ● منصات التكامل ووضع أذونات على الموارد المهاجرة.',
-  Configure: 'لا',
+  Configure: 'إعداد',
   'Configure a custom SMTP server to send emails from your own domain. This allows you to customize email templates and prevents emails from being labeled as spam.':
-    'اضبط خادم مخصص SMTP لإرسال رسائل بريد إلكتروني من مجالك الخاص. هذا يسمح لك بتصنيف قوالب البريد الإلكتروني ويمنع من تسمية البريد الإلكتروني على أنه بريد بريدي غير رسمي.',
+    'اضبط خادم مخصص SMTP لإرسال رسائل بريد إلكتروني من نطاقك الخاص. هذا يسمح لك بتصنيف قوالب البريد الإلكتروني ويمنع من تسمية البريد الإلكتروني على أنه بريد بريدي غير رسمي.',
   'Configure security settings for your webhook':
     'اضبط إعدادات الأمن لـ ويب هوك',
   'Connect to GitHub': 'اتصل بـ GitHub',
@@ -2740,13 +2740,13 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Switch Git Provider': 'بدّلْ مزوّدَ Get',
   'Consider the following before transferring your project:':
     'تأمل في ما يلي قبل نقل مشروعك :',
-  'Copy domain': 'نُسخ نطاق العمل',
+  'Copy domain': 'نسخ النطاق',
   'Create webhook': 'إنشاء ويب هوك',
   'Custom SMTP is available on Appwrite Cloud Pro and higher plans.':
     'الـ مخصص SMTP هو متوفر على Appwrite colood Pro و الأعلى الخطط.',
   'Custom SMTP server': 'مخصص SMTP خادم',
   'Custom domains': 'النطاقات المخصصة',
-  'DNS Records': 'DNS Records',
+  'DNS Records': 'سجلات DNS',
   'Database (optional)': 'قاعدة البيانات (اختيارية)',
   'Database host': 'مضيف قاعدة البيانات',
   'Database settings': 'أعدّت قاعدة البيانات',
@@ -2757,16 +2757,16 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Delete project': 'حذف المشروع',
   'Delete webhook': 'احذف ويب هوك',
   'Depending on your role in the target organization, your level of access may change after transfer.':
-    'تبعاً لدورك في المنظمة المستهدفة، قد يتغير مستوى وصولك بعد النقل.',
+    'تبعاً لدورك في المؤسسة المستهدفة، قد يتغير مستوى وصولك بعد النقل.',
   Destination: 'الوجهة',
   'Disable all': 'عطّل الكلّ',
   'Disable all protocols': 'عطّل كل البروتوكولات',
   'Disconnect installation': 'اقطع الاتصال تثبيت',
-  'Domain added successfully': 'أضيف المجال بنجاح إلى هذا المجال',
-  'Domain is required': 'لا بد من وجود مجال للتغطية',
+  'Domain added successfully': 'أضيف النطاق بنجاح إلى هذا النطاق',
+  'Domain is required': 'اسم النطاق مطلوب',
   'Domain verification failed. Please check your domain settings or try again later.':
-    'فشل التحقق من النطاق. الرجاء التحقق من إعدادات المجال أو المحاولة مرة أخرى لاحقا.',
-  'Domain verified successfully': 'تم التحقق بنجاح من نطاق المجال',
+    'فشل التحقق من النطاق. الرجاء التحقق من إعدادات النطاق أو المحاولة مرة أخرى لاحقا.',
+  'Domain verified successfully': 'تم التحقّق من النطاق',
   'Duplicate rows': 'مُزَاوج صفوف',
   'Enable all': 'مكّن كلّ',
   'Enable all protocols': 'مكّن كل البروتوكولات',
@@ -2777,18 +2777,18 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Enter a webhook name.': 'أدخل اسم ويب هوك.',
   'Enter project name': 'إدخال اسم المشروع',
   'Enter the domain name you want to use for your API endpoint.':
-    'أدخل اسم المجال الذي تريد استخدامه لنقطة النهاية API.',
+    'أدخل اسم النطاق الذي تريد استخدامه لنقطة نهاية واجهة API.',
   'Enter the webhook name and URL': 'أدخل اسم وبر هوك و URLZ',
   'Enter username': 'إدخال اسم اسم المستخدم',
   'Enter webhook name': 'أدخل اسم ويب هوك',
   Fail: 'فشل',
   'Failed to create webhook': 'فشل في إنشاء شبكة ويب هوك',
-  'Failed to delete domain': 'فشل في حذف المجال',
+  'Failed to delete domain': 'تعذّر حذف النطاق',
   'Failed to delete project': 'فشل في حذف المشروع',
   'Failed to delete webhook': 'فشل في حذف وين هوك',
   'Failed to disconnect installation': 'فشل في فصل التركيب',
   'Failed to load DNS instructions. Please try again.':
-    'فشل إلى التحميل DNS تعليمات رجاء حاول ثانية.',
+    'تعذّر تحميل تعليمات DNS. حاول مجددًا.',
   'Failed to load report': 'فشل تحميل التقرير',
   'Failed to retry verification': 'لم أعد محاولة التحقق',
   'Failed to rotate secret': 'فشل في تدوير سرّي',
@@ -2803,7 +2803,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Failed to update webhook': 'فشل في تحديث ويب هوك',
   'Features and usage': 'السمات والاستخدام',
   'Fill in sender name, sender email, server host, port, and password (for new setups) before sending a test email.':
-    'املأ اسم المرسل، البريد الإلكتروني المرسل، مضيف الخادم، المنفذ، وكلمة السر (لإعدادات جديدة) قبل إرسال بريد إلكتروني اختبار.',
+    'املأ اسم المرسل، البريد الإلكتروني المرسل، مضيف الخادم، المنفذ، وكلمة المرور (لإعدادات جديدة) قبل إرسال بريد إلكتروني اختبار.',
   'Find these in your NHost project:': 'جد هذه في مشروعك:',
   'Git installation has been successfully updated':
     'تم تحديث تركيبات غيت بنجاح',
@@ -2839,7 +2839,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'سيتوقف عن تلقي الأحداث فوراً، لا يمكن التراجع عن هذا العمل',
   'Last deployed:': 'آخر منتشر:',
   'Leave blank to keep the current password. Re-enter it when changing the host, port, or secure protocol.':
-    'اترك فراغاً للاحتفاظ بكلمة السر الحالية. أدخلها من جديد عند تغيير المضيف أو الميناء أو البروتوكول الآمن.',
+    'اترك فراغاً للاحتفاظ بكلمة المرور الحالية. أدخلها من جديد عند تغيير المضيف أو الميناء أو البروتوكول الآمن.',
   'Leave blank to keep existing': 'اتركي فراغاً للإبقاء على القائمة الحالية',
   'Leave empty to auto-generate': 'اتركي فارغه لتجنيسي آلياً',
   'Leave empty to clear the whole project':
@@ -2850,11 +2850,11 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Enter project ID': 'أدخل مشروع ID',
   'Leave this empty to rotate the webhook secret automatically, or enter a value to set a custom secret.':
     'اترك هذا فارغاً لتناوب سر ويب هووك تلقائياً، أو أدخل قيمة لوضع سر مخصص.',
-  'Loading organizations...': '...تحميل المنظمات',
+  'Loading organizations...': '...تحميل المؤسسات',
   Locale: 'محلي',
   'Maximum recipients reached.': 'أقصى عدد من المتلقين وصل',
   'Members who are not part of the destination organization will lose access and must be invited to the new organization to regain access.':
-    'ويفقد الأعضاء الذين ليسوا جزءا من منظمة المقصد إمكانية الوصول ويجب دعوتهم إلى المنظمة الجديدة لاستعادة إمكانية الوصول.',
+    'ويفقد الأعضاء الذين ليسوا جزءا من مؤسسة المقصد إمكانية الوصول ويجب دعوتهم إلى المؤسسة الجديدة لاستعادة إمكانية الوصول.',
   'Migration ID': '(ه) الهجرة IDZ',
   'Migration details': 'تفاصيل الهجرة',
   'Migration errors': 'أخطاء الهجرة',
@@ -2865,7 +2865,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Migrations import users, databases, and storage from an external platform into this project. Data is not deleted from the source.':
     'يستورد المستخدمين وقواعد البيانات والتخزين من منصة خارجية إلى هذا المشروع. البيانات غير محذوفة من المصدر.',
   'Move this project to another organization in your account. Ownership updates immediately; no data is imported.':
-    'نقل هذا المشروع إلى منظمة أخرى في حسابك. تحديث الملكية فوراً؛ لا يتم استيراد البيانات.',
+    'نقل هذا المشروع إلى مؤسسة أخرى في حسابك. تحديث الملكية فوراً؛ لا يتم استيراد البيانات.',
   'Move to': 'انتقل إلى',
   'Name must be between 1 and': 'يجب أن يكون الاسم بين 1 و 1',
   'No events selected': 'لم يتم اختيار أي أحداث',
@@ -2874,14 +2874,14 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'No installations found': 'لم يعثر على أي منشآت',
   'No logs available': 'لا توجد سجلات متاحة',
   'No migrations yet': 'لا هجرة حتى الآن',
-  'No other organizations available': 'لا توجد منظمات أخرى متاحة',
+  'No other organizations available': 'لا توجد مؤسسات أخرى متاحة',
   'No status data yet': 'لا توجد بيانات عن الحالة بعد',
   'No webhooks yet': 'لا يوجد هوكز على الشبكة بعد',
   'Only Firestore is supported; Realtime Database is not. OAuth users and functions are not migrated automatically.':
     'فقط مُطَوَّر هو مدعوم قاعدة بيانات الوقت الحقيقي ليس OAuth مستخدمون و لا نقل تلقائيًا.',
   'Optional. Email address where replies will be sent.':
     'الخياري: عنوان البريد الإلكتروني حيث سترسل الردود.',
-  Or: 'أو لا',
+  Or: 'أو',
   Organization: 'المؤسسة',
   Overwrite: 'اكتب فوقه',
   Owner: 'المالك',
@@ -2893,12 +2893,12 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Permanently delete this webhook. It will stop receiving events immediately. This action cannot be undone.':
     'احذف هذا الموقع بشكل دائم. سيتوقف استقبال الأحداث فورا. لا يمكن إلغاء هذا الإجراء.',
   'Please fill endpoint, project ID, and API key':
-    'Please fill endpoint, project ID, and API key',
+    'أدخل نقطة النهاية ومعرّف المشروع ومفتاح API',
   'Please fill required NHost fields': 'رجاءً إملأْ الحقولَ المطلوبةَ Nhost',
   'Please fill required Supabase fields': 'رجاءً إملأْ حقولَ سوباس المطلوبةَ',
   'Please paste the service account JSON': 'الرجاء لصق حساب الخدمة JSONZ',
   'PostgreSQL-specific features are not migrated. OAuth users and functions are not migrated automatically.':
-    'لم يتم ترحيل السمات الخاصة بPostgreSQL. مستخدمو OAuth ولا يتم ترحيل الوظائف تلقائيا.',
+    'لم يتم ترحيل السمات الخاصة بPostgreSQL. مستخدمو OAuth ولا يتم ترحيل الدوال تلقائيا.',
   'Press Enter, Space, or comma to add each address. You can paste multiple addresses separated by commas or spaces. Up to':
     'اضغط على إدخال، فضاء، أو فاصلة لإضافة كل عنوان. يمكنك لصق عناوين متعددة منفصلة بالفواصل أو الفراغات. وصولا إلى الأعلى',
   Progress: 'التقدّم',
@@ -2913,21 +2913,21 @@ export const arProjectMiscDictionary: Record<string, string> = {
   Protocols: 'البروتوكولات',
   'Realtime subscriptions over WebSocket connections.':
     'الاشتراكات في الوقت الحقيقي على وصلات ويب سوكيت.',
-  Recipients: 'المتلقون',
+  Recipients: 'المستلمون',
   'Region:': 'المنطقة:',
   'Resolve migration issues': 'حل مسائل الهجرة',
-  'Retry domain verification for': 'أعد المحاولة للتحقق من النطاق من أجل',
-  'Retry verification': 'أعيدي المحاولة للتحقق من ذلك',
+  'Retry domain verification for': 'إعادة التحقّق من النطاق',
+  'Retry verification': 'إعادة التحقّق',
   'Rotate secret': 'دري السر',
   'Rotate webhook secret': 'دوران ويب هوك سري',
   SMTP: 'SMTP',
   'SMTP server has been disabled.': 'تم تعطيل خادم SMTP.',
   'SMTP server has been enabled.': 'تم تفعيل خادم SMTP.',
   "SSL certificate is being issued. This usually takes a few minutes. If the logs ask for a DNS record, add it where your domain's DNS is managed.":
-    'SSL يتم إصدار شهادة. هذا عادة يستغرق بضع دقائق. إذا طلبت السجلات سجل DNS، أضيفه حيث يتم إدارة مجالك DNS.',
+    'جارٍ إصدار شهادة SSL. يستغرق ذلك بضع دقائق عادةً. إذا طلبت السجلات إضافة سجل DNS، فأضفه لدى مزوّد DNS لنطاقك.',
   'Search domains...': 'بحث نطاقات.',
   'Search migrations...':
-    '........................................................................................',
+    'البحث في عمليات الترحيل...',
   'Search webhooks...': 'ابحث عن هوكز Webhooks...',
   'Secure protocol': 'أمنوا البروتوكول',
   'Select at least one event': 'اختر على الأقل حدثاً واحداً',
@@ -2960,7 +2960,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Set up webhooks to receive real-time notifications about events in your project':
     'جهزوا مواقعكم لتلقي الإخطارات في الوقت الحقيقي عن الأحداث في مشروعكم',
   'Shared with all Functions and Sites in this project.':
-    'تشارك مع جميع الوظائف والمواقع في هذا المشروع.',
+    'تشارك مع جميع الدوال والمواقع في هذا المشروع.',
   'Showing first': 'تظهر أولاً',
   'Some PostgreSQL features are not migrated. OAuth users and functions are not migrated automatically.':
     'بعض خصائص PostgreSQL لم تهاجر. مستخدمو OAuth ولا يتم ترحيلهم تلقائيا.',
@@ -2971,19 +2971,19 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'Standard HTTP API requests from client SDKs.',
   'Start migration': 'ابدأوا الهجرة',
   'Starting...':
-    '......................................................................',
-  Subdomain: 'الفرعية',
+    'جارٍ البدء...',
+  Subdomain: 'نطاق فرعي',
   'Supabase endpoint': '(نقطة النهاية لـ(سوباباس',
   TablesDB: 'TablesDB',
   Embeddings: '(ب) المحاكاة',
   'Test email sent to': 'اختبر البريد الإلكتروني الذي أرسل إلى',
   'The target organization’s pricing plan may limit features or usage (e.g. executions, storage, or team size) for this project.':
-    'وقد تحد خطة التسعير التي وضعتها المنظمة المستهدفة من السمات أو الاستخدامات (مثل عمليات الإعدام أو التخزين أو حجم الفريق) لهذا المشروع.',
+    'وقد تحد خطة التسعير التي وضعتها المؤسسة المستهدفة من السمات أو الاستخدامات (مثل عمليات التنفيذ أو التخزين أو حجم الفريق) لهذا المشروع.',
   'This secret is only shown once after webhook creation or secret rotation.':
     'هذا السر يظهر مرة واحدة فقط بعد إنشاء وين هوك أو التناوب السري.',
   'This secret is only shown once after webhook creation or secret rotation. Copy it now.':
     'هذا السر يظهر مرة واحدة فقط بعد إنشاء ويب هووك أو الدوران السري. انسخه الآن.',
-  'Transfer between organizations': 'النقل بين المنظمات',
+  'Transfer between organizations': 'النقل بين المؤسسات',
   'Transfer project': 'مشروع نقل مشروع نقل مشروع',
   'URL is required': 'URL مطلوب',
   'Update webhook': 'تحديث Webhook',
@@ -2996,7 +2996,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Verify your SMTP configuration by sending a test email to one or more recipients.':
     'تحقق من إعدادات SMTP بإرسال بريد إلكتروني اختبار إلى واحد أو أكثر من المتلقين.',
   'View full list in Logs': 'عرض القائمة الكاملة في السجلات',
-  'Webhook ID': 'Webhook ID',
+  'Webhook ID': 'معرّف Webhook',
   'Webhook created': '(ويب هوك) خلقت',
   'Webhook created. Secret ready to copy.': 'تم إنشاء ويب هوك، سر جاهز للنسخ',
   'Webhook has been created': 'تم إنشاء ويب هوك',
@@ -3023,7 +3023,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'has been verified': 'تم التحقق منه',
   'have been disabled.': 'تم تعطيلها.',
   'have been enabled.': 'تم تمكينها.',
-  here: 'هنا، هنا، مجموعة',
+  here: 'هنا',
   installations: '4 - منشآت ومنشآتات ومنشآتات',
   'key for the API key.': 'مفتاح مفتاح API.',
   'protocol has been disabled': 'تم تعطيل البروتوكول',
@@ -3077,7 +3077,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Build title, body, optional image and custom data. Advanced fields control action, appearance, and iOS-specific options.':
     'بناء عنوان، جسم، صورة اختيارية وبيانات مخصصة.',
   'CC targets': 'أهداف CC',
-  'Cancel scheduling': 'إلغاء جدولة',
+  'Cancel scheduling': 'إلغاء الجدولة',
   'Channel type': 'نوع القناة نوع القناة',
   'Choose email targets for copy. Targets must match the email channel.':
     'اختر بريد إلكتروني لـ نسخ. الأهداف يجب أن تطابق قناة البريد الإلكتروني.',
@@ -3100,8 +3100,8 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Could not create message': 'لا يمكن إنشاء رسالة',
   'Could not create provider': 'لا يمكن إنشاء مقدم خدمات',
   'Could not create topic': 'لا يمكن إنشاء موضوع',
-  'Create message': 'إنشاء',
-  'Create provider': 'إنشاء مورّد',
+  'Create message': 'إنشاء رسالة',
+  'Create provider': 'إنشاء مزوّد',
   'Create your first message to start sending notifications':
     'أنشئ أول رسالة تبدأ بإرسال الإخطارات',
   'Create your first provider to send messages':
@@ -3117,8 +3117,8 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Customer ID': 'Customer ID',
   'Delete Provider': 'احذف مقدّم الخدمات',
   'Delete message': 'حذف رسالة الرسالة',
-  'Delete provider': 'احذف مقدم الخدمة',
-  'Delete topic': 'يحذف الموضوع',
+  'Delete provider': 'حذف المزوّد',
+  'Delete topic': 'حذف الموضوع',
   'Deliver in the background when possible.':
     'أوصل في الخلفية عندما يكون ممكناً',
   'Delivered at': 'تم تسليمها في وقت',
@@ -3134,7 +3134,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Enable or disable this provider for your project.':
     'مكّن أو عطّل مقدّم الخدمة هذا لمشروعك.',
   'Enable the HTML mode if your message contains HTML tags.':
-    'Enable the HTML mode if your message contains HTML tags.',
+    'فعّل وضع HTML إذا كانت الرسالة تحتوي على وسوم HTML.',
   'Enable when your Mailgun account is hosted in the EU.':
     'مكّن عندما حسابك في "ميلغون" يُستقبل في الاتحاد الأوروبي.',
   'Select the AWS region of your verified SES identity.':
@@ -3145,7 +3145,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Failed to cancel scheduling': 'فشل في إلغاء الجدولة',
   'Failed to delete items': 'فشل حذف العناصر',
   'Failed to delete message': 'فشل حذف الرسالة',
-  'Failed to delete provider': 'فشل في حذف مقدم الخدمات',
+  'Failed to delete provider': 'تعذّر حذف المزوّد',
   'Failed to delete topic': 'فشل في حذف الموضوع',
   'Failed to remove subscriber': 'فشل في إزالة المشترك',
   'Failed to schedule message': 'فشل في جدولة الرسائل',
@@ -3153,7 +3153,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Failed to update message': 'فشل في تحديث الرسالة',
   'Failed to update provider name': 'فشل في تحديث اسم مقدم الخدمة',
   'Failed to update provider settings': 'فشل في تحديث إعدادات مقدم الخدمة',
-  'Failed to update provider status': 'لم يُحدّث حالة مقدّمي الخدمات',
+  'Failed to update provider status': 'تعذّر تحديث حالة المزوّد',
   'Failed to update topic name': 'فشل في تحديث اسم الموضوع',
   'From Email': 'من البريد الإلكتروني',
   'From Name': 'من الاسم',
@@ -3191,7 +3191,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'No log entries.': 'لا يوجد قيود على السجل',
   'No new targets selected (or all are already subscribed)':
     'لم يتم اختيار أهداف جديدة (أو تم بالفعل الاشتراك فيها جميعا)',
-  'No providers yet': 'لا يوجد موردون حتى الآن',
+  'No providers yet': 'لا يوجد مزوّدون بعد',
   'No subscribers found': 'لم يعثر على أي مشتركين',
   'No subscribers yet': 'لا يوجد مشتركون حتى الآن',
   'No targets': 'لا أهداف',
@@ -3200,7 +3200,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'No targets yet': 'لا أهداف حتى الآن',
   'No topics': 'لا مواضيع',
   'No topics yet': 'لا مواضيعَ لحد الآن',
-  'No users': 'لا مستخدمين',
+  'No users': 'لا يوجد مستخدمون',
   'Notification body': 'أيتها الهيئة المُخطرة',
   'Notification title': 'عنوان الإخطار',
   'Optional provider options object.': 'خيار خيار الموفر كائن.',
@@ -3366,16 +3366,16 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Topic deleted successfully': 'تم حذف الموضوع بنجاح',
   'Topic name': 'اسم الموضوع',
   'Topic name updated successfully': 'تم تحديث اسم الموضوع بنجاح',
-  'Topic not found': 'لم يعثر على موضوع',
+  'Topic not found': 'لم يُعثر على الموضوع',
   'Subscriber not found': 'لم يعثر على مقدمها',
   'Topics group subscribers for email, SMS, or push.':
     'مجموعة المواضيع المشتركة في البريد الإلكتروني، SMS، أو الدفع.',
   'Type:': 'النوع:',
   'Update draft': 'هل أنت بخير؟',
   "Update your provider's display name. This will be visible to all organization members.":
-    'تحديث مورّد عرض الاسم هذا مرئي إلى الكل منظمة أعضاء.',
+    'تحديث مورّد عرض الاسم هذا مرئي إلى الكل مؤسسة أعضاء.',
   "Update your topic's display name. This will be visible to all organization members.":
-    'تحديث موضوع العرض الاسم. هذا سيكون مرئياً لجميع أعضاء المنظمة.',
+    'تحديث موضوع العرض الاسم. هذا سيكون مرئياً لجميع أعضاء المؤسسة.',
   'Upload bucket': 'تحميل التحميل',
   'Uploading replaces the push image with a Storage file reference (bucket:file).':
     'التحميل يستبدل صورة مع تخزين ملفّ مرجع ملفّ',
@@ -3399,13 +3399,13 @@ export const arProjectMiscDictionary: Record<string, string> = {
   entries: 'لا، لا',
   from: 'مِنْ',
   subscriber: 'مشترك',
-  subscribers: 'المشتركين المشتركين في الاشتراك في الاشتراكات',
+  subscribers: 'مشتركون',
   targets: 'الأهداف المنشودة',
   'targets.': 'الأهداف.',
   'this message': 'هذه الرسالة',
   "Access Appwrite services using this project's API Endpoint and Project ID.":
     'الوصول إلى خدمات Appwrite باستخدام هذا المشروع API نقطة النهاية ومشروع ID.',
-  "You don't have permission to add domains.": 'ليس لديك إذن بإضافة مجالات.',
+  "You don't have permission to add domains.": 'ليس لديك إذن بإضافة نطاقات.',
   "You don't have permission to create migrations.":
     'ليس لديك إذن لخلق الهجرة.',
   "You don't have permission to create webhooks.":
@@ -3422,25 +3422,25 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Failed to connect the email provider': 'فشل في ربط مزود البريد الإلكتروني',
   'The provider was authorized for a different Appwrite account. Try again while signed in to this account.':
     'تم الإذن للمقدم بحساب مختلف Appwrite. حاول مرة أخرى أثناء توقيعك على هذا الحساب.',
-  'Loading domains…': 'تحميل المجالات',
+  'Loading domains…': 'تحميل النطاقات',
   'Failed to load domains from the email provider':
-    'فشل في تحميل المجالات من مزود البريد الإلكتروني',
-  'No verified domains': 'لم يتم التحقق من أي مجالات',
+    'فشل في تحميل النطاقات من مزود البريد الإلكتروني',
+  'No verified domains': 'لم يتم التحقق من أي نطاقات',
   'Add and verify a sending domain, then check again.':
     'أضف وتأكد من نطاق الإرسال ثم تحقق مرة أخرى',
-  'Manage domains': 'أدارة المجالات',
+  'Manage domains': 'أدارة النطاقات',
   'Check again': 'تحقق مرة أخرى',
   'The credential is restricted to this domain and can only send email.':
-    'الشهادة محدودة في هذا المجال ويمكنها فقط إرسال البريد الإلكتروني.',
+    'الشهادة محدودة في هذا النطاق ويمكنها فقط إرسال البريد الإلكتروني.',
   'The credential can only send email. It is not tied to a domain, so pick the one your sender address uses.':
     'يمكن فقط إرسال بريد إلكتروني للشهادة. ليس مرتبطاً بميدان، لذا اختر العنوان المستخدم.',
-  'Must use the selected domain.': 'يجب أن يستخدم المجال المحدد.',
+  'Must use the selected domain.': 'يجب أن يستخدم النطاق المحدد.',
   'Enter a sender name.': 'أدخل اسم المرسل.',
   'Enter a sender email on the selected domain.':
-    'أدخل بريد إلكتروني للمرسل على المجال المحدد.',
+    'أدخل بريد إلكتروني للمرسل على النطاق المحدد.',
   'Authorization expired': 'انتهت صلاحية الإذن',
   'Reconnect your provider account to continue.':
-    'أعد ربط حساب مزودك بالتواصل.',
+    'أعد ربط حساب المزوّد للمتابعة.',
   'Failed to set up SMTP with the email provider':
     'فشل في إعداد SMTP مع مزود البريد الإلكتروني',
   'Let Appwrite create the API key for a verified domain and fill these fields.':
@@ -3453,7 +3453,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'فشل في إنشاء مفتاح API مع مزود البريد الإلكتروني',
   'API key created and filled in below. Review and create the provider.':
     'API مفتاح أنشئ و ملأ في الأسفل. استعرض و أنشئ مقدم الخدمة.',
-  'One-click setup': 'مُعدّة من نقرة واحدة',
+  'One-click setup': 'إعداد بنقرة واحدة',
   'Notify me': 'أعلمني',
   'You will be notified': 'سيتم إعلامك',
   "You'll no longer be notified about this provider.":
@@ -3496,7 +3496,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'This link is missing required parameters.':
     'هذا الرابط مفقود مطلوب البارامترات.',
   Organizations: 'المؤسسات',
-  'Organization:': 'المنظمة:',
+  'Organization:': 'المؤسسة:',
   'Loading more...': 'جارٍ تحميل المزيد...',
   'Import from JSR': 'استيراد من JSRZ',
   '1. Add to pubspec.yaml':
@@ -3534,9 +3534,9 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Enable the Premium Geo DB addon for this project to view city and country usage breakdowns.':
     'مكّن إضافة DB Geo للـ مشروع إلى عرض المدينة والقطر استخدام.',
   'Enable Premium Geo DB': 'مكّن من عمل الـ "بريميوم جيو دي بي"',
-  'Premium Geo DB': '(البريوم)',
+  'Premium Geo DB': 'Premium Geo DB',
   'Strengthen security with precise Firewall rules and improve observability across sessions, activity, and usage analytics.':
-    'تعزيز الأمن بقواعد دقيقة للجدار الناري وتحسين الملاحظة عبر الدورات والنشاطات والاستخدامات التحليلية.',
+    'تعزيز الأمن بقواعد دقيقة للجدار الناري وتحسين الملاحظة عبر الجلسات والنشاطات والاستخدامات التحليلية.',
   'How this affects your app': 'كيف يؤثر هذا على تطبيقك',
   'Stronger firewall rules': 'قواعد جدار الحماية أقوى',
   'Block or allow traffic by city, state, ISP, ASN, and connection type for precise access control.':
@@ -3586,9 +3586,9 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'سيتم إزالة الـ Geo DB عند نهاية دورة إعداد الفواتير الحالية.',
   'Keep Premium Geo DB': 'حافظ على الـ "بريميوم جيو دي بي"',
   'Disable Premium Geo DB': 'الرُميم المُعطّل جيو دي بي) )',
-  'Premium Geo DB addon has been enabled': 'تم تمكين إضافة DB Geo من الـ',
+  'Premium Geo DB addon has been enabled': 'تم تفعيل إضافة Premium Geo DB',
   'Premium Geo DB addon is already active for this project':
-    'وقد بدأ بالفعل نشاط إضافة DB Geo في هذا المشروع',
+    'إضافة Premium Geo DB مفعّلة لهذا المشروع بالفعل',
   'Premium Geo DB addon has been re-enabled':
     'تم إعادة تفعيل إضافة DB Geo إلى الـ',
   'Premium Geo DB addon will be removed at the end of your current billing cycle':
@@ -3627,34 +3627,34 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Single sign-on add-on will be removed at the end of your current billing cycle':
     'توقيع واحد على إضافة سيتم إزالتها في نهاية دورة إعداد الفواتير الحالية الخاص بك',
   "Are you sure you want to disable the Single sign-on add-on? It stays active until the end of your current billing cycle and is not renewed. Then nobody signs in to your app through the identity providers of this project's teams, and the teams can no longer verify domains, connect identity providers or turn on Require SSO.":
-    'هل أنت متأكد أنك تريد تعطيل التوقيع على إضافة؟ يبقى نشطا حتى نهاية دورة إعداد الفواتير الحالية الخاصة بك ولا يجدد. ثم لا أحد يوقع على تطبيقك من خلال مقدمي الهوية لأفرقة هذا المشروع، ولم يعد بإمكان الفرق التحقق من المجالات، أو ربط مقدمي الهوية أو تشغيل برنامج "احتياج SSO."',
+    'هل أنت متأكد أنك تريد تعطيل التوقيع على إضافة؟ يبقى نشطا حتى نهاية دورة إعداد الفواتير الحالية الخاصة بك ولا يجدد. ثم لا أحد يوقع على تطبيقك من خلال مقدمي الهوية لأفرقة هذا المشروع، ولم يعد بإمكان الفرق التحقق من النطاقات، أو ربط مقدمي الهوية أو تشغيل برنامج "احتياج SSO."',
   'Sign in to Appwrite with your company login':
     'وقع على Appwrite مع تسجيل شركتك الدخول',
   'People on your verified domains sign in to the Console through your identity provider, and join this organization with the roles you choose.':
-    'الناس في مناطقك المتحقق منها يوقعون على الكونسول من خلال مزود هويتك، وينضمون إلى هذه المنظمة بالأدوار التي تختارها.',
+    'الناس في مناطقك المتحقق منها يوقعون على الكونسول من خلال مزود هويتك، وينضمون إلى هذه المؤسسة بالأدوار التي تختارها.',
   'Teammates join on their first sign-in':
     'زميلات الفريق ينضمن إلى أول توقيع لهم',
   'No invites to send. Anyone on your domains gets in with the roles you set.':
     'لا دعوات لإرسالها. أي شخص في مناطقك يدخل مع الأدوار التي وضعتها.',
   'Make it the only way in': 'اجعلها الطريقة الوحيدة للدخول',
   'Require SSO, so people on your domains reach the organization only through your identity provider. Owners always keep access.':
-    'اطلب SSO، لذا الناس في مناطقك يصلون إلى المنظمة فقط من خلال مزود هويتك. المالكون دائماً يحتفظون بالوصول.',
+    'اطلب SSO، لذا الناس في مناطقك يصلون إلى المؤسسة فقط من خلال مزود هويتك. المالكون دائماً يحتفظون بالوصول.',
   'Bring your identity provider': 'أحضري مزود هويتك',
   'Okta, Microsoft Entra ID, Google Workspace, Keycloak, or anything that speaks OpenID Connect.':
     'أوكتا، مايكروسوفت إنترا ID، Google مساحة العمل، كيكلوك، أو أي شيء يتحدث أوبنID الاتصال.',
   'Let your customers sign in with their company login':
     'دع زبائنك يوقعون مع شركتهم للدخول',
   "Users on a team's verified domains sign in to your app through that team's identity provider, and join the team with its roles.":
-    'المستخدمون في المجالات التي تم التحقق منها في الفريق يوقعون على تطبيقك من خلال مقدم هوية ذلك الفريق، وينضمون للفريق بأدواره.',
+    'المستخدمون في النطاقات التي تم التحقق منها في الفريق يوقعون على تطبيقك من خلال مقدم هوية ذلك الفريق، وينضمون للفريق بأدواره.',
   'An identity provider for each customer': 'مقدم هوية لكل عميل',
   'Give every customer a team with its own domains and its own identity provider.':
-    'أعط كل زبون فريق له مجاله الخاص ومزوده للهوية',
+    'أعط كل زبون فريق له نطاقه الخاص ومزوده للهوية',
   'Users join on their first sign-in': 'ينضم المستخدمون إلى أول توقيع دخول لهم',
   'No invites to send. They land in the team with the roles you chose.':
     'لا دعوات لإرسالها، إنهم يهبطون في الفريق بالأدوار التي اخترتها',
   'Require SSO, team by team': 'Require SSO, team by team',
   "Members on a team's domains get its roles only after signing in through its identity provider.":
-    'ولا يحصل الأعضاء في مجالات الفريق على أدواره إلا بعد التوقيع على ذلك من خلال مقدم الهوية.',
+    'ولا يحصل الأعضاء في نطاقات الفريق على أدواره إلا بعد التوقيع على ذلك من خلال مقدم الهوية.',
   'One add-on covers every team in this project, in each of its environments.':
     'واحد إضافي يغطي كل فريق في هذا المشروع، في كل بيئة من بيئاته.',
   'Prorated for the current billing cycle.':
@@ -3666,22 +3666,22 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'This add-on is available on {plans}. Upgrade your plan to enable it.':
     'هذا إضافة يعمل {plans} تحديث خطة إلى تمكين الإيطالية.',
   "You don't have permission to manage this organization's add-ons.":
-    'ليس لديك إذن لإدارة إضافات هذه المنظمة',
+    'ليس لديك إذن لإدارة إضافات هذه المؤسسة',
   'Single sign-on add-on is already active for this organization':
-    'التوقيع الوحيد على الإضافة نشط بالفعل لهذه المنظمة',
+    'التوقيع الوحيد على الإضافة نشط بالفعل لهذه المؤسسة',
   'Set it up for each team on its Single sign-on tab, under Auth.':
     'أعدّه لكل فريق على قائمة توقيعه الوحيدة تحت (أوث)',
   'Go to teams': 'إذهب إلى الفرق',
   "Until the add-on is active, nobody signs in through the identity providers of this project's teams and Require SSO has no effect. You can still delete domains and identity providers, and turn Require SSO off.":
-    'حتى يكون الاضافة نشطة، لا أحد يوقع خلال مزودي الهوية لفرق هذا المشروع واطلب SSO ليس له تأثير. يمكنك حذف المجالات ومقدمي الهوية، واطفئ شرط SSO.',
+    'حتى يكون الاضافة نشطة، لا أحد يوقع خلال مزودي الهوية لفرق هذا المشروع واطلب SSO ليس له تأثير. يمكنك حذف النطاقات ومقدمي الهوية، واطفئ شرط SSO.',
   "Single sign-on in a project needs the Single sign-on add-on. Enable it in the project's settings.":
     'التوقيع المنفرد في المشروع يحتاج إلى التوقيع المنفرد على الإضافة. تمكينه في إعدادات المشروع.',
   'Are you sure you want to disable the Single sign-on add-on? It stays active until the end of your current billing cycle and is not renewed. Then single sign-on for the organization stops, and people who can only sign in through your identity providers can no longer sign in.':
-    'هل أنت متأكد أنك تريد تعطيل التوقيع على التوقيع على التوقيع؟ يبقى نشطا حتى نهاية دورة إعداد الفواتير الحالية ولا يجدد. ثم يتوقف التوقيع على المنظمة، ولا يستطيع الأشخاص الذين يستطيعون فقط الدخول من خلال مزودي هويتك أن يوقعوا عليه.',
+    'هل أنت متأكد أنك تريد تعطيل التوقيع على التوقيع على التوقيع؟ يبقى نشطا حتى نهاية دورة إعداد الفواتير الحالية ولا يجدد. ثم يتوقف التوقيع على المؤسسة، ولا يستطيع الأشخاص الذين يستطيعون فقط الدخول من خلال مزودي هويتك أن يوقعوا عليه.',
   'Payment could not be authorized. Please try enabling the addon again.':
     'لم يكن من الممكن التصريح بالدفع. الرجاء محاولة تمكين الإضافة مرة أخرى.',
   'Add a payment method to your organization before enabling this addon.':
-    'أضف طريقة دفع إلى منظمتك قبل تمكين هذا الإضافة.',
+    'أضف طريقة دفع إلى مؤسستك قبل تفعيل هذه الإضافة.',
   'By clicking Enable, the monthly addon amount will be added to your subscription and your payment method will be charged the prorated amount immediately for the remaining days in your billing cycle.':
     'بواسطة النقر تمكين، سيضاف مبلغ الإضافة الشهري إلى اشتراكك، وستُحمّل طريقة الدفع المبلغ التناسبي فوراً عن الأيام المتبقية في دورة إعداد الفواتير.',
   'By clicking Enable, your payment method will be charged for the prorated amount for the remaining days in your billing cycle, and the addon will be added to this project subscription for future cycles.':
@@ -3734,11 +3734,11 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Too many environments created for this project in the last hour. Try again later.':
     'العديد من البيئات التي تم خلقها لهذا المشروع في الساعة الأخيرة حاول مرة أخرى لاحقاً',
   'Function variable': 'لا، لا',
-  'Function variables': 'متغيرات الوظيفة',
+  'Function variables': 'متغيرات الدالة',
   'Messaging providers': 'مقدمو الرسائل',
   'OAuth2 provider': 'OAuth2 provider',
   'Project variable': 'متغير المشروع المتغير',
-  'SMTP settings': 'SMTP settings',
+  'SMTP settings': 'إعدادات SMTP',
   'Security policies': 'السياسات الأمنية',
   'Site deployment': 'نشر الموقع على الموقع ونشر الموقع',
   'Site deployments': 'نشر المواقع في المواقع',
@@ -3768,7 +3768,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'يشمل {plan} بيئات تصل إلى {limit} لكل مشروع.',
   'Start from a copy of production': 'ابدأ من نسخة من الإنتاج',
   'Copy databases, functions and settings. Bringing data is optional.':
-    'نسخ قواعد البيانات، الوظائف، الإعدادات. جلب البيانات اختياري.',
+    'نسخ قواعد البيانات، الدوال، الإعدادات. جلب البيانات اختياري.',
   'Keep production untouched': 'إبقاء الإنتاج دون المساس به',
   'Each environment has its own data, files and users.':
     'ولكل بيئة بياناتها الخاصة بها وملفاتها ومستخدميها.',
@@ -3903,13 +3903,13 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'قواعد الجدار الناري تعمل على كل طلب قبل أن يصل إلى Appwrite. احجب البلدان، معدل التسجيلات، تحدي الروبوتات، أو السماح فقط بأجهزة الإنترنت الموثوق بها.',
   'Protect this function': 'احمي هذا الاقتران',
   'Firewall rules run on every request to this function before your code executes, so abusive traffic never costs you an execution.':
-    'قواعد الجدار الناري تعمل على كل طلب لهذه الوظيفة قبل تنفيذ رمزك لذا المرور المتعسف لا يكلفك تنفيذ.',
+    'قواعد الجدار الناري تعمل على كل طلب لهذه الدالة قبل تنفيذ رمزك لذا المرور المتعسف لا يكلفك تنفيذ.',
   'Protect this site': 'احمي هذا الموقع',
   'Firewall rules run on every request to this site before it is served. Block scrapers, rate limit forms, or put the site behind a maintenance page.':
     'قواعد الجدار الناري تطبق على كل طلب إلى هذا الموقع قبل تقديم الخدمة. قم بحجب الخردة أو استمارات تحديد السعر أو ضع الموقع خلف صفحة الصيانة.',
   'Pick the events': 'اختر الأحداث',
   'Subscribe to the changes you care about, from new users to uploaded files and finished executions.':
-    'شارك في التغييرات التي تهتم بها، من المستخدمين الجدد إلى الملفات المُحمّلة و الإنتهاء من الإعدام.',
+    'شارك في التغييرات التي تهتم بها، من المستخدمين الجدد إلى الملفات المُحمّلة و الإنتهاء من التنفيذ.',
   'Point it at your endpoint': 'صوبها عند نقطة النهاية',
   'Appwrite sends a POST request with the event payload to your URL as soon as the event happens.':
     'Appwrite يرسل طلب POST مع حمولة الحدث إلى URL بمجرد حدوث الحدث.',
@@ -3919,30 +3919,30 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'React to changes in your project': 'React إلى التغييرات في مشروعك',
   'Webhooks notify your servers the moment something happens in your project, so you can sync data, send notifications, or kick off workflows.':
     'يقوم مروجو ويب بإخطار خوادمكم بمجرد حدوث شيء في مشروعكم، لذا يمكنكم مزامنة البيانات، إرسال الإخطارات، أو بدء سير العمل.',
-  'Add your domain': 'أضف مجالك',
+  'Add your domain': 'أضف نطاقك',
   'Use a subdomain you own, like api.example.com, as the endpoint for your project.':
     'استخدم مجالا فرعيا تملكه، مثل api. example.com، كنقطة نهاية لمشروعك.',
   'Update your DNS': 'Update your DNS',
   'Add the CNAME record we show you at your DNS provider, then verify the domain.':
-    'أضف سجل CNAME نعرضه على مزود DNS الخاص بك، ثم تحقق المجال.',
+    'أضف سجل CNAME نعرضه على مزود DNS الخاص بك، ثم تحقق النطاق.',
   'Get a certificate': 'احصل على شهادة',
   'Appwrite issues a TLS certificate once the domain verifies, so traffic is served over HTTPS.':
-    'Appwrite تصدر شهادة TLS بمجرد التحقق من المجال، لذلك يتم خدمة حركة المرور على HTTPS.',
-  'Serve your API on your own domain': 'Serve your API on your own domain',
+    'Appwrite تصدر شهادة TLS بمجرد التحقق من النطاق، لذلك يتم خدمة حركة المرور على HTTPS.',
+  'Serve your API on your own domain': 'إتاحة واجهة API على نطاقك الخاص',
   'Point a domain you own at this project so your apps call your brand instead of a shared endpoint. Cookies stay first party, which keeps sessions working in every browser.':
-    'حدد مجال تملكه في هذا المشروع لذا تطبيقاتك تدعو علامتك التجارية بدلا من نقطة نهاية مشتركة. الكعك يبقى في الحفلة الأولى، التي تبقي الجلسات تعمل في كل متصفح.',
+    'حدد نطاق تملكه في هذا المشروع لذا تطبيقاتك تدعو علامتك التجارية بدلا من نقطة نهاية مشتركة. الكعك يبقى في الحفلة الأولى، التي تبقي الجلسات تعمل في كل متصفح.',
   'Connect a source': 'اتصل بمصدر',
   'Choose another Appwrite project, Firebase, Supabase, or NHost and enter its access credentials.':
     'اختر مشروع آخر من مشروع Appwrite، قاعدة فاير، سوباس، أو NHust و أدخل أوراق دخوله.',
   'Review the report': 'استعراض التقرير',
   'See how many users, tables, files, and functions the source has before anything moves.':
-    'انظر كم عدد المستخدمين، الجداول، الملفات، والوظائف التي يقوم بها المصدر قبل أن يتحرك أي شيء.',
+    'انظر كم عدد المستخدمين، الجداول، الملفات، والدوال التي يقوم بها المصدر قبل أن يتحرك أي شيء.',
   'Pick what to import': 'اختر ما الذي سيستورده',
   'Select the resources you want and follow the progress here while the migration runs.':
     'انتقِ الموارد و متابعة التقدم بينما الهجرة جاري التنفيذ.',
   'Bring your data to Appwrite': 'أحضر بياناتك إلى AppwriteZ',
   'Move users, databases, files, and functions from another Appwrite project or a different platform. Your source stays untouched while the import runs.':
-    'نقل مستخدمون، قواعد بيانات، ملفات، و وظائف من مشروع آخر من Appwrite أو منصة مختلفة. مصدرك يبقى غير ممسّ بينما يجري الاستيراد.',
+    'نقل مستخدمون، قواعد بيانات، ملفات، و دوال من مشروع آخر من Appwrite أو منصة مختلفة. مصدرك يبقى غير ممسّ بينما يجري الاستيراد.',
   'Create the app': 'إنشاء التطبيق',
   'Pick the framework, from Flutter and React Native to native Android, iOS, or .NET MAUI, and the platforms you ship to.':
     'اختر الإطار من فلاتر و React الأصلي إلى أندرويد أصلي، IOS، أو.NET MAUI، والمنصات التي تشحنها إلى.',
@@ -3956,23 +3956,23 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Build Android, iOS, and Windows releases from one place and submit them to Google Play, the App Store, and the Microsoft Store.':
     'بناء الروبوت، آيوس، و ويندوز إطلاقات من مكان واحد وتقديمها إلى Google اللعب، متجر التطبيقات، و متجر مايكروسوفت.',
   'Create a link that lets another organization claim this project. Each link can be claimed once.':
-    'إنشاء وصلة إلى آخر منظمة مشروع كل رابط مرة.',
+    'إنشاء وصلة إلى آخر مؤسسة مشروع كل رابط مرة.',
   'Failed to load transfer links': 'فشل تحميل وصلات النقل',
   'No active transfer links': 'لا توجد روابط نقل نشطة',
   Recipient: 'المستلم',
-  'Any organization': 'أية منظمة',
+  'Any organization': 'أية مؤسسة',
   'Transfer link actions': 'إجراءات ربط النقل',
   'transfer links': 'روابط النقل',
   'Create transfer link': 'إنشاء وصلة نقل',
   'Share this link with the recipient organization. You can copy it again from the list.':
-    'شارك هذا الرابط مع المنظمة المتلقية. يمكنك نسخه مرة أخرى من القائمة.',
+    'شارك هذا الرابط مع المؤسسة المتلقية. يمكنك نسخه مرة أخرى من القائمة.',
   'Choose how long the link is valid and which organization can claim the project.':
-    'اختر مدة صلاحية الوصلة وأي منظمة يمكن أن تطالب بالمشروع.',
+    'اختر مدة صلاحية الوصلة وأي مؤسسة يمكن أن تطالب بالمشروع.',
   'Transfer link': 'وصلة نقل النقل',
   'Expires in': 'تنتهي في وقت لاحق',
-  'Recipient organization ID (optional)': 'المنظمة المتلقية ID (اختياري)',
+  'Recipient organization ID (optional)': 'المؤسسة المتلقية ID (اختياري)',
   'Recommended. Only this organization can claim the project, so the link is useless to anyone else who gets it. Leave empty to let any organization with the link claim it.':
-    'هذه المنظمة فقط هي التي تستطيع المطالبة بالمشروع، لذا فإن الرابط عديم الفائدة لأي شخص آخر يحصل عليه. اترك فارغاً للسماح لأي منظمة مع الرابط أن تطالب به.',
+    'هذه المؤسسة فقط هي التي تستطيع المطالبة بالمشروع، لذا فإن الرابط عديم الفائدة لأي شخص آخر يحصل عليه. اترك فارغاً للسماح لأي مؤسسة مع الرابط أن تطالب به.',
   'Failed to create transfer link': 'لم يُخلق رابط نقل',
   'Delete transfer link': 'تحذف وصلة النقل',
   'The link will stop working and the project can no longer be claimed with it.':
@@ -3980,22 +3980,22 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Transfer link has been deleted': 'حذفت وصلة النقل',
   'Failed to delete transfer link': 'فشل في حذف وصلة النقل',
   'Choose the organization that should receive this project.':
-    'اختر المنظمة التي يجب أن تتلقى هذا المشروع.',
-  'Target organization': 'المنظمة المستهدفة',
+    'اختر المؤسسة التي يجب أن تتلقى هذا المشروع.',
+  'Target organization': 'المؤسسة المستهدفة',
   'has been claimed': 'التي تطالب بها',
   'Failed to claim project': 'لم يطالب بالمشروع',
   'This transfer link is incomplete. Ask the sender to share it again.':
     'وصلة النقل هذه غير كاملة. اطلب من المرسل أن يشاركها مرة أخرى.',
   'You need an organization to claim this project. Create one, then open the link again.':
-    'تحتاج إلى منظمة للمطالبة بهذا المشروع. إنشاء واحد، ثم فتح الرابط مرة أخرى.',
+    'تحتاج إلى مؤسسة للمطالبة بهذا المشروع. إنشاء واحد، ثم فتح الرابط مرة أخرى.',
   'Link expires': 'ينتهي الوصلة',
   'This transfer link is no longer valid.': 'لم تعد وصلة النقل هذه صالحة.',
   'The project already belongs to this organization. Select a different one.':
-    'المشروع يعود إلى هذه المنظمة بالفعل. اختر منظمة مختلفة.',
+    'المشروع يعود إلى هذه المؤسسة بالفعل. اختر مؤسسة مختلفة.',
   'will move from': 'ستنتقل من هنا',
-  'to the organization you choose.': 'للمنظمة التي تختارها',
+  'to the organization you choose.': 'للمؤسسة التي تختارها',
   'Only this organization can claim this link.':
-    'وهذه المنظمة وحدها هي التي تستطيع المطالبة بهذه الصلة.',
+    'وهذه المؤسسة وحدها هي التي تستطيع المطالبة بهذه الصلة.',
   'You can rename it anytime.': 'يمكنك إعادة تسميته في أي وقت.',
   'Already claimed': 'وقد سبق المطالبة بالتعويض',
   'was claimed into': 'وادُّعي أنه دخل في علاقة مع شخص آخر',
@@ -4008,49 +4008,49 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'This transfer is reserved for an organization you are not part of:':
     'هذا النقل محجوز لمنظمة لست جزءاً منها:',
   "Resolve this organization's billing issues before transferring.":
-    'حلّي قضايا هذه المنظمة قبل النقل',
+    'حلّي قضايا هذه المؤسسة قبل النقل',
   'This organization has a failed or unauthorized payment. Resolve its billing issues before transferring this project.':
-    'هذه المنظمة لديها مدفوعات فاشلة أو غير مأذون بها، وحل المسائل المتعلقة بإعداد الفواتير قبل نقل هذا المشروع.',
+    'هذه المؤسسة لديها مدفوعات فاشلة أو غير مأذون بها، وحل المسائل المتعلقة بإعداد الفواتير قبل نقل هذا المشروع.',
   'Go to billing': 'إذهب إلى الفواتير',
   'Checking...': '...أتحقق من',
   'Billing issue': 'هل أنت بخير؟',
   'Project limit reached': 'بلوغ حد المشروع الأقصى',
   "You don't have permission to add projects to this organization.":
-    'ليس لديك إذن بإضافة مشاريع لهذه المنظمة',
+    'ليس لديك إذن بإضافة مشاريع لهذه المؤسسة',
   'This organization has billing issues. Resolve them before it can receive projects.':
-    'لدى هذه المنظمة قضايا تتعلق بإعداد الفواتير، وحلّها قبل أن تتمكن من تلقي المشاريع.',
+    'لدى هذه المؤسسة قضايا تتعلق بإعداد الفواتير، وحلّها قبل أن تتمكن من تلقي المشاريع.',
   "This organization has reached its plan's project limit. Upgrade its plan to claim this project.":
-    'وقد بلغت هذه المنظمة الحد الأقصى لمشروعها.',
+    'وقد بلغت هذه المؤسسة الحد الأقصى لمشروعها.',
   "Change which organization owns this project. Its resources and data move with it, and the new organization's plan and members apply from then on.":
-    'تغيير أي منظمة تملك هذا المشروع، مواردها وبياناتها تنتقل معها، وخطة المنظمة الجديدة وأعضائها يطبقون منذ ذلك الحين فصاعدا.',
-  'Move to another organization': 'انتقل إلى منظمة أخرى',
+    'تغيير أي مؤسسة تملك هذا المشروع، مواردها وبياناتها تنتقل معها، وخطة المؤسسة الجديدة وأعضائها يطبقون منذ ذلك الحين فصاعدا.',
+  'Move to another organization': 'انتقل إلى مؤسسة أخرى',
   'Move this project to another organization you are a member of. The move happens right away.':
-    'نقل هذا المشروع إلى منظمة أخرى أنت عضو فيها. النقل يحدث مباشرة.',
-  'Destination organization': 'منظمة المقصد',
+    'نقل هذا المشروع إلى مؤسسة أخرى أنت عضو فيها. النقل يحدث مباشرة.',
+  'Destination organization': 'مؤسسة المقصد',
   'Move project': 'نقل مشروع مشروع',
   'Failed to move project': 'فشل في نقل المشروع',
   'You are not a member of any other organization.':
-    'أنت لست عضواً في أي منظمة أخرى',
+    'أنت لست عضواً في أي مؤسسة أخرى',
   'Select an organization to move this project to.':
-    'اختر منظمة لنقل هذا المشروع إلى.',
+    'اختر مؤسسة لنقل هذا المشروع إلى.',
   'Hand off with a transfer link': 'تسليم مع وصلة نقل',
   "Share a single-use link with someone in another organization. The project moves when they claim it, and you don't need to be a member of their organization.":
-    'تشارك صلة استخدام واحد مع شخص ما في منظمة أخرى. المشروع يتحرك عندما يطالبون به، ولا تحتاج إلى أن تكون عضواً في منظمتهم.',
+    'تشارك صلة استخدام واحد مع شخص ما في مؤسسة أخرى. المشروع يتحرك عندما يطالبون به، ولا تحتاج إلى أن تكون عضواً في منظمتهم.',
   'Pending transfer links': 'روابط النقل المعلقة',
   'Links that have not been claimed yet. Expired links can no longer be claimed. Delete a link to stop it from working sooner.':
     'لم يتم بعد المطالبة بوصلات. لم يعد من الممكن المطالبة بوصلات انتهت صلاحيتها. احذف وصلة لمنعها من العمل في وقت أبكر.',
   'The project already belongs to this organization.':
-    'المشروع يعود إلى هذه المنظمة بالفعل.',
+    'المشروع يعود إلى هذه المؤسسة بالفعل.',
   'Only organization owners can transfer this project. Ask an organization owner to transfer it or to update your role.':
-    'فقط مالكو المنظمات هم من يستطيعون نقل هذا المشروع. اطلب من مالك المنظمة نقله أو تحديث دورك.',
+    'فقط مالكو المؤسسات هم من يستطيعون نقل هذا المشروع. اطلب من مالك المؤسسة نقله أو تحديث دورك.',
   'No permission': 'لا ترخيص',
   "You don't have permission to transfer projects in this organization.":
-    'ليس لديك إذن بنقل مشاريع في هذه المنظمة',
+    'ليس لديك إذن بنقل مشاريع في هذه المؤسسة',
   'Transfer links': 'روابط النقل',
   'Active transfer links for this project stop working after the move.':
     'روابط النقل النشطة لهذا المشروع توقف عن العمل بعد الانتقال.',
   'Choose how long to keep inactive deployments. Active deployments and deployments linked to a custom domain are always retained.':
-    'اختر متى تبقى عمليات النشر غير نشطة. يتم دائما الاحتفاظ بعمليات النشر والنشر النشطة المرتبطة بمجال مخصص.',
+    'اختر متى تبقى عمليات النشر غير نشطة. يتم دائما الاحتفاظ بعمليات النشر والنشر النشطة المرتبطة بنطاق مخصص.',
   'From November 5, 2026, Appwrite Cloud will delete inactive deployments after 30 days by default. To keep more history, choose a longer retention period and click Update before then.':
     'من 5 نوفمبر 2026، Appwrite سحابة حذف غير نشط بعد 30 يوماً افتراضياً. للحفاظ على المزيد من التاريخ، اختر فترة الاحتفاظ أطول و انقر التحديث قبل ذلك.',
   'Retention limits are unavailable. Try reloading this page.':
@@ -4060,7 +4060,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Your plan allows retention for up to 3 years.':
     'خطتك تسمح بالإستبقاء لمدة تصل إلى 3 سنوات',
   'Your organization has a custom retention policy.':
-    'منظمتك لديها سياسة خاصة بالاحتفاظ بالأشياء',
+    'مؤسستك لديها سياسة خاصة بالاحتفاظ بالأشياء',
   'Your saved retention exceeds your plan limit. Save a supported period to update it.':
     'إحتياطك الموفر يتجاوز حدود خطتك. احفظ فترة دعم لتحديثه.',
   '3 Years': '3 سنوات',
@@ -4083,7 +4083,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'فرق، إعدادات مميتة، سياسات أمنية ومزودون OAuth2',
   'Users and memberships': 'المستخدمون والأعضاء',
   'The newest 90 users, with their passwords. An environment holds 100 users at most, so 10 places stay free for test accounts.':
-    'أحدث 90 مستخدماً، مع كلمات السر الخاصة بهم. البيئة بها 100 مستخدم على الأكثر، لذلك 10 أماكن تبقى مجانية لحسابات الاختبار.',
+    'أحدث 90 مستخدماً، مع كلمات المرور الخاصة بهم. البيئة بها 100 مستخدم على الأكثر، لذلك 10 أماكن تبقى مجانية لحسابات الاختبار.',
   'Functions, their variables and their active deployment':
     'المهام ومتغيراتها ونشرها الفعلي',
   'Every deployment': 'كل عملية نشر',
@@ -4123,7 +4123,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Select the resource to watch.': 'انتقِ مصدر إلى مُراقب.',
   'No data': 'لا توجد بيانات',
   'No usage recorded to compare yet': 'لم يسجل أي استخدام للمقارنة حتى الآن',
-  'This project has no buckets yet.': 'هذا المشروع ليس به دلواً بعد',
+  'This project has no buckets yet.': 'لا توجد حاويات تخزين في هذا المشروع بعد.',
   'This project has no databases of this type yet.':
     'هذا المشروع ليس لديه قواعد بيانات من هذا النوع حتى الآن.',
   'Execution GB-hours': 'تنفيذ GB-ساعة',
@@ -4133,7 +4133,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'More than 10 webhook deliveries fail in an hour.':
     'أكثر من 10 توصيلات من ويب هوك تفشل خلال ساعة',
   'SMS messages sent': 'رسائل أرسلت SMS',
-  'This project has no functions yet.': 'هذا المشروع ليس له وظائف بعد.',
+  'This project has no functions yet.': 'هذا المشروع ليس له دوال بعد.',
   'This project has no sites yet.': 'هذا المشروع ليس له مواقع بعد',
   'Webhook events failed': 'أحداث ويب هوك فشلت',
   'Webhook events sent': 'أحداث ويب هوك أرسلت',
@@ -4186,11 +4186,11 @@ export const arProjectMiscDictionary: Record<string, string> = {
   within: 'داخل',
   'Waiting for the first check': 'في انتظار أول فحص',
   peak: 'الذروة',
-  '{count} sent': '{count} sent',
+  '{count} sent': 'أُرسل {count}',
   ongoing: 'لا يزال هذا المشروع جارياً',
   'Would not have fired in the {range}': 'لم يكن ليطلق النار في {range}Z',
   'Would have fired {count}× in the {range}':
-    'Would have fired {count}× in the {range}',
+    'عدد مرات التفعيل المتوقّعة: {count} خلال {range}',
   'History range': 'مدى التاريخ',
   'Name, cooldown': 'الاسم، تبريد أسفل',
   'Firing since': 'إطلاق النار منذ ذلك الحين منذ',
@@ -4231,13 +4231,13 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Create a monitor for this site': 'إنشاء لـ موقع',
   'Create a monitor for this function': 'إنشاء مراقب لـ الدالة',
   'Monitor uptime': 'مراقبة وقت العمل المُنتظم',
-  'Verify the domain to monitor its uptime.': 'تحقق من المجال لمراقبة وقته.',
-  'Add a domain to check its uptime.': 'أضف مجال لفحص وقته.',
+  'Verify the domain to monitor its uptime.': 'تحقق من النطاق لمراقبة وقته.',
+  'Add a domain to check its uptime.': 'أضف نطاق لفحص وقته.',
   Uptime: 'وقت العطل',
-  'Execution spike': 'مُسْمَى الإعدام',
+  'Execution spike': 'مُسْمَى التنفيذ',
   'Compute usage': 'احسب الاستخدام المستخدم',
   'Executions in an hour pass a limit.':
-    'الإعدام في ساعة واحدة يتجاوز الحد الأقصى',
+    'التنفيذ في ساعة واحدة يتجاوز الحد الأقصى',
   'GB-hours in a day pass a limit.': 'ساعات جي بي في اليوم يمر حد أقصى.',
   'Deployments and builds grow past a size.': 'فالنشر والبناء ينموان بعد حجم.',
   'Checks the site responds every minute.': 'يفحص الموقع يُجيب كل دقيقة.',
@@ -4268,7 +4268,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   "Resolves when the monitor's rules stop holding.":
     'تقرر عندما تتوقف قواعد الشاشة عن التمسك',
   'Search monitors...':
-    '............................................................................',
+    'البحث في المراقبات...',
   'Started firing': 'بدأت إطلاق النار',
   'Still firing': 'لا تزال تطلق النار',
   'View monitor': 'عرض مراقب',
@@ -4301,16 +4301,16 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'تم إرسال إخطارات {count}، واحد لكل برد منخفض',
   'Its alerts stay in the history.': 'تحذيراتها تبقى في التاريخ',
   'Send alerts to a webhook': 'أرسلوا تنبيهات إلى موقع "ويب هوك"',
-  'Deploy an alert function': 'نشر وظيفة تنبيه',
+  'Deploy an alert function': 'نشر دالة تنبيه',
   Owners: 'المالكون المالكون',
   Editors: 'عدد المحررين الذين لا يلزم',
   Analysts: 'محللون',
   'Members with these roles get an email and a console notification when the monitor fires and again when it resolves.':
     'الأعضاء بهذه الأدوار يحصلون على بريد إلكتروني وإخطار من وحدة التحكم عندما تحترق الشاشة و مرة أخرى عندما تحل المشكلة',
   'Nobody is emailed or notified. The alerts still fire their events for project webhooks and functions.':
-    'لا أحد أو تنبيهات لا تزال تطلق النار على أحداثهم من أجل مشروع الوب هوكس ووظائف.',
+    'لا أحد أو تنبيهات لا تزال تطلق النار على أحداثهم من أجل مشروع الوب هوكس ودوال.',
   'Project webhooks and functions can also listen to its alert events.':
-    'مشروع ويب هوكس ووظائف يمكن أيضا الاستماع إلى أحداث تنبيهه.',
+    'مشروع ويب هوكس ودوال يمكن أيضا الاستماع إلى أحداث تنبيهه.',
   'Nobody, only its events': 'لا أحد، فقط أحداثه',
   "Rings on your phone even when it's on silent or in Do Not Disturb.":
     'الخواتم على هاتفك حتى عندما يكون صامتاً أو في "لا تزعجي نفسك"',
@@ -4328,7 +4328,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Notifies nobody. Its alerts only fire their events.':
     'لا يُبلغ أحد، إنذاراته تُطلق فقط أحداثهم',
   'Each monitor emails and notifies the organization roles it names. Every alert is also a project event your own systems can receive.':
-    'كلّ مراقب بريد إلكتروني و يعمل المنظمة أدوار هو تنبيه هو مشروع حدث نظام استقبال.',
+    'كلّ مراقب بريد إلكتروني و يعمل المؤسسة أدوار هو تنبيه هو مشروع حدث نظام استقبال.',
   'Unsubscribe from alert emails':
     'غير مُشترك في رسائل البريد الإلكتروني التنبيهية',
   'This monitor was deleted.': 'هذا الشاشة حذفت.',
@@ -4379,7 +4379,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'View all databases': 'اعرض كل قواعد البيانات',
   'View all sites': 'اعرض كل المواقع',
   'Files up to': 'الملفات تصل إلى ما يصل إلى',
-  'View all functions': 'اعرض كلّ الوظائف',
+  'View all functions': 'اعرض كلّ الدوال',
   'View all buckets': 'اعرض كل حاويات التخزين',
   'View all users': 'اعرض كل المستخدمين',
   'View all topics': 'عرض كل المواضيع',
@@ -4421,7 +4421,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Identity servers': 'خوادم الهوية',
   'Enable LDAP sign-in': 'مكّن LDAP التوقيع في داخل',
   'When enabled, users can sign in with their directory username and password.':
-    'عندما يتم تمكينه، يمكن للمستخدمين التوقيع مع اسم المستخدم وكلمة السر الخاصة بهم في الدليل.',
+    'عندما يتم تمكينه، يمكن للمستخدمين التوقيع مع اسم المستخدم وكلمة المرور الخاصة بهم في الدليل.',
   'Tried in order until one answers, up to 10. Pasting an LDAP URL also fills in encryption, port and base DN.':
     'حاولت حسب الطلب حتى أجابت واحدة، حتى 10.. تلصق جهاز LDAP URL',
   'Leave empty for 636 with LDAPS, or 389 otherwise.':
@@ -4439,7 +4439,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Never shown again. Re-enter it when the connection changes.':
     'لم تظهر مرة أخرى أبداً، أدخلها مرة أخرى عندما تتغير الصلة',
   'Enter the bind password again to save.':
-    'أدخل كلمة السر المثبتة مرة أخرى لحفظها.',
+    'أدخل كلمة المرور المثبتة مرة أخرى لحفظها.',
   'Only its members can sign in. Leave empty to allow everyone.':
     'فقط أعضاؤها يمكنهم الدخول، ترك المكان فارغ للسماح للجميع بالدخول',
   'An ID that never changes, such as entryUUID.':
@@ -4473,7 +4473,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'يجب أن يحتوي مرشح المستخدم على {username}.',
   'Sign-in rules': 'قواعد التوقيع',
   'Attribute mapping': 'صِفْ رسم الخرائط',
-  'ID attribute': 'ID attribute',
+  'ID attribute': 'سمة المعرّف',
   'Email attribute': 'دالة البريد الإلكتروني',
   'Attribute holding the email address, usually mail.':
     'صُنع على حمل عنوان البريد الإلكتروني، عادة ما يكون بالبريد الإلكتروني.',
@@ -4496,15 +4496,15 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Username (optional)': 'اسم المستخدم (اختياري)',
   'Also looks this user up and checks the required group.':
     'أيضاً ينظر إلى هذا المستخدم ويتحقق من المجموعة المطلوبة.',
-  'Password (optional)': 'كلمة السر (اختياري)',
+  'Password (optional)': 'كلمة المرور (اختياري)',
   'Also verifies the password of that user.':
-    'يتحقق أيضا من كلمة السر لذلك المستخدم.',
-  'Run test': 'تنفيذ',
+    'يتحقق أيضا من كلمة المرور لذلك المستخدم.',
+  'Run test': 'تشغيل الاختبار',
   'Testing the connection…': '...إختبار الإتصال',
   'Connection, service account and base DN look good.':
     'الإتصال، الخدمة الحساب وقاعدة DN تبدو جيدة.',
   'User found, group check passed, password accepted.':
-    'تم العثور على المستخدم، تم تمرير فحص المجموعة، تم قبول كلمة السر.',
+    'تم العثور على المستخدم، تم تمرير فحص المجموعة، تم قبول كلمة المرور.',
   'User found, group check passed.':
     'تم العثور على المستخدم، تمّت الموافقة على المجموعة.',
   'Failed to test the LDAP connection': 'فشل في اختبار الاتصال LDAP',
@@ -4513,11 +4513,11 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Add at least one host and a base DN under Settings > Identity servers to enable LDAP sign-in.':
     'أضف مضيف واحد على الأقل و قاعدة DN تحت الإعدادات > خوادم الهوية لتمكين LDAP من التوقيع على التوقيع.',
   'Enter a URL starting with http:// or https://.':
-    'Enter a URL starting with http:// or https://.',
+    'أدخل رابطًا يبدأ بـ http:// أو https://.',
   'Write each header on its own line as Name: value.':
     'اكتب كل ترويسة على سطرها الخاص باسم: قيمة.',
   'Enter status codes between 100 and 599.': 'أدخل رموز الحالة بين 100 و 599.',
-  'Enter the domain to query.': 'أدخل المجال للاستعلام.',
+  'Enter the domain to query.': 'أدخل النطاق للاستعلام.',
   'Enter the host to connect to.': 'أدخل المضيف للاتصال به.',
   'Enter a port between 1 and 65535.': 'أدخل منفذاً بين 1 و 65535.',
   'The timeout must not be longer than the interval.':
@@ -4555,7 +4555,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   "The server's resolver": 'حلال الخادم',
   'Checks run on the monitor interval, so this monitor is not being checked.':
     'تدقيقات تعمل على شاشة الفترة، لذا هذا شاشة ليس هو.',
-  '{type} check': '{type} check',
+  '{type} check': 'فحص {type}',
   'Check that your endpoints respond': 'تحقق من أن نهاياتك تستجيب',
   '{type} monitor': '(ز) رصد {type}',
   'Latest latency': 'آخر مرة تأخر فيها العمل',
@@ -4568,7 +4568,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Get notified when a URL stops answering with the status you expect, or its certificate is about to expire.':
     'أبلغ متى توقف جهاز URL عن الرد مع الحالة التي تتوقعها أو أن شهادته على وشك الانتهاء.',
   'Get notified when a domain stops resolving, or stops answering with the value you expect.':
-    'أبلغ عندما يتوقف المجال عن الحل أو يتوقف عن الإجابة بالقيمة التي تتوقعها.',
+    'أبلغ عندما يتوقف النطاق عن الحل أو يتوقف عن الإجابة بالقيمة التي تتوقعها.',
   'Get notified when a host stops accepting connections on a port.':
     'أبلغ عندما يتوقف المضيف عن قبول الإتصالات في الميناء',
   'Get notified when a mail server stops accepting sessions or its TLS handshake fails.':
@@ -4607,7 +4607,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'الملاحظة أزيلت من الرسم البياني للجميع',
   'Former member': 'العضو السابق في اللجنة',
   Notes: 'الحواشي',
-  Escalations: 'التصاعد',
+  Escalations: 'التصعيدات',
   Escalation: 'التصاعد',
   Escalating: 'التصاعد',
   'Alert when the value is': 'انذر عندما تكون القيمة هي القيمة',
@@ -4618,7 +4618,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'The push plays a siren through silent mode and Do Not Disturb.':
     'الدفع يلعب صفارة الإنذار من خلال وضع صامت و لا تزعج.',
   'Every level is emailed, shown in the console and pushed to phones, with the level in the title. Webhooks and functions receive it with the alert events. A critical push rings only on phones that allowed critical alerts.':
-    'كل مستوى يتم إرساله بالبريد الإلكتروني، يظهر في وحدة التحكم ويدفع إلى الهواتف، مع مستوى في العنوان. ويب هوكس و وظائف استقباله مع أحداث الإنذار. حلقة دفع حرجة فقط على الهواتف التي تسمح بالتنبيهات الحرجة.',
+    'كل مستوى يتم إرساله بالبريد الإلكتروني، يظهر في وحدة التحكم ويدفع إلى الهواتف، مع مستوى في العنوان. ويب هوكس و دوال استقباله مع أحداث الإنذار. حلقة دفع حرجة فقط على الهواتف التي تسمح بالتنبيهات الحرجة.',
   'Notify roles once': 'ابلغ بالأدوار مرة واحدة',
   'Select an escalation.': 'انتقِ تصاعد.',
   'Each step of the escalation is notified in turn until someone acknowledges the alert.':
@@ -4627,16 +4627,16 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Manage escalations': 'إدارة التصعيدات',
   'Could not load escalations.': 'يمكن أن ليس التحميل التصاعدات.',
   'Your organization has no escalations yet.':
-    'منظمتك لم تحصل على أي تصعيدات بعد',
+    'مؤسستك لم تحصل على أي تصعيدات بعد',
   'Select an escalation': 'انتقِ تصاعد',
   'repeats {count}×': 'يكرر {count} ×',
   'Acknowledging stops the escalation. It keeps firing until its monitor recovers.':
     'الاعتراف يوقف التصعيد يستمر بإطلاق النار حتى يتعافى جهاز مراقبته',
   'No step notified yet': 'لم يتم إخطار أي خطوة بعد',
-  'Step {step} of {total}': 'Step {step} of {total}',
+  'Step {step} of {total}': 'الخطوة {step} من {total}',
   Notified: 'المبلغ المبلغ عن',
   'Step {step}': 'خطوة {step}Z',
-  'round {round}': 'round {round}',
+  'round {round}': 'الجولة {round}',
   'Stopped, acknowledged': 'توقف، اعترف',
   'Stopped, resolved': 'توقفت، حُللت',
   'All steps notified': 'تم الإخطار بجميع الخطوات',
@@ -4666,7 +4666,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'seconds after the previous step': 'بعد ثوان من الخطوة السابقة',
   'Add step': 'خطوة',
   Once: 'مرة واحدة على الرقم 1',
-  '{count} times': '{count} times',
+  '{count} times': 'عدد المرات: {count}',
   "Starts again from the first step, a monitor's cooldown after the last one.":
     'تبدأ من الخطوة الأولى مرة أخرى، الشاشة تبرد بعد الخطوة الأخيرة.',
   now: 'الآن',
@@ -4683,7 +4683,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Synthetic checks: {used} of {included} included.':
     'تشمل عمليات الفحص التركيبي: {used} من {included}.',
   'Each extra check costs {price} per month.':
-    'Each extra check costs {price} per month.',
+    'تكلفة كل فحص إضافي {price} شهريًا.',
   'Upgrade your plan to add more synthetic checks.':
     'رفع مستوى خطتك لإضافة المزيد من الفحوصات الصناعية',
   'HTTP, DNS, TCP and SMTP monitors are available on paid plans.':
@@ -4703,7 +4703,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'شاشات الاستعمال: {used} من {limit} مسموح بها في خطتك.',
   'Upgrade your plan to add more usage monitors.':
     'رفع مستوى خطتك لإضافة المزيد من شاشات الاستخدام.',
-  'Signed-in users, ranked by visits': 'مستخدمون موقعون، مصنفون حسب الزيارات',
+  'Signed-in users, ranked by visits': 'المستخدمون المسجّلون دخولهم، مرتّبون حسب عدد الزيارات',
   'View user': 'اعرض المستخدم',
   'Could not load analytics': 'لا يمكن تحميل التحليل',
   'No analytics yet': 'لا يوجد تحليل بعد',
@@ -4725,11 +4725,11 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'No screens viewed': 'لم تشاهد أي شاشات',
   'No pages viewed': 'لم يُطلَع على أي صفحة',
   'View in analytics': 'النظرة في التحليل',
-  'New installs and updates of your app': 'تثبيتات جديدة وتحديثات لتطبيقك',
+  'New installs and updates of your app': 'عمليات تثبيت تطبيقك وتحديثه',
   'Add the latest tracking SDK to your app to count installs and updates.':
-    'Add the latest tracking SDK to your app to count installs and updates.',
+    'أضف أحدث إصدار من حزمة SDK للتتبّع إلى تطبيقك لإحصاء عمليات التثبيت والتحديث.',
   'Pushes received on devices, and how many were opened':
-    'دفعات تم تلقيها على الأجهزة وكم عدد ما فتح منها',
+    'عدد الإشعارات التي استلمتها الأجهزة، وعدد الإشعارات التي فُتحت',
   'No push notifications tracked yet': 'لا توجد إخطارات دفع تعقبت بعد',
   'Pushes sent with Messaging show their reach and opens here once the tracking SDK is in your app.':
     'الدفعات المرسلة مع رسالة تظهر مدى وصولها وتفتح هنا بمجرد أن يكون تتبع SDK في تطبيقك.',
@@ -4740,14 +4740,14 @@ export const arProjectMiscDictionary: Record<string, string> = {
   Rate: 'المعدل (المعدل)',
   'No pushes with a message ID in this range':
     'لا دفعات مع رسالة ID في هذا المدى',
-  '{count} delivered': '{count} delivered',
+  '{count} delivered': 'تم تسليم {count}',
   Newest: 'أحدث',
   'Most opened': 'أكثرها انفتاحاً',
-  'Sort messages': 'ا____________________ رسائل الرسائل الرسائل',
+  'Sort messages': 'فرز الرسائل',
   'Filter messages...': 'رسائل تصفية.',
   'No messages match this filter': 'لا رسائل تطابق هذا المرشّح',
   '1 message': 'رسالة واحدة',
-  '{count} messages': '{count} messages',
+  '{count} messages': 'عدد الرسائل: {count}',
   'Messages with pushes in this range': 'رسائل مع دفعات في هذا المدى',
   'View message': 'عرض رسالة الرسالة',
   Views: 'آراء بشأن الآراء',
@@ -4791,7 +4791,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Live tail paused on an error and will retry:':
     'الذيل الحي توقف على خطأ وسيعيد المحاولة:',
   'Load older': 'حمل أقدم',
-  'Log ID': 'Log ID',
+  'Log ID': 'معرّف السجل',
   'Log line': 'سِيان سِطر لوج',
   'Log volume': 'لوغ) )',
   'Message copied': 'الرسالة',
@@ -4804,7 +4804,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'Only the lines loaded so far are searched and filtered. Load older lines or widen the time range to search further back.':
     'فقط الخطوط المحملة حتى الآن يتم البحث عنها و ترشيحها. تحميل الخطوط الأقدم أو توسيع المدى الزمني للبحث عن المزيد من الخلف.',
   'Only this resource': 'فقط هذا المورد',
-  'Open function': 'افتح دالة الوظيفة',
+  'Open function': 'افتح دالة الدالة',
   'Open site': 'افتح الموقع',
   'Pick a deployment to see its logs.': 'اختر عملية نشر لرؤية سجلاتها',
   'Reset zoom': 'إعادة تعيين التكبير',
@@ -4819,7 +4819,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
   '{count} lines': '(ز) خطوط {count}',
   '{count} lines loaded': '(ز) سطور {count} تم تحميلها',
   '{count} on stderr': '{count} على ستديرر',
-  '{shown} of {loaded} loaded lines': '{shown} of {loaded} loaded lines',
+  '{shown} of {loaded} loaded lines': 'عرض {shown} من أصل {loaded} سطرًا محمّلًا',
   'Older than your plan keeps logs': 'أكبر من خطتك يحتفظ بالسجلات',
   'Your plan keeps logs for a limited time. Pick a more recent range, or upgrade your plan for longer retention.':
     'حافظ على سجلّات الخطّة لـ اختيار نطاق أو تحديث خطة لـ أطول.',
@@ -4831,7 +4831,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'قد لا يتم جمع السجلات في منطقة هذا المشروع بعد.',
   'Every line, as it is written': 'كل سطر، كما هو مكتوب',
   'What your functions, sites and dedicated databases write to stdout and stderr lands here, newest first. Turn on Live to follow along.':
-    'ما تكتبه وظائفك ومواقعك وقواعد بياناتك المخصصة إلى (ستيدفور) و (ستيدرر) هنا، أحدثها أولاً. شغل البث المباشر لمتابعة.',
+    'ما تكتبه دوالك ومواقعك وقواعد بياناتك المخصصة إلى (ستيدفور) و (ستيدرر) هنا، أحدثها أولاً. شغل البث المباشر لمتابعة.',
   'Narrow it down': 'اضيقه',
   'Filter by resource, level, stream and time, or search the lines you have loaded.':
     'المرشح حسب المورد، المستوى، الجدول والوقت، أو ابحث في الخطوط التي قمت بتحميلها.',
@@ -4840,7 +4840,7 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'افتح خطاً لقراءة حقوله، حيث يعمل، والخط كما كان مكتوباً بالضبط.',
   'No logs in this time range': 'لا سجلات في هذا المدى الزمني',
   'Lines your functions, sites and databases write to stdout and stderr show up here.':
-    'خطوط وظائفك، المواقع وقواعد البيانات تكتب إلى stdout وstderr تظهر هنا.',
+    'خطوط دوالك، المواقع وقواعد البيانات تكتب إلى stdout وstderr تظهر هنا.',
   'Lines your function writes to stdout and stderr show up here.':
     'الخطوط الدالة تكتب إلى stdout و stderr يظهر هنا.',
   'Lines your site writes to stdout and stderr show up here.':
@@ -4849,17 +4849,17 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'خطوط قاعدة بياناتك تكتب تظهر هنا.',
   'App version': 'إصدار',
   'All versions': 'كل النسخ',
-  Releases: 'حالات إطلاق الانبعاثات',
+  Releases: 'الإصدارات',
   'Share of active users': 'حصة المستخدمين النشطين',
   'First seen': 'أول مرة شوهدت فيها',
   'Sessions per user': 'الجلسات لكل مستخدم',
-  'Events per session': 'أحداث في كل دورة',
+  'Events per session': 'أحداث في كل جلسة',
   'No events with an appVersion prop in this range':
     'لا أحداث مع دعامة تطبيق في هذا المدى',
   'Order unknown: some versions have no first-seen date':
     'الأمر غير معروف: بعض النسخ لا يوجد لها تاريخ أول مشاهدة',
   'Newest first. Red cells are worse than the release before.':
-    'أحدث أولاً الخلايا الحمراء أسوأ من الإطلاق من قبل',
+    'الأحدث أولًا. تشير الخلايا الحمراء إلى تراجع مقارنة بالإصدار السابق.',
   'Version adoption': 'اعتماد النسخة',
   'share of daily active users':
     'حصة المستعملين النشطين اليوميين من المستعملين النشطين',
@@ -4900,11 +4900,11 @@ export const arProjectMiscDictionary: Record<string, string> = {
     'عميل الترميز وصل إلى Appwrite من خلال MCP.',
   '{amount} in credits pending.': '{amount} في الأرصدة الدائنة في انتظار.',
   '{amount} in credits added to your organization.':
-    '{amount} في الأرصدة المضافة إلى منظمتكم.',
+    '{amount} في الأرصدة المضافة إلى مؤسستكم.',
   'Your project is live.': 'مشروعك على الهواء مباشرة',
   'Waiting for your first request.': 'تنتظر طلبك الأول',
   'Connect with an SDK': 'اتصل بـ SDK',
-  'Connect with MCP': 'Connect with MCP',
+  'Connect with MCP': 'الاتصال عبر MCP',
   'Copy MCP prompt': 'انسخ MCP بسرعة',
   'Your agent is connected to Appwrite MCP. Paste this prompt into it to build your first app.':
     'عميلك متصل بـ Appwrite MCP. لصق هذا الحث عليه لبناء التطبيق الأول.',
@@ -4921,23 +4921,23 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'All endpoints are up': 'كل النقاط النهائية في الأعلى',
   '{name} is down': '{name} هو أسفل',
   '{count} of {total} endpoints are down':
-    '{count} of {total} endpoints are down',
+    'عدد نقاط النهاية المتوقفة: {count} من {total}',
   'Waiting for the first checks': 'ننتظر أول شيكات',
   'All endpoint checks are paused': 'كلّ نقاط التفتيش في نهاية المطاف تتوقف',
   '1 endpoint': 'نقطة نهاية واحدة',
   '{count} endpoints': '(ز) نقاط النهاية {count}',
-  '{count} paused': '{count} paused',
+  '{count} paused': 'عدد العناصر المتوقفة مؤقتًا: {count}',
   'Uptime target': 'الهدف المستهدف في وقت العطل',
   'Meets {target} target': 'يُقابلُ هدفَ {target}',
   'Below {target} target': 'أقل من هدف {target}',
   'Error budget': 'خطأ في الميزانية',
-  '{target} target': '{target} target',
-  '{duration} left': '{duration} left',
-  '{duration} over': '{duration} over',
+  '{target} target': 'القيمة المستهدفة: {target}',
+  '{duration} left': 'متبقٍّ {duration}',
+  '{duration} over': 'تجاوز الهدف بمقدار {duration}',
   '{used} of {allowed} allowed downtime used':
     '{used} من {allowed} يسمح وقت التعطل المستخدم',
   'No checks ran in this period': 'ولم تجر أي عمليات فحص في هذه الفترة',
-  Incidents: 'الحوادث التي وقعت في 1 تشرين الأول////////////////////// الحوادث',
+  Incidents: 'الحوادث',
   Downtime: 'وقت التوقف عن العمل',
   'Mean time to recover': 'متوسط الوقت اللازم للاسترداد',
   'Longest incident': 'أطول حادثة',

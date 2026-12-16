@@ -7,12 +7,12 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Appwrite DNS': '(ز) Appwrite DNSZ',
   'Appwrite DNS docs': 'Appwrite DNSDsDocs',
   'Appwrite Domains docs': 'دساتير النطاقات Appwrite',
-  'Appwrite Network': '(ز) شبكة Appwrite',
-  'Appwrite Sites': '(ز) مواقع Appwrite',
+  'Appwrite Network': 'Appwrite Network',
+  'Appwrite Sites': 'Appwrite Sites',
   'Appwrite caches your package manager store between deployments, keyed automatically per function. pnpm, bun, npm, and yarn installs are faster on the next build with no extra configuration. If a cache restore fails, the build continues normally.':
     'Appwrite مخبىء مدير الحزمة الخاص بك تخزين بين عمليات النشر، مُمَسَّح تلقائيا لكل الدالة. pnpm، الكعكة، npm، وتثبيتات الغزل أسرع على المبنى التالي بدون تشكيل إضافي. إذا فشل الاستعادة المخبأ، يستمر البناء عادة.',
   'Appwrite hashes passwords with Argon2, including salting and adjustable work factors. From Auth Policies and Settings, set minimum length, character requirements, password history, dictionary checks, and rules that block personal data in passwords. Email policies can block disposable, aliased, or free-provider addresses at sign-up. Session settings control duration, limits per user, and cookie behavior for web apps.':
-    'Appwrite هاشيز كلمات السر مع Argon2، بما في ذلك الملح وعوامل العمل القابلة للتعديل. من سياسات وإعدادات Authet، تعيين الحد الأدنى من الطول، متطلبات الشخصية، تاريخ كلمة السر، عمليات فحص القاموس، والقواعد التي تحول دون استخدام البيانات الشخصية في كلمات السر. سياسات البريد الإلكتروني يمكن أن تمنع العناوين التي يمكن التخلص منها، أو الأسماء المستعارة، أو التي تقدم مجانا عند التوقيع. الجلسة تحكم في إعدادات الوقت، والحدود لكل مستخدم، وسلوك الكعكة لتطبيقات الويب.',
+    'Appwrite هاشيز كلمات المرور مع Argon2، بما في ذلك الملح وعوامل العمل القابلة للتعديل. من سياسات وإعدادات Authet، تعيين الحد الأدنى من الطول، متطلبات الشخصية، تاريخ كلمة المرور، عمليات فحص القاموس، والقواعد التي تحول دون استخدام البيانات الشخصية في كلمات المرور. سياسات البريد الإلكتروني يمكن أن تمنع العناوين التي يمكن التخلص منها، أو الأسماء المستعارة، أو التي تقدم مجانا عند التوقيع. الجلسة تحكم في إعدادات الوقت، والحدود لكل مستخدم، وسلوك الكعكة لتطبيقات الويب.',
   'Appwrite supports 13+ runtimes including Node.js, Bun, Python, Go, Dart, PHP, Ruby, Rust, and Deno. Each runtime has multiple version tags so you can pin the environment that matches production.':
     'Appwrite يدعم 13+ أوقات التشغيل بما في ذلك Node.js، Bon، Python، Go، Dart، PHP، روبي، روست، و دينو. كل وقت تشغيل له عدة بطاقات إصدار بحيث يمكنك تثبيت البيئة التي تطابق الإنتاج.',
   'Appwrite supports both TablesDB and legacy Collections APIs. Docs cover migration paths and compatibility notes.':
@@ -21,7 +21,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Are files private by default?': 'هل الملفات خاصة بالافتراض؟',
   'At-rest protection': 'حماية أثناء الراحة',
   'Auth is included in every Appwrite deployment. Self-hosted installations use the same Auth APIs, SDKs, OAuth providers, policies, and session behavior as Appwrite Cloud. Configure auth methods, password rules, and security policies from the Console the same way.':
-    'Auth هو بوصة Appwrite نشر. المنشآت ذاتي الإستضافة تستخدم نفس Auth APIs، SDKs، OAuth مقدمي الخدمات، السياسات، وسلوك الجلسة مثل Appwrite كلاود. اضبط أساليب الإمتثال، قواعد كلمة السر، والسياسات الأمنية من الكونسول بنفس الطريقة.',
+    'Auth هو بوصة Appwrite نشر. المنشآت ذاتي الإستضافة تستخدم نفس Auth APIs، SDKs، OAuth مقدمي الخدمات، السياسات، وسلوك الجلسة مثل Appwrite كلاود. اضبط أساليب الإمتثال، قواعد كلمة المرور، والسياسات الأمنية من الكونسول بنفس الطريقة.',
   'Auth overview': 'لمح عامّة عن "أوث "',
   'Auth user delivery': 'تسليم المستخدم على سبيل المثال',
   'AutoGravity does not crop this file. It returns a focal point that the preview crop should keep visible.':
@@ -76,13 +76,13 @@ export const arProductPagesDictionary: Record<string, string> = {
   'CDN overview': 'CDN نظرة عامة',
   Caching: 'كاشينج',
   'Can Functions access other Appwrite services?':
-    'هل يمكن للوظائف أن تصل إلى خدمات أخرى من Appwrite؟',
+    'هل يمكن للدوال أن تصل إلى خدمات أخرى من Appwrite؟',
   'Can Functions respond to HTTP requests?':
     'هل يمكن للمهام أن تستجيب لطلبات HTTP؟',
   'Can I buy a domain and manage DNS in Appwrite?':
     'هل يمكنني شراء حقل و إدارة DNS في Appwrite؟',
   'Can I deploy without connecting Git?': 'هل يمكنني أن أنشر بدون ربط جيت؟',
-  'Can I develop Functions locally?': 'هل يمكنني تطوير الوظائف محلياً؟',
+  'Can I develop Functions locally?': 'هل يمكنني تطوير الدوال محلياً؟',
   'Can I encrypt files in Storage?': 'هل يمكنني تشفير الملفات في المخزن؟',
   'Can I inspect site traffic and debug SSR output?':
     'هل يمكنني فحص حركة المرور في الموقع وتنقية الخنفساء SSR مخرجات؟',
@@ -93,7 +93,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Can I schedule messages and track delivery?':
     'هل يمكنني أن أرتب الرسائل و أتتبع التوصيلات؟',
   'Can I send messages from Functions or my backend?':
-    'هل يمكنني إرسال رسائل من الوظائف أم من الطرف الخلفي؟',
+    'هل يمكنني إرسال رسائل من الدوال أم من الطرف الخلفي؟',
   'Can I start from templates or quick-starts?':
     'هل يمكنني البدء من القالب أو البداية السريعة؟',
   'Can I transform images without storing multiple copies?':
@@ -102,7 +102,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Can I use Auth without building a custom login UI?':
     'هل يمكنني استخدام أوث بدون بناء تسجيل دخول مخصص؟',
   'Can I use separate domains for staging and production?':
-    'هل يمكنني استخدام مجالات منفصلة للتدوير والإنتاج؟',
+    'هل يمكنني استخدام نطاقات منفصلة للتدوير والإنتاج؟',
   'Can Sites connect to my Appwrite backend?':
     'Can Sites connect to my Appwrite backend?',
   'Channels in one API': 'قنوات في واحد APIZ',
@@ -117,7 +117,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Connect Appwrite Storage to rclone, Terraform, and custom pipelines with a project-scoped HTTPS endpoint and SigV4-compatible signing. Copy credentials from the Console Connect tab and keep your existing S3 workflows.':
     'اتصل Appwrite التخزين إلى rclone و Terraform و مخصص خطوط الأنابيب مع مشروع منظار HTTPS نقطة النهاية و SigV4 متوافق. نسخ إعتمادات من لسان اتصال و حافظ على تدفق العمل الحالي S3.',
   'Connect GitHub or Origin and ship on every push. Commits to your production branch build and auto-activate on your primary domain; other branches get preview links for org members to review before merge.':
-    'اتصل GitHub أو الأصل و السفينة على كل دفعة. يتعهد بفرع الإنتاج الخاص بك بناء و تفعيل تلقائي في مجالك الرئيسي؛ تحصل فروع أخرى على وصلات معاينة لأعضاء الطرْق لمراجعتها قبل الدمج.',
+    'اتصل GitHub أو الأصل و السفينة على كل دفعة. يتعهد بفرع الإنتاج الخاص بك بناء و تفعيل تلقائي في نطاقك الرئيسي؛ تحصل فروع أخرى على وصلات معاينة لأعضاء الطرْق لمراجعتها قبل الدمج.',
   'Connect a repository and deploy on every push, the same workflow as Sites. Set a production branch that auto-activates successful builds, filter by branch or path with glob patterns, and review preview deployments from pull requests.':
     'أوصل مستودعاً وانشر على كل دفعة، نفس تدفق العمل مثل المواقع. ضبط فرع إنتاج يعمل آلياً بنجاح البناء، ترشيح حسب الفرع أو المسار مع أنماط الجلوب، واستعراض عمليات نشر معاينة من طلبات السحب.',
   'Connect a repository in the Console, set a production branch and root directory, then deploy on every push. Branch and path filters use glob patterns, matching the Sites Git workflow.':
@@ -126,7 +126,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Connect the email, SMS, and push providers you already use. Add credentials once in the Console, pick a vendor per channel, and route every message through the stack you operate.':
     'اتصل البريد الإلكتروني، SMS، وادفع مزودي الخدمة الذين تستخدمهم بالفعل. أضف وثائق تفويض مرة واحدة في الكونسول، اختر بائعا لكل قناة، واسلك كل رسالة عبر كومة التي تعمل عليها.',
   'Create a team for each customer, organization, or workspace in your app. Invite members by email, assign roles, and scope databases, storage buckets, functions, and other resources with team-based permissions. Teams give you tenant isolation without building custom RBAC, and membership privacy settings let you control whether member lists are visible to other users.':
-    'أنشئ فريق لكل عميل أو منظمة أو مساحة عمل في تطبيقك. أدعو الأعضاء بالبريد الإلكتروني، أو تحديد الأدوار، أو قواعد بيانات النطاق، أو حاوية التخزين التخزيني، أو الوظائف، أو الموارد الأخرى مع أذونات قائمة على الفريق. الفرق تعطيك عزلة المستأجر بدون بناء مخصص RBAC، وإعدادات خصوصية العضوية تسمح لك بالتحكم فيما إذا كانت قوائم الأعضاء مرئية للمستخدمين الآخرين.',
+    'أنشئ فريق لكل عميل أو مؤسسة أو مساحة عمل في تطبيقك. أدعو الأعضاء بالبريد الإلكتروني، أو تحديد الأدوار، أو قواعد بيانات النطاق، أو حاوية التخزين التخزيني، أو الدوال، أو الموارد الأخرى مع أذونات قائمة على الفريق. الفرق تعطيك عزلة المستأجر بدون بناء مخصص RBAC، وإعدادات خصوصية العضوية تسمح لك بالتحكم فيما إذا كانت قوائم الأعضاء مرئية للمستخدمين الآخرين.',
   'Create topics from the Console Topics tab and subscribe targets for newsletters, product announcements, and security alerts. Broadcast to every subscriber in a topic or combine topics with direct targets when you need finer control.':
     'أنشئ مواضيع من موضوعات Console و شارك في أهداف الرسائل الإخبارية، إعلانات المنتجات، و تنبيهات الأمن. بث إلى كل مشترك في موضوع أو دمج المواضيع مع الأهداف المباشرة عندما تحتاج إلى تحكم أدق.',
   'Database engines': 'محركات قاعدة البيانات',
@@ -141,13 +141,13 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Deploy from Git with preview URLs': 'نشر من جيت مع معاينة مسارات',
   'Deploy manually': 'نشر النشر اليدوي',
   'Deploy serverless Functions with isolated runtimes, schedules, and event triggers. Build backends without managing servers.':
-    'نشر وظائف بدون خادم مع تنفيذ و جدول و و حدث بناء خلفية دون إدارة الخوادم.',
+    'نشر دوال بدون خادم مع تنفيذ و جدول و و حدث بناء خلفية دون إدارة الخوادم.',
   'Deploy static, SSR, and CSR web apps with Appwrite Sites. Git-based deploys, preview URLs, instant rollbacks, custom domains, and Appwrite backends.':
-    'انشر ثابت، SSR، و CSR تطبيقات الويب مع Appwrite مواقع. نشرات قائمة على Get، معاينة مسارات، إعادة نظر فورية، مجالات مخصصة، و Appwrite الخلفيات.',
+    'انشر ثابت، SSR، و CSR تطبيقات الويب مع Appwrite مواقع. نشرات قائمة على Get، معاينة مسارات، إعادة نظر فورية، نطاقات مخصصة، و Appwrite الخلفيات.',
   'Deploy the way your team works': 'انشر طريقة عمل فريقك',
   'Deployment retention': 'الاحتفاظ بالنشر',
   'Deployments docs': 'نشر الوثائق',
-  'Develop and run functions locally': 'تطوير وإدارة الوظائف محلياً',
+  'Develop and run functions locally': 'تطوير وإدارة الدوال محلياً',
   'Develop functions': 'تطوير المهام الوظيفية التي يجري تطويرها',
   'Develop locally': 'تطوير تنمية محلية محلية في حدود',
   'Do I need separate vendor integrations for email, SMS, and push?':
@@ -165,7 +165,7 @@ export const arProductPagesDictionary: Record<string, string> = {
     'Each Auth user can have multiple targets registered to your project. Verified emails from email/password, magic URL, and email OTP sign-up create email targets automatically. Verified phone numbers from SMS OTP sign-up create SMS targets. Push targets are added from your client app after the user grants notification permission. Inspect and manage targets from the Targets tab on user detail in Auth.',
   'Each user can have email, phone, and push device targets registered to your project. Inspect and manage them from the Targets tab on user detail in Auth, then subscribe those targets to topics or address them directly in a message.':
     'كل مستخدم يمكن أن يكون لديه بريد إلكتروني وهاتف و جهاز دفع الأهداف المسجلة لمشروعك. ابحث واديرها من تبويب الأهداف على تفاصيل المستخدم في أوث، ثم شارك تلك الأهداف في المواضيع أو عالجها مباشرة في رسالة.',
-  'Email and password login': 'البريد الإلكتروني وكلمة السر الدخول إلى',
+  'Email and password login': 'البريد الإلكتروني وكلمة المرور الدخول إلى',
   'Email: Resend, SendGrid, Mailgun, Amazon SES, and SMTP. SMS: Twilio, Vonage, MSG91, Telesign, and Textmagic. Push: APNS and FCM. Configure multiple providers per channel and choose which one to use when sending. Discord and Slack chat integrations are coming soon.':
     'Email: Resend, SendGrid, Mailgun, Amazon SES, and SMTP. SMS: Twilio, Vonage, MSG91, Telesign, and Textmagic. Push: APNS and FCM. Configure multiple providers per channel and choose which one to use when sending. Discord and Slack chat integrations are coming soon.',
   'Enable 30+ social providers from the Console Social providers tab. Users sign up in one click with GitHub, Google, Apple, and the identity providers your audience already uses.':
@@ -178,7 +178,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Event triggers and scheduled executions':
     'الأحداث التي تؤدي إلى حدوثها والإعدامات المقررة',
   'Every function gets a generated URL and optional custom domain for sync HTTP APIs and webhooks. Pass user sessions with the x-appwrite-user-jwt header so your function respects Auth permissions inside Server SDKs.':
-    'كل الدالة تحصل على URL و مجال مخصص اختياري لـ متزامن HTTP APIs و Webhooks. مرر جلسات المستخدم مع عنوان X-appet-user-jwt لذا فإن دالتك تحترم أذونات Auth داخل الخادم SDKs.',
+    'كل الدالة تحصل على URL و نطاق مخصص اختياري لـ متزامن HTTP APIs و Webhooks. مرر جلسات المستخدم مع عنوان X-appet-user-jwt لذا فإن دالتك تحترم أذونات Auth داخل الخادم SDKs.',
   'Every run creates an execution you can inspect in the Console. Review status, trigger, method, path, and duration in the executions table, then open details for logs, errors, and headers. Request and response bodies are not stored by default. Use log() and error() for the audit trail you need.':
     'كل عملية تنشئ تنفيذ يمكنك فحصه في الكونسول. راجع الحالة ، الزناد ، الطريقة ، المسار ، ومدة التنفيذ في جدول التنفيذ ، ثم افتح التفاصيل للسجلات ، الأخطاء ، والترويسات. لم يتم تخزين هيئات الطلب والاستجابة افتراضيا. استخدم سجل () وخطأ () لتتبع مراجعة الحسابات الذي تحتاجه.',
   'Every site runs on Appwrite Network. Auth, Databases, and Storage stay in your project region while pages and assets reach users from the edge.':
@@ -187,33 +187,33 @@ export const arProductPagesDictionary: Record<string, string> = {
     'كل ملف تخزين و معاينة محوّلة يتم تقديمهما من خلال Appwrite CDN مع 120+ مواقع حافة في جميع أنحاء العالم. الصور المحوّلة مخبأة في منطقة مشروعك أولاً، لذا تكرار الطلبات تخطي إعادة المعالجة والوصول إلى المستخدمين بشكل أسرع.',
   'Execute functions': 'تنفيذ المهام',
   'Execute functions docs': 'تنفيذ المهام',
-  'Executions and observability': 'عمليات الإعدام والملاحظة',
-  'Executions docs': 'أعمال إعدام، وثائق',
+  'Executions and observability': 'عمليات التنفيذ والملاحظة',
+  'Executions docs': 'أعمال تنفيذ، وثائق',
   'Fast builds with built-in dependency cache':
     'يبني بسرعة مع وجود مخبأ تبعي مدمج في الداخل',
   'File tokens are secrets attached to a file that authorize preview, view, or download without session cookies. Create tokens from the Console or Server SDK, set an optional expiry, and share the URL with anyone. This avoids third-party cookie issues in embedded or cross-domain apps.':
-    'رموز الملفات هي أسرار ملحقة بملف يأذن بمعاينة أو عرض أو تنزيل بدون ملفات تعريف الارتباط الجلسة. إنشاء رموز من كونسول أو الخادم SDK، تعيين نهاية اختيارية، وتقاسم URL مع أي شخص. هذا يتجنب قضايا الكعكة الطرف الثالث في تطبيقات مضمنة أو شاملة النطاق.',
+    'رموز الملفات هي أسرار ملحقة بملف يأذن بمعاينة أو عرض أو تنزيل بدون ملفات تعريف الارتباط الجلسة. إنشاء رموز من كونسول أو الخادم SDK، تعيين نهاية اختيارية، وتقاسم URL مع أي شخص. هذا يتجنب قضايا ملفات تعريف الارتباط الطرف الثالث في تطبيقات مضمنة أو شاملة النطاق.',
   'File tokens docs': 'الملف رمزاً للدكتارات',
   'File tokens for expiring public links': 'رموز ملفّ لـ وصلات عامّة منتهية',
   'Fine-tune Auth from the Console Policies and Settings tabs. Set session length and limits, password strength and history, email signup rules, membership privacy, and which auth methods are enabled for your project.':
-    'منهج أوث من سياسات وإعدادات إعدادات السياسات ضبط طول الجلسة وحدودها، كلمة السر قوة والتاريخ، قواعد التوقيع على البريد الإلكتروني، خصوصية العضوية، و أي طرق مُمَكَّنة لمشروعك.',
+    'منهج أوث من سياسات وإعدادات إعدادات السياسات ضبط طول الجلسة وحدودها، كلمة المرور قوة والتاريخ، قواعد التوقيع على البريد الإلكتروني، خصوصية العضوية، و أي طرق مُمَكَّنة لمشروعك.',
   'Framework presets': 'ويُحدد الإطار مسبقاً',
   'Framework quick-starts and templates':
     'إطار البداية السريعة والنماذج النموذجية',
   Frameworks: 'الأطر',
-  'Function domains': 'مجالات الوظيفة',
-  'Function domains docs': 'مجالات الوظيفة',
-  'Function templates catalog': 'كتالوج قوالب الوظائف',
+  'Function domains': 'نطاقات الدالة',
+  'Function domains docs': 'نطاقات الدالة',
+  'Function templates catalog': 'كتالوج قوالب الدوال',
   'Granular permissions at bucket and file level':
     'أذونات جرينولية في حاوية التخزين ومستوى الملف',
-  'HTTP endpoints via domains': 'نقاط النهاية HTTP عبر مجالات',
+  'HTTP endpoints via domains': 'نقاط النهاية HTTP عبر نطاقات',
   'Host static sites, SPAs, and PWAs alongside server-rendered apps. Choose the rendering mode that fits your framework, from Vite and Astro to Next.js 16, Nuxt, SvelteKit, and TanStack Start.':
     'مضيف ثابت المواقع، SPAs، و PWAs جنبا إلى جنب مع خادم التطبيقات. اختر نمط تقديم الذي يناسب إطارك، من فيت واسترو إلى Next.js 16، Nuxt، SvelteKit، و TanStak start.',
   'How are passwords, sessions, and security policies configured?':
-    'كيف تُهيأ كلمات السر والدورات والسياسات الأمنية؟',
+    'كيف تُضبط كلمات المرور والجلسات وسياسات الأمان؟',
   'How are targets linked to Auth users?': 'كيف ترتبط الأهداف بمستخدمي أوث؟',
   'How do I add multi-factor authentication?': 'كيف أضيف توثيق متعدد العوامل؟',
-  'How do I debug function executions?': 'كيف أصحح وظائف الإعدام؟',
+  'How do I debug function executions?': 'كيف أصحح دوال التنفيذ؟',
   'How do I deploy from Git?': 'كيف أنشر من جيت؟',
   'How do file tokens work for public sharing?':
     'كيف تعمل الملفات الرمزية للمشاركة العامة؟',
@@ -296,7 +296,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Rendering docs': 'أقوم بتمرير الأطباء',
   'Repository deploys': 'مستودع للمستودعات ينشر',
   'Run functions asynchronously on platform events or on a cron schedule. Sync HTTP calls and SDK executions with async disabled return responses immediately but cap at 30 seconds. Events, cron jobs, and queued executions run in the background with your configured timeout, up to 15 minutes.':
-    'تشغيل وظائف بشكل غير متزامن على أحداث المنصة أو على جدول زمني. تزامن اتصالات HTTP و تنفيذ أحكام الإعدام SDK مع ردود Ainc مع إعادة العودة فورا ولكن قبعة 30 ثانية. الأحداث، وظائف الكرون، و عمليات الإعدام المصطفة تجري في الخلفية مع فترة توقف مهيأة، حتى 15 دقيقة.',
+    'تشغيل دوال بشكل غير متزامن على أحداث المنصة أو على جدول زمني. تزامن اتصالات HTTP و تنفيذ أحكام التنفيذ SDK مع ردود Ainc مع إعادة العودة فورا ولكن قبعة 30 ثانية. الأحداث، دوال الكرون، و عمليات التنفيذ المصطفة تجري في الخلفية مع فترة توقف مهيأة، حتى 15 دقيقة.',
   Runtimes: 'بيئات التشغيل',
   'Runtimes docs': 'وقت التشغيل',
   'S3-compatible object access': 'الوصول إلى جسم متوافق مع S3',
@@ -363,7 +363,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Track requests, bandwidth, builds, and compute over time with breakdowns by path, asset type, or region. Inspect individual requests with status, headers, and SSR console output in the same view.':
     'طلبات المسار، عرض النطاق الترددي، البناء، والحساب مع مرور الوقت مع توزيع حسب المسار، نوع الأصول، أو المنطقة. فحص الطلبات الفردية مع الحالة، ترويسات، و SSR وحدة التحكم في نفس المنظر.',
   'Turn on Magic URL, Email OTP, and Phone SMS from Auth settings. Ship secure sign-in without storing or resetting passwords.':
-    'شغل ماجيك URL، البريد الإلكتروني OTP، والهاتف SMS من إعدادات أوث. السفينة مؤمنة التوقيع دون تخزين أو إعادة ضبط كلمات السر.',
+    'شغل ماجيك URL، البريد الإلكتروني OTP، والهاتف SMS من إعدادات أوث. السفينة مؤمنة التوقيع دون تخزين أو إعادة ضبط كلمات المرور.',
   'Turn on bucket encryption from Settings so new uploads are stored encrypted at rest. If files are exposed, encrypted objects stay unreadable without your project keys.':
     'شغل التشفير حاوية التخزين من إعدادات بحيث يتم تخزين تحميلات جديدة في الراحة. إذا تم كشف الملفات، تظل الأشياء المشفرة غير قابلة للقراءة بدون مفاتيح مشروعك.',
   'Two-factor auth': 'مُؤثّر ذو عُمّالين',
@@ -371,9 +371,9 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Upload and download': 'تحميل وتحميل',
   'Upload and download docs': 'تحميل وتحميل الوثائق',
   'Use Git for automatic builds on push, the Appwrite CLI in CI, or a manual tarball upload from the Console. Every path runs through the same build pipeline, logs, domains, and rollbacks.':
-    'استخدم Get لـ تلقائي يعمل يعمل دفع Appwrite CLI في CI أو يدوي كرة القطران تحميل من كل مسار يعمل نفس بناء خط الأنابيب، سجلّات، مجالات، و تراجع.',
+    'استخدم Get لـ تلقائي يعمل يعمل دفع Appwrite CLI في CI أو يدوي كرة القطران تحميل من كل مسار يعمل نفس بناء خط الأنابيب، سجلّات، نطاقات، و تراجع.',
   'Use the Appwrite CLI and Docker to run functions on localhost with hot reload. Test with production-style headers, impersonate users, and deploy when you are ready.':
-    'استخدم Appwrite CLI و Docker لتشغيل وظائف على المضيف المحلي مع إعادة تحميل ساخنة. اختبر مع ترويسات نمط الإنتاج، انتحال شخصية المستخدمين، ونشر عندما تكون مستعدا.',
+    'استخدم Appwrite CLI و Docker لتشغيل دوال على المضيف المحلي مع إعادة تحميل ساخنة. اختبر مع ترويسات نمط الإنتاج، انتحال شخصية المستخدمين، ونشر عندما تكون مستعدا.',
   'Use the preview endpoint to resize, crop, convert format, set quality, add borders, and rotate from a single upload. Pass gravity=auto and YuNet looks for a face first. If none is confident enough, U²-Net saliency returns a normalized (x, y) crop focus. Fixed gravity values still work.':
     'استخدم نقطة النهاية معاينة لإعادة تحجيم، محصول، تحويل تنسيق، ضبط الجودة، إضافة الحدود، و تدوير من تحميل واحد. مرر الجاذبية=auto و YuNet يبحث عن وجه أولا. إذا لم يكن هناك أي وجه واثق بما فيه الكفاية، فإن ملوحة U2- Net ترجع تركيز محصول عادي (x، y). قيم الجاذبية الثابتة لا تزال تعمل.',
   'Use the preview endpoint to resize, crop, convert format, set quality, add borders, and rotate images on demand. No pre-processing pipeline or duplicate files.':
@@ -391,12 +391,12 @@ export const arProductPagesDictionary: Record<string, string> = {
   'When should I use email, SMS, or push?':
     'متى يجب أن أستخدم البريد الإلكتروني، SMS، أو الدفع؟',
   'When you push to a branch other than your production branch, Appwrite builds a deployment but does not activate it on your primary domain. Instead, a preview URL is generated for org members to review. Pull requests can also receive preview links and optional PR comments unless silent mode is enabled.':
-    'عندما تدفع إلى فرع غير فرع الإنتاج الخاص بك، فإن Appwrite تبني نشراً لكنها لا تعمل على مجالك الرئيسي. بدلاً من ذلك، يتم توليد معاينة URL لأعضاء الطرْج لاستعراضها. سحب الطلبات يمكن أيضاً أن تتلقى روابط معاينة وتعليقات اختيارية على العلاقات العامة ما لم يكن الوضع الصامت ممكناً.',
+    'عندما تدفع إلى فرع غير فرع الإنتاج الخاص بك، فإن Appwrite تبني نشراً لكنها لا تعمل على نطاقك الرئيسي. بدلاً من ذلك، يتم توليد معاينة URL لأعضاء الطرْج لاستعراضها. سحب الطلبات يمكن أيضاً أن تتلقى روابط معاينة وتعليقات اختيارية على العلاقات العامة ما لم يكن الوضع الصامت ممكناً.',
   'Which delivery providers are supported?': 'ما هو مقدمو الخدمات المدعومون؟',
   'Which frameworks does Sites support?': 'ما هي الأطر التي تدعمها المواقع؟',
-  'Which languages do Functions support?': 'ما هي اللغات التي تدعمها الوظائف؟',
+  'Which languages do Functions support?': 'ما هي اللغات التي تدعمها الدوال؟',
   'Yes. Add multiple domain rules on a site: point one hostname to the active production deployment, map another to a specific Git branch for staging, or configure redirects. Branch and commit preview URLs are also generated automatically for Git deployments.':
-    'نعم. أضف قواعد مجال متعددة على الموقع: اوجه اسم مضيف واحد إلى نشر الإنتاج النشط، ارسم آخر إلى فرع غيت محدد للإعداد، أو أعد إعادة توجيه. فرع والتزم بمسار معاينة يتم توليدها أيضا تلقائيا لنشرات Get.',
+    'نعم. أضف قواعد نطاق متعددة على الموقع: اوجه اسم مضيف واحد إلى نشر الإنتاج النشط، ارسم آخر إلى فرع غيت محدد للإعداد، أو أعد إعادة توجيه. فرع والتزم بمسار معاينة يتم توليدها أيضا تلقائيا لنشرات Get.',
   'Yes. Appwrite Auth is API-first, so you keep full control of the UI in your app and call the Account SDK for sign-up, login, sessions, and MFA. Quick starts cover React, Next.js, Vue, SvelteKit, Flutter, and other platforms. For server-rendered apps, verify sessions on your backend and issue HTTP-only cookies using the SSR guides.':
     'نعم. Appwrite Auth هو API-First، لذلك تحتفظ بالسيطرة الكاملة على UI في تطبيقك وتستدعي حساب SDK لتوقيع، تسجيل، جلسات، و MFA. يبدأ سريع تغطية React، Next.js، Vue، SvelteKit، Flutter، والمنصات الأخرى. بالنسبة لتطبيقات حاسوب الخدمة، تحقق من الجلسات على الطرف الخلفي وإصدار HTTP فقط ملفات تعريف الارتباط باستخدام أدلة SSR.',
   'Yes. Appwrite Storage exposes a project-scoped HTTPS endpoint with SigV4-compatible signing. Copy the endpoint, access key, and secret from the Connect tab in your project to attach buckets to rclone, Terraform, or other S3 tooling without rebuilding upload pipelines.':
@@ -404,7 +404,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Yes. Appwrite supports OAuth 2.0 with 30+ providers, including GitHub, Google, Apple, Discord, and Microsoft. Enable providers in the Console under Auth > Social providers, add your OAuth credentials and redirect URI, then start the flow from the Account SDK. Each OAuth sign-in creates an identity linked to the user account, so one person can connect multiple providers without duplicate accounts.':
     'نعم. Appwrite يدعم OAuth 2.0 مع 30+ مزود، بما في ذلك GitHub، Google، Apple، Discord، و Microsoft. تمكين مقدمي الخدمات في الكونسول تحت Auth > مقدمي الخدمات الاجتماعية، إضافة وثائق اعتماد OAuth وإعادة توجيه URI، ثم بدء التدفق من حساب SDK. كل علامة OAuth تنشئ هوية مرتبطة بحساب المستخدم، حتى يمكن لشخص واحد أن يتصل بجهات متعددة مقدمة للخدمات دون حسابات مزدوجة.',
   'Yes. Browse templates from Sites > Templates in the Console and filter by framework or use case. The create wizard walks you through GitHub or Origin setup, production branch, environment variables, and domain configuration. Official quick-starts cover Next.js, Nuxt, SvelteKit, Astro, Vue, TanStack Start, and more.':
-    'نعم. تصفح قوالب من المواقع > قوالب في القالب و المرشح بواسطة الإطار أو حالة الاستخدام. الـ إنشاء ساحر يمشي معك من خلال إعدادات GitHub أو أصل ZXXZ أو فرع الإنتاج، متغيرات البيئة، وتشكيلات المجال. البدايات السريعة الرسمية تغطي Next.js، نوكست، سفلت كيت، أسترو، فيو، تان ستاك البداية، وأكثر.',
+    'نعم. تصفح قوالب من المواقع > قوالب في القالب و المرشح بواسطة الإطار أو حالة الاستخدام. الـ إنشاء ساحر يمشي معك من خلال إعدادات GitHub أو أصل ZXXZ أو فرع الإنتاج، متغيرات البيئة، وتشكيلات النطاق. البدايات السريعة الرسمية تغطي Next.js، نوكست، سفلت كيت، أسترو، فيو، تان ستاك البداية، وأكثر.',
   'Yes. Buckets and files have no permissions by default, so access is denied until you grant read, create, update, or delete to users, teams, or roles. Enable file security on a bucket to set per-file permissions on top of bucket defaults.':
     'نعم. البكيتات والملفات لا تملك أذونات افتراضية، لذا الدخول ممنوع حتى تمنح القراءة أو إنشاء أو تحديث أو حذف للمستخدمين أو الفرق أو الأدوار. تمكين أمن الملفات على حاوية التخزين لوضع أذونات لكل ملف فوق افتراضيات حاوية التخزين.',
   'Yes. Compose email, SMS, and push from the Console Messages tab or call createEmail, createSms, and createPush from the Server SDK. Send immediately, save as a draft, or pass scheduledAt for later delivery. Every message appears in the Messages tab with status (draft, scheduled, processing, failed, or success) and delivery timestamps.':
@@ -412,13 +412,13 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Yes. Enable gzip or zstd compression per bucket from Settings. Compression applies to new uploads and helps reduce storage and bandwidth costs. Files larger than 20 MB skip compression even when enabled.':
     'نعم. تمكين ضغط gzip أو zstd لكل حاوية التخزين من إعدادات. الضغط ينطبق على تحميلات جديدة ويساعد على تقليل تكاليف التخزين و عرض النطاق الترددي. الملفات أكبر من 20 ميغابايت حتى عندما يكون ممكنا.',
   'Yes. Every function gets a generated domain and you can add custom domains on Appwrite Cloud. Pass x-appwrite-user-jwt to authenticate users and respect Auth permissions inside your function.':
-    'نعم. كل الدالة تحصل على مجال مولد ويمكنك إضافة مجالات مخصصة على Appwrite code. تمرر x- apكتابة المستخدم- jwt لتوثيق المستخدمين واحترام أذونات أوث داخل دالتك.',
+    'نعم. كل الدالة تحصل على نطاق مولد ويمكنك إضافة نطاقات مخصصة على Appwrite code. تمرر x- apكتابة المستخدم- jwt لتوثيق المستخدمين واحترام أذونات أوث داخل دالتك.',
   'Yes. Functions receive an ephemeral API key and run with project context. Configure scopes in Settings, then call Databases, Storage, Messaging, Auth, and other APIs from server SDKs inside your handler.':
-    'نعم. الوظائف تتلقى مفتاح API الزامي و تعمل بسياق المشروع. اضبط النطاقات في الإعدادات، ثم اتصل بقواعد البيانات، والتخزين، والمراسلة، وAuth، وغيرها من APIs من خادم SDKs داخل مُديرك.',
+    'نعم. الدوال تتلقى مفتاح API الزامي و تعمل بسياق المشروع. اضبط النطاقات في الإعدادات، ثم اتصل بقواعد البيانات، والتخزين، والمراسلة، وAuth، وغيرها من APIs من خادم SDKs داخل مُديرك.',
   "Yes. Import users through the Console or the Users API with the Server SDK. For email and password accounts, create users with plain-text passwords or import existing password hashes when your provider uses a supported algorithm: Argon2, bcrypt, scrypt, scrypt-modified (Firebase), SHA, MD5, or PHPass. New passwords are stored with Argon2. Hashes imported from other algorithms are upgraded to Argon2 after the user's first successful sign-in.":
-    'نعم. استورد المستخدمين من خلال الكونسول أو المستخدمين API مع الخادم SDK. لـ بريد إلكتروني وحسابات كلمة السر، أنشئ مستخدمين مع كلمات سر النص العادي أو استيراد كلمة السر الحالية عند استخدام مقدم الخدمة خوارزمية مدعومة: أرجون2، بشفرة، سكريبت، شفر مُعَدَّل (قاعدة فِرِرِي)، SHA، MD5، أو PHPass. تم تخزين كلمات سر جديدة مع أرجون2. يتم ترقية الهاشِس المستوردة من خوارزميات أخرى إلى أرغون2 بعد أول إشارة ناجحة للمستخدم في الدخول.',
+    'نعم. استورد المستخدمين من خلال الكونسول أو المستخدمين API مع الخادم SDK. لـ بريد إلكتروني وحسابات كلمة المرور، أنشئ مستخدمين مع كلمات سر النص العادي أو استيراد كلمة المرور الحالية عند استخدام مقدم الخدمة خوارزمية مدعومة: أرجون2، بشفرة، سكريبت، شفر مُعَدَّل (قاعدة فِرِرِي)، SHA، MD5، أو PHPass. تم تخزين كلمات سر جديدة مع أرجون2. يتم ترقية الهاشِس المستوردة من خوارزميات أخرى إلى أرغون2 بعد أول إشارة ناجحة للمستخدم في الدخول.',
   'Yes. Purchase domains from your organization Domains tab and manage records with Appwrite DNS in the same Console. Connect the domain to a site for automatic TLS, or use the generated .appwrite.network URL while you set up DNS. Apex domains can delegate to Appwrite nameservers; subdomains use CNAME records. Sites traffic is delivered through Appwrite Network with CDN, DDoS protection, and Firewall.':
-    'نعم. نطاقات الشراء من نطاقات نطاقات منظمتكم، وإدارة السجلات مع Appwrite DNS في نفس الكونسول. توصيل النطاق بموقع لـ TLS أو استخدام نظام. apbuting.network URL بينما تقومون بإنشاء DNS. يمكن أن تفوض مجالات الـ Apex إلى Appwrite Servers; تستخدم النطاقات الفرعية سجلات CNAME. يتم تسليم حركة المرور عبر المواقع من خلال شبكة Appwrite مع CDN، حماية DDOS، و الجدار الناري.',
+    'نعم. نطاقات الشراء من نطاقات نطاقات مؤسستكم، وإدارة السجلات مع Appwrite DNS في نفس الكونسول. توصيل النطاق بموقع لـ TLS أو استخدام نظام. apbuting.network URL بينما تقومون بإنشاء DNS. يمكن أن تفوض نطاقات الـ Apex إلى Appwrite Servers; تستخدم النطاقات الفرعية سجلات CNAME. يتم تسليم حركة المرور عبر المواقع من خلال شبكة Appwrite مع CDN، حماية DDOS، و الجدار الناري.',
   'Yes. Push deployments with the Appwrite CLI from CI or your machine, or upload a .tar.gz archive from the Console for manual deploys. Git remains the recommended path for automatic builds on push and branch previews, but every deploy method uses the same build pipeline and settings.':
     'نعم، ادفع عمليات النشر مع Appwrite CLI من CI أو جهازك، أو ارفع أرشيفاً من Tar.gz من الكونسول للنشر اليدوي. غيت يبقى المسار الموصى به للبناء التلقائي على الدفع و معاينة الفروع، ولكن كل طريقة نشر تستخدم نفس خط الأنابيب و الإعدادات.',
   'Yes. Request transformations through the preview endpoint to resize, crop, convert format, and adjust quality on the fly. Keep one original upload and let Appwrite generate variants on demand.':
@@ -426,7 +426,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Yes. Row and table permissions can reference users, teams, and roles from Appwrite Auth.':
     'نعم. الصف و الاذنات الجدولية يمكن أن تشير إلى المستخدمين، الفرق، و الأدوار من Appwrite Auth.',
   'Yes. Sites deploy in the same project as Auth, Databases, Storage, Functions, and Messaging. Use environment variables for API keys and endpoints, then call Appwrite SDKs from your frontend or SSR routes without managing separate infrastructure.':
-    'نعم. المواقع تنتشر في نفس المشروع مثل Auth، قواعد البيانات، التخزين، الوظائف، والمراسلة. استخدم المتغيرات البيئية لـ API مفاتيح و نقاط النهاية، ثم اتصل ب Appwrite SDKs من واجهة واجهة أو SSR من دون إدارة بنية تحتية منفصلة.',
+    'نعم. المواقع تنتشر في نفس المشروع مثل Auth، قواعد البيانات، التخزين، الدوال، والمراسلة. استخدم المتغيرات البيئية لـ API مفاتيح و نقاط النهاية، ثم اتصل ب Appwrite SDKs من واجهة واجهة أو SSR من دون إدارة بنية تحتية منفصلة.',
   'Yes. Storage files and transformed previews are served through Appwrite CDN with 120+ edge locations. Transformed images are cached in your project region, so repeat requests skip re-processing before reaching the edge.':
     'نعم. تخزين الملفات و المعاينة المحولة يتم تقديمها من خلال Appwrite CDN مع مواقع حافة 120+. الصور المحولة مخبأة في منطقة مشروعك، لذا تكرار الطلبات تخطي إعادة المعالجة قبل الوصول إلى الحافة.',
   'Yes. Storage supports chunked uploads for large files through the SDKs and Console. Configure maximum file size per bucket and use resumable uploads when transferring big assets.':
@@ -438,7 +438,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Yes. Usage charts show requests, bandwidth, builds, and compute over selectable ranges, with breakdowns to see where traffic comes from. The Logs tab records every request with status code, method, path, and duration. Open a log entry for request and response headers. For SSR sites, console.log and console.error output appears in response logs.':
     'نعم. الرسوم البيانية للاستخدام تظهر الطلبات، النطاق الترددي، البناء، والحساب على نطاقات مختارة، مع تفاصيل لمعرفة من أين تأتي حركة المرور. سجل اللسان يسجل كل طلب مع رمز الحالة، الطريقة، المسار، والمدة. افتح مدخل سجل لترويسات الطلب والاستجابة. لمواقع SSR، وحدة التحكم. لوغ و وحدة التحكم. eror مخرجات تظهر في سجلات الاستجابة.',
   'Yes. Use the Server SDK from Functions, your API server, or any trusted backend with a project API key. This is the standard pattern for transactional flows such as OTP verification, password reset, order receipts, and inventory alerts triggered by platform events or custom logic.':
-    'نعم. استخدم الخادم SDK من الوظائف، خادمك API، أو أي طرف خلفي موثوق به مع مفتاح مشروع API. هذا هو النمط القياسي لتدفقات المعاملات مثل التحقق من OTP، وإعادة ضبط كلمة السر، وإيصالات الطلب، وتنبيهات الجرد التي تُطلقها أحداث المنصة أو المنطق المخصص.',
+    'نعم. استخدم الخادم SDK من الدوال، خادمك API، أو أي طرف خلفي موثوق به مع مفتاح مشروع API. هذا هو النمط القياسي لتدفقات المعاملات مثل التحقق من OTP، وإعادة ضبط كلمة المرور، وإيصالات الطلب، وتنبيهات الجرد التي تُطلقها أحداث المنصة أو المنطق المخصص.',
   'gzip and zstd buckets': '(جيزيب) و (زستد) حاوية التخزين',
   '2 filters': 'مرشّحان',
   '3 rules': '3 قواعد',
@@ -605,7 +605,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Allow the request and skip later Firewall rules.':
     'اسمح بالطلب واتجاوز لاحقاً قواعد الجدار الناري',
   'Apply policies to the project API, a specific Function, or a specific Site. Keep production APIs locked down while preview sites and health checks stay reachable.':
-    'تطبيق إلى مشروع API معيّن وظيفة أو موقع إبقاء إنتاج مقفل بينما معاينة المواقع و صحّي وصول.',
+    'تطبيق إلى مشروع API معيّن دالة أو موقع إبقاء إنتاج مقفل بينما معاينة المواقع و صحّي وصول.',
   'Can I preview impact before enabling a rule?':
     'هل يمكنني أن أستعرض التأثير قبل تمكين قاعدة؟',
   'Choose where the rule evaluates matching traffic.':
@@ -617,7 +617,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Create your first deny, bypass, rate limit, or redirect rule from the Console and preview impact before you enable it.':
     'إنشاء أول إنكار، تجاوز، معدل الحد الأقصى، أو إعادة توجيه قاعدة من Console و معاينة التأثير قبل تمكينه.',
   'Define project rules that match requests by IP, path, method, country, or user agent, then deny, bypass, rate limit, or redirect them before they hit your API, Functions, or Sites.':
-    'تعريف مشروع قواعد يطابق الطلبات من قبل IP، المسار، الطريقة، البلد، أو وكيل المستخدم، ثم رفض، تجاوز، حد المعدل، أو إعادة توجيه قبل أن تصل إلى API، الوظائف، أو المواقع.',
+    'تعريف مشروع قواعد يطابق الطلبات من قبل IP، المسار، الطريقة، البلد، أو وكيل المستخدم، ثم رفض، تجاوز، حد المعدل، أو إعادة توجيه قبل أن تصل إلى API، الدوال، أو المواقع.',
   'Deny account mutations': 'طفرات حسابية سيئة',
   'Deny, bypass, rate limit, or redirect':
     'الإنكار، الالتفاف، الحد من المعدل، أو إعادة توجيهه',
@@ -631,11 +631,11 @@ export const arProductPagesDictionary: Record<string, string> = {
     'المرشح بواسطة عنوان IP، مسار الطلب، طريقة HTTP، البلد، أو عامل المستخدم. اجمع شروط مع AND لذا قاعدة فقط تشعل عندما يتطابق كل مرشح.',
   'First match': 'أول مباراة تطابق',
   'Firewall is available on Appwrite Cloud. Rule limits depend on your organization plan. Disabled rules still count toward plan limits but are not evaluated.':
-    'الجدار الناري متاح على Appwrite code. حدود القواعد تعتمد على خطة منظمتك. القواعد المعطلة لا تزال تحسب نحو حدود الخطة ولكنها غير موضع تقييم.',
+    'الجدار الناري متاح على Appwrite code. حدود القواعد تعتمد على خطة مؤسستك. القواعد المعطلة لا تزال تحسب نحو حدود الخطة ولكنها غير موضع تقييم.',
   'Firewall overview': '1 - استعراض عام للجدول النارية',
   'Firewall rules run on Appwrite Cloud before traffic reaches your project resources. Scope a rule to the project API, a specific Function, or a specific Site. Console traffic is never blocked, so you can keep managing rules even when deny or rate limit policies are active.':
-    'قواعد الجدار الناري تعمل على Appwrite code قبل وصول حركة المرور لموارد مشروعك. نطاق قاعدة إلى مشروع API ، وظيفة معينة ، أو موقع محدد. حركة المرور غير معبأة أبدا ، لذلك يمكنك الاستمرار في إدارة القواعد حتى عندما تكون سياسات الحد من الرفض أو المعدل نشطة.',
-  'Functions and Sites scopes': 'الوظائف ونطاقات المواقع',
+    'قواعد الجدار الناري تعمل على Appwrite code قبل وصول حركة المرور لموارد مشروعك. نطاق قاعدة إلى مشروع API ، دالة معينة ، أو موقع محدد. حركة المرور غير معبأة أبدا ، لذلك يمكنك الاستمرار في إدارة القواعد حتى عندما تكون سياسات الحد من الرفض أو المعدل نشطة.',
+  'Functions and Sites scopes': 'الدوال ونطاقات المواقع',
   'How do conditions and priority work together?':
     'كيف تعمل الظروف والأولويات معا؟',
   'Impact before enable': 'التأثير قبل التمكين',
@@ -653,7 +653,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Monitor denied, limited, and redirected traffic':
     'مراقبك مرفوض، محدود، و أعاد توجيه حركة المرور',
   'Monitor docs': 'الطبيبة المراقبة',
-  Now: 'الآن، الآن',
+  Now: 'الآن',
   'Office IP allowlist': 'IP المكتب يسمح بقائمة',
   'One action per matching rule. Evaluation stops at the first match.':
     'إجراء واحد لكل قاعدة مطابقة التقييم يتوقف عند المباراة الأولى',
@@ -665,7 +665,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Priority docs': 'الوثائق ذات الأولوية',
   'Project REST and GraphQL endpoints.': 'مشروع REST و GraphQL نقاط النهاية.',
   'Protect project APIs, Functions, and Sites with Appwrite Firewall. Create rules to deny, bypass, rate limit, or redirect matching traffic from the Console.':
-    'حماية مشروع APIs، الوظائف، والمواقع مع Appwrite الجدار الناري. وضع قواعد لإنكار، تجاوز، تحديد المعدل، أو إعادة توجيه حركة المرور المطابقة من Console.',
+    'حماية مشروع APIs، الدوال، والمواقع مع Appwrite الجدار الناري. وضع قواعد لإنكار، تجاوز، تحديد المعدل، أو إعادة توجيه حركة المرور المطابقة من Console.',
   'Rate limit public API': 'الحد العام للحد الأقصى للمعدل APIZ',
   'Rate limited': 'المعدل المحدود',
   'Recent requests that would match these conditions.':
@@ -709,7 +709,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Create your first deny, bypass, rate limit, redirect, or challenge rule from the Console and preview impact before you enable it.':
     'إنشاء أول إنكار، تجاوز، معدل الحد الأقصى، إعادة توجيه، أو قاعدة تحدي من الكونسول و معاينة التأثير قبل تمكينه.',
   'Define project rules that match rich request attributes, then deny, bypass, rate limit, redirect, or challenge traffic before it hits your API, Functions, or Sites.':
-    'تعريف مشروع قواعد يطابق خصائص طلب غني، ثم رفض، تجاوز، حد المعدل، إعادة توجيه، أو تحدي حركة المرور قبل أن تصل إلى API، الوظائف، أو المواقع.',
+    'تعريف مشروع قواعد يطابق خصائص طلب غني، ثم رفض، تجاوز، حد المعدل، إعادة توجيه، أو تحدي حركة المرور قبل أن تصل إلى API، الدوال، أو المواقع.',
   'Deny, bypass, rate limit, redirect, or challenge':
     'الإنكار، الالتفاف، الحد من المعدل، إعادة التوجيه، أو التحدي',
   'Each matching rule applies one action: Deny returns 403, Bypass allows the request and skips later rules, Rate limit throttles per client IP with a 429 when over quota, Redirect sends clients to another location with a 3xx status, and Challenge verifies suspicious clients before allowing them through. There is no separate Allow action. Use Bypass to allowlist traffic that should skip later deny, rate limit, or challenge rules.':
@@ -744,7 +744,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Protect prefixes like /v1/account or sensitive routes.':
     'احمي البادئات مثل /v1/ الحساب أو الطرق الحساسة.',
   'Protect project APIs, Functions, and Sites with Appwrite Firewall. Create rules to deny, bypass, rate limit, redirect, or challenge matching traffic from the Console.':
-    'حماية مشروع APIs، وظائف، ومواقع مع Appwrite جدار ناري. وضع قواعد لإنكار، تجاوز، تحديد المعدل، إعادة توجيه، أو تحدي مطابقة حركة المرور من Console.',
+    'حماية مشروع APIs، دوال، ومواقع مع Appwrite جدار ناري. وضع قواعد لإنكار، تجاوز، تحديد المعدل، إعادة توجيه، أو تحدي مطابقة حركة المرور من Console.',
   'Query parameter': '(ك)',
   'Restrict mutating methods such as POST, PUT, and DELETE.':
     'طرق تقييدية لتغيير الدوار مثل POST، PUT، و DELETE.',
@@ -755,7 +755,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Build rules from the request properties that matter to your app. Combine conditions so a rule only fires when every filter matches.':
     'بناء قواعد من طلب خصائص إلى تطبيق الجمع قاعدة فقط عندما كل مرشح يتطابق.',
   'Define project rules that match the request properties you care about, then deny, bypass, rate limit, redirect, or challenge traffic before it hits your API, Functions, or Sites.':
-    'حدد قواعد المشروع التي تطابق خصائص الطلب التي تهتم بها، ثم تنكرها، ثم تتجاوزها، أو تتجاوزها، أو تحدد معدلها، أو تعيد توجيهها، أو تتحدى حركة المرور قبل أن تصل إلى API، أو وظائفك، أو مواقعك.',
+    'حدد قواعد المشروع التي تطابق خصائص الطلب التي تهتم بها، ثم تنكرها، ثم تتجاوزها، أو تتجاوزها، أو تحدد معدلها، أو تعيد توجيهها، أو تتحدى حركة المرور قبل أن تصل إلى API، أو دوالك، أو مواقعك.',
   'Every condition on a rule must match before the action runs.':
     'كل شرط على القاعدة يجب أن يتطابق قبل أن يبدأ العمل',
   'Every rule needs at least one condition. All conditions on a rule must match (AND). Rules evaluate by priority (lower numbers first). The first matching enabled rule decides the outcome and stops evaluation.':
@@ -818,13 +818,13 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Cloud regions': 'المناطق التي تُعتبر مناطق السحابة',
   'How do specifications and pricing work?': 'كيف تعمل المواصفات والتسعير؟',
   'Each database runs against one compute specification that sets its CPU, memory, included storage, bandwidth, and connection limit. There are twelve tiers, from 1 core and 1 GB at $10 per month up to 32 cores and 256 GB, billed monthly and pro-rated by the hour the database is running. Storage and bandwidth beyond the tier allowance are billed as overage, and optional features are add-ons: each high availability replica costs the tier price again, and point-in-time recovery adds 20%. Managed databases need a paid plan with a payment method on the organization, and your plan decides which tiers you can pick.':
-    'كل قاعدة بيانات تعمل على أساس مواصفات حسابية واحدة تحدد قاعدة البيانات CPU، الذاكرة، بما في ذلك التخزين، النطاق الترددي، والحد الأقصى للاتصال. هناك 12 طبقة، من قلب واحد و 1 جي بي بمعدل 10 دولارات شهرياً حتى 32 نواة و 256 جي بي، وتُدفع فواتير شهرية وتُصنف بشكل تناسبي حسب الساعة التي تعمل فيها قاعدة البيانات. التخزين وعرض النطاق الترددي يتجاوز مستوى بدل المستوى يُدفعان كمبالغة، والسمات الاختيارية إضافة: كل توافر مرتفع يُعادل سعر المستوى مرة أخرى، واستعادة نقطة التوقيت تضيف 20%. قواعد البيانات المنظمة تحتاج إلى خطة مدفوعة الأجر مع طريقة الدفع في المنظمة، وتحدد خطتك أي المستويات التي يمكن اختيارها.',
+    'كل قاعدة بيانات تعمل على أساس مواصفات حسابية واحدة تحدد قاعدة البيانات CPU، الذاكرة، بما في ذلك التخزين، النطاق الترددي، والحد الأقصى للاتصال. هناك 12 طبقة، من قلب واحد و 1 جي بي بمعدل 10 دولارات شهرياً حتى 32 نواة و 256 جي بي، وتُدفع فواتير شهرية وتُصنف بشكل تناسبي حسب الساعة التي تعمل فيها قاعدة البيانات. التخزين وعرض النطاق الترددي يتجاوز مستوى بدل المستوى يُدفعان كمبالغة، والسمات الاختيارية إضافة: كل توافر مرتفع يُعادل سعر المستوى مرة أخرى، واستعادة نقطة التوقيت تضيف 20%. قواعد البيانات المؤسسة تحتاج إلى خطة مدفوعة الأجر مع طريقة الدفع في المؤسسة، وتحدد خطتك أي المستويات التي يمكن اختيارها.',
   Pricing: 'الأسعار',
   'Scaling docs': 'دكتات قياس',
   'How many connections can I open, and when do I need the pooler?':
     'كم عدد الاتصالات التي يمكنني فتحها، ومتى أحتاج إلى المسبح؟',
   'The connection limit comes from your specification, from 100 on the smallest tier up to a platform cap of 10,000. PostgreSQL spends a backend process per connection, so serverless functions and horizontally scaled app servers can exhaust that limit quickly. Point runtime traffic at the pooler on port 6432, same hostname and credentials, and many short-lived clients share a small pool of server connections. Keep migrations, schema changes, and long administrative sessions on the direct port 5432.':
-    'تأتي حدود الاتصال من مواصفاتك، من 100 على أصغر مستوى حتى سقف المنصة 10000. PostgreSQL. ينفق عملية نهاية خلفية لكل اتصال، لذا الوظائف بدون خادم و خوادم التطبيق المقوسة أفقياً يمكن أن تستنفد ذلك الحد بسرعة. نقطة وقت التشغيل في المجامعة على الميناء 6432، نفس اسم المضيف وشهادات الاعتماد، والكثير من العملاء الذين لم يدموا طويلاً يتشاركون في مجموعة صغيرة من وصلات الخادم. حافظ على عمليات الانتقال، تغييرات المخطط، والجلسات الإدارية الطويلة على المنفذ المباشر 5432.',
+    'تأتي حدود الاتصال من مواصفاتك، من 100 على أصغر مستوى حتى سقف المنصة 10000. PostgreSQL. ينفق عملية نهاية خلفية لكل اتصال، لذا الدوال بدون خادم و خوادم التطبيق المقوسة أفقياً يمكن أن تستنفد ذلك الحد بسرعة. نقطة وقت التشغيل في المجامعة على الميناء 6432، نفس اسم المضيف وشهادات الاعتماد، والكثير من العملاء الذين لم يدموا طويلاً يتشاركون في مجموعة صغيرة من وصلات الخادم. حافظ على عمليات الانتقال، تغييرات المخطط، والجلسات الإدارية الطويلة على المنفذ المباشر 5432.',
   'Connection pooling docs': 'يُجمّعُ الإتصالُ الدّكاترَ المُجمّعةَ',
   'Connections docs': 'الإتصالات وثيقة',
   'Which extensions can I install?': 'أيّ امتدادات يمكنني تثبيتها؟',
@@ -856,11 +856,11 @@ export const arProductPagesDictionary: Record<string, string> = {
   'A PostgreSQL endpoint, nothing else in the way':
     'نقطة نهاية PostgreSQL، لا شيء آخر في الطريق',
   'Every database gets its own hostname on port 5432, TLS by default, and an admin role that owns it. Connect with psql, any driver, or any ORM: Prisma, Drizzle, Kysely, Laravel, Django, Rails. The Console credentials dialog hands you a ready-made DSN, .env, Prisma, Drizzle, or psql snippet, and you can rotate the primary password whenever your policy says so.':
-    'كل قاعدة بيانات تحصل على اسم مضيفها الخاص في المنفذ 5432، TLS افتراضياً، ودور إداري يمتلكها. اتصل مع Psql، أي سائق، أو أي ORM: بريسما، دريزل، كيسلي، لارافل، جانغو، السكك الحديدية. console console contact concolog يعطيك جاهز الصنع DSN، env، بريسما، دريزل، أو psql snippet، ويمكنك تدوير كلمة السر الرئيسية كلما قالت سياستك ذلك.',
+    'كل قاعدة بيانات تحصل على اسم مضيفها الخاص في المنفذ 5432، TLS افتراضياً، ودور إداري يمتلكها. اتصل مع Psql، أي سائق، أو أي ORM: بريسما، دريزل، كيسلي، لارافل، جانغو، السكك الحديدية. console console contact concolog يعطيك جاهز الصنع DSN، env، بريسما، دريزل، أو psql snippet، ويمكنك تدوير كلمة المرور الرئيسية كلما قالت سياستك ذلك.',
   'Quick start docs': 'ابدأوا بسرعة يا دكتور',
   'Connection pooling on port 6432': 'تجمّع الإتصالات على الميناء 6432',
   'PostgreSQL spends a backend process per connection, so serverless functions and horizontally scaled app servers exhaust a specification fast. The pooler runs next to your database on the same hostname with the same credentials and TLS: switch the port to 6432 and many short-lived clients share a small pool of server connections. Transaction mode is the default, session mode keeps prepared statements and LISTEN/NOTIFY, and reads route to replicas automatically once high availability is on.':
-    'PostgreSQL يقضي عملية نهاية خلفية لكل اتصال، لذا الوظائف بدون خادم و خوادم التطبيق المصغرة أفقياً تستنفد المواصفات بسرعة. المجاميع تعمل بجانب قاعدة بياناتك على نفس اسم المضيف مع نفس الإعتمادات و TLS: تبديل المنفذ إلى 6432 والكثير من العملاء القصيري العمر يتشاركون في مجموعة صغيرة من وصلات الخادم. نمط المعاملة هو افتراضي، نمط الجلسة يبقي البيانات المعدة و LISTEN/NOTIFY، ويقرأ الطريق للنسخ تلقائياً بمجرد توافر الكثير منها.',
+    'PostgreSQL يقضي عملية نهاية خلفية لكل اتصال، لذا الدوال بدون خادم و خوادم التطبيق المصغرة أفقياً تستنفد المواصفات بسرعة. المجاميع تعمل بجانب قاعدة بياناتك على نفس اسم المضيف مع نفس الإعتمادات و TLS: تبديل المنفذ إلى 6432 والكثير من العملاء القصيري العمر يتشاركون في مجموعة صغيرة من وصلات الخادم. نمط المعاملة هو افتراضي، نمط الجلسة يبقي البيانات المعدة و LISTEN/NOTIFY، ويقرأ الطريق للنسخ تلقائياً بمجرد توافر الكثير منها.',
   'pgvector, PostGIS, and the rest at no extra cost':
     '(بيجفيكتور) و(بوست جي إس) والباقي بدون تكلفة إضافية',
   'The extension catalog follows your PostgreSQL version, so you install embeddings, geospatial types, fuzzy search, and crypto helpers the same way you would on your own server. Installs and uninstalls are free, up to 50 extensions per database, managed from the Console or with a Server SDK and an API key.':
@@ -882,7 +882,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Your toolchain': 'سلسلة أدواتك',
   Rotatable: 'لا بد من وجود نظام ثابت',
   'TLS by default': 'TLS من الناحية الافتراضية',
-  'Rotate password': 'دور كلمة السر',
+  'Rotate password': 'دور كلمة المرور',
   'Console or API': 'Console or API',
   'Same credentials, any client': 'نفس أوراق الاعتماد، أي عميل',
   Pool: 'المسبح',
@@ -899,11 +899,11 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Trigram matching for fuzzy string search, typo tolerance, and similarity ranking.':
     'تطابق تريغرام للبحث في الخيط الغامض، تحمل المطبعة المطبعية، وترتيب التشابه.',
   'Spatial types, indexes, and functions for geographic objects and radius queries.':
-    'الأنواع المكانية والفهارس والوظائف الخاصة بالأجسام الجغرافية والاستفسارات في نصف القطر.',
+    'الأنواع المكانية والفهارس والدوال الخاصة بالأجسام الجغرافية والاستفسارات في نصف القطر.',
   'Represent and query hierarchical, tree-like data such as categories and org charts.':
     'تمثيل واستعلام بيانات التسلسل الهرمي، مثل الأشجار مثل الفئات والرسوم البيانية.',
   'Cryptographic functions for hashing and encrypting values inside the database.':
-    'وظائف التشفير للهاش و قيم التشفير داخل قاعدة البيانات.',
+    'دوال التشفير للهاش و قيم التشفير داخل قاعدة البيانات.',
   'Case-insensitive text, plus hstore for key/value columns and uuid-ossp for UUIDs.':
     'النص الذي لا يراعي الحالة، بالإضافة إلى مخزن لأعمدة المفاتيح/القيمة و uid-ossp بالنسبة لـ unuid-ossp بالنسبة لـ unfeds.',
   'Free to install and uninstall': 'حر لتركيب وإزالة تثبيت',
@@ -972,7 +972,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Every database gets its own hostname on port 5432, TLS, and an admin role that owns it. Connect with psql, any driver, or any ORM, and copy a ready-made DSN, .env, or Prisma snippet from the Console.':
     'كل قاعدة بيانات تحصل على اسم مضيفها الخاص على المنفذ 5432، TLS، ودور إداري يمتلكها. اتصل مع Psql، أي سائق، أو أي ORM، ونسخ من DSN، env، أو Prisma snippett من كونسول.',
   'PostgreSQL spends a backend process per connection, so serverless functions exhaust a specification fast. Switch to port 6432, same hostname and credentials, and short-lived clients share a small pool.':
-    'PostgreSQL يقضي عملية نهاية خلفية لكل اتصال، لذا الوظائف التي لا خادم لها تستنفد المواصفات بسرعة. بدّل إلى المنفذ 6432، نفس اسم المضيف و إعتماداته، و العملاء القصيري العمر يشتركون في بركة صغيرة.',
+    'PostgreSQL يقضي عملية نهاية خلفية لكل اتصال، لذا الدوال التي لا خادم لها تستنفد المواصفات بسرعة. بدّل إلى المنفذ 6432، نفس اسم المضيف و إعتماداته، و العملاء القصيري العمر يشتركون في بركة صغيرة.',
   'The catalog follows your PostgreSQL version, so you install embeddings, geospatial types, and fuzzy search the same way you would on your own server. Free to install, up to 50 per database.':
     'تتبع الكتالوج إصدارك PostgreSQL، لذا تقوم بتثبيت التضمين، الأنواع الجغرافية المكانية، والبحث الغامض بنفس الطريقة التي يمكنك بها أن تقوم بالتثبيت، حتى 50 لكل قاعدة بيانات.',
   'A branch is an isolated copy taken from a storage snapshot, with its own endpoint and the parent credentials. The parent never pauses writes. Rehearse a migration or give every pull request a database.':
@@ -1011,7 +1011,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Which resources can I subscribe to?':
     'ما هي الموارد التي يمكن أن أشترك فيها؟',
   'Channels cover account events, rows, files, teams, memberships, executions, functions, and presences. The Channel helper class builds the channel string for you with a fluent API, so you can target one row or every row in a table. Leave an ID blank to subscribe with a wildcard, and append .create(), .update(), or .delete() to narrow the stream to a single event type.':
-    'القنوات تغطي أحداث الحساب، الصفوف، الملفات، الفرق، العضوية، التنفيذ، الوظائف، والحضور. فئة مساعد القناة تبني سلسلة القناة لك بحرفية API، لذا يمكنك أن تستهدف صف واحد أو كل صف في الجدول. اترك فراغاً من ID للمشاركة مع بطاقة جامحة، و ملحق ()، أو أحدث ()، أو (delete () لتضييق الجدول إلى نوع حدث واحد.',
+    'القنوات تغطي أحداث الحساب، الصفوف، الملفات، الفرق، العضوية، التنفيذ، الدوال، والحضور. فئة مساعد القناة تبني سلسلة القناة لك بحرفية API، لذا يمكنك أن تستهدف صف واحد أو كل صف في الجدول. اترك فراغاً من ID للمشاركة مع بطاقة جامحة، و ملحق ()، أو أحدث ()، أو (delete () لتضييق الجدول إلى نوع حدث واحد.',
   'Channels docs': 'أية قنوات؟',
   'Events reference': 'الأحداث المرجعية',
   'Can I filter events before they reach my callback?':
@@ -1051,7 +1051,7 @@ export const arProductPagesDictionary: Record<string, string> = {
     'إنشاء آني عميل و كل اشتراك واحد و إضافة مع مشارك أو مع تحديث و إسقاط الإيطالية مع غير موصّل اتصال إغلاق كلّ شيء حالاً مثل يعمل أو تطبيق مدمّر',
   'Type-safe channels for every service': 'قنوات آمنة من النوع لكل خدمة',
   'Channels decide which resources you listen to, and the Channel helper builds them with a fluent API instead of hand-written strings. Target account events, rows, files, teams, memberships, executions, functions, and presences. Leave an ID blank to subscribe with a wildcard, or append .create(), .update(), or .delete() to narrow the stream.':
-    'القنوات تقرر المصادر التي تستمع إليها، ومساعد القناة يبنيها بحرفية API بدلا من الخيوط المكتوبة يدويا. أهداف الأحداث الحسابية، الصفوف، الملفات، الفرق، العضوية، الإعدامات، الوظائف، والوجود. اترك فراغ ID للمشاركة مع بطاقة جامدة، أو ملحق. أو أحدث، أو..',
+    'القنوات تقرر المصادر التي تستمع إليها، ومساعد القناة يبنيها بحرفية API بدلا من الخيوط المكتوبة يدويا. أهداف الأحداث الحسابية، الصفوف، الملفات، الفرق، العضوية، عمليات التنفيذ، الدوال، والوجود. اترك فراغ ID للمشاركة مع بطاقة جامدة، أو ملحق. أو أحدث، أو..',
   'Filter events before they reach you': 'رشّح الأحداث قبل أن تصل إليك',
   'Pass queries when you subscribe and Appwrite filters events server-side, so your callback only runs for updates that match. The methods are the ones you already use for lists: equal, notEqual, the greater than and less than comparisons, isNull, isNotNull, and the and and or combinators.':
     'مرر الاستفسارات عند الاشتراك و Appwrite مرشحات الأحداث جانب الخادم، لذا فإن إعادة الاتصال تعمل فقط لتحديثات تطابق. الأساليب هي التي تستخدمها للقوائم: متساوية، ليست متساوية، أكبر من المقارنات وأقل، هي NotNull، و أو مُمَشطات.',
@@ -1093,11 +1093,11 @@ export const arProductPagesDictionary: Record<string, string> = {
     'أيّ إنشاء أو تحديث أو حذف حدث على الصفوف في جدول واحد.',
   'Update and delete events for one specific row.': 'تحديث و حذف لـ صف.',
   'Any row event across the project.': 'أيّ صفّ حدث عبر المشروع.',
-  'Files and functions': 'الملفات والوظائف',
+  'Files and functions': 'الملفات والدوال',
   'Update and delete events on any file in one bucket.':
     'تحديث و حذف أي ملف في حاوية التخزين واحد.',
   'Any update to a function execution.': 'أي تحديثات إلى الدالة تنفيذ.',
-  'Every execution event for one function.': 'كل حدث إعدام لدالة واحدة.',
+  'Every execution event for one function.': 'كل حدث تنفيذ لدالة واحدة.',
   'Upsert, update, and delete events on any presence the subscriber can read.':
     'إستكمل و تحديث و حذف الأحداث عن أي حضور يمكن للمشترك أن يقرأه.',
   'Upsert, update, and delete events on a single presence record.':
@@ -1146,7 +1146,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Create a Realtime client once and every subscription shares a single WebSocket. Add one with subscribe(), swap its channels or queries with update(), and drop it with unsubscribe(), all without reconnecting.':
     'أنشئ عميلاً في الوقت الحقيقي مرة واحدة وكل اشتراك يشارك في ويب سوكيت. أضف واحداً مع الاشتراك ()، مبادلة قنواته أو استفساراته مع التحديث ()، و إسقاطه مع غير موثق ()، كل ذلك دون إعادة اتصال.',
   'The Channel helper builds channel strings with a fluent API instead of hand-written text. Target rows, files, teams, executions, and presences. Leave an ID blank for a wildcard, or append .create() to narrow the stream.':
-    'مساعد القناة يبني خطوط القناة بحرفية API بدلا من النص المكتوب باليد. الأهداف الصفوف، الملفات، الفرق، الإعدامات، والحضور. اترك فراغ ID لبطاقة جامحة ، أو ملحق. خلق () لتضييق التيار.',
+    'مساعد القناة يبني خطوط القناة بحرفية API بدلا من النص المكتوب باليد. الأهداف الصفوف، الملفات، الفرق، عمليات التنفيذ، والحضور. اترك فراغ ID لبطاقة جامحة ، أو ملحق. خلق () لتضييق التيار.',
   'Pass queries when you subscribe and Appwrite filters events on the server, so your callback only runs for updates that match. The methods are the ones you already use for lists, from equal to isNull and or.':
     'مرر الاستفسارات عندما تشارك و Appwrite ترشيحات الأحداث على الخادم، لذا فإن إعادة الاتصال تعمل فقط لتحديثات تطابق. الأساليب هي التي تستخدمها للقوائم، من مساو لـ isNul و أو.',
   'A presence record carries a user, a free-form status, optional metadata, and an expiry. List presences to see who is here, and subscribe for upsert, update, and delete events in milliseconds.':
@@ -1165,20 +1165,20 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Everything in Appwrite is realtime':
     'كل شيء في Appwrite هو في الوقت الحقيقي',
   'Rows, files, function executions, sessions, teams, and presence all emit events on the same WebSocket. Subscribe once, get changes in milliseconds instead of polling, and only ever receive what the user can read.':
-    'الصفوف والملفات وعمليات الإعدام الوظيفية والدورات والأفرقة والحضور كلها تصدر أحداثاً على نفس الجيب الإلكتروني. شارك مرة واحدة، تحصل على تغييرات في الملي ثانية بدلاً من الاقتراع، وفقط تحصل على ما يستطيع المستخدم قراءته.',
+    'الصفوف والملفات وعمليات التنفيذ الوظيفية والجلسات والأفرقة والحضور كلها تصدر أحداثاً على نفس الجيب الإلكتروني. شارك مرة واحدة، تحصل على تغييرات في الملي ثانية بدلاً من الاقتراع، وفقط تحصل على ما يستطيع المستخدم قراءته.',
   'Every service': 'كل خدمة',
   'Not just databases': 'ليس فقط قواعد البيانات',
   'Every service publishes channels: account and sessions, teams and memberships, rows, files, function executions, and presences. The Channel helper class builds the channel string for you with a fluent API, so you can target one row or every row in a table. Leave an ID blank to subscribe with a wildcard, and append .create(), .update(), or .delete() to narrow the stream to a single event type.':
-    'كل خدمة تنشر القنوات: الحساب و الجلسات، الفرق والعضوية، الصفوف، الملفات، الوظائف، التنفيذ، والحضور. فئة مساعد القناة تبني سلسلة القناة لك بحرفية API، لذا يمكنك أن تستهدف صفاً واحداً أو كل صف في الجدول. اترك فراغاً لـ ID للإشتراك مع بطاقة جامحة، و ملحقة، أو تحديث أو. delete () لتضييق الجدول إلى نوع حدث واحد.',
+    'كل خدمة تنشر القنوات: الحساب و الجلسات، الفرق والعضوية، الصفوف، الملفات، الدوال، التنفيذ، والحضور. فئة مساعد القناة تبني سلسلة القناة لك بحرفية API، لذا يمكنك أن تستهدف صفاً واحداً أو كل صف في الجدول. اترك فراغاً لـ ID للإشتراك مع بطاقة جامحة، و ملحقة، أو تحديث أو. delete () لتضييق الجدول إلى نوع حدث واحد.',
   'Subscribe to your first channel and watch rows, files, executions, and presence updates arrive as they happen.':
-    'شارك في أول قناة لك وشاهد الصفوف والملفات وعمليات الإعدام وستجددات الحضور تصل كلما حدثت.',
+    'شارك في أول قناة لك وشاهد الصفوف والملفات وعمليات التنفيذ وستجددات الحضور تصل كلما حدثت.',
   'Every service publishes to a channel': 'كل خدمة تنشر على قناة',
   'Databases, Storage, Functions, Auth, teams, and presence all stream on the same socket. The Channel helper builds the string with a fluent API, so leave an ID blank for a wildcard or append .create() to narrow the stream.':
-    'قواعد البيانات، التخزين، الوظائف، أوث، الفرق، والوجود كل الجداول على نفس المقبس. مساعد القناة يبني السلسلة بحرفية API، لذا يترك فراغ ID لبطاقة برية أو ملحقة. يخلق () لتضييق الجدول.',
+    'قواعد البيانات، التخزين، الدوال، أوث، الفرق، والوجود كل الجداول على نفس المقبس. مساعد القناة يبني السلسلة بحرفية API، لذا يترك فراغ ID لبطاقة برية أو ملحقة. يخلق () لتضييق الجدول.',
   'Auth, teams, and presence': 'أَمْثِلْ، فرق، و وجود',
   'Built-in connection pooling': 'تم بناء اتصال في تجميع',
   'PostgreSQL spends a backend process per connection, so serverless functions and horizontally scaled app servers exhaust a specification fast. Point runtime traffic at the pooler, same hostname and credentials, and many clients share a small pool of server connections.':
-    'PostgreSQL يقضي عملية نهاية خلفية لكل اتصال، لذا الوظائف بدون خادم و خوادم التطبيق المطوّرة أفقياً تستنفد المواصفات بسرعة. نقطة حركة المرور وقت التشغيل عند المسبح، نفس اسم المضيف و إعتمادات، والكثير من العملاء يتشاركون في مجمع صغير من وصلات الخادم.',
+    'PostgreSQL يقضي عملية نهاية خلفية لكل اتصال، لذا الدوال بدون خادم و خوادم التطبيق المطوّرة أفقياً تستنفد المواصفات بسرعة. نقطة حركة المرور وقت التشغيل عند المسبح، نفس اسم المضيف و إعتمادات، والكثير من العملاء يتشاركون في مجمع صغير من وصلات الخادم.',
   'The limit comes from your specification, from 100 on the smallest tier up to a platform cap of 10,000. Since PostgreSQL spends a backend process per connection, point runtime traffic at the pooler, where many clients share a small pool of server connections. Keep migrations and long administrative sessions on a direct connection.':
     'الحد الأقصى يأتي من مواصفاتك، من 100 على أصغر مستوى حتى سقف منصة يبلغ 10000. منذ أن صرف PostgreSQL عملية نهاية خلفية لكل اتصال، حركة مرور نقطة التشغيل عند المسبح، حيث يشارك العديد من العملاء في مجموعة صغيرة من وصلات الخادم. حافظ على عمليات الانتقال والجلسات الإدارية الطويلة على اتصال مباشر.',
   'Yes, with the standard PostgreSQL tooling you already use. Run your dump and restore over a direct connection, because tools like pg_dump expect one session for the whole run, then point your application runtime at the pooler. Any client that speaks the wire protocol works, including pgAdmin and DataGrip.':
@@ -1306,7 +1306,7 @@ export const arProductPagesDictionary: Record<string, string> = {
     'تفضل لاعبك الخاص؟ نفس قائمة المُعلّمين تعمل مع Hls.js، شاكا بلاير، وفيديو.js على الشبكة، AVPlayer على منصات أبل، ExoPlaile على أندرويد، واللاعبين الأصليين المعتادين فلاتر و React.',
   Autoplay: 'تشغيل تلقائي',
   Captions: 'اللقب',
-  Quality: 'جودة النوعية',
+  Quality: 'الجودة',
   'Embed on any page': 'مُغمَى عليه في أي صفحة',
   'Flutter · React Native': 'فلاتر / React السكان الأصليون',
   'First frame under 100 ms': 'الإطار الأول تحت 100 ميلليمتر',
@@ -1383,19 +1383,19 @@ export const arProductPagesDictionary: Record<string, string> = {
     'Beep is the Appwrite Cloud app for your phone. It pushes alerts from your monitors as they fire and resolve, lets you acknowledge, snooze, and escalate them, and shows usage, Appwrite Cloud status, and the changelog for every organization and project you belong to.',
   'Is Beep free?': 'هل صفارة الصافرة مجانية؟',
   'Yes. Beep is free on the App Store and Google Play, with no ads or in-app purchases. Sign in with your Appwrite Cloud account. The monitors that send alerts follow your organization’s plan.':
-    'نعم ، الـ بيب هو مجاني على App Store و Google اللعب ، بدون إعلانات أو شراءات في ap. وقّع في حسابك سحاب Appwrite. الشاشات التي ترسل تنبيهات تتبع خطة منظمتك.',
+    'نعم ، الـ بيب هو مجاني على App Store و Google اللعب ، بدون إعلانات أو شراءات في ap. وقّع في حسابك سحاب Appwrite. الشاشات التي ترسل تنبيهات تتبع خطة مؤسستك.',
   'Which notifications reach my phone?': 'أيّ إشعارات تصل إلى هاتفي؟',
   'Alerts from usage monitors, budget thresholds, and HTTP, DNS, TCP, and SMTP endpoint checks when they fire, and when they resolve if you want, plus a push when Appwrite publishes a changelog entry. Appwrite Cloud incidents show in the Updates tab.':
     'Alerts from usage monitors, budget thresholds, and HTTP, DNS, TCP, and SMTP endpoint checks when they fire, and when they resolve if you want, plus a push when Appwrite publishes a changelog entry. Appwrite Cloud incidents show in the Updates tab.',
-  'Appwrite Monitors': '(ز) شاشات Appwrite',
+  'Appwrite Monitors': 'Appwrite Monitors',
   'Who gets a push when a monitor fires?':
     'من يحصل على دفعة عندما يطلق جهاز المراقبة النار؟',
   'The organization roles the monitor notifies, Owners by default, on every phone where they are signed in to Beep. With an escalation, each step notifies its roles and people in turn until someone acknowledges the alert or it resolves. The same people also get an email and a Console notification.':
-    'تقوم المنظمة بدور المراقب المخطر، المالكون تلقائياً، على كل هاتف حيث يتم توقيعهم على بييب. مع تصاعد، تقوم كل خطوة بإخطار أدوارها والناس بدورها حتى يعترف شخص ما بالتنبيه أو يحل. نفس الأشخاص أيضاً يحصلون على رسالة إلكترونية وإخطار كونسول.',
+    'تقوم المؤسسة بدور المراقب المخطر، المالكون تلقائياً، على كل هاتف حيث يتم توقيعهم على بييب. مع تصاعد، تقوم كل خطوة بإخطار أدوارها والناس بدورها حتى يعترف شخص ما بالتنبيه أو يحل. نفس الأشخاص أيضاً يحصلون على رسالة إلكترونية وإخطار كونسول.',
   'Can I stop notifications without missing alerts?':
     'هل يمكنني إيقاف الإخطارات بدون فقدان الإنذارات؟',
   'Yes. Snooze one organization or all of them for 30 minutes, 1 hour, 4 hours, or 24 hours, turn off organizations and projects you don’t watch, or mute a single monitor. Snoozed alerts still fire and still show in Beep, the Console, and email. Muting a monitor also stops its emails to you.':
-    'نعم، غفوت منظمة واحدة أو جميعها لمدة 30 دقيقة أو ساعة واحدة أو أربع ساعات أو 24 ساعة، وأغلقت المنظمات والمشاريع التي لا تشاهدها، أو أسكت جهاز مراقبة واحد. ولا تزال الإنذارات المخبوزة تطلق النار ولا تزال تظهر في بيب، الكونسول، والبريد الإلكتروني. كما يوقف تضليل جهاز المراقبة رسائله الإلكترونية إليك.',
+    'نعم، غفوت مؤسسة واحدة أو جميعها لمدة 30 دقيقة أو ساعة واحدة أو أربع ساعات أو 24 ساعة، وأغلقت المؤسسات والمشاريع التي لا تشاهدها، أو أسكت جهاز مراقبة واحد. ولا تزال الإنذارات المخبوزة تطلق النار ولا تزال تظهر في بيب، الكونسول، والبريد الإلكتروني. كما يوقف تضليل جهاز المراقبة رسائله الإلكترونية إليك.',
   'Do critical alerts ring through silent mode?':
     'هل تدق الإنذارات الحرجة في الوضع الصامت؟',
   'On Android, yes. Monitors your team sets to Critical ring at alarm volume, even on silent, and in Do Not Disturb once you let Beep’s critical alerts override it. On iPhone, critical monitors arrive as normal notifications that follow your silent switch and Focus for now.':
@@ -1421,16 +1421,16 @@ export const arProductPagesDictionary: Record<string, string> = {
     'أعطِ شاشة مراقبة تصعيد وابلغ عن كل خطوة من الخطوات والأدوار والأدوار التي يقوم بها الناس بدورهم، على الفور أو بعد الانتظار الذي تختاره، حتى يعترف شخص ما بالتنبيه أو يحل. انشئ وحرر واحدد التصعيد من هاتفك.',
   'Appwrite Cloud, at a glance': 'Appwrite Cloud, at a glance',
   'Home shows what is firing, how Appwrite Cloud is doing, and two weeks of alerts by severity, with your projects one tap away. Switch organizations from the menu and everything follows.':
-    'البيت يظهر ما هو إطلاق النار، كيف يعمل Appwrite السحاب، وأسبوعان من التحذيرات من شدة، مع مشاريعك بعيداً عن الصنبور. بدّل المنظمات من القائمة وكل شيء يليها.',
+    'البيت يظهر ما هو إطلاق النار، كيف يعمل Appwrite السحاب، وأسبوعان من التحذيرات من شدة، مع مشاريعك بعيداً عن الصنبور. بدّل المؤسسات من القائمة وكل شيء يليها.',
   'Usage for every project': 'استخدام لكل مشروع',
   'Search and filter every project in the organization, with firing ones first. Open one for bandwidth, requests, storage, executions, and compute over the last day, week, or month, next to the databases, functions, sites, and users it holds.':
-    'ابحث وافرز كل مشروع في المنظمة مع اطلاق النار اولا. افتح واحد لعرض النطاق الترددي والطلبات والتخزين والإعدامات واحسب على مدى آخر يوم أو أسبوع أو شهر، بجانب قواعد البيانات والوظائف والمواقع والمستخدمين التي تحتفظ بها.',
+    'ابحث وافرز كل مشروع في المؤسسة مع اطلاق النار اولا. افتح واحد لعرض النطاق الترددي والطلبات والتخزين والإعدامات واحسب على مدى آخر يوم أو أسبوع أو شهر، بجانب قواعد البيانات والدوال والمواقع والمستخدمين التي تحتفظ بها.',
   'You choose what reaches you': 'أنت تختار ما يصل إليك',
   'Turn organizations and projects on or off, decide whether resolved alerts and Appwrite updates reach you, and mute a single noisy monitor. Your choices belong to your account, so they apply on every device and in the Console.':
-    'قم بتشغيل المنظمات والمشاريع أو إيقافها، و قرر ما إذا كانت الإنذارات المُحلة و تحديثات Appwrite تصلك، و أسكت جهاز مراقبة صاخب واحد. اختياراتك تعود إلى حسابك، لذا فإنها تطبق على كل جهاز وفي الكونسول.',
+    'قم بتشغيل المؤسسات والمشاريع أو إيقافها، و قرر ما إذا كانت الإنذارات المُحلة و تحديثات Appwrite تصلك، و أسكت جهاز مراقبة صاخب واحد. اختياراتك تعود إلى حسابك، لذا فإنها تطبق على كل جهاز وفي الكونسول.',
   'Quiet the noise while you fix it': 'اهدئي من الضوضاء بينما تصلحيها',
   'When one incident sends a burst of pushes, Home offers to snooze. Pause one organization or all of them for up to 24 hours. Alerts keep firing and showing in Beep, the Console, and email, and Beep tells you when notifications are back on.':
-    'عندما ترسل حادثة واحدة دفعة من الدفعات، تعرض البيت على الغفوة. أوقف منظمة واحدة أو كل واحدة منهم لمدة تصل إلى 24 ساعة. يستمر الإنذار بإطلاق النار وعرضه في بيب، و Console، و البريد الإلكتروني، و بيب يخبرك عندما تعود الإخطارات.',
+    'عندما ترسل حادثة واحدة دفعة من الدفعات، تعرض البيت على الغفوة. أوقف مؤسسة واحدة أو كل واحدة منهم لمدة تصل إلى 24 ساعة. يستمر الإنذار بإطلاق النار وعرضه في بيب، و Console، و البريد الإلكتروني، و بيب يخبرك عندما تعود الإخطارات.',
   'Ring through silent mode': 'حلقة من خلال وضع صامت',
   'On Android, monitors your team sets to Critical ring like an alarm, at alarm volume, even on silent, and in Do Not Disturb once you allow it. Everything else stays a normal notification.':
     'على الروبوت، يراقب فريقك يجهز إلى الحلقة الحرجة مثل الإنذار، عند مستوى الإنذار، حتى على الصمت، وفي لا تضايق بمجرد السماح بذلك. كل شيء آخر يبقى إخطار عادي. كل شيء آخر يبقى إخطار عادي.',
@@ -1524,7 +1524,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Snooze notifications while you look into it. Alerts keep showing here and in the console.':
     'إشعارات الخفيف بينما تنظرون في الأمر. الإنذارات تستمر في الظهور هنا وفي وحدة التحكم.',
   'Snooze notifications': 'إخطارات الخفيف',
-  'All organizations': 'جميع المنظمات',
+  'All organizations': 'جميع المؤسسات',
   'No notifications from Acme Inc until then, critical alerts included, on all your devices. Alerts still fire and show here, in the console and in email.':
     'لا إخطارات من شركة Acme Inc حتى ذلك الحين، بما في ذلك تنبيهات حرجة، على كل أجهزةك. الإنذارات لا تزال تطلق النار وتظهر هنا، في وحدة التحكم وفي البريد الإلكتروني.',
   'Cloud status': 'حالة السحابة',
@@ -1550,7 +1550,7 @@ export const arProductPagesDictionary: Record<string, string> = {
     'فشل فحص HTTP من api. checkout. example.com/v1/health: رمز الحالة غير المتوقع (503).',
   '[Critical] Budget at 100% on Acme Inc':
     'الميزانية [معادية] 100٪ على شركة Acme Inc',
-  '102% > 100% · Organization budget': '102% > 100% · ميزانية المنظمة',
+  '102% > 100% · Organization budget': '102% > 100% · ميزانية المؤسسة',
   'Reviews: AI code review for every pull request':
     'المراجعات: مراجعة رمز AI لكل طلب سحب',
   'Appwrite Reviews reviews every pull request on your Sites, Functions, and repositories on GitHub, GitLab, and Bitbucket. A summary, findings on the lines they concern, a verdict, and a merge confidence grade, on the same Git connection, Console, and bill as your deploys.':
@@ -1562,7 +1562,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Merge confidence on every review': 'دمج الثقة في كل استعراض',
   'Each finding checked before it posts': 'كلّ نتيجة تمّ فحصها قبل أن تُرسل',
   'Credits from your Appwrite plan': 'ائتمانات من خطة Appwrite الخاص بك',
-  'For new Sites and Functions': 'للمواقع والوظائف الجديدة',
+  'For new Sites and Functions': 'للمواقع والدوال الجديدة',
   'What is Appwrite Reviews?': 'ما هي مراجعات Appwrite؟',
   'Appwrite Reviews is AI code review built into Appwrite. It reviews every pull request on the repositories you turn it on for, and posts a summary, findings on the lines they concern, a verdict, and a merge confidence grade from S to F on the pull request, with the full review and its trace in the Console.':
     'Appwrite مراجعات هي مراجعة رمز AI التي بنيت في Appwrite. تستعرض كل طلب سحب على المستودعات التي تشغلها، وتنشر ملخصاً، والنتائج على الخطوط التي تهمها، والحكم، ودرجة الثقة المندمجة من S إلى F على طلب السحب، مع المراجعة الكاملة وتعقبها في الكونسول.',
@@ -1593,7 +1593,7 @@ export const arProductPagesDictionary: Record<string, string> = {
     'شغل المراجعات لمستودع، افتح طلب سحب، واحصل على ملخص، واكتشف، ودرجة ثقة مدمجة حيث تعمل بالفعل.',
   'On where your code already ships': 'على حيث رمزك بالفعل سفن',
   'Create a site or function from a repository and Review pull requests is already on. Turn it on for any other repository on GitHub, GitLab, or Bitbucket from the Repositories tab, one switch at a time or all at once.':
-    'أنشئ موقع أو وظيفة من مستودع و مراجعة طلبات سحب هو يعمل تشغيل الإيطالية إلى أيّ مستودع آخر GitHub أو GitLab أو Bitbucket من جدول Repositories a tab, مفتاح واحد في كل مرة أو كل مرة.',
+    'أنشئ موقع أو دالة من مستودع و مراجعة طلبات سحب هو يعمل تشغيل الإيطالية إلى أيّ مستودع آخر GitHub أو GitLab أو Bitbucket من جدول Repositories a tab, مفتاح واحد في كل مرة أو كل مرة.',
   'A review on every pull request': 'مراجعة لكل طلب سحب',
   'When a pull request opens or gets new commits, the reviewer posts one summary that it edits in place: what changed, a verdict, and a merge confidence grade from S to F, with the findings, a walkthrough, and what was fixed since the last review. New commits get an incremental review of just what changed.':
     'عندما يفتح طلب سحب أو يحصل على التزام جديد، ينشر مراجع الحسابات موجزاً واحداً يقوم بتحريره في مكانه: ما الذي تغير، حكم، و دمج درجة الثقة من S إلى F، مع النتائج، مرور مرور، وما تم إصلاحه منذ الاستعراض الأخير. يلتزم جديد بالحصول على مراجعة تدريجية لما تغير فقط.',
@@ -1622,12 +1622,12 @@ export const arProductPagesDictionary: Record<string, string> = {
   'From pull request to production, on one platform':
     'من سحب الطلب إلى الإنتاج، على منصة واحدة',
   'Reviews is part of the project that builds, hosts, and watches your app. The pull request it reviews deploys to Sites and Functions, Monitors watch what you merged, and Beep pages your phone when something needs you, all in one Console and on one bill.':
-    'المراجعات جزء من المشروع الذي يبني ويستضيف ويراقب تطبيقك. الطلب الذي يقوم باستعراضه ينشر إلى المواقع والوظائف، مراقبو المراقبة يراقبون ما دمجتم، و صفقوا لهاتفكم عندما يحتاجكم شيء، كل شيء في كونسول واحد وعلى فاتورة واحدة.',
+    'المراجعات جزء من المشروع الذي يبني ويستضيف ويراقب تطبيقك. الطلب الذي يقوم باستعراضه ينشر إلى المواقع والدوال، مراقبو المراقبة يراقبون ما دمجتم، و صفقوا لهاتفكم عندما يحتاجكم شيء، كل شيء في كونسول واحد وعلى فاتورة واحدة.',
   'Every finding includes a prompt to fix it with AI':
     'كلّ اكتشاف يتضمن سرعة لإصلاحه مع AIZ',
   'Get acme/storefront#482 to Tier S': 'أحضري الأكمي/المخزن إلى الإطار S',
   'Fix: a wrong password retries forever':
-    'اصلح: كلمة السر الخاطئة تُعيد كتابة إلى الأبد',
+    'اصلح: كلمة المرور الخاطئة تُعيد كتابة إلى الأبد',
   Gitea: '2 - غيتايا',
   'on src/mail/send.ts': 'على البريد/البريد/الرسائل المرسلة/الرسائل المرسلة',
   'Errors from sendEmail are swallowed':
@@ -1639,7 +1639,7 @@ export const arProductPagesDictionary: Record<string, string> = {
     'تم التأكيد في طابور البريد: فشل في إرسال الرسائل ثلاث مرات، ثم هبط في طابور الحروف الميتة. صرف هذا البحث.',
   'Settling a finding is free': 'تسوية أيّة نتيجة مجانية',
   'Reviews use your organization’s review credits.':
-    'المراجعات تستخدم أرصدة مراجعة منظمتك.',
+    'المراجعات تستخدم أرصدة مراجعة مؤسستك.',
   'Suggested change': 'التغيير المقترح',
   'Prompt to fix with AI': 'بسرعة لإصلاح مع AIZ',
   'Reply if this doesn’t apply.': 'رد إذا كان هذا لا ينطبق.',
@@ -1710,7 +1710,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Monitors: usage alerts and endpoint checks for your Appwrite project':
     'شاشات المراقبة: تنبيهات الاستخدام وفحوص نهاية نقطة النهاية لمشروع Appwrite الخاص بك',
   'Appwrite Monitors watch your project usage and your endpoints and alert you by email, in the Console, and on your phone when a metric crosses your threshold or a check fails. Escalate, acknowledge, and act on alerts with webhooks, functions, and MCP.':
-    'مراقبو Appwrite يراقبون استخدام مشروعك و نقاط النهاية الخاصة بك و ينبهونك بالبريد الإلكتروني، في الكونسول، وعلى هاتفك عندما يعبر متري عتبة الخاص بك أو فشل الشيك. أسرع، اعترف، واعمل على تنبيهات مع مقابس الويب، الوظائف، و MCP.',
+    'مراقبو Appwrite يراقبون استخدام مشروعك و نقاط النهاية الخاصة بك و ينبهونك بالبريد الإلكتروني، في الكونسول، وعلى هاتفك عندما يعبر متري عتبة الخاص بك أو فشل الشيك. أسرع، اعترف، واعمل على تنبيهات مع مقابس الويب، الدوال، و MCP.',
   'Know when your project needs you': 'أعرف متى يحتاجك مشروعك',
   'Appwrite Monitors watch your project usage and your endpoints, and tell you the moment a metric crosses your threshold or a check fails, by email, in the Console, and on your phone with Appwrite Beep.':
     'مراقبو Appwrite يراقبون استخدام مشروعك و نقاط النهاية الخاصة بك، و يخبرونك لحظة عبور متري لعتبتك أو فشل الشيك، بالبريد الإلكتروني، في الكونسول، وعلى هاتفك مع Appwrite بييب.',
@@ -1754,7 +1754,7 @@ export const arProductPagesDictionary: Record<string, string> = {
     'اختر مقياساً و الكونسول يرسم تاريخه الحقيقي خلف عتبة معطلة. اسحب الخط ، وقبل حفظه يخبرك كم مرة يمكن أن يطلق الشاشة على مدار الـ 12 ساعة إلى 30 يوماً الماضية ، مع كل خرق أحمر مظلل.',
   'Watch any number your project produces': 'راقب أي رقم ينتج مشروعك',
   'Requests, bandwidth, executions, realtime connections, active users, database reads and writes, storage, messages, webhooks, and more. Watch the whole project or a single database, bucket, function, or site, counted over 5 minutes to 30 days.':
-    'الطلبات، النطاق الترددي، الإعدامات، الاتصالات في الوقت الحقيقي، المستخدمين النشطين، قاعدة البيانات تقرأ وتكتب، التخزين، الرسائل، الهوك، وأكثر. راقب المشروع بأكمله أو قاعدة بيانات واحدة، حاوية التخزين، وظيفة، أو موقع واحد، تم عدها على مدى 5 دقائق إلى 30 يوما.',
+    'الطلبات، النطاق الترددي، عمليات التنفيذ، الاتصالات في الوقت الحقيقي، المستخدمين النشطين، قاعدة البيانات تقرأ وتكتب، التخزين، الرسائل، الهوك، وأكثر. راقب المشروع بأكمله أو قاعدة بيانات واحدة، حاوية التخزين، دالة، أو موقع واحد، تم عدها على مدى 5 دقائق إلى 30 يوما.',
   'Know when an endpoint stops answering':
     'أعرف متى تتوقف نقطة النهاية عن الإجابة',
   'On Appwrite Cloud, check an HTTP URL, a DNS record, a TCP port, or a mail server on the interval you choose. An HTTP check fails on any status outside 2xx, or when its certificate is about to expire, and you set the codes and the warning window.':
@@ -1770,12 +1770,12 @@ export const arProductPagesDictionary: Record<string, string> = {
     'The people a monitor notifies get an email with a button to pause it, a notification in the Console, and a push in Appwrite Beep with Acknowledge, Snooze, and Mute. Monitors set to Critical ring Android phones through silent mode.',
   'Alerts your code can act on': 'تحذيرات رمزك يمكن أن يعمل على أساس',
   'Every alert fires a project event when it opens and again when it is acknowledged or resolves. Send it to a webhook, trigger a function, or start from a template that posts to Slack, Discord, Microsoft Teams, or Google Chat, or pauses a function or site on a usage spike.':
-    'كل تنبيه يطلق حدث مشروع عندما يفتح ومرة أخرى عندما يتم الاعتراف به أو يحل. أرسله إلى موقع ويب هووك ، أطلق دالة ، أو ابدأ من قالب يعمل على Slack ، Discord ، Microsoft Groups ، أو Google chating ، أو توقف وظيفة أو موقع على ارتفاع في الاستخدام.',
+    'كل تنبيه يطلق حدث مشروع عندما يفتح ومرة أخرى عندما يتم الاعتراف به أو يحل. أرسله إلى موقع ويب هووك ، أطلق دالة ، أو ابدأ من قالب يعمل على Slack ، Discord ، Microsoft Groups ، أو Google chating ، أو توقف دالة أو موقع على ارتفاع في الاستخدام.',
   'Connect the Appwrite MCP server to Claude, Cursor, VS Code, or any MCP client. Your agent can create usage monitors and endpoint checks, list the alerts that are firing, and acknowledge them, and the same works from the server SDKs and the CLI.':
     'أوصل خادم Appwrite MCP إلى كلود، Cursor، VS رمز، أو أي عميل MCP. بإمكان وكيلك إنشاء شاشات استخدام وفحص نقطة النهاية، و قائمة التحذيرات التي تطلق، وتعرف عليها، ونفس الأعمال من الخادم SDKs و CLI.',
   'Budget alerts before the bill': 'الميزانية تنبه قبل مشروع القانون',
   'Set budget alerts in your organization’s billing settings and Monitors watches how much of your budget cap this cycle has used, with up to four thresholds and the cap itself at 100%. They reach you by email and on your phone.':
-    'ضبط الميزانية تنبيهات بوصة منظمة إعدادات و مراقبون مشاهدة مقدار من الميزانية سقف هذه الدورة إستعمل مع أعلى من أربع عتبات و الأعلى نفسه 100% هم وصول إلىكم بواسطة البريد الإلكتروني و على هاتفك.',
+    'ضبط الميزانية تنبيهات بوصة مؤسسة إعدادات و مراقبون مشاهدة مقدار من الميزانية سقف هذه الدورة إستعمل مع أعلى من أربع عتبات و الأعلى نفسه 100% هم وصول إلىكم بواسطة البريد الإلكتروني و على هاتفك.',
   'Appwrite MCP · OAuth, no API keys': 'Appwrite MCP  < OAuth، لا مفاتيح API',
   'Is anything firing on storefront-prod? If it is bandwidth, acknowledge it for me.':
     'هل هناك أي شيء يطلق على الواجهة الأمامية؟ إذا كان النطاق الترددي، فإعترف به لي.',
@@ -1811,13 +1811,13 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Ana Silva': 'آنا',
   'Ben Okafor': '(بن أوكافور)',
   'Project events': 'أحداث مشروع',
-  'Function template': 'دالة الوظيفة قوّال قوّال',
+  'Function template': 'دالة الدالة قوّال قوّال',
   'Alerts to chat': 'تنبيهات للدردشة',
   'Post alerts to Slack, Discord, Microsoft Teams, or Google Chat.':
     'تنبيهات بريدية إلى Slack، Discord، Microsoft Groups، أو Google دردشة.',
   'Pause on usage spike': 'توقف عند الاستخدام المسمار المسموع',
   'Turn off a function or site when its monitor fires.':
-    'أطفئ وظيفة أو موقع عندما تحترق مراقبته.',
+    'أطفئ دالة أو موقع عندما تحترق مراقبته.',
   Cloud: 'سحابة',
   'Requests and bandwidth': 'الطلبات و عرض النطاق الترددي',
   'Outbound bandwidth is above 5 GB':
@@ -1866,14 +1866,14 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Used by 1 monitor': 'يستخدم بواسطة مراقب واحد',
   '5 min': '5 دقائق',
   '15 min': '15 دقيقة',
-  'The project, a function, or a site': 'المشروع، وظيفة، أو موقع',
+  'The project, a function, or a site': 'المشروع، دالة، أو موقع',
   'The project or one database': 'المشروع أو قاعدة بيانات واحدة',
   'The project, a bucket, a database, a function, or a site':
-    'المشروع، حاوية التخزين، قاعدة بيانات، وظيفة، أو موقع',
+    'المشروع، حاوية التخزين، قاعدة بيانات، دالة، أو موقع',
   'One dedicated database': 'قاعدة بيانات واحدة مخصصة',
   'The whole project, bot traffic excluded':
     'المشروع بأكمله، حركة المرور الآلية استبعدت',
-  'Your organization, from billing settings': 'منظمتك من إعداد الفواتير',
+  'Your organization, from billing settings': 'مؤسستك من إعداد الفواتير',
   'Read and write IOPS': 'اقرأ واكتب IOPSZ',
   'Analytics events': 'حدثت تحليلات',
   'Analytics pageviews': 'تحليل الصفحات',
@@ -1899,7 +1899,7 @@ export const arProductPagesDictionary: Record<string, string> = {
   'Fixed, not dismissed': 'ثابت، لا يُفصل',
   Observe: 'المراقبة',
   Respond: 'رد على السؤال',
-  'One organization bill': 'مشروع قانون منظمة واحدة',
+  'One organization bill': 'مشروع قانون مؤسسة واحدة',
   'Same team and roles': 'نفس الفريق والأدوار',
   'No per-seat fees': 'لا رسوم لكل مقعد',
   '10 credits per review': '10 أرصدة دائنة لكل استعراض',

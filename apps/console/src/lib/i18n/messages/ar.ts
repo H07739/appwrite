@@ -16,7 +16,7 @@ export const arCatalog: EnCatalog = {
           'استخدم الأدوات نفسها في كل مشروع لعملائك.',
         solutionInnovationTeams: 'فرق الابتكار',
         solutionInnovationTeamsDescription:
-          'ابدأ بتجربة على Cloud، ثم انتقل إلى Enterprise إذا ناسبتك.',
+          'ابدأ بتجربة على Cloud، ثم انتقل إلى Enterprise إذا كانت مناسبة لاحتياجاتك.',
         solutionEnterpriseDescription: 'حدود ودعم ونشر حسب احتياجاتك.',
         enterprise: 'Enterprise',
         customers: 'العملاء',
@@ -57,8 +57,8 @@ export const arCatalog: EnCatalog = {
         createProjects: 'ليس لديك إذن لإنشاء مشاريع.',
         createDatabases: 'ليس لديك إذن لإنشاء قواعد بيانات.',
         createUsers: 'ليس لديك إذن لإنشاء مستخدمين.',
-        createBuckets: 'ليس لديك إذن لصنع حاوية التخزين',
-        createFunctions: 'ليس لديك إذن لخلق وظائف.',
+        createBuckets: 'ليس لديك إذن لإنشاء حاويات تخزين.',
+        createFunctions: 'ليس لديك إذن لإنشاء دوال.',
         createTopics: 'ليس لديك الإذن لإنشاء مواضيع الرسائل.',
         createFirewallRules: 'ليس لديك إذن لإنشاء قواعد جدار الحماية',
         createSites: 'ليس لديك إذن لإنشاء مواقع',
@@ -78,7 +78,7 @@ export const arCatalog: EnCatalog = {
         changelog: 'سجل التغييرات',
         admin: 'الإدارة',
         dashboard: 'لوحة التحكم',
-        impersonate: 'تصرّف بصفة المستخدم',
+        impersonate: 'الدخول بصفة المستخدم',
         hideHolidayDecorations: 'إخفاء زينة العطلات',
       },
       search: {
@@ -230,7 +230,7 @@ export const arCatalog: EnCatalog = {
         messaging: 'المراسلة',
         videos: 'الفيديو',
         sandboxes: 'البيئات المعزولة',
-        reviews: 'المراجعة',
+        reviews: 'المراجعات',
         sites: 'المواقع',
         distribution: 'التوزيع',
         activity: 'النشاط',
@@ -276,7 +276,7 @@ export const arCatalog: EnCatalog = {
   website: {
     home: {
       seoDescription:
-        'Appwrite هو منصة تطوير مفتوحة المصدر مع Auth، قواعد البيانات، التخزين، الوظائف، الرسائل، والمواقع. سحابة المصدر المفتوح للوكلاء والمطورين.',
+        'Appwrite منصة تطوير سحابية مفتوحة المصدر للوكلاء والمطوّرين، تشمل المصادقة وقواعد البيانات والتخزين والدوال والمراسلة واستضافة المواقع.',
       heroTitleLineOne: 'منصة سحابية مفتوحة المصدر',
       heroTitleLineTwo: 'للوكلاء والمطوّرين',
       heroTitleVariants: {
@@ -399,16 +399,15 @@ export const arCatalog: EnCatalog = {
           'انقل البيانات من خدمات خارجية أو بين Appwrite Cloud وبيئات الاستضافة الذاتية.',
         gdprTitle: 'GDPR',
         gdprDescription:
-          'دعم تدفق العمل والضمانات المتعلقة بالخصوصية في البيانات من أجل متطلبات GDPR.',
+          'دعم إجراءات العمل وضوابط خصوصية البيانات اللازمة لمتطلبات GDPR.',
         soc2Title: 'SOC 2',
         soc2Description:
-          'تشغيل البنية التحتية المصممة لمعايير الأمن والخصوصية العالية.',
+          'بنية تحتية مصمّمة لتلبية معايير عالية للأمان والخصوصية.',
         hipaaTitle: 'HIPAA',
         hipaaDescription:
-          'حماية البيانات الصحية الحساسة مع مراقبة المنتجات الأمنية أولا.',
+          'حماية البيانات الصحية الحسّاسة بضوابط أمان مدمجة في المنتج.',
         ccpaTitle: 'CCPA',
-        ccpaDescription:
-          'بناء مع ضوابط تساعد على حماية البيانات الحساسة للمستخدم.',
+        ccpaDescription: 'ضوابط تساعد على حماية بيانات المستخدمين الحسّاسة.',
       },
     },
     products: {
@@ -416,8 +415,8 @@ export const arCatalog: EnCatalog = {
         startBuilding: 'ابدأ البناء',
         viewDocs: 'عرض الوثائق',
         viewPricing: 'عرض الأسعار',
-        appStore: 'تنزيل على مخزن التطبيقات',
-        googlePlay: 'ضعها على Google العب',
+        appStore: 'التنزيل من App Store',
+        googlePlay: 'التنزيل من Google Play',
       },
       productNames: {
         auth: 'المصادقة',
@@ -436,84 +435,91 @@ export const arCatalog: EnCatalog = {
         reviews: 'المراجعات',
       },
       explore: {
-        title: 'استكشفوا Appwrite',
+        title: 'استكشف Appwrite',
         description:
-          'خدمات خلفية نمطية تشارك نفس المشروع، ونموذج الاذن، ولوحة التحكم.',
+          'خدمات خلفية مستقلة تعمل ضمن المشروع نفسه، بنموذج صلاحيات ولوحة تحكم موحّدين.',
       },
       navigation: {
         triggerLabel: 'المنتجات',
-        desktopTitle:
-          'منتجات من المنبر منتجات من منتجات المنبر منتجات من المنبر',
-        desktopSubtitle: 'بناء ونشر ومقياس على منصة خلفية واحدة',
+        desktopTitle: 'منتجات المنصّة',
+        desktopSubtitle:
+          'طوّر تطبيقاتك وانشرها ووسّع نطاقها على منصّة خلفية واحدة',
         newLabel: 'جديد',
         categories: {
           build: 'بناء',
           deploy: 'نشر',
           protect: 'الحماية',
-          observeAndProtect: 'راقب واحمي',
+          observeAndProtect: 'المراقبة والحماية',
         },
         items: {
-          authTagline: 'Email, OAuth, SMS, MFA, teams, and sessions.',
+          authTagline:
+            'البريد الإلكتروني وOAuth والرسائل النصية والمصادقة متعددة العوامل والفرق والجلسات.',
           databasesTagline:
-            'أديرت PostgreSQL، جداول DB، وثائق DocumentDB، VctursDB، MySQL.',
-          postgresTagline: 'أدارت PostgreSQL مع تجميع، نسخ طبق الأصل، و PITR.',
-          storageTagline: 'ارفع، حوّل، و سلم الملفات على CDN.',
+            'قواعد PostgreSQL مُدارة، وTablesDB وDocumentsDB وVectorsDB وMySQL.',
+          postgresTagline:
+            'خدمة PostgreSQL مُدارة تدعم تجميع الاتصالات والنسخ المتماثلة والاستعادة إلى نقطة زمنية.',
+          storageTagline: 'ارفع الملفات وحوّلها وقدّمها عبر شبكة CDN.',
           functionsTagline:
-            'الـ APIs، وظائف creon، و معالجي الأحداث على نطاق واسع.',
+            'واجهات API ومهام cron ومعالجات الأحداث على نطاق واسع.',
           messagingTagline:
-            'البريد الإلكتروني، SMS، والضغط مع المواضيع والأهداف.',
-          videosTagline: 'مكيف HLS، DASH، و CMAF الجداول مع العناوين الفرعية.',
-          sitesTagline: 'ستاتيك، SSR، و CSR ينتشر من غيت.',
+            'البريد الإلكتروني والرسائل النصية والإشعارات الفورية، مع مواضيع ووجهات للإرسال.',
+          videosTagline: 'بثّ متكيّف عبر HLS وDASH وCMAF مع ترجمة نصية.',
+          sitesTagline: 'نشر المواقع الثابتة ومواقع SSR وCSR من Git.',
           realtimeName: 'التحديث الفوري',
-          realtimeTagline: 'أحداث حية، قنوات، وحضور.',
+          realtimeTagline: 'أحداث فورية وقنوات وحالة حضور المستخدمين.',
           agentName: 'الوكيل',
-          agentTagline: 'دردشة لتفتيش مشروعك واتخاذ الإجراءات المعتمدة.',
-          zeroTagline: 'مشروع حقيقي لك أو لوكيلك، لا توقيع.',
+          agentTagline:
+            'تحاوَر مع الوكيل لفحص مشروعك وتنفيذ الإجراءات التي توافق عليها.',
+          zeroTagline: 'أنشئ مشروعًا لك أو لوكيلك من دون إنشاء حساب.',
           domainsName: 'النطاقات',
-          domainsTagline: 'ابحثوا عن المجالات و اشترواها و نقلوها و اديروها',
-          analyticsTagline: 'تحليل بدون كوكيلات بنيت في مواقعك و أوث',
-          monitorsTagline: 'تنبيهات عن عتبات الاستخدام و نقاط النهاية الفاشلة',
-          beepTagline: 'تنبيهات و استخدام من كل مشروع على هاتفك',
+          domainsTagline: 'ابحث عن النطاقات واشترها وانقلها وأدرها.',
+          analyticsTagline:
+            'تحليلات للمواقع والمصادقة من دون ملفات تعريف الارتباط.',
+          monitorsTagline:
+            'تنبيهات عند بلوغ حدود الاستخدام أو تعطّل نقاط النهاية.',
+          beepTagline: 'تابع التنبيهات والاستخدام لجميع مشاريعك من هاتفك.',
           firewallName: 'جدار الحماية',
           firewallTagline:
-            'قواعد المشروع لإنكار، وتقييد الأسعار، وإعادة توجيه حركة المرور.',
-          reviewsTagline: 'AI مراجعة رمزية على كل طلب سحب، بجانب نشراتك.',
+            'قواعد لحظر الطلبات أو تحديد معدلها أو إعادة توجيهها على مستوى المشروع.',
+          reviewsTagline:
+            'مراجعة الشفرة بالذكاء الاصطناعي لكل طلب دمج، إلى جانب عمليات النشر.',
           advisorName: 'المستشار',
-          advisorTagline: 'الأمن و الرؤى عن الأداء.',
+          advisorTagline: 'معلومات عن الأمان والأداء.',
         },
       },
       tools: {
-        headingTitle: 'أدوات بنيت للمطورين والوكلاء',
+        headingTitle: 'أدوات للمطوّرين والوكلاء',
         headingDescription:
-          'API- أولاً بالتصميم. استخدم الكونسول، والزمن الحقيقي، وSDKs، وCLI، وZTerraform، وMCP، ومهارات الوكيل في نفس المشروع.',
-        developerExperienceTitle: 'خبرة المطورين والوكلاء',
-        developerExperienceFallbackCaption: 'A نموذجي تكامل في TypeScript.',
-        everythingApiTitle: 'Everything is an API',
+          'واجهات API أساس المنصّة. استخدم لوحة التحكم والتحديث الفوري وحزم SDK وCLI وTerraform وMCP ومهارات الوكيل في المشروع نفسه.',
+        developerExperienceTitle: 'تجربة المطوّرين والوكلاء',
+        developerExperienceFallbackCaption:
+          'مثال على التكامل باستخدام TypeScript.',
+        everythingApiTitle: 'لكل خدمة واجهة API',
         everythingApiDescription:
-          'REST, GraphQL, و SDKS لكل خدمة. التشغيل الآلي والتكامل بدون تدفق عمل فقط بدون وحدة تحكم.',
+          'واجهات REST وGraphQL وحزم SDK لكل خدمة. أتمت الإجراءات واربط الأدوات دون الحاجة إلى لوحة التحكم.',
         consoleTitle: 'لوحة التحكم',
         consoleDescription:
-          'إدارة كل خدمة في مشروعك من كونسول موحد. الوصول الأمثل للوحة المفاتيح ومركز القيادة يبقيك تتحرك بسرعة.',
-        commandCenter: 'مركز القيادة',
+          'أدر جميع خدمات مشروعك من لوحة تحكم موحّدة. تنقّل بسرعة باستخدام لوحة المفاتيح وCommand Center.',
+        commandCenter: 'Command Center',
         realtimeTitle: 'التحديث الفوري',
         realtimeDescription:
-          'يشارك في الأحداث الحية ويتفاعل مع التغيرات كلما حدثت.',
+          'اشترك في الأحداث الفورية واستجب للتغييرات عند حدوثها.',
         mcpTitle: 'MCP',
         mcpDescription:
-          'اتصل بـ AI إلى مشروع Appwrite الخاص بك، APIs، و Docs من خلال خادم واحد بعيد MCP.',
-        terraformTitle: 'تيراforforم',
+          'اربط وكلاء الذكاء الاصطناعي بمشروع Appwrite وواجهات API والوثائق عبر خادم MCP بعيد واحد.',
+        terraformTitle: 'Terraform',
         terraformDescription:
-          'إدارة البنية التحتية Appwrite كرمز مع مقدم الخدمة الرسمي.',
+          'أدر البنية التحتية في Appwrite على هيئة شفرة باستخدام المزوّد الرسمي.',
         agentSkillsTitle: 'مهارات الوكيل',
         agentSkillsDescription:
-          'أعطِ عملاء AI SDK معرفة دقيقة بخدمات Appwrite و APIs.',
-        sdksTitle: '(س.د.ك)',
-        sdksDescriptionPrefix: 'العميل و الخادم لـ منصات فريقك يستخدم.',
-        sdksDescriptionSuffix:
-          'الـ رسمي SDKs متوفّر عبر العميل و خادم وقت التشغيل.',
+          'وفّر لوكلاء الذكاء الاصطناعي معلومات دقيقة عن حزم SDK وخدمات Appwrite وواجهات API.',
+        sdksTitle: 'حزم SDK',
+        sdksDescriptionPrefix:
+          'حزم SDK للعميل والخادم للمنصّات التي يستخدمها فريقك.',
+        sdksDescriptionSuffix: 'حزمة SDK رسمية لبيئات تشغيل العميل والخادم.',
         cliTitle: 'CLI',
         cliDescription:
-          'نشر الموارد، إدارة المشاريع، وتوليد أجهزة SDK من محطتك الطرفية.',
+          'انشر الموارد وأدر المشاريع وولّد حزم SDK ذات أنواع محدّدة من الطرفية.',
       },
     },
   },

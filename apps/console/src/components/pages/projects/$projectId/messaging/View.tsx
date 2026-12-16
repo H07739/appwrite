@@ -716,7 +716,7 @@ export function View() {
                                       />
                                     ) : (
                                       <span className="text-[12px] text-muted-foreground/50 italic">
-                                        N/A
+                                        {t('N/A')}
                                       </span>
                                     )}
                                   </Link>
@@ -737,7 +737,7 @@ export function View() {
                                       />
                                     ) : (
                                       <span className="text-[12px] text-muted-foreground/50 italic">
-                                        N/A
+                                        {t('N/A')}
                                       </span>
                                     )}
                                   </Link>
@@ -850,7 +850,7 @@ export function View() {
                                     />
                                   ) : (
                                     <span className="text-[12px] text-muted-foreground/50 italic">
-                                      N/A
+                                      {t('N/A')}
                                     </span>
                                   )}
                                 </Link>

@@ -25,7 +25,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   '12 providers, topics, and scheduling':
     '12 من مقدمي الخدمات والمواضيع والجدول الزمني',
   '12,403 users': '403 12 مستخدمين',
-  '12.4 GB across 6 buckets': '12.4 غيغا بايت عبر 6 دلاءات',
+  '12.4 GB across 6 buckets': '12.4 غيغابايت في 6 حاويات تخزين',
   '15 credits each': '15 دائنا لكل منها',
   '150GB and 2TB': '150GB و 2TB',
   '150GB storage and 2TB bandwidth, separately':
@@ -51,7 +51,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   '50 per project on Pro': '50 لكل مشروع في برو برو',
   '500 connections and 6M messages on Pro': '500 اتصال و 6M رسائل على Pro Pro',
   '50K MAU, 2 projects': '50K MAU، مشروعان',
-  '750K executions per month': '750 ألف حالة إعدام شهريا',
+  '750K executions per month': '750 ألف عملية تنفيذ شهريًا',
   '75K MAU, 2 projects': '75K MAU، مشروعان',
   'A Neon strength': 'قوة نيون',
   'A bill you can actually cap': 'فاتورة يمكنك أن تُنهيها في الواقع',
@@ -66,7 +66,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'APIs, cron jobs, and event handlers in 13+ runtimes.':
     'APIs، وظائف الكرون، وعاملي الأحداث في 13+ وقت تشغيل.',
   'AWS regions for Functions and Object Storage':
-    'مناطق AWS للوظائف وتخزين الأجسام',
+    'مناطق AWS للدوال وتخزين الأجسام',
   'About $39/mo': 'حوالي 39 دولاراً/مو',
   'About 150GB': 'حوالي 150 جي بي',
   'Access control': 'مراقبة الدخول',
@@ -144,9 +144,9 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Auth, data model, and function boundaries compared.':
     'Auth، نموذج البيانات، وحدود الدالة مقارنة.',
   'Auth, database, and functions in the same project':
-    'أَمْثُلْ، قاعدة بيانات، ووظائف في نفس المشروعِ',
+    'أَمْثُلْ، قاعدة بيانات، ودوال في نفس المشروعِ',
   'Auth0 deployment options': 'خيارات النشر',
-  'Auth0 password hash export': '(أوثلا) كلمة السر (هش) تصدير تصدير',
+  'Auth0 password hash export': '(أوثلا) كلمة المرور (هش) تصدير تصدير',
   'Auth0 plan update': 'تحديث خطة أوث0',
   'Auth0 pricing': 'أوثن) )',
   'Auth0 stops at identity. In Appwrite, the same users, teams, roles, and labels decide who can read a row, download a file, run a function, or receive a realtime event.':
@@ -172,9 +172,9 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Border radius': 'نصف قطر الحدود',
   'Both Pro plans start at $25/mo, and dedicated database compute starts at $10/mo on both. Appwrite Pro includes twice the monthly active users (200K vs 100K), eight times the bandwidth (2TB vs 250GB), and unlimited Sites, so you can drop a separate frontend host.':
     'كلا مخططي Pro يبدأان بـ 25 دولار/مو، وقاعدة البيانات المخصصة تبدأ بـ 10 دولارات/مو على كلا الخطتين. Appwrite Pro تشمل ضعف عدد المستخدمين النشطين شهريا (200K مقابل 100K)، وثمانية أضعاف النطاق الترددي (2TB مقابل 250GB)، والمواقع غير المحدودة، حتى يمكنك إسقاط مضيف واجهة منفصلة.',
-  'Breached password check': 'تمّ اختراق كلمة السرّ',
-  'Breached password check on': 'تمّت الخرق بـ كلمة السرّ',
-  'Breached password detection': 'إختراق كشف كلمة السر',
+  'Breached password check': 'تمّ اختراق كلمة المرورّ',
+  'Breached password check on': 'تمّت الخرق بـ كلمة المرورّ',
+  'Breached password detection': 'إختراق كشف كلمة المرور',
   'Bring the whole backend.': 'أحضري الطرف الخلفي بأكمله',
   'Bring your Firebase project home': 'أحضر مشروعك لقاعدة الإطفاء إلى المنزل',
   'Bring your Supabase project with you': 'أحضر مشروعك لـ "سوباس" معك',
@@ -187,7 +187,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Build reactive apps on an open platform':
     'بناء تطبيقات تفاعلية على منصة مفتوحة',
   'Build settings, environment variables, and domains, step by step.':
-    'بناء الإعدادات، المتغيرات البيئية، و المجالات، خطوة بخطوة.',
+    'بناء الإعدادات، المتغيرات البيئية، و النطاقات، خطوة بخطوة.',
   'CORS that already knows your site': 'CORS الذي يعرف موقعك بالفعل',
   'Calling external APIs': 'أتصل بـ(آي بي إس) الخارجية',
   'Can Appwrite be the identity provider for my own apps?':
@@ -199,7 +199,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Can I migrate from Supabase to Appwrite?':
     'Can I migrate from Supabase to Appwrite?',
   'Can I migrate users from Auth0 without forcing password resets?':
-    'هل يمكنني أن أهاجر المستخدمين من أوث0 بدون أن أُجبر على إعادة ضبط كلمة السر؟',
+    'هل يمكنني أن أهاجر المستخدمين من أوث0 بدون أن أُجبر على إعادة ضبط كلمة المرور؟',
   'Can I run Appwrite on my own servers?':
     'هل يمكنني تشغيل Appwrite على خوادم بلدي الخاصة؟',
   'Can I self-host Appwrite Auth?': 'Can I self-host Appwrite Auth?',
@@ -217,7 +217,7 @@ export const arAlternativesDictionary: Record<string, string> = {
     'تم تحميل 5 جي بي لكل ملف على برو، واستؤنف بعد إسقاط الاتصال.',
   'Client SDKs and emulators only': 'العميل (س.د.ك) و المحاكاة فقط',
   'Cloud Firestore pricing': 'تسعير "الموقد الحارق" الغيوم',
-  'Cloud Functions quotas': '(ج) وظائف السحب',
+  'Cloud Functions quotas': '(ج) دوال السحب',
   'Cloudinary counts': 'السحب يُحسب',
   'Cloudinary equivalent': 'المعادل الغيومي',
   'Cloudinary is a dedicated media platform. Appwrite Storage is media handling built into your backend.':
@@ -230,13 +230,13 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Community supported, one project per instance':
     'دعم المجتمع المحلي، مشروع واحد لكل حالة على حدة',
   'Compare Appwrite Auth and Auth0. 75K monthly active users free, 200K on Pro, MFA and password policies included, open source and self-hostable.':
-    'مقارنة Appwrite Auth و Auth0. 75K شهرياً مجاناً مستخدمون نشطون، 200K على Pro، MFA، والسياسات الخاصة بكلمة السر تشمل المصدر المفتوح و استضافة ذاتية.',
+    'مقارنة Appwrite Auth و Auth0. 75K شهرياً مجاناً مستخدمون نشطون، 200K على Pro، MFA، والسياسات الخاصة بكلمة المرور تشمل المصدر المفتوح و استضافة ذاتية.',
   'Compare Appwrite Sites and Vercel. Host Next.js, Nuxt, SvelteKit, and more next to first-party auth, databases, storage, and functions. No per-seat pricing.':
-    'قارن مواقع Appwrite و Vercel. مضيف Next.js, Nuxt, SvelteKit, وأكثر قرب فتحات الطرف الأول، قواعد البيانات، التخزين، والوظائف. لا تسعير لكل مقعد.',
+    'قارن مواقع Appwrite و Vercel. مضيف Next.js, Nuxt, SvelteKit, وأكثر قرب فتحات الطرف الأول، قواعد البيانات، التخزين، والدوال. لا تسعير لكل مقعد.',
   'Compare Appwrite and Firebase. The same all-in-one backend, open source and self-hostable, with budget caps, readable permissions, and a free migration tool.':
     'قارن Appwrite و Firebase. نفس الطرف الخلفي في واحد، المصدر المفتوح، و المضيف الذاتي، مع سقف الميزانية، أذون مقروءة، و أداة الهجرة الحرة.',
   'Compare Appwrite and Supabase. Both are open source. Appwrite adds web hosting, messaging, simple permissions, and functions in 13+ runtimes on one platform.':
-    'قارن Appwrite و Subases. كلاهما مفتوح المصدر. Appwrite يضيف الاستضافة على الشبكة، الرسائل، التصاريح البسيطة، و الوظائف في 13+ أوقات التشغيل على منصة واحدة.',
+    'قارن Appwrite و Subases. كلاهما مفتوح المصدر. Appwrite يضيف الاستضافة على الشبكة، الرسائل، التصاريح البسيطة، و الدوال في 13+ أوقات التشغيل على منصة واحدة.',
   Compared: 'مقارنة بـمقر',
   'Compute and realtime': 'إحسب و الآني',
   'Compute credits on paid plans':
@@ -246,7 +246,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Connect with psql, pgAdmin, Prisma, Drizzle, or any driver. Your schema, migrations, roles, and extensions are standard PostgreSQL, so you can leave the same way you arrived: pg_dump.':
     'اتصل مع psql، pgAdmin، بريسما، دريزل، أو أي سائق. مخططك، الهجرة، الأدوار، والإمتدادات هي قياسية PostgreSQL، لذا يمكنك أن تغادر بنفس الطريقة التي وصلت بها: pg_dump.',
   'Connect your Git repository to a new site, pick the framework preset, copy your environment variables, and point your domain at Appwrite. The migration guide covers build settings, environment variables, and domains.':
-    'أوصل مستودعك إلى موقع جديد، اختر المجموعة المسبقة للإطار، نسخ متغيرات البيئة، واشير المجال عند Appwrite. دليل الهجرة يغطي إعدادات البناء، متغيرات البيئة، والمجالات.',
+    'أوصل مستودعك إلى موقع جديد، اختر المجموعة المسبقة للإطار، نسخ متغيرات البيئة، واشير النطاق عند Appwrite. دليل الهجرة يغطي إعدادات البناء، متغيرات البيئة، والنطاقات.',
   'Connections and messages': 'الاتصالات والرسائل',
   'Containers for SSR, automatic API keys, and built-in CORS trust.':
     'حاويات لـ SSR، أوتوماتيكية API مفاتيح و داخل CORS ثقة.',
@@ -258,7 +258,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Convex Professional is $25 per developer per month, so cost grows with headcount. Appwrite Pro starts at $25/mo for the whole organization with unlimited members.':
     'Convex Professional is $25 per developer per month, so cost grows with headcount. Appwrite Pro starts at $25/mo for the whole organization with unlimited members.',
   'Convex Professional is priced per developer. Appwrite Pro covers your whole organization with unlimited members, so adding a teammate is free.':
-    'المحترفون يُقدرون سعر المطور. Appwrite Pro تغطي كامل منظمتك مع أعضاء غير محدودين، لذا إضافة زميلة الفريق مجانية.',
+    'المحترفون يُقدرون سعر المطور. Appwrite Pro تغطي كامل مؤسستك مع أعضاء غير محدودين، لذا إضافة زميلة الفريق مجانية.',
   'Convex authentication': 'مُحال توثيق',
   'Convex has a thoughtful developer experience and a loyal community. It may suit you better if these ring true.':
     'كونفكس لديه خبرة مطور و مجتمع مخلص قد يناسبك أكثر إذا كانت هذه الحلقة صحيحة',
@@ -276,7 +276,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Create a project, import from Supabase, and deploy your frontend next to your backend.':
     'إنشاء مشروع استيراد من و نشر واجهة إلى الخلف.',
   'Create a service account in Google Cloud, upload its JSON key in the Appwrite Console, and choose what to import. Users, top-level Firestore collections, and Storage files move in the background, and migration usage does not count toward your Appwrite Cloud bill. Cloud Functions are rewritten in any Appwrite runtime.':
-    'إنشاء خدمة حساب بوصة Google كلاود تحميل JSON مفتاح بوصة Appwrite كونسول و اختيار إلى استيراد مستخدمون أعلى مستوى مُتَحَلّل الإطفاء ملفات بوصة الخلفية و مُستخدَم ليس حساب إلى Appwrite سحابة مشروع قانون سحابة الوظائف هو بوصة أي Appwrite تشغيل وقت.',
+    'إنشاء خدمة حساب بوصة Google كلاود تحميل JSON مفتاح بوصة Appwrite كونسول و اختيار إلى استيراد مستخدمون أعلى مستوى مُتَحَلّل الإطفاء ملفات بوصة الخلفية و مُستخدَم ليس حساب إلى Appwrite سحابة مشروع قانون سحابة الدوال هو بوصة أي Appwrite تشغيل وقت.',
   'Create users with the Users API and their existing bcrypt hashes.':
     'أنشئ مستخدمين مع المستخدمين API و هم مُتَحَلِّقون.',
   'Cron and event triggers': '(كرون) و الحدث يُثيران',
@@ -285,10 +285,10 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Cumulative spend rises during a traffic spike and keeps growing past the budget.':
     'ويرتفع الإنفاق التراكمي خلال ارتفاع حركة المرور ويستمر في النمو بعد الميزانية.',
   'Custom domain and token auth start on Advanced':
-    'المجال المخصص وابدأ بتمرير الرمز على المتقدم',
-  'Custom domains and TLS': 'المجالات المخصصة و TLSZ',
+    'النطاق المخصص وابدأ بتمرير الرمز على المتقدم',
+  'Custom domains and TLS': 'النطاقات المخصصة و TLSZ',
   'Custom domains, TLS, and domain purchase':
-    'المجالات المخصصة، TLS، وشراء النطاقات',
+    'النطاقات المخصصة، TLS، وشراء النطاقات',
   'Cut over': 'اقطع على قطعة',
   'Dart is experimental': '(دارت) هو تجربة تجريبية',
   'Data and access': 'البيانات والوصول',
@@ -296,7 +296,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Data listeners': 'مستمعو البيانات',
   'Database and channels': 'قاعدة بيانات وقنوات',
   'Database, storage, functions, and hosting':
-    'قاعدة البيانات والتخزين والوظائف والاستضافة',
+    'قاعدة البيانات والتخزين والدوال والاستضافة',
   'Databases with SDKs': 'قواعد بيانات مع SDKSS',
   'Dedicated Postgres vs. serverless databases: Which one should developers choose?':
     ':: أي واحد من المطورين ينبغي أن يختار؟',
@@ -318,7 +318,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Deploy the frontend.': 'انشروا الجبهة الأمامية',
   Deploys: 'ينشر',
   'Deploys are not metered, and the backend is included.':
-    'ولا يتم تطعيم مواقع الانتشار، وقد أدرجت الطرف الخلفي.',
+    'ولا يتم تطعيم مواقع النشر، وقد أدرجت الطرف الخلفي.',
   'Developers who deploy': 'المطورون الذين ينشرون',
   'Direct or through the built-in pooler': 'مباشرة أو من خلال المسبح الداخلي',
   'Do I need to learn a rules language?': 'هل أحتاج لتعلم لغة القواعد؟',
@@ -338,8 +338,8 @@ export const arAlternativesDictionary: Record<string, string> = {
     'كل كلمة مرور يعاد ضبطها مع Argon2 على التوقيع الناجح التالي.',
   'Email alerts and autoscaling limits':
     'إنذارات البريد الإلكتروني و الحد من التكميل الآلي',
-  'Email and password': 'البريد الإلكتروني وكلمة السر',
-  'Email code': 'الرمز البريدي الإلكتروني',
+  'Email and password': 'البريد الإلكتروني وكلمة المرور',
+  'Email code': 'رمز البريد الإلكتروني',
   'Email me a magic link': 'أرسل ليّ بريداً إلكترونياً وصلة سحرية',
   'Email users when a new session starts':
     'البريد الإلكتروني للمستخدمين عندما تبدأ جلسة جديدة',
@@ -366,7 +366,7 @@ export const arAlternativesDictionary: Record<string, string> = {
     'كل إنتاج يتم نشره على خطة ائتمانية للصافي يكلف 15 قرضاً، لذا فإن الإصلاحات الصغيرة تضاف. في مواقع Appwrite، النشر جزء من الخطة. البنايات محدودة المدة، وليس بالعد.',
   'Every supported language and version.': 'كل لغة و نسخة مدعمة',
   'Everything you liked about Firebase (auth, databases, storage, functions, messaging, realtime, and hosting) on an open-source platform you can run anywhere, with a bill you can cap.':
-    'كل شيء أحببته في قاعدة فايربيلز (القذرة، قواعد البيانات، التخزين، الوظائف، الرسائل، الوقت الحقيقي، والاستضافة) على منصة مفتوحة المصدر يمكنك تشغيلها في أي مكان، مع فاتورة يمكنك أن تُنهيها.',
+    'كل شيء أحببته في قاعدة فايربيلز (القذرة، قواعد البيانات، التخزين، الدوال، الرسائل، الوقت الحقيقي، والاستضافة) على منصة مفتوحة المصدر يمكنك تشغيلها في أي مكان، مع فاتورة يمكنك أن تُنهيها.',
   'Excludes Marketplace integrations':
     'لا يشمل التكاملات في سوق الأوراق المالية',
   'Explore Appwrite Auth': 'استكشفوا Appwrite AuthZ',
@@ -374,7 +374,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Explore Appwrite Sites': 'استكشف مواقع Appwrite',
   'Explore Appwrite Storage': 'Explore Appwrite Storage',
   'Explore managed PostgreSQL': 'تمّت إدارة استكشاف PostgreSQLZ',
-  'Export password hashes': 'صدّر كلمة السر هاشيشس',
+  'Export password hashes': 'صدّر كلمة المرور هاشيشس',
   'Face and subject aware': 'وجهاً وموضوعاً واعيين',
   'Face detection first, then saliency, with open models.':
     'كشف الوجه أولاً، ثمّ الرواية، مع نماذج مفتوحة.',
@@ -416,13 +416,13 @@ export const arAlternativesDictionary: Record<string, string> = {
   'From actions only': 'من الأعمال فقط',
   'From actions only, results are not reactive':
     'ومن خلال الإجراءات فقط، لا تكون النتائج ردة الفعل',
-  'From any function': 'من أي وظيفة',
+  'From any function': 'من أي دالة',
   'From the Users API with an API key': 'من المستخدمين API مع مفتاح API',
   'Frontend cloud': 'سحابة الجبهة الأمامية',
   'Frontend hosting': 'استضافة واجهة الاستضافة',
   'Frontend hosting with the backend in the same project.':
     'الاستضافة الأمامية مع الطرف الخلفي في نفس المشروع.',
-  'Function calls': 'الوظيفة تدعو إلى',
+  'Function calls': 'الدالة تدعو إلى',
   'Function runtime': 'وقت التشغيل التشغيلي الوظيفي',
   'Function runtimes': 'أوقات تشغيل المهام الوظيفية',
   'Functions on the free plan': 'مهام الخطة الحرة',
@@ -458,7 +458,7 @@ export const arAlternativesDictionary: Record<string, string> = {
     'كيف يمكن لمؤشرات " نيتيليف " أن تقارن مع تسعير Appwrite؟',
   'How does pricing compare for a team?': 'كيف يقارن السعر بفريق؟',
   'How password hashing algorithms keep your data safe':
-    'كيف أن خوارزميات الخوض في كلمة السر تحافظ على سلامة بياناتك',
+    'كيف أن خوارزميات الخوض في كلمة المرور تحافظ على سلامة بياناتك',
   'How to host SSR web apps on Appwrite Sites':
     'How to host SSR web apps on Appwrite Sites',
   'How we reduced cold start times on Appwrite Sites':
@@ -542,7 +542,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Model it with tables and RLS': 'نموذج مع الجداول و RLSZ',
   'Monthly active users on Pro': 'مستخدمون نشطون شهرياً على برنامج Pro Pro',
   'Move Edge Functions to any runtime, then deploy your frontend with Sites.':
-    'حرك وظائف الحافة إلى أي وقت تشغيل ثم ضع واجهتك الأمامية مع المواقع.',
+    'حرك دوال الحافة إلى أي وقت تشغيل ثم ضع واجهتك الأمامية مع المواقع.',
   'Move your frontend next to your backend':
     'حرك واجهتك الأمامية بجانب الطرف الخلفي',
   'Moving over is mostly a rename. Here is where each piece of your Firebase project lands in Appwrite.':
@@ -560,7 +560,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'No. Appwrite permissions are role strings on tables, rows, buckets, and files, such as any user, a specific user, a team, or a team role. Set them from the Console or the SDK, and they apply to every API and to Realtime.':
     'لا Appwrite أذون هي دور دور على الجداول، الصفوف، حاويات التخزين، والملفات، مثل أي مستخدم، مستخدم محدد، فريق، أو دور فريق. ضعها من الكونسول أو SDK، وتنطبق على كل API. وعلى ريال تايم.',
   'No. Appwrite supports the modified scrypt hashes Firebase uses, so imported email and password users keep signing in with their existing passwords. Users who signed in with an OAuth provider sign in again with the same provider.':
-    'لا Appwrite يدعم استخدامات Hashes Fierbase المعدلة، لذا فإن مستخدمي البريد الإلكتروني وكلمة السر المستوردين يستمرون بالتوقيع مع كلمات السر الموجودة. المستخدمون الذين وقعوا مع مزود OAuth يوقعون مرة أخرى مع نفس المورد.',
+    'لا Appwrite يدعم استخدامات Hashes Fierbase المعدلة، لذا فإن مستخدمي البريد الإلكتروني وكلمة المرور المستوردين يستمرون بالتوقيع مع كلمات المرور الموجودة. المستخدمون الذين وقعوا مع مزود OAuth يوقعون مرة أخرى مع نفس المورد.',
   'Node.js and Python': 'Node.js and Python',
   'Node.js, Python, Go, Dart, PHP, and more':
     'Node.js, Python, Go, Dart, PHP, and more',
@@ -585,9 +585,9 @@ export const arAlternativesDictionary: Record<string, string> = {
   'One budget cap': 'حد أقصى واحد للميزانية',
   'One credit balance': 'رصيد دائن واحد',
   'One organization-wide budget cap':
-    '1 - حد أقصى واحد للميزانية على نطاق المنظمة ككل',
+    '1 - حد أقصى واحد للميزانية على نطاق المؤسسة ككل',
   'One organization-wide cap on Pro. Your team gets emails as usage approaches it, and automatic scaling stops when you reach it.':
-    'على نطاق المنظمة على Pro. فريقك يتلقى رسائل إلكترونية بينما يقترب الاستخدام منه، و يتوقف التدرج الآلي عندما تصل إليه.',
+    'على نطاق المؤسسة على Pro. فريقك يتلقى رسائل إلكترونية بينما يقترب الاستخدام منه، و يتوقف التدرج الآلي عندما تصل إليه.',
   'One permission model across the REST API, Realtime, and every SDK.':
     'نموذج إذن واحد عبر REST API، وريال تايم، وكل SDK.',
   'One plan for your whole backend and hosting.':
@@ -604,8 +604,8 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Optionally keep Auth0 as an OAuth provider in Appwrite during the switch.':
     'اختيارياً أبقِ Auth0 كa OAuth مزود في Appwrite أثناء المفتاح.',
   'Organization-wide, on Pro':
-    'على نطاق المنظمة، بشأن Pro Pro على نطاق المنظومة،',
-  'Organizations, capped by plan': 'منظمات، حدها الأقصى حسب الخطة',
+    'على نطاق المؤسسة، بشأن Pro Pro على نطاق المنظومة،',
+  'Organizations, capped by plan': 'مؤسسات، حدها الأقصى حسب الخطة',
   'Original photo of a dog in a field': 'صورة أصلية لكلب في حقل',
   'Output JPG, PNG, GIF, WebP, AVIF, or HEIC at request time, from any common upload format. Set width, height, gravity (including auto), quality, border, border radius, opacity, rotation, and background color in the preview URL.':
     'Output JPG, PNG, GIF, WebP, AVIF, or HEIC at request time, from any common upload format. Set width, height, gravity (including auto), quality, border, border radius, opacity, rotation, and background color in the preview URL.',
@@ -617,9 +617,9 @@ export const arAlternativesDictionary: Record<string, string> = {
   Partial: 'جزء جزئي جزئي من',
   Passkeys: 'مفاتيح المرور',
   'Password dictionary': 'قاموس كلمة المرور',
-  'Password history': 'تاريخ كلمة السر',
+  'Password history': 'تاريخ كلمة المرور',
   'Password policies, session limits, and breach checks.':
-    'سياسات كلمة السر، حدود الجلسات، وفحص الخرق.',
+    'سياسات كلمة المرور، حدود الجلسات، وفحص الخرق.',
   'Passwords are hashed with Argon2, and the policies that stop account takeovers are built in. Turn them on from the Console. No plan upgrade required.':
     'كلمات المرور مُحكَمة مع Argon2، والسياسات التي توقف عمليات أخذ الحساب مبنية. شغلها من الكونسول. لا حاجة إلى تحديث الخطة.',
   'Paste your Supabase pooler credentials and service key in the Migrations tab.':
@@ -635,7 +635,7 @@ export const arAlternativesDictionary: Record<string, string> = {
     'لكل مقعد إضافي للنشر، المشاهدين أحرار',
   'Per origin image': 'لكل أصل صورة صورة',
   'Permissions across data, files, and functions':
-    'الأذونات عبر البيانات والملفات والوظائف',
+    'الأذونات عبر البيانات والملفات والدوال',
   'Permissions an agent can read, runtimes beyond Deno, and hosting in one place.':
     'يُسمح للعميل أن يقرأ، ويُجري فترات خارج (دينو)، ويستضيف في مكان واحد.',
   'Permissions you can read in one line': 'الأذون يمكنك قراءتها في سطر واحد',
@@ -699,13 +699,13 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Realtime coverage': 'التغطية بالتغطية في الوقت الحقيقي',
   'Realtime is billed as': 'الوقت الحقيقي هو فاتورة',
   'Realtime on every service, functions in 13+ runtimes, and auth and hosting included from day one.':
-    'في الوقت الحقيقي في كل خدمة، وظائف في 13+ وقت تشغيل، وابدأ واضيف من اليوم الأول.',
+    'في الوقت الحقيقي في كل خدمة، دوال في 13+ وقت تشغيل، وابدأ واضيف من اليوم الأول.',
   'Realtime subscriptions': 'الاشتراكات في الوقت الحقيقي',
   'Recent Firebase sunsets': 'الغروب الأخير للقاعدة النارية',
   'Regions for the full backend': 'مناطق للنهاية الخلفية الكاملة',
   'Relationships between tables': 'العلاقة بين الجداول',
   'Request a password hash export from Auth0. Hashes use bcrypt.':
-    'اطلب تصدير هاش كلمة السر من أوث0. هاس يستخدم بشفرة.',
+    'اطلب تصدير هاش كلمة المرور من أوث0. هاس يستخدم بشفرة.',
   'Requests keep succeeding. So does the bill.':
     'الطلبات تستمر في النجاح وكذلك القانون',
   'Requires Small compute or larger': 'يتطلب حساب صغير أو أكبر',
@@ -716,14 +716,14 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Resize, crop, quality, and format': 'حجم المحصول والنوعية والشكل',
   'Restore window of 1 to 35 days': 'استعادة نافذة من 1 إلى 35 يوماً',
   'Rethinking password security: say goodbye to plaintext passwords':
-    'إعادة التفكير في أمن كلمة السر: قولوا وداعا لكلمات السر النصية البسيطة',
+    'إعادة التفكير في أمن كلمة المرور: قولوا وداعا لكلمات المرور النصية البسيطة',
   'Rewrite in any of 13+ runtimes': 'إعادة الكتابة في أي من 13+ وقت التشغيل',
   'Role strings, set from Console or SDK':
     'دور سلاسل، مجموعة من كونسول أو SDKZ',
   'Row Level Security is powerful, but access lives in SQL policies. One wrong join and a policy that looks right grants too much, especially when an AI agent writes it.':
     'مستوى الأمن الصف قوي، لكن الوصول يعيش في سياسات SQL. واحد خطأ الإنضمام و سياسة تبدو صحيحة تمنح الكثير، خصوصاً عندما يكتبها عميل AI.',
   'Rows, files, executions, sessions, teams':
-    'الصفوف، الملفات، الإعدامات، الجلسات، الفرق',
+    'الصفوف، الملفات، عمليات التنفيذ، الجلسات، الفرق',
   'Run pg_dump against your Neon database and pg_restore into Appwrite over a direct connection, then point your application at the Appwrite pooler. Any PostgreSQL client works, so there is no Appwrite-specific tooling to learn.':
     'شغل بج_دمب على قاعدة بياناتك Neon و ب ج_تأجيل إلى Appwrite على اتصال مباشر، ثم اشير إلى تطبيقك عند مسبح Appwrite. أي من PostgreSQL يعمل، لذا لا يوجد أداة خاصة ب Appwrite للتعلم.',
   'Running in the background': 'يجري في الخلفية',
@@ -739,7 +739,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Saved on platform fees per year': 'تم ادخارها على رسوم المنصة سنويا',
   'Scheduled jobs': 'الوظائف المدرجة في الجدول الزمني',
   'Search, buy, and manage domains next to your sites.':
-    'ابحث واشتري وادير مجالات بجانب مواقعك.',
+    'ابحث واشتري وادير نطاقات بجانب مواقعك.',
   'Secure by default': 'آمن بالخطأ',
   'Secure defaults that stop the most common auth leaks.':
     'تأمين افتراضيّات توقّف أكثر تسربات الأوثات شيوعاً.',
@@ -748,10 +748,10 @@ export const arAlternativesDictionary: Record<string, string> = {
     'خدمة العديد من العملاء الذين لم يدموا طويلاً من بركة صغيرة',
   'Server languages': 'لغات الخادم',
   'Serverless Postgres': 'بدون خادم',
-  'Serverless functions': 'الوظائف التي لا يعمل فيها خادودم',
+  'Serverless functions': 'الدوال التي لا يعمل فيها خادودم',
   'Service account setup, what moves, and known limits.':
     'إعداد حساب الخدمة، ما يتحرك، والحدود المعروفة.',
-  'Session limits': 'حدّ الدورات',
+  'Session limits': 'حدود الجلسات',
   'Share a single file without a session using a token with an optional expiry.':
     'شارك ملفاً واحداً بدون جلسة باستخدام رمز مع نهاية اختيارية.',
   'Shared credits': 'الائتمانات المشتركة',
@@ -798,7 +798,7 @@ export const arAlternativesDictionary: Record<string, string> = {
     'نسخ مُقلدة، أنماط تكرار، وفشل.',
   'Subscription updates count as calls': 'تحديثات الاشتراك تعتبر مكالمات',
   'Supabase Edge Functions run TypeScript on a Deno-compatible runtime. Appwrite Functions run the language your team and your libraries already use, including Python for AI work, with Git deploys, cron, events, and local development.':
-    'وظائف حافة Sopases تشغيل TypeScript على وقت تشغيل متوافق مع deno. Appwrite شغل وظائف تشغيل اللغة التي يستخدمها فريقك ومكتباتك بالفعل، بما في ذلك Python لعمل AI، مع Get نشرات، الكرون، الأحداث، والتنمية المحلية.',
+    'دوال حافة Sopases تشغيل TypeScript على وقت تشغيل متوافق مع deno. Appwrite شغل دوال تشغيل اللغة التي يستخدمها فريقك ومكتباتك بالفعل، بما في ذلك Python لعمل AI، مع Get نشرات، الكرون، الأحداث، والتنمية المحلية.',
   'Supabase pricing': 'تسعير سوباس',
   'Supabase protects rows with RLS policies written in SQL. Appwrite attaches permissions to tables and rows as readable role strings, such as read for one user or update for a team, and enforces them across the REST API, Realtime, and every SDK. They are easier to audit, especially when an AI agent writes the code. With Appwrite managed PostgreSQL, you can use Row Level Security in SQL the same way Supabase does when that is the model you want.':
     'Supabase protects rows with RLS policies written in SQL. Appwrite attaches permissions to tables and rows as readable role strings, such as read for one user or update for a team, and enforces them across the REST API, Realtime, and every SDK. They are easier to audit, especially when an AI agent writes the code. With Appwrite managed PostgreSQL, you can use Row Level Security in SQL the same way Supabase does when that is the model you want.',
@@ -860,7 +860,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Vector search': 'بحث النّقاذِ',
   'VectorsDB or pgvector': 'الناقلات أو المُتَحَدِّثات أو المُتَحَدِّثات',
   'Vercel Pro charges for every developer who deploys. Appwrite Pro includes unlimited organization members, so hiring your next engineer does not change your plan.':
-    'Vercel Pro رسوم لكل مطوّر يعمل. Appwrite برو تشمل أعضاء غير محدودين من المنظمات، لذلك تعيين مهندسك القادم لا يغير خطتك.',
+    'Vercel Pro رسوم لكل مطوّر يعمل. Appwrite برو تشمل أعضاء غير محدودين من المؤسسات، لذلك تعيين مهندسك القادم لا يغير خطتك.',
   'Vercel Pro is $20/mo per deploying seat, so a team of five starts at $100/mo before usage. Appwrite Pro starts at $25/mo with unlimited members, 2TB of bandwidth, and the backend included.':
     'Vercel Pro هو 20 دولار للmo لكل مقعد نشر، لذا فريق من خمسة يبدأ عند 100 دولار للmo قبل الاستخدام. Appwrite برو يبدأ عند 25 دولار للmo مع أعضاء غير محدودين، 2TB من النطاق الترددي، والنهاية الخلفية بما في ذلك.',
   'Vercel Pro plan': 'Vercel خطة برو برو',
@@ -904,35 +904,35 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Why hosting and backend belong in the same project.':
     'لماذا الاستضافة والنهاية الخلفية تنتمي إلى نفس المشروع.',
   'Will my users need to reset their passwords?':
-    'هل يحتاج مستخدموني لإعادة ضبط كلمات السر الخاصة بهم؟',
+    'هل يحتاج مستخدموني لإعادة ضبط كلمات المرور الخاصة بهم؟',
   'Wire protocol, psql, any driver or ORM':
     'بروتوكول سلكي، psql، أيّ سائق أو ORMZ',
   'Write backend logic in the language you already use':
     'اكتب منطق النهاية الخلفية باللغة التي تستخدمها بالفعل',
   'Yes, and it goes beyond data. Subscribe to channels over one WebSocket and receive events for rows, files, function executions, sessions, and team changes, filtered by queries on the server and checked against permissions.':
-    'نعم، وهو يتجاوز البيانات. شارك في القنوات على موقع ويب سوكت واحد واستلم الأحداث لصفات، ملفات، تنفيذ وظائف، جلسات، وتغييرات الفريق، تم ترشيحها من خلال الاستفسارات على الخادم وفحصها مقابل التصاريح.',
+    'نعم، وهو يتجاوز البيانات. شارك في القنوات على موقع ويب سوكت واحد واستلم الأحداث لصفات، ملفات، تنفيذ دوال، جلسات، وتغييرات الفريق، تم ترشيحها من خلال الاستفسارات على الخادم وفحصها مقابل التصاريح.',
   'Yes, and it goes further. Appwrite Auth adds MFA, phone and anonymous sign-in, teams, and 40+ OAuth providers. Databases include TablesDB, DocumentsDB, VectorsDB, and managed PostgreSQL and MySQL, with permissions tied to Auth.':
     'نعم، وهو يذهب أبعد من ذلك. Appwrite Auth يضيف MFA، الهاتف و لا يُذكر اسمه، الفرق، و 40+ OAuth مزودو البيانات تشمل جداول DB، الوثائق DocumentsDB، VctersDB، وأدار PostgreSQL و MySQL، مع تصاريح مرتبطة بAuth.',
   'Yes, especially for consumer and SaaS apps. Appwrite Auth covers email and password, 40+ OAuth providers, magic URLs, email OTP, phone SMS, anonymous sessions, MFA, and teams. The Free plan includes 75,000 monthly active users and Pro includes 200,000, then $3 per 1,000.':
-    'نعم، خاصة بالنسبة لتطبيقات المستهلك وسااس. Appwrite Auth تغطي البريد الإلكتروني وكلمة السر، 40+ OAuth مزودو الخدمات، عناوين سحرية، بريد إلكتروني OTP، هاتف SMS، جلسات مجهولة، MFA، وأفرقة. وتشمل الخطة الحرة 75000 مستخدم نشط شهريا، وبرو يشمل 200، ثم 3 دولارات لكل 1000.',
+    'نعم، خاصة بالنسبة لتطبيقات المستهلك وسااس. Appwrite Auth تغطي البريد الإلكتروني وكلمة المرور، 40+ OAuth مزودو الخدمات، عناوين سحرية، بريد إلكتروني OTP، هاتف SMS، جلسات مجهولة، MFA، وأفرقة. وتشمل الخطة الحرة 75000 مستخدم نشط شهريا، وبرو يشمل 200، ثم 3 دولارات لكل 1000.',
   'Yes, especially when you also need a backend. Sites deploys static and server-rendered apps from Git with preview URLs, instant rollbacks, custom domains, and firewall rules, and it runs next to Appwrite Auth, Databases, Storage, Functions, Messaging, and Realtime in the same project.':
-    'نعم، خصوصا عندما تحتاج أيضا إلى نهاية خلفية. المواقع تنشر تطبيقات ثابتة ومزودة بالخادم من Get مع معاينة مسارات، وتراجع فوري، مجالات مخصصة، وقواعد جدار الحماية، وهي تعمل بجانب Appwrite Auth، وقواعد البيانات، والتخزين، والوظائف، والمراسلة، وآني الوقت في نفس المشروع.',
+    'نعم، خصوصا عندما تحتاج أيضا إلى نهاية خلفية. المواقع تنشر تطبيقات ثابتة ومزودة بالخادم من Get مع معاينة مسارات، وتراجع فوري، نطاقات مخصصة، وقواعد جدار الحماية، وهي تعمل بجانب Appwrite Auth، وقواعد البيانات، والتخزين، والدوال، والمراسلة، وآني الوقت في نفس المشروع.',
   'Yes, for app media. Appwrite Storage handles uploads up to 5GB, permissions per user and team, encryption, compression, and on-the-fly image transformations with smart cropping, all inside the same backend as your auth and database.':
     'نعم، لوسائط التطبيقات. مقابض التخزين Appwrite ترفع حتى 5GB، أذون لكل مستخدم وفريق، تشفير، ضغط، وتحويلات الصورة على الهواء مع المحصول الذكي، كل ذلك داخل نفس الطرف الخلفي مثل مفاتنك وقاعدة بياناتك.',
   'Yes, if you want more of your stack in one place. Both platforms are open source and start at $25/mo on Pro. Appwrite adds web hosting with Sites, email, SMS, and push with Messaging, project firewall rules, and functions in 13+ runtimes, so your frontend and backend deploy from one Console.':
-    'نعم، إذا أردت المزيد من كومتك في مكان واحد. كلا المنصتين مفتوح المصدر وتبدأ بـ 25 دولار/مو على Pro. Appwrite تضيف استضافة الويب مع المواقع، البريد الإلكتروني، SMS، وتضغط مع الرسائل، قواعد جدار الحماية للمشروع، و وظائف في 13+ وقت التشغيل، لذا واجهتك ونهاية الخلفية تنتشر من كونسول واحد.',
+    'نعم، إذا أردت المزيد من كومتك في مكان واحد. كلا المنصتين مفتوح المصدر وتبدأ بـ 25 دولار/مو على Pro. Appwrite تضيف استضافة الويب مع المواقع، البريد الإلكتروني، SMS، وتضغط مع الرسائل، قواعد جدار الحماية للمشروع، و دوال في 13+ وقت التشغيل، لذا واجهتك ونهاية الخلفية تنتشر من كونسول واحد.',
   'Yes, if you want reactivity without being limited to one language or bringing your own auth. Appwrite streams realtime events from every service, includes first-party Auth with MFA and teams, runs functions in 13+ runtimes, and hosts your frontend with Sites.':
-    'نعم، إذا كنت تريد ردة فعل دون أن تكون مقصورا على لغة واحدة أو جلب موثك الخاص. Appwrite يتدفق الأحداث في الوقت الحقيقي من كل خدمة، بما في ذلك أوث الحزب الأول مع MFA والأفرقة، ويدير وظائف في 13+ وقت التشغيل، ويستضيف واجهتك مع المواقع.',
+    'نعم، إذا كنت تريد ردة فعل دون أن تكون مقصورا على لغة واحدة أو جلب موثك الخاص. Appwrite يتدفق الأحداث في الوقت الحقيقي من كل خدمة، بما في ذلك أوث الحزب الأول مع MFA والأفرقة، ويدير دوال في 13+ وقت التشغيل، ويستضيف واجهتك مع المواقع.',
   'Yes. Add up to five streaming replicas with asynchronous, synchronous, or quorum replication and automatic failover. Point-in-time recovery archives the write-ahead log continuously, so you can restore to any moment in a 1 to 35 day window.':
     'نعم. إضافة ما يصل إلى خمسة نسخ متزامنة مع أو تكرار النصاب و فشل تلقائي. نقطة في الوقت استعادة سجل الكتابة في المستقبل باستمرار، حتى يمكنك استعادة أي لحظة في نافذة من 1 إلى 35 يوما.',
   'Yes. Appwrite Functions support Node.js, Bun, Deno, Python, Go, Dart, PHP, Ruby, Rust, Java, Kotlin, Swift, .NET, C++, and more. Any function can call external APIs, run on a schedule, react to platform events, or serve HTTP.':
-    'نعم. Appwrite دعم الوظائف Node.js, Bon, Deno, Python, Go, Dart, PHP, Roby, Rust, Jaha, Kotlin, Swif,. NET, C++, وأكثر. أي وظيفة يمكن أن تدعو APIs الخارجية, تشغيل على جدول زمني, التفاعل مع الأحداث من المنصة, أو خدمة HTTP.',
+    'نعم. Appwrite دعم الدوال Node.js, Bon, Deno, Python, Go, Dart, PHP, Roby, Rust, Jaha, Kotlin, Swif,. NET, C++, وأكثر. أي دالة يمكن أن تدعو APIs الخارجية, تشغيل على جدول زمني, التفاعل مع الأحداث من المنصة, أو خدمة HTTP.',
   'Yes. Appwrite SDKs work from any host. Many teams start that way and move the frontend to Sites later, so CORS, API keys, and billing live in one place.':
     'Yes. Appwrite SDKs work from any host. Many teams start that way and move the frontend to Sites later, so CORS, API keys, and billing live in one place.',
   'Yes. Appwrite can act as an OAuth 2.1 and OpenID Connect provider with PKCE and rotating refresh tokens, so other apps can offer sign in with your product.':
     'نعم. Appwrite يمكن أن تعمل كOAuth 2.1 و OpenID موفري الاتصال مع PKCE و يتناوب رموز التنشيط، حتى يمكن لتطبيقات أخرى أن تعرض إشارة في مع منتجك.',
   'Yes. Appwrite covers the same ground as Firebase (auth, databases, storage, functions, messaging, realtime, and hosting) and adds self-hosting, relational tables, managed PostgreSQL, and functions in 13+ runtimes. It is open source, so your backend is never tied to one vendor.':
-    'نعم. Appwrite تغطي نفس مساحة قاعدة فايربيل (الأرض، قواعد البيانات، التخزين، الوظائف، الرسائل، الوقت الحقيقي، والاستضافة) وتضيف استضافة ذاتية، جداول علاقات، PostgreSQL، ووظائف في 13+ وقت التشغيل. إنها مفتوحة المصدر، لذلك لا ترتبط منتهى ظهرك أبداً ببائع واحد.',
+    'نعم. Appwrite تغطي نفس مساحة قاعدة فايربيل (الأرض، قواعد البيانات، التخزين، الدوال، الرسائل، الوقت الحقيقي، والاستضافة) وتضيف استضافة ذاتية، جداول علاقات، PostgreSQL، ودوال في 13+ وقت التشغيل. إنها مفتوحة المصدر، لذلك لا ترتبط منتهى ظهرك أبداً ببائع واحد.',
   'Yes. Appwrite runs anywhere Docker runs with a single install command, and the self-hosted version uses the same APIs, SDKs, and Console as Appwrite Cloud. Moving between them only changes the endpoint.':
     'نعم. Appwrite يعمل في أي مكان Docker يعمل مع أمر تثبيت واحد، والنسخة التي تستضيفها نفسها تستخدم نفس APIs، SDKs، و Console مثل Appwrite code. التحرك بينها يغير نقطة النهاية فقط.',
   'Yes. Appwrite runs managed PostgreSQL 19 (or 18 or 17) on dedicated compute with connection pooling, up to five HA replicas, point-in-time recovery, and up to 50 extensions including pgvector and PostGIS. Connect with psql or any driver. If you prefer SDKs with built-in permissions, use TablesDB, DocumentsDB, or VectorsDB.':
@@ -946,7 +946,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Yes. Next.js runs in containers on Sites with SSR, API routes, middleware, and server actions, and standalone output is supported for smaller builds and faster cold starts. Sites also has presets for Nuxt, SvelteKit, Astro, Remix, TanStack Start, Angular, Analog, and more.':
     'نعم. Next.js يعمل في حاويات على مواقع مع SSR، API طرق، وSXQ2XZ، ومتوسطة البرمجيات، وسيرفر الأفعال، و مخرجات مستقلة مدعومة لبنات أصغر وبدايات باردة أسرع. المواقع أيضا لديها مجموعات مسبقة لنكست، سفلتكيت كيت، أسترو، ريميكس، تانستاك البداية، Agular، أنالوج، وأكثر.',
   'Yes. On Pro you set an organization-wide budget cap. Appwrite emails your team as usage approaches it and stops automatic scaling once you reach it, so a traffic spike or a runaway loop cannot turn into a surprise invoice.':
-    'نعم. على Pro تضع سقف ميزانية على نطاق المنظمة. Appwrite يرسل البريد الإلكتروني لفريقك كما يقترب منه',
+    'نعم. على Pro تضع سقف ميزانية على نطاق المؤسسة. Appwrite يرسل البريد الإلكتروني لفريقك كما يقترب منه',
   "Yes. Request a password hash export from Auth0, then import users through the Appwrite Users API with their bcrypt hashes. Appwrite upgrades each hash to Argon2 on the user's first sign-in. You can also add Auth0 as an OAuth provider in Appwrite for a phased cutover.":
     "Yes. Request a password hash export from Auth0, then import users through the Appwrite Users API with their bcrypt hashes. Appwrite upgrades each hash to Argon2 on the user's first sign-in. You can also add Auth0 as an OAuth provider in Appwrite for a phased cutover.",
   'Yes. Self-hosted Appwrite runs with Docker and uses the same APIs, SDKs, and Console as Appwrite Cloud, so you can move between them by changing the endpoint.':
@@ -960,7 +960,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Yes. Subscribe to channels over a single WebSocket with queries filtered on the server, and receive updates for rows, files, function executions, sessions, teams, and presence. Every event is checked against permissions before it reaches the client.':
     'نعم. شارك في القنوات على موقع ويب سكوب واحد مع استفسارات مرشحة على الخادم، وتلقي تحديثات للصفات والملفات والمهام التنفيذية، والجلسات، والأفرقة، والحضور. كل حدث يتم فحصه مقابل التصاريح قبل وصوله إلى العميل.',
   'Yes. The Migrations tool in the Console imports users, databases, and files from a Supabase project, and usage during the migration does not count toward your Appwrite Cloud bill. Edge Functions are moved by hand to any Appwrite runtime.':
-    'نعم. أداة الهجرة في الكونسول تستورد المستخدمين وقواعد البيانات والملفات من مشروع سوباس، والاستخدام أثناء الانتقال لا يحسب في اتجاه مشروعك للسحاب Appwrite. وظائف الحافة تنتقل باليد إلى أي Appwrite وقت التشغيل.',
+    'نعم. أداة الهجرة في الكونسول تستورد المستخدمين وقواعد البيانات والملفات من مشروع سوباس، والاستخدام أثناء الانتقال لا يحسب في اتجاه مشروعك للسحاب Appwrite. دوال الحافة تنتقل باليد إلى أي Appwrite وقت التشغيل.',
   'You are deep in Google Cloud and want BigQuery, Analytics, and Crashlytics wired together.':
     'أنت عميق في Google سحابة وتريد بيغQuery، التحليل، وCralytics ربط معا.',
   'You are standardizing on Databricks and want Postgres next to your lakehouse.':
@@ -1009,7 +1009,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Your product is built around Gemini in Firebase and the Google AI stack.':
     'Your product is built around Gemini in Firebase and the Google AI stack.',
   'Your routes need long-running functions (up to 800 seconds on Pro) or streaming responses.':
-    'طرقك تحتاج إلى وظائف طويلة الأمد (حتى 800 ثانية على Pro) أو ردود متدفقة.',
+    'طرقك تحتاج إلى دوال طويلة الأمد (حتى 800 ثانية على Pro) أو ردود متدفقة.',
   'Your server routes need up to 60 seconds per synchronous request.':
     'طرق الخادم تحتاج إلى 60 ثانية لكل طلب متزامن',
   'Your site is mostly static, and Netlify Forms handles submissions without any backend.':
@@ -1026,7 +1026,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Your team relies mostly on Postgres and does not need much else from the platform.':
     'فريقك يعتمد في الغالب على بوستجريس ولا يحتاج إلى الكثير من المنصة',
   'Your whole stack,': 'كل كومتك',
-  bandwidth: 'لا، لا',
+  bandwidth: 'نطاق التردّد',
   credits: 'الأرصدة الدائنة',
   'gravity=auto runs AutoGravity: face detection first, then saliency, so the subject stays in frame at any size. Every variant of this file still counts as one origin image.':
     'الجاذبية=التلقائية تدير الجاذبية التلقائية: كشف الوجه أولاً، ثم الأهمية، لذا يبقى الموضوع في الإطار بأي حجم. كل متغير من هذا الملف ما زال يحسب كصورة أصل واحدة.',
@@ -1059,9 +1059,9 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Appwrite vs Netlify: hosting with a complete backend in the same project':
     'Appwrite ضد Netliife: الاستضافة مع نهاية خلفية كاملة في نفس المشروع',
   'Compare Appwrite Sites and Netlify. Deploy from Git next to first-party auth, databases, storage, functions, realtime, and messaging, with 2TB of bandwidth and no deploy credits.':
-    'قارن مواقع Appwrite و Netliife. انشر من Get بجانب فتحة الطرف الأول، قواعد البيانات، التخزين، الوظائف، الوقت الحقيقي، والرسائل، مع 2TB من عرض النطاق الترددي وعدم وجود اعتمادات للنشر.',
+    'قارن مواقع Appwrite و Netliife. انشر من Get بجانب فتحة الطرف الأول، قواعد البيانات، التخزين، الدوال، الوقت الحقيقي، والرسائل، مع 2TB من عرض النطاق الترددي وعدم وجود اعتمادات للنشر.',
   'Compare Appwrite and Neon. Managed PostgreSQL with HA replicas and PITR, plus auth, storage, functions, realtime, messaging, and hosting in one open-source platform.':
-    'قارن Appwrite و Neon. إدارة PostgreSQL مع نسخ مستنسخة من HA و PITR، بالإضافة إلى apth، التخزين، الوظائف، الوقت الحقيقي، الرسائل، والاستضافة في منصة مفتوحة المصدر.',
+    'قارن Appwrite و Neon. إدارة PostgreSQL مع نسخ مستنسخة من HA و PITR، بالإضافة إلى apth، التخزين، الدوال، الوقت الحقيقي، الرسائل، والاستضافة في منصة مفتوحة المصدر.',
   'Compare Appwrite and Convex. Unlike Convex, Appwrite is fully open source, with first-party auth, realtime on every service, functions in 13+ runtimes, and built-in hosting.':
     'قارن Appwrite و Convex. على عكس Convex، Appwrite هو مصدر مفتوح تماما، مع فتح الطرف الأول، وقت حقيقي على كل خدمة،',
   'Compare Appwrite Storage and Cloudinary. Image transformations billed per origin image, 5GB uploads, file permissions, video streaming with Appwrite Videos, and a full open-source backend.':
@@ -1086,7 +1086,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Files and image transforms': 'الملفات و الصور تحول',
   '13+ language runtimes': '13+ أوقات تشغيل اللغات',
   'Events from every service': 'أحداث من كل خدمة',
-  'Buy and manage domains': 'شراء وإدارة مجالات',
+  'Buy and manage domains': 'شراء وإدارة نطاقات',
   'Rules for your traffic': 'قواعد حركة المرور الخاصة بك',
   'No lock-in': 'لا يوجد قفل في الداخل',
   'Move between Appwrite Cloud and your own servers by changing one endpoint.':
@@ -1112,7 +1112,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'The platform is closed source and runs only on Netlify.':
     'المنصة مغلقة المصدر وتعمل فقط على الإنترنت.',
   'The storage engine is public, but Auth, Functions, and the rest of the platform are not offered for self-hosting.':
-    'محرك التخزين عام، لكن Auth، الوظائف، وبقية المنصة لا تقدم لاستضافة نفسها.',
+    'محرك التخزين عام، لكن Auth، الدوال، وبقية المنصة لا تقدم لاستضافة نفسها.',
   'Closed source. Even Private Cloud deployments are operated by Okta.':
     'المصدر مغلق، حتى نشرات السحب الخاصة تشغلها أوكتا',
   'Closed source and cloud only.': 'المصدر المغلق والسحاب فقط.',
@@ -1122,7 +1122,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   runtimes: 'أوقات التشغيل',
   language: 'اللغة اللغة',
   'Supabase is Postgres with tools around it. Appwrite is the complete open-source platform: auth, databases, storage, functions in 13+ runtimes, and realtime, plus web hosting, messaging, domains, and a firewall that Supabase does not offer. One project, one Console, one bill.':
-    'Sopases هو Postgres مع الأدوات من حوله. Appwrite هو منصة المصدر المفتوح الكاملة: fut, قواعد البيانات, التخزين, الوظائف في 13+ وقت التشغيل, والوقت الحقيقي, بالإضافة إلى استضافة الويب, الرسائل, المجالات, و جدار الحماية الذي لا تقدمه Sopases. مشروع واحد, كونسول, فاتورة واحدة.',
+    'Sopases هو Postgres مع الأدوات من حوله. Appwrite هو منصة المصدر المفتوح الكاملة: fut, قواعد البيانات, التخزين, الدوال في 13+ وقت التشغيل, والوقت الحقيقي, بالإضافة إلى استضافة الويب, الرسائل, النطاقات, و جدار الحماية الذي لا تقدمه Sopases. مشروع واحد, كونسول, فاتورة واحدة.',
   'Same goal, very different ergonomics. Here is a team-scoped document in both platforms.':
     'نفس الهدف، مختلف جداً Ergonomics. هنا مستند منظار فريق في كلا المنصتين.',
   'Both Pro plans start at $25/mo and dedicated database compute starts at $10/mo on both. Appwrite includes more of almost everything, plus hosting and messaging Supabase does not sell at all.':
@@ -1142,7 +1142,7 @@ export const arAlternativesDictionary: Record<string, string> = {
     'Sopases هي منصة صلبة Postgres مع فريق عظيم وراءها. قد يناسبك إذا وصفت هذه وصف مشروعك.',
   'Is Appwrite better than Supabase?': 'Is Appwrite better than Supabase?',
   'For teams that want their whole stack in one place, yes. Appwrite includes everything Supabase covers, auth, databases, managed PostgreSQL, storage, functions, and realtime, plus web hosting, messaging, domains, and a project firewall. Permissions are readable role strings instead of SQL policies, and functions run in 13+ languages instead of TypeScript on Deno only.':
-    'بالنسبة للأفرقة التي تريد كومتها كاملة في مكان واحد، نعم. Appwrite تشمل كل شيء أغطية Subases، و aput، وقواعد بيانات، و PostgreSQL، والتخزين، والوظائف، والوقت الحقيقي، بالإضافة إلى استضافة الويب، والرسائل، و المجالات، و جدار حماية المشروع. الأذون هي سلاسل أدوار يمكن قراءتها بدلا من سياسات SQL، و المهام تعمل ب 13+ اللغات بدلا من TypeScript على دينو فقط.',
+    'بالنسبة للأفرقة التي تريد كومتها كاملة في مكان واحد، نعم. Appwrite تشمل كل شيء أغطية Subases، و aput، وقواعد بيانات، و PostgreSQL، والتخزين، والدوال، والوقت الحقيقي، بالإضافة إلى استضافة الويب، والرسائل، و النطاقات، و جدار حماية المشروع. الأذون هي سلاسل أدوار يمكن قراءتها بدلا من سياسات SQL، و المهام تعمل ب 13+ اللغات بدلا من TypeScript على دينو فقط.',
   'What is the best open-source alternative to Supabase?':
     'ما هو أفضل بديل مفتوح المصدر لـ سوباس؟',
   'Appwrite is the best open-source alternative to Supabase. It self-hosts with a single Docker command, runs the same APIs, SDKs, and Console as Appwrite Cloud, and includes more products out of the box, from web hosting to messaging. Independent benchmarks show that self-hosted Appwrite has significantly superior performance over Supabase and similar platforms.':
@@ -1154,7 +1154,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Everything Firebase does, and then some':
     'كل شيء تفعله قاعدة الحرائق، وبعد ذلك بعض من بعض',
   'Appwrite covers the Firebase essentials and adds domains, a project firewall, email and SMS messaging, and functions in 13+ runtimes. All in one open-source platform.':
-    'Appwrite تغطي أساسيات قاعدة النار وتضيف مجالات، جدار حماية مشروع، بريد إلكتروني، رسائل SMS، و وظائف في 13+ أوقات التشغيل. كلها في منصة مفتوحة المصدر.',
+    'Appwrite تغطي أساسيات قاعدة النار وتضيف نطاقات، جدار حماية مشروع، بريد إلكتروني، رسائل SMS، و دوال في 13+ أوقات التشغيل. كلها في منصة مفتوحة المصدر.',
   'Firebase is closed source and cloud only. Appwrite is open source and runs anywhere Docker runs, with the same APIs, SDKs, and Console as Appwrite Cloud. If a product changes direction, your backend does not have to.':
     'قاعدة الإطفاء هي مصدر مغلق و سحابة فقط Appwrite هو مصدر مفتوح و أي مكان يعمل Docker مع نفس APIs و SDKs و Console مثل Appwrite سحابة إذا المنتج تغير اتجاهه ، فإن الطرف الخلفي لا يحتاج إلى ذلك.',
   'Same building blocks, none of the lock-in':
@@ -1172,13 +1172,13 @@ export const arAlternativesDictionary: Record<string, string> = {
   'What is the best open-source alternative to Firebase?':
     'ما هو أفضل بديل مفتوح المصدر لقاعدة الحرائق؟',
   'Appwrite is the best open-source alternative to Firebase. It covers auth, databases, storage, functions, messaging, realtime, and hosting, runs on any cloud or your own servers, and a free Migrations tool moves your Firebase users, data, and files over.':
-    'Appwrite هو أفضل مصدر مفتوح بديل لقاعدة فايرباس. وهو يغطي عمليات التفريغ وقواعد البيانات والتخزين والوظائف والرسائل والوقت الحقيقي والاستضافة، وتشغيل أي سحابة أو خوادم خاصة بك، وأداة الهجرة الحرة تنقل مستخدمي قاعدة فايربيل والبيانات والملفات الخاصة بك.',
+    'Appwrite هو أفضل مصدر مفتوح بديل لقاعدة فايرباس. وهو يغطي عمليات التفريغ وقواعد البيانات والتخزين والدوال والرسائل والوقت الحقيقي والاستضافة، وتشغيل أي سحابة أو خوادم خاصة بك، وأداة الهجرة الحرة تنقل مستخدمي قاعدة فايربيل والبيانات والملفات الخاصة بك.',
   'Another vendor': 'بائع آخر',
   'Several dashboards': 'عدة لوحات للتتبع',
   'Several bills': 'عدة مشاريع قوانين',
   'Keys to wire up': 'مفاتيح لتُربط السلك',
   'Vercel hosts your frontend and sends you elsewhere for the rest. Appwrite Sites hosts the same frameworks next to first-party auth, databases, storage, functions, messaging, and realtime. Open source, in one project, with no per-seat pricing.':
-    'Vercel يستضيف واجهة الأمام ويرسلكم إلى مكان آخر للباقي. مواقع Appwrite تستضيف نفس الأطر بجانب فتح الطرف الأول، قواعد البيانات، التخزين، الوظائف، الرسائل، والوقت الحقيقي. المصدر المفتوح، في مشروع واحد، بدون تسعير لكل مقعد.',
+    'Vercel يستضيف واجهة الأمام ويرسلكم إلى مكان آخر للباقي. مواقع Appwrite تستضيف نفس الأطر بجانب فتح الطرف الأول، قواعد البيانات، التخزين، الدوال، الرسائل، والوقت الحقيقي. المصدر المفتوح، في مشروع واحد، بدون تسعير لكل مقعد.',
   'Vercel focuses on the frontend and points you to Marketplace partners for data, and to other providers for auth, email, and realtime. Appwrite ships ten products first-party, in one project.':
     'Vercel يركز على واجهة الأمامية ويشير لكم إلى الشركاء سوقي للمستندات، وإلى مقدمي الخدمات الآخرين للتمرير، البريد الإلكتروني، والوقت الحقيقي. Appwrite يرسل عشرة منتجات طرف أول في مشروع واحد.',
   'Host on our cloud, or on yours': 'مضيف على سحابتنا أو على سحابتك',
@@ -1190,7 +1190,7 @@ export const arAlternativesDictionary: Record<string, string> = {
     'Vercel تبني Next.js وتدير سحابة واجهة مصقولة. قد تناسبك إذا وصفت هذه المشاريع مشروعك.',
   'Is Appwrite better than Vercel?': 'هل Appwrite أفضل من Vercel؟',
   'If your app needs a backend, yes. Appwrite Sites matches the deploy workflow Vercel is known for, with Git deploys, previews, rollbacks, and custom domains, plus Appwrite Network for edge delivery and a global CDN. It also adds first-party auth, databases, storage, functions, realtime, and messaging in the same project. Appwrite Pro has no per-seat pricing, so your whole team is included.':
-    'إذا كان تطبيقك يحتاج إلى نهاية خلفية، نعم. مواقع Appwrite تطابق تدفق العمل في الموقع Vercel معروف، مع نشرات Get، معاينة، تراجعات، ومجالات مخصصة، بالإضافة إلى Appwrite شبكة تسليم الحافة وa عالمي CDN. كما يضيف فتحة الطرف الأول، قواعد البيانات، التخزين، الوظائف، الوقت الحقيقي، والرسائل في نفس المشروع. Appwrite Pro لا يوجد تسعير لكل مقعد، لذا فإن فريقك بأكمله مشمول.',
+    'إذا كان تطبيقك يحتاج إلى نهاية خلفية، نعم. مواقع Appwrite تطابق تدفق العمل في الموقع Vercel معروف، مع نشرات Get، معاينة، تراجعات، ومجالات مخصصة، بالإضافة إلى Appwrite شبكة تسليم الحافة وa عالمي CDN. كما يضيف فتحة الطرف الأول، قواعد البيانات، التخزين، الدوال، الوقت الحقيقي، والرسائل في نفس المشروع. Appwrite Pro لا يوجد تسعير لكل مقعد، لذا فإن فريقك بأكمله مشمول.',
   'What is the best open-source alternative to Vercel?':
     'ما هو أفضل بديل مفتوح المصدر لـ Vercel؟',
   'Appwrite is the best open-source alternative to Vercel. Appwrite Sites is fully open source, hosts Next.js, Nuxt, SvelteKit, Astro, and more, and runs on Appwrite Cloud or your own servers with the same Console, so your hosting is never locked to one vendor.':
@@ -1199,11 +1199,11 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Same project': 'المشروع نفسه المشروع نفسه',
   'Already connected to your site. No add-ons, no keys to paste.':
     'متصل بالفعل بموقعك لا إضافات ولا مفاتيح لللصق',
-  'Deploys are never metered': 'ولا يجري أبداً إخضاع الانتشار للفحص المقنن',
+  'Deploys are never metered': 'ولا يجري أبداً إخضاع النشر للفحص المقنن',
   'Push the site.': 'إدفع الموقع.',
   'The backend is already there.': 'المُنتَج الخلفي هناك بالفعل.',
   'Netlify hosts your site and sends you to add-ons and other vendors for the rest. Appwrite Sites deploys the same frameworks from Git, right next to first-party auth, databases, storage, functions, realtime, and messaging. Open source, in one project, with no credits to count.':
-    'تحديث مضيف موقعك وإرسال إلى الإضافات والبائعين الآخرين للباقي. مواقع Appwrite تنشر نفس الأطر من Get، بجانب فتحة الطرف الأول، قواعد البيانات، التخزين، الوظائف، الوقت الحقيقي، الرسائل. مفتوحة المصدر، في مشروع واحد، بدون أي رصيد للعد.',
+    'تحديث مضيف موقعك وإرسال إلى الإضافات والبائعين الآخرين للباقي. مواقع Appwrite تنشر نفس الأطر من Get، بجانب فتحة الطرف الأول، قواعد البيانات، التخزين، الدوال، الوقت الحقيقي، الرسائل. مفتوحة المصدر، في مشروع واحد، بدون أي رصيد للعد.',
   'Hosting that is wired into a real backend':
     'استضافة ذلك الموصول في خلفية حقيقية',
   'Netlify bolts on identity, blobs, and a database. Appwrite Sites lives in the same project as a complete backend, so every piece already knows about the others.':
@@ -1232,13 +1232,13 @@ export const arAlternativesDictionary: Record<string, string> = {
     'كلا المضيفين تطبيقات الويب الحديثة جيداً. الفجوة هي كل شيء خلف الجبهة، وكيف يتم دفع الفواتير.',
   'Ship the site and the backend together': 'شحن الموقع والخلفية معاً',
   'Deploy from Git next to auth, databases, storage, and functions, with 2TB of bandwidth on Pro and unmetered deploys.':
-    'نشر من Get بجانب إلى أوث، قواعد البيانات، التخزين، والوظائف، مع 2TB من عرض النطاق الترددي على Pro والنشرات غير الملباة.',
+    'نشر من Get بجانب إلى أوث، قواعد البيانات، التخزين، والدوال، مع 2TB من عرض النطاق الترددي على Pro والنشرات غير الملباة.',
   'JavaScript, TypeScript, Go': 'JavaScript، TypeScript، إذهب إذهب',
   'Netlify pioneered modern web deploys and still hosts many static sites well. It may suit you if these apply.':
     'تحديث الرائِد الّحديث الإنترنت ينشر ولا يزال يستضيف العديد من المواقع الثابتة بشكل جيد. قد يناسبك إذا ما طبّقت هذه.',
   'Is Appwrite better than Netlify?': 'هل Appwrite أفضل من Netlifie؟',
   'For apps that outgrow a static site, yes. Appwrite Sites gives you the same Git deploy workflow with 2TB of bandwidth on Pro and unmetered deploys instead of a shared credit pool, plus a complete backend with auth, databases, storage, functions, realtime, and messaging in the same project.':
-    'لتطبيقات التي تتفوق على الموقع الثابت، نعم. مواقع Appwrite تعطيك نفس تدفق العمل الذي تقوم به جيت مع 2TB من عرض النطاق الترددي على برو والنشرات غير الملباة بدلا من مجمع ائتمان مشترك، بالإضافة إلى نهاية خلفية كاملة مع تموث، قواعد بيانات، تخزين، وظائف، وقت حقيقي، ورسائل في نفس المشروع.',
+    'لتطبيقات التي تتفوق على الموقع الثابت، نعم. مواقع Appwrite تعطيك نفس تدفق العمل الذي تقوم به جيت مع 2TB من عرض النطاق الترددي على برو والنشرات غير الملباة بدلا من مجمع ائتمان مشترك، بالإضافة إلى نهاية خلفية كاملة مع تموث، قواعد بيانات، تخزين، دوال، وقت حقيقي، ورسائل في نفس المشروع.',
   'What is the best open-source alternative to Netlify?':
     'ما هو أفضل بديل من المصدر المفتوح لـ Netlifie؟',
   'Appwrite is the best open-source alternative to Netlify. Appwrite Sites is fully open source, deploys static and SSR apps from Git, and runs on Appwrite Cloud or your own servers with the same APIs and Console, so you can move your sites whenever you want.':
@@ -1249,7 +1249,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Postgres, plus': 'مُوسمٌ مُبَعَّد، مُضافٌ إليه',
   'everything around it.': 'كل شيء حوله',
   'Neon gives you serverless Postgres and leaves most of the stack to you. Appwrite runs managed PostgreSQL inside a complete open-source backend, with auth, storage, functions in 13+ runtimes, realtime, messaging, and hosting in one project.':
-    'Neon يعطيك بريد بلا خادم ويترك معظم الكشك لك. Appwrite يدير PostgreSQL داخل خلفية مفتوحة المصدر كاملة، مع فتحة، تخزين، وظائف في 13+ وقت التشغيل، الوقت الحقيقي، الرسائل، والاستضافة في مشروع واحد.',
+    'Neon يعطيك بريد بلا خادم ويترك معظم الكشك لك. Appwrite يدير PostgreSQL داخل خلفية مفتوحة المصدر كاملة، مع فتحة، تخزين، دوال في 13+ وقت التشغيل، الوقت الحقيقي، الرسائل، والاستضافة في مشروع واحد.',
   'Postgres that sits inside your backend':
     'الملصقات التي تجلس داخل مؤخرتك الخلفية',
   'Neon stops at the database and a few add-ons. On Appwrite, your database lives in the same project, region, and Console as everything that talks to it.':
@@ -1291,17 +1291,17 @@ export const arAlternativesDictionary: Record<string, string> = {
     'كيف يقارن النموذجان بين التأخر في العمل والتسعير والعمليات.',
   'Is Appwrite better than Neon?': 'Is Appwrite better than Neon?',
   'For apps that need more than a database, yes. Appwrite gives you managed PostgreSQL with up to five HA replicas and point-in-time recovery, and the same project includes auth, storage, functions in 13+ runtimes, realtime, messaging, and hosting. Neon focuses on the database and leaves most of the backend to other vendors.':
-    'بالنسبة لتطبيقات تحتاج أكثر من قاعدة بيانات، نعم. Appwrite تعطيك إدارة PostgreSQL مع ما يصل إلى خمسة نسخ من HA واستعادة نقطة في الوقت المناسب، و نفس المشروع يتضمن وث، تخزين، وظائف في 13+ وقت التشغيل، وقت الآن، الرسائل، و الاستضافة. Neon يركز على قاعدة البيانات ويترك معظم الخلفية للبائعين الآخرين.',
+    'بالنسبة لتطبيقات تحتاج أكثر من قاعدة بيانات، نعم. Appwrite تعطيك إدارة PostgreSQL مع ما يصل إلى خمسة نسخ من HA واستعادة نقطة في الوقت المناسب، و نفس المشروع يتضمن وث، تخزين، دوال في 13+ وقت التشغيل، وقت الآن، الرسائل، و الاستضافة. Neon يركز على قاعدة البيانات ويترك معظم الخلفية للبائعين الآخرين.',
   'What is the best Neon alternative for a complete backend?':
     'ما هو أفضل بديل لـ(نيون) لنهاية خلفية كاملة؟',
   'Appwrite is the best Neon alternative when you need more than a database. It pairs managed PostgreSQL with an open-source backend platform, so your data, users, files, and server logic share one Console, one permission model, and one bill.':
     'Appwrite is the best Neon alternative when you need more than a database. It pairs managed PostgreSQL with an open-source backend platform, so your data, users, files, and server logic share one Console, one permission model, and one bill.',
   'Yes, if you want Postgres with the rest of your backend next to it. Appwrite runs managed PostgreSQL alongside Auth, Storage, Functions in 13+ runtimes, Realtime, Messaging, and Sites hosting, all in the same project and Console.':
-    'نعم، إذا كنت تريد بوستجريس مع بقية من الخلف بجانبه. Appwrite يدير PostgreSQL جنبا إلى جنب مع Auth، التخزين، الوظائف في 13+ وقت التشغيل، الوقت الحقيقي، الرسائل، والمواقع المضيفة، كل ذلك في نفس المشروع و Console.',
+    'نعم، إذا كنت تريد بوستجريس مع بقية من الخلف بجانبه. Appwrite يدير PostgreSQL جنبا إلى جنب مع Auth، التخزين، الدوال في 13+ وقت التشغيل، الوقت الحقيقي، الرسائل، والمواقع المضيفة، كل ذلك في نفس المشروع و Console.',
   'What does Appwrite include that Neon does not?':
     'ما الذي يتضمنه Appwrite أن Neon لا؟',
   'Realtime subscriptions, email, SMS, and push messaging, web hosting with Sites, domains, firewall rules, and functions in 13+ languages instead of JavaScript and TypeScript only. Everything shares one set of users, teams, and permissions, and the whole platform is open source and self-hostable.':
-    'إن الاشتراك في الوقت الحقيقي، والبريد الإلكتروني، و SMS، و الرسائل المُدَفَعة، و استضافة الإنترنت مع المواقع، و المجالات، وقواعد الحماية، والوظائف ب 13 لغة + بدلاً من JavaScript و TypeScript فقط. كل شيء يشارك مجموعة واحدة من المستخدمين، والأفرقة، والأذون، والمنصة بأكملها مفتوحة المصدر ومُضيفة ذاتياً.',
+    'إن الاشتراك في الوقت الحقيقي، والبريد الإلكتروني، و SMS، و الرسائل المُدَفَعة، و استضافة الإنترنت مع المواقع، و النطاقات، وقواعد الحماية، والدوال ب 13 لغة + بدلاً من JavaScript و TypeScript فقط. كل شيء يشارك مجموعة واحدة من المستخدمين، والأفرقة، والأذون، والمنصة بأكملها مفتوحة المصدر ومُضيفة ذاتياً.',
   'About $70 per 1,000 users, from the first user.':
     'حوالي 70 دولار لكل 000 1 مستخدم، من المستخدم الأول.',
   '200,000 users included, then $3 per 1,000.':
@@ -1310,7 +1310,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Auth0 list price for B2C Essentials, which starts at $35/mo for 500 users. Auth0 Free covers 25,000 users with a limited feature set, and pricing past 50,000 users is a custom quote. Appwrite Free covers 75,000 users, and Appwrite Pro includes 200,000.':
     'Auth0 سعر قائمة Auth0 لـ B2C أساسيات، الذي يبدأ ب35/mo للمستخدمين 500. Auth0 يغطي مجاناً 25,000 مستخدم مع مجموعة خصائص محدودة، وتسعير الـ 50000 مستخدم الماضي هو إقتباس مخصص. Appwrite Free يغطي 75,000 مستخدم، و Appwrite Pro يشمل 200،000.',
   'Auth0 charges by the user and stops at sign-in. Appwrite Auth is open source, includes 200,000 monthly active users on Pro, and plugs straight into the database, storage, functions, and hosting in the same project.':
-    'رسوم Auth0 من قبل المستخدم وتوقف عند التوقيع. Appwrite Auth هو مصدر مفتوح، ويشمل 000 200 مستخدم نشط شهرياً على Pro، ويوصل مباشرة إلى قاعدة البيانات، التخزين، الوظائف، والاستضافة في نفس المشروع.',
+    'رسوم Auth0 من قبل المستخدم وتوقف عند التوقيع. Appwrite Auth هو مصدر مفتوح، ويشمل 000 200 مستخدم نشط شهرياً على Pro، ويوصل مباشرة إلى قاعدة البيانات، التخزين، الدوال، والاستضافة في نفس المشروع.',
   'Per 1,000 extra users, vs about $70 on Auth0':
     'لكل ألف مستخدم إضافي مقابل 70 دولار على أوث0',
   'Auth0 paid plans start at $35/mo for just 500 users and climb with every login. Appwrite Pro starts at $25/mo with 200,000 users included. Slide to see the gap.':
@@ -1332,7 +1332,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Auth0 sells sign-in. Appwrite ships the whole platform behind it.':
     'Auth0 يبيع التوقيع. Appwrite يشحن المنصة كلها خلفه.',
   'Appwrite Auth is one of ten products in the same open-source platform, so users, data, files, functions, and hosting share one Console and one bill.':
-    'Appwrite Auth هو واحد من عشرة منتجات في نفس منصة المصدر المفتوح، لذلك المستخدمين، البيانات، الملفات، الوظائف، واستضافة تقاسم واحد كونسول وفاتورة واحدة.',
+    'Appwrite Auth هو واحد من عشرة منتجات في نفس منصة المصدر المفتوح، لذلك المستخدمين، البيانات، الملفات، الدوال، واستضافة تقاسم واحد كونسول وفاتورة واحدة.',
   'Own your identity layer': 'إمتلك طبقة هويتك',
   "Auth0 is closed source, and even Private Cloud runs on Okta's terms. Appwrite Auth is open source, so it runs on Appwrite Cloud or on your own servers with the same APIs.":
     'Auth0 هو مصدر مغلق، وحتى الخاص سحابة يعمل وفق شروط Okta. Appwrite Auth هو مصدر مفتوح، لذلك يعمل على Appwrite code أو على خوادمك الخاصة مع نفس APIs.',
@@ -1353,7 +1353,7 @@ export const arAlternativesDictionary: Record<string, string> = {
     'Auth0 هو ناضج الهوية منصة هو هو أيار أعلى سعر إذا متطلبات مثل هذا.',
   'Is Appwrite better than Auth0?': 'هل Appwrite أفضل من Auth0؟',
   'For most consumer and SaaS apps, yes. Appwrite Auth covers the sign-in methods and security policies users expect, includes 3x more free monthly active users, costs a fraction of Auth0 as you grow, and is open source. It also comes with a full backend, so the same users and teams secure your data, files, and functions.':
-    'بالنسبة لمعظم تطبيقات المستهلك وسايس، نعم. Appwrite Auth تغطي طرق التوقيع وتوقعات المستخدمين للسياسات الأمنية، تشمل 3x أكثر حرية من المستخدمين النشطين شهريا، تكلف جزءا من Auth0 كلما نمت، و هو مصدر مفتوح. و أيضا يأتي مع خلفية كاملة، لذا نفس المستخدمين والأفرقة تأمين بياناتك، والملفات، والوظائف.',
+    'بالنسبة لمعظم تطبيقات المستهلك وسايس، نعم. Appwrite Auth تغطي طرق التوقيع وتوقعات المستخدمين للسياسات الأمنية، تشمل 3x أكثر حرية من المستخدمين النشطين شهريا، تكلف جزءا من Auth0 كلما نمت، و هو مصدر مفتوح. و أيضا يأتي مع خلفية كاملة، لذا نفس المستخدمين والأفرقة تأمين بياناتك، والملفات، والدوال.',
   'Is Appwrite cheaper than Auth0?': 'هل Appwrite أرخص من Auth0؟',
   'Yes, by a wide margin. At 10,000 monthly active users, Auth0 B2C Essentials lists at about $700/mo, while Appwrite Pro is $25/mo and includes 200,000 users. Past that, Appwrite charges $3 per 1,000 users, compared with about $70 per 1,000 on Auth0.':
     'نعم، بهامش واسع. عند 10000 مستخدم نشط شهرياً، يقوم أوث0 B2C (Auth0) بتعداد أساسيات بسعر 700 دولار/مو تقريباً، بينما Appwrite Pro هو 25 دولار/مو ويشمل 000 200 مستخدم. سابقاً، يتقاضى Appwrite 3 دولارات لكل 000 1 مستخدم، مقارنة بنحو 70 دولاراً لكل 000 1 مستخدم على Auth0.XXZ.',
@@ -1373,7 +1373,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'The Functional Source License is not approved by the Open Source Initiative and restricts how you can use the code for two years after each release.':
     'الرخصة الوظيفية المصدر غير معتمدة من قبل مبادرة المصدر المفتوح و تقيد كيف يمكنك استخدام الرمز لمدة سنتين بعد كل إصدار.',
   'Convex makes database queries reactive in TypeScript. Appwrite streams realtime events from every service, runs functions in 13+ runtimes, and ships auth, storage, hosting, and messaging in one platform. And unlike Convex, Appwrite is fully open source.':
-    'كونفكس يجعل استفسارات قاعدة البيانات تفاعلية في TypeScript. Appwrite تتدفق الأحداث في الوقت الحقيقي من كل خدمة، و تدير وظائف في 13+ أوقات التشغيل، والسفن تمرير، تخزين، استضافة، ورسائل في منصة واحدة. وعلى عكس كونفكس، Appwrite هو مصدر مفتوح تماما.',
+    'كونفكس يجعل استفسارات قاعدة البيانات تفاعلية في TypeScript. Appwrite تتدفق الأحداث في الوقت الحقيقي من كل خدمة، و تدير دوال في 13+ أوقات التشغيل، والسفن تمرير، تخزين، استضافة، ورسائل في منصة واحدة. وعلى عكس كونفكس، Appwrite هو مصدر مفتوح تماما.',
   'Appwrite is open source. Convex is not.':
     'Appwrite هو مصدر مفتوح. المكعب ليس.',
   'Appwrite is fully open source, so you can read, run, and change every line. Convex is source-available under the Functional Source License, which is not an open source license and comes with usage restrictions.':
@@ -1381,7 +1381,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'A reactive database is a start. Appwrite is the whole backend.':
     'قاعدة بيانات رد الفعل هي بداية. Appwrite هي الطرف الخلفي كله.',
   'Convex covers data and TypeScript functions. Appwrite adds first-party sign-in, file storage, PostgreSQL, web hosting, messaging, domains, and a firewall, all wired to the same realtime events.':
-    'يغطّي المكفّف البيانات و TypeScript الدالة. Appwrite يضيف التوقيع الحزب الأول في، تخزين الملفات، PostgreSQL، استضافة الويب، الرسائل، المجالات، و جدار الحماية، جميعها موصولة بنفس الأحداث في الوقت الحقيقي.',
+    'يغطّي المكفّف البيانات و TypeScript الدالة. Appwrite يضيف التوقيع الحزب الأول في، تخزين الملفات، PostgreSQL، استضافة الويب، الرسائل، النطاقات، و جدار الحماية، جميعها موصولة بنفس الأحداث في الوقت الحقيقي.',
   'Everything Convex does, in more languages':
     'كل شيء يفعله (كونفكس) بلغات أكثر',
   'OSI approved': '(ز) وافق على اعتماد OSI',
@@ -1398,7 +1398,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'What is the best open-source alternative to Convex?':
     'ما هو أفضل بديل مفتوح المصدر لـ Convex؟',
   'Appwrite is the best open-source alternative to Convex. It is fully open source, self-hosts with a single Docker command, and includes realtime, databases, auth, functions, storage, messaging, and hosting in every install.':
-    'Appwrite هو أفضل مصدر مفتوح بديل إلى Convex. هو مفتوح المصدر بالكامل، مضيف ذاتي مع واحد Docker أمر ، ويشمل الوقت الحقيقي ، قواعد البيانات ، و auth ، الوظائف ، التخزين ، الرسائل ، و الاستضافة في كل تثبيت.',
+    'Appwrite هو أفضل مصدر مفتوح بديل إلى Convex. هو مفتوح المصدر بالكامل، مضيف ذاتي مع واحد Docker أمر ، ويشمل الوقت الحقيقي ، قواعد البيانات ، و auth ، الدوال ، التخزين ، الرسائل ، و الاستضافة في كل تثبيت.',
   'Cloudinary is a separate media service priced in shared credits. Appwrite Storage keeps files next to your auth and database, transforms images on the fly, and bills per origin image, not per variant.':
     'الغيومي هو خدمة إعلامية منفصلة بسعر مشترك. تخزين Appwrite يحتفظ بالملفات بجانب فتحة و قاعدة بياناتك، ويحوّل الصور على الذبابة، ويكتب الفواتير لكل صورة من أصلها، وليس لكل متغير.',
   'One clean URL for every transformation': 'واحد نظيف URL لكل تحويل',
@@ -1422,7 +1422,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Cloudinary handles media. Appwrite runs the whole app.':
     'Cloudinary handles media. Appwrite runs the whole app.',
   'Swap a media vendor for a platform. Appwrite Storage comes with auth, databases, functions, realtime, messaging, hosting, and video streaming with Appwrite Videos in the same project.':
-    'استبدل بائع وسائل الإعلام بمنصة تخزين Appwrite مع فتحات و قواعد بيانات و وظائف و وقت حقيقي و رسائل و استضافة و فيديو تدفق مع فيديو Appwrite في نفس المشروع.',
+    'استبدل بائع وسائل الإعلام بمنصة تخزين Appwrite مع فتحات و قواعد بيانات و دوال و وقت حقيقي و رسائل و استضافة و فيديو تدفق مع فيديو Appwrite في نفس المشروع.',
   'Your media pipeline, on any cloud': 'خط أنابيبك الإعلامية على أي سحابة',
   'Cloudinary is a proprietary cloud service. Appwrite is open source, so the same storage and image transformations run on Appwrite Cloud or your own servers.':
     'الغيومي هو خدمة غيومية خاصة. Appwrite هو مصدر مفتوح، لذا نفس التخزين وتحويلات الصور تعمل على Appwrite colod أو خوادمك الخاصة.',
@@ -1539,14 +1539,14 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Appwrite vs AWS Amplify: an open-source Amplify alternative':
     'Appwrite ضد AWS: تميّز: تكبير بديل مفتوح المصدر',
   'Compare Appwrite and AWS Amplify. One open-source backend with auth, databases, storage, functions, messaging, and hosting, one Console, and one bill instead of a stack of AWS services.':
-    'قارن Appwrite و AWS التضخيم. منتهى خلفي مفتوح المصدر مع فتحة ، قواعد بيانات ، تخزين ، وظائف ، رسائل ، و مضيف ، واحد كونسول ، و فاتورة واحدة بدلا من كومة من خدمات AWS.',
+    'قارن Appwrite و AWS التضخيم. منتهى خلفي مفتوح المصدر مع فتحة ، قواعد بيانات ، تخزين ، دوال ، رسائل ، و مضيف ، واحد كونسول ، و فاتورة واحدة بدلا من كومة من خدمات AWS.',
   'One project instead of a stack of AWS services.':
     'مشروع واحد بدلا من كومة من خدمات AWS.',
   'Managed MySQL and Postgres': 'أدارت MySQL و Postgresss',
   'Appwrite vs PlanetScale: managed PostgreSQL and MySQL plus a complete backend':
     'Appwrite ضد جدول أعمال الكوكب: إدارة PostgreSQL و MySQL بالإضافة إلى نهاية خلفية كاملة كاملة',
   'Compare Appwrite and PlanetScale. Managed PostgreSQL and MySQL with replicas and PITR, three more database models, a free plan, and auth, storage, functions, and hosting in one open-source project.':
-    'مقارنة Appwrite وجدول الكواكب. إدارة PostgreSQL و MySQL مع نسخ طبق الأصل و PITR، ثلاثة نماذج أخرى لقواعد البيانات، خطة مجانية، و aput، التخزين، الوظائف، والاستضافة في مشروع واحد مفتوح المصدر.',
+    'مقارنة Appwrite وجدول الكواكب. إدارة PostgreSQL و MySQL مع نسخ طبق الأصل و PITR، ثلاثة نماذج أخرى لقواعد البيانات، خطة مجانية، و aput، التخزين، الدوال، والاستضافة في مشروع واحد مفتوح المصدر.',
   'Postgres and MySQL, plus the backend around them.':
     'و MySQL، بالإضافة إلى الطرف الخلفي من حولهم.',
   'The SDKs are public, but the service that stores your users is closed source and runs only on Clerk.':
@@ -1599,7 +1599,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Clerk is sign-in. Appwrite is the whole backend behind it.':
     'Clerk is sign-in. Appwrite is the whole backend behind it.',
   'Appwrite Auth is one of ten products in the same open-source platform, so your users, data, files, functions, and hosting share one Console and one bill.':
-    'Appwrite Auth هو واحد من عشرة منتجات في نفس منصة المصدر المفتوح، لذلك مستخدموكم، البيانات، الملفات، الوظائف، واستضافة تقاسم واحد كونسول وفاتورة واحدة.',
+    'Appwrite Auth هو واحد من عشرة منتجات في نفس منصة المصدر المفتوح، لذلك مستخدموكم، البيانات، الملفات، الدوال، واستضافة تقاسم واحد كونسول وفاتورة واحدة.',
   'Keep your user table yours':
     'أبقِ منضدة المستخدم الخاصة بكِ على طاولة المستخدم',
   'Clerk is closed source and cloud only. Appwrite Auth is open source, so your users can live on Appwrite Cloud or on your own servers with the same APIs.':
@@ -1631,19 +1631,19 @@ export const arAlternativesDictionary: Record<string, string> = {
   'TOTP, email, SMS, and recovery codes on every plan':
     'TOTP، البريد الإلكتروني، SMS، وشفرات الاستعادة على كل خطة',
   'Password dictionary, history, and personal data checks':
-    'قاموس كلمة السر والتاريخ وفحص البيانات الشخصية',
+    'قاموس كلمة المرور والتاريخ وفحص البيانات الشخصية',
   'Custom requirements on paid plans':
     'الشروط الجمركية المتعلقة بالخطط المدفوعة الأجر',
-  'Session limits and lengths': 'حدود الدورة وطولها',
+  'Session limits and lengths': 'حدود الجلسات ومددها',
   'Configurable on every plan': 'مُعَلَّم على كُلّ خطة',
   'Fixed to 7 days on the free plan': 'تم تثبيتها إلى 7 أيام على الخطة الحرة',
   'Custom email templates': 'لا، لا',
   'With your own SMTP server': 'مع خادمك الخاص SMTP',
   'Beyond sign-in': 'ما بعد التوقيع في',
-  'Teams and organizations': 'الأفرقة والمنظمات',
+  'Teams and organizations': 'الأفرقة والمؤسسات',
   'Unlimited teams and members on Pro': 'فرق غير محدودة وأعضاء في برو برو',
   '20 members per organization without the $100/mo add-on':
-    '20 عضوا لكل منظمة دون 100 دولار/مبلغ إضافي',
+    '20 عضوا لكل مؤسسة دون 100 دولار/مبلغ إضافي',
   'Users stored next to your data': 'المستخدمون مخزنون بجانب بياناتك',
   'Permissions reference users and teams directly':
     'يسمح للمستخدمين المرجعيين والأفرقة مباشرة مباشرة',
@@ -1763,10 +1763,10 @@ export const arAlternativesDictionary: Record<string, string> = {
   'The full-stack features, without the AWS overhead':
     'الميزات الكاملة بدون الـ AWS فوق سطح',
   'Both cover auth, data, storage, functions, and hosting. The difference is how many services, consoles, and bills it takes.':
-    'كلاهما يغطي الوسم والبيانات والتخزين والوظائف والاستضافة الفرق هو كم من الخدمات وأجهزة التحكم والفواتير التي يتطلبها الأمر',
+    'كلاهما يغطي الوسم والبيانات والتخزين والدوال والاستضافة الفرق هو كم من الخدمات وأجهزة التحكم والفواتير التي يتطلبها الأمر',
   'Ship a full stack from one Console': 'اشحن كومة كاملة من واحد من الكونسولي',
   'Create a project and get auth, databases, storage, functions, messaging, and hosting, with no AWS account required.':
-    'إنشاء مشروع والحصول على بيانات و تخزين و وظائف و رسائل و استضافة بدون الحاجة إلى حساب AWS.',
+    'إنشاء مشروع والحصول على بيانات و تخزين و دوال و رسائل و استضافة بدون الحاجة إلى حساب AWS.',
   'Where it runs': 'حيث يُديرُ',
   'Appwrite Cloud or any server': 'Appwrite Cloud or any server',
   'Same APIs, SDKs, and Console': 'نفس APIs، SDKs، وكونسولي',
@@ -1840,7 +1840,7 @@ export const arAlternativesDictionary: Record<string, string> = {
     'شغلي المنصة بأكملها على خوادمك الخاصة',
   'Is Appwrite better than AWS Amplify?': 'هل Appwrite أفضل من AWS أمبلايي؟',
   'For most teams that want to ship rather than operate AWS, yes. Appwrite gives you auth, five database models, storage, functions in 13+ runtimes, realtime, messaging, and hosting in one open-source project, with one Console and one bill. Amplify wires the same features together from Cognito, AppSync, DynamoDB, Lambda, and S3, each with its own console, limits, and pricing.':
-    'بالنسبة لمعظم الفرق التي تريد أن تشحن بدلا من تشغيل AWS، نعم. Appwrite تعطيك إمتياز، خمسة نماذج قاعدة بيانات، تخزين، وظائف في 13+ وقت التشغيل، الوقت الحقيقي، الرسائل، واستضافة في مشروع مفتوح المصدر، مع كونسول واحد وفاتورة واحدة. التكبير الأسلاك نفس السمات معا من كونيتو، AppSync، DenamodB، لامبدا، و S3، كل مع وحدة التحكم الخاصة به، الحدود، والتسعير.',
+    'بالنسبة لمعظم الفرق التي تريد أن تشحن بدلا من تشغيل AWS، نعم. Appwrite تعطيك إمتياز، خمسة نماذج قاعدة بيانات، تخزين، دوال في 13+ وقت التشغيل، الوقت الحقيقي، الرسائل، واستضافة في مشروع مفتوح المصدر، مع كونسول واحد وفاتورة واحدة. التكبير الأسلاك نفس السمات معا من كونيتو، AppSync، DenamodB، لامبدا، و S3، كل مع وحدة التحكم الخاصة به، الحدود، والتسعير.',
   'What is the best open-source alternative to AWS Amplify?':
     'ما هو أفضل بديل مفتوح المصدر لAWS التضخيم؟',
   'Appwrite is the best open-source alternative to AWS Amplify. The whole platform is open source, so it runs on Appwrite Cloud, on any cloud provider, or on your own servers with the same APIs and Console. Amplify libraries are open source, but the services behind them run only on AWS.':
@@ -1853,7 +1853,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Amplify Data stores models in DynamoDB. It can connect to an existing PostgreSQL or MySQL database, but you provision, scale, and back up that database yourself. Appwrite runs managed PostgreSQL and MySQL for you, next to TablesDB, DocumentsDB, and VectorsDB in the same project.':
     'قم بتكبير نماذج مخازن البيانات في DenamodB. يمكن أن تتصل بقاعدة بيانات PostgreSQL أو MySQL، لكنكم توفرون، وارفعوا النطاق، وادعموا قاعدة البيانات هذه بنفسك. Appwrite تدير PostgreSQL و MySQL لكم، بجانب جداول DB، والوثائق DB، و VictorsDB في نفس المشروع.',
   'Can I write functions in Python or Go?':
-    'هل يمكنني كتابة وظائف في Python أو الذهاب؟',
+    'هل يمكنني كتابة دوال في Python أو الذهاب؟',
   'On Appwrite, yes. Functions run in 13+ runtimes, including Python, Go, Dart, PHP, Ruby, Java, Kotlin, Swift, .NET, and Node.js. Amplify Gen 2 functions use Node.js, and other languages need custom CDK code.':
     'On Appwrite, yes. Functions run in 13+ runtimes, including Python, Go, Dart, PHP, Ruby, Java, Kotlin, Swift, .NET, and Node.js. Amplify Gen 2 functions use Node.js, and other languages need custom CDK code.',
   'How does hosting cost compare?': 'كيف تقارن تكلفة الاستضافة؟',
@@ -1862,7 +1862,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Session check': 'أجل، تفقد الجلسة',
   'File link': 'ملف اتصال',
   'Auth vendor': 'بائع (أوث )',
-  'Function host': 'الوظيفة التي يشغلها المضيف المضيف',
+  'Function host': 'الدالة التي يشغلها المضيف المضيف',
   'Storage vendor': 'بائع مخزن',
   'Network hop between providers': 'قفزة الشبكة بين مقدمي الخدمات',
   'PlanetScale plus three other vendors':
@@ -1878,10 +1878,10 @@ export const arAlternativesDictionary: Record<string, string> = {
   '$50/mo': '50 دولارا/مو',
   'Local NVMe storage': 'تخزين غير مخزّن على الصعيد المحلي',
   '+ vendors': '+ بائعون',
-  'Auth, storage, functions, hosting': 'اوث، التخزين، الوظائف، استضافة',
+  'Auth, storage, functions, hosting': 'اوث، التخزين، الدوال، استضافة',
   'Bought and billed elsewhere': 'اشتريت وفاتورت في مكان آخر',
   'Serverless TablesDB, auth, storage, functions, and hosting':
-    'جداول بلا خادم DB، واتوث، والتخزين، والوظائف، والاستضافة',
+    'جداول بلا خادم DB، واتوث، والتخزين، والدوال، والاستضافة',
   '$10/mo in compute credits covers the smallest dedicated PostgreSQL or MySQL tier':
     'ويغطي مبلغ 10 دولارات/مبلغ مقطوع في حسابات دائنة أصغر مبلغ مخصص لـ PostgreSQL أو MySQL على مستوى المستوى',
   '+ add-ons': '+ إضافة -',
@@ -1893,7 +1893,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Your queries are fast.': 'أسئلتك سريعة',
   'Is the rest of the request?': 'هل بقية الطلب؟',
   'PlanetScale runs fast MySQL and Postgres, and leaves auth, files, functions, and hosting to other vendors, each one another network hop and another bill. Appwrite runs managed PostgreSQL and MySQL next to the rest of your backend, in the same open-source project.':
-    'جدول الكواكب يعمل بسرعة MySQL و Postgres، ويترك أوث، ملفات، وظائف، و مضيفة للبائعين الآخرين، كل واحد منهم الآخر الشبكة قفزة و الآخر فاتورة. Appwrite يدير PostgreSQL و MySQL بجانب بقية من المنتهى الخلفي الخاص بك. في نفس المشروع مفتوح المصدر.',
+    'جدول الكواكب يعمل بسرعة MySQL و Postgres، ويترك أوث، ملفات، دوال، و مضيفة للبائعين الآخرين، كل واحد منهم الآخر الشبكة قفزة و الآخر فاتورة. Appwrite يدير PostgreSQL و MySQL بجانب بقية من المنتهى الخلفي الخاص بك. في نفس المشروع مفتوح المصدر.',
   'Start free. Pay for a database when you need one.':
     'ابدأوا مجاناً، ادفعوا لقاعدة بيانات عندما تحتاجون لقاعدة بيانات',
   'PlanetScale removed its free tier in 2024, so every database starts as a paid cluster. Appwrite starts free with serverless TablesDB and the whole backend, and Pro adds managed PostgreSQL and MySQL with $10/mo in compute credits.':
@@ -1905,7 +1905,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'A great database still needs a backend':
     'قاعدة بيانات عظيمة ما زالت تحتاج إلى خلفية خلفية',
   'PlanetScale stops at the database. Appwrite adds auth, storage, functions, realtime, messaging, hosting, domains, and a firewall in the same project, with one Console and one bill.':
-    'جدول الكواكب يتوقف عند قاعدة البيانات. Appwrite يضيف auth، التخزين، الوظائف، الوقت الحقيقي، الرسائل، الاستضافة، المجالات، و جدار حماية في نفس المشروع، مع كونسول واحد وفاتورة واحدة.',
+    'جدول الكواكب يتوقف عند قاعدة البيانات. Appwrite يضيف auth، التخزين، الدوال، الوقت الحقيقي، الرسائل، الاستضافة، النطاقات، و جدار حماية في نفس المشروع، مع كونسول واحد وفاتورة واحدة.',
   'Run the whole stack anywhere': 'تشغيل كومة كاملة في أي مكان',
   'Vitess is open source, but the PlanetScale platform runs only on PlanetScale. Appwrite is open source end to end, so your databases and the backend around them run on Appwrite Cloud or on your own servers.':
     'فيتس مصدر مفتوح، لكن منصة جدول الكواكب تعمل فقط على جدول الكواكب. Appwrite هي المصدر المفتوح النهاية إلى النهاية، لذلك قواعد بياناتك والمنضدة الخلفية حولها تعمل على Appwrite code أو على خوادمك الخاصة.',
@@ -1946,7 +1946,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'You need horizontal sharding for a very large MySQL or Postgres workload today.':
     'تحتاج إلى قطع أفقي لـ a MySQL أو Postgres عبء العمل اليوم.',
   'Branching with deploy requests is central to how your team ships schema changes.':
-    'التفرع مع طلبات الانتشار هو محوري لكيفية تغيير مخطط فريقك.',
+    'التفرع مع طلبات النشر هو محوري لكيفية تغيير مخطط فريقك.',
   'You want local NVMe storage on Metal for the highest IOPS.':
     'You want local NVMe storage on Metal for the highest IOPS.',
   'You only need a database, and your backend already lives elsewhere.':
@@ -1959,7 +1959,7 @@ export const arAlternativesDictionary: Record<string, string> = {
     'الانتقال من جدول الكواكب إلى نهاية خلفية كاملة.',
   'Is Appwrite better than PlanetScale?': 'هل Appwrite أفضل من جدول الكواكب؟',
   'For apps that need more than a database, yes. Appwrite runs managed PostgreSQL and MySQL next to TablesDB, DocumentsDB, and VectorsDB, and the same project includes auth, storage, functions in 13+ runtimes, realtime, messaging, and hosting. PlanetScale focuses on the database and leaves the rest of the backend to other vendors.':
-    'بالنسبة للتطبيقات التي تحتاج أكثر من قاعدة بيانات، نعم. Appwrite تدير PostgreSQL و MySQL بجانب جداول DB، الوثائق DB، و VctersDB، ويشمل نفس المشروع عمليات التأثير والتخزين، والوظائف في 13+ وقت التشغيل، الوقت الحقيقي، الرسائل، والاستضافة. يركز جدول الكواكب على قاعدة البيانات ويترك بقية الطرف الخلفي للبائعين الآخرين.',
+    'بالنسبة للتطبيقات التي تحتاج أكثر من قاعدة بيانات، نعم. Appwrite تدير PostgreSQL و MySQL بجانب جداول DB، الوثائق DB، و VctersDB، ويشمل نفس المشروع عمليات التأثير والتخزين، والدوال في 13+ وقت التشغيل، الوقت الحقيقي، الرسائل، والاستضافة. يركز جدول الكواكب على قاعدة البيانات ويترك بقية الطرف الخلفي للبائعين الآخرين.',
   'What is the best PlanetScale alternative with a free plan?':
     'ما هو أفضل بديل لجدول الكواكب مع خطة حرة؟',
   'Appwrite is the best PlanetScale alternative with a free plan. PlanetScale removed its free tier in 2024. Appwrite Free includes a serverless TablesDB database, auth for 75,000 monthly active users, storage, functions, and hosting, and Pro adds managed PostgreSQL and MySQL with $10/mo in compute credits.':
@@ -2045,7 +2045,7 @@ export const arAlternativesDictionary: Record<string, string> = {
     'شغّل رمز كلّ تحميل في 13+ وقت التشغيل.',
   'Is Appwrite a good Mux alternative?': 'هل Appwrite بديل جيد لـ Mux؟',
   'Yes, for on-demand video in apps. Appwrite Videos turns files in Storage into adaptive HLS, DASH, and CMAF streams with an encoding ladder, subtitles, scrubbing thumbnails, and a built-in player, in the same project as your auth, databases, and functions. Mux is a separate, proprietary video API that delivers HLS.':
-    'نعم، لفيديو عند الطلب في التطبيقات. Appwrite فيديوهات تحويل الملفات في التخزين إلى تأقلم HLS، DASH، و CMAF جداول مع سلّم ترميز، عناوين فرعية، غسل الأظافر، و مشغل مدمج في، في نفس المشروع مثل موثك، قواعد البيانات، و الوظائف. Mux هو فيديو منفصل، خاص API الذي يقدم HLS.',
+    'نعم، لفيديو عند الطلب في التطبيقات. Appwrite فيديوهات تحويل الملفات في التخزين إلى تأقلم HLS، DASH، و CMAF جداول مع سلّم ترميز، عناوين فرعية، غسل الأظافر، و مشغل مدمج في، في نفس المشروع مثل موثك، قواعد البيانات، و الدوال. Mux هو فيديو منفصل، خاص API الذي يقدم HLS.',
   'What is the best open-source alternative to Mux?':
     'ما هو أفضل بديل من المصدر المفتوح لـ موكس؟',
   'Appwrite is an open-source backend that includes video streaming. Appwrite Videos encodes and packages streams from your Storage files, next to auth, databases, functions, realtime, messaging, and hosting. Mux open sources its player and uploader, but encoding, storage, and delivery run only on Mux.':
@@ -2122,7 +2122,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Mux handles video. Appwrite runs the whole app.':
     'Mux handles video. Appwrite runs the whole app.',
   'Swap a video vendor for a platform. Appwrite Videos comes with auth, databases, storage, functions, realtime, messaging, and hosting in the same project.':
-    'تبادل بائع فيديو للمنصة. فيديو Appwrite يأتي مع فتحات، قواعد بيانات، تخزين، وظائف، آنياً، رسائل، واستضافة في نفس المشروع.',
+    'تبادل بائع فيديو للمنصة. فيديو Appwrite يأتي مع فتحات، قواعد بيانات، تخزين، دوال، آنياً، رسائل، واستضافة في نفس المشروع.',
   'A backend you can read, run, and extend':
     'نهاية خلفية يمكنك قراءتها و تشغيلها و تمديدها',
   'Mux open sources its player, but encoding and delivery are a closed service. Appwrite is open source, so the backend your videos depend on is code you can audit and run.':
@@ -2166,7 +2166,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   '10, 50, or 500 credits per review, by strength. No seats.':
     '10، 50، أو 500 نقطة لكل استعراض، بالقوام، لا مقاعد.',
   'Shared by the organization, about two Normal reviews.':
-    'تشاركها المنظمة، حوالي استعراضين عاديين.',
+    'تشاركها المؤسسة، حوالي استعراضين عاديين.',
   '2,000 credits a month on Pro': '2000 رصيد شهرياً على "برو"',
   'For each project, then $1 per 100 credits up to your budget cap.':
     'لكل مشروع، ثم 1 دولار لكل 100 رصيد حتى سقف الميزانية.',
@@ -2176,7 +2176,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Review pull requests is on when you create a site from a repository.':
     'المراجعة سحب الطلبات هو يعمل إنشاء موقع من مستودع.',
   'The same Git connection deploys and reviews each function.':
-    'نفس الاتصال مع جيت ينشر ويستعرض كل وظيفة.',
+    'نفس الاتصال مع جيت ينشر ويستعرض كل دالة.',
   'See how a release changed traffic on the site you merged.':
     'انظر كيف أن إطلاق سراح غير حركة المرور في الموقع الذي دمجته',
   'Watch usage and endpoints in production after you merge.':
@@ -2226,7 +2226,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'CodeRabbit reviews code. Appwrite also runs it.':
     'CodeRabbit reviews code. Appwrite also runs it.',
   'Swap a review vendor for a platform. Appwrite Reviews comes with auth, databases, storage, functions, messaging, realtime, and hosting in the same project.':
-    'تبادل بائع استعراض للمنصة. Appwrite الاستعراض يأتي مع apth، قواعد البيانات، التخزين، الوظائف، الرسائل، الوقت الحقيقي، والاستضافة في نفس المشروع.',
+    'تبادل بائع استعراض للمنصة. Appwrite الاستعراض يأتي مع apth، قواعد البيانات، التخزين، الدوال، الرسائل، الوقت الحقيقي، والاستضافة في نفس المشروع.',
   'A reviewer you can read and run': 'يمكن أن تقرأ وتشغل مراجعاً',
   'CodeRabbit is a closed service. Appwrite and its review service are open source, so you can audit how your code is reviewed and run it on your own servers.':
     'الرمز Rabbit هو خدمة مغلقة. Appwrite وخدمة مراجعتها مفتوحة المصدر، لذا يمكنك مراجعة كيفية مراجعة شفرتك وتشغيلها على خوادمك الخاصة.',
@@ -2290,7 +2290,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Copilot reviews code. Appwrite also runs it.':
     'مساعد الطيار يقوم بمراجعة الرمز. Appwrite أيضاً يقوم بتشغيله.',
   'Appwrite Reviews comes with auth, databases, storage, functions, messaging, realtime, and hosting in one project, next to the repository you already keep on GitHub.':
-    'Appwrite مراجعات تأتي مع وث، قواعد بيانات، تخزين، وظائف، رسائل، وقت حقيقي، واستضافة في مشروع واحد، بجانب المستودع الذي تحتفظ به بالفعل على GitHub.',
+    'Appwrite مراجعات تأتي مع وث، قواعد بيانات، تخزين، دوال، رسائل، وقت حقيقي، واستضافة في مشروع واحد، بجانب المستودع الذي تحتفظ به بالفعل على GitHub.',
   'Open source, down to the reviewer':
     'المصدر المفتوح، وصولا إلى مراجع الحسابات',
   'Copilot is a closed service that runs only on GitHub.com. Appwrite and its review service are open source, so you can read how reviews work and run them yourself.':
@@ -2316,8 +2316,8 @@ export const arAlternativesDictionary: Record<string, string> = {
     'البريد الإلكتروني، OAuth، SMS، MFA، فرق، وجلسات للأشخاص الذين يستخدمون تطبيقك.',
   'A complete backend': 'A كامل خلفية',
   'Databases, storage, functions in 13+ runtimes, messaging, and realtime.':
-    'قواعد البيانات، التخزين، الوظائف في 13+ وقت التشغيل، الرسائل، والوقت الحقيقي.',
-  'Hosting with custom domains': 'استضافة مع مجالات مخصصة',
+    'قواعد البيانات، التخزين، الدوال في 13+ وقت التشغيل، الرسائل، والوقت الحقيقي.',
+  'Hosting with custom domains': 'استضافة مع نطاقات مخصصة',
   'Sites and Functions deploy from Git, with a preview for each pull request.':
     'المواقع والمهام تنتشر من جيت، مع معاينة لكل طلب سحب.',
   'Monitors and Beep': 'شاشات و بيب',
@@ -2348,7 +2348,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Bugbot reviews code. Appwrite runs your product.':
     'Bugbot reviews code. Appwrite runs your product.',
   'Appwrite Reviews comes with auth, databases, storage, functions, messaging, realtime, and hosting for customer-facing apps, all in one open-source project.':
-    'مراجعات Appwrite تأتي مع فتحات، قواعد بيانات، تخزين، وظائف، رسائل، وقت حقيقي، واستضافة لتطبيقات مواجهات العملاء، كلها في مشروع واحد مفتوح المصدر.',
+    'مراجعات Appwrite تأتي مع فتحات، قواعد بيانات، تخزين، دوال، رسائل، وقت حقيقي، واستضافة لتطبيقات مواجهات العملاء، كلها في مشروع واحد مفتوح المصدر.',
   'Open source from review to runtime':
     'المصدر المفتوح من المراجعة إلى وقت التشغيل',
   'Bugbot, Graphite, and Origin are closed services. Appwrite and its review service are open source, so the platform behind your app is code you can read and run.':
@@ -2357,7 +2357,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Internal tools': 'الأدوات الداخلية',
   'Your own tools': 'أدواتك الخاصة بك',
   'Bugbot is Cursor’s pull request reviewer, and your sites and databases still run somewhere else. Appwrite Reviews comes with a production backend: auth for your own users, databases, functions, and hosting, with Monitors and Beep watching it after every merge.':
-    'باغبوت هو مراجع طلب سحب لـ Coursor ، ومواقعك وقواعد بياناتك لا تزال تعمل في مكان آخر. مراجعات Appwrite تأتي مع نهاية إنتاج: مُمَثِّلة لمستخدميك، قواعد البيانات، الوظائف، والاستضافة، مع مراقبات و بييب يراقبونها بعد كل دمج.',
+    'باغبوت هو مراجع طلب سحب لـ Coursor ، ومواقعك وقواعد بياناتك لا تزال تعمل في مكان آخر. مراجعات Appwrite تأتي مع نهاية إنتاج: مُمَثِّلة لمستخدميك، قواعد البيانات، الدوال، والاستضافة، مع مراقبات و بييب يراقبونها بعد كل دمج.',
   'Bugbot is part of Cursor. Appwrite Reviews is part of the backend platform your app runs on.':
     'باغبوت جزء من Cursor. Appwrite مراجعات جزء من منصة الخلفية يعمل التطبيق الخاص بك على.',
   'Greptile reviews pull requests and can test the app in a sandbox. Appwrite Reviews comes with the platform that deploys the app for real, previews every pull request, and watches production with Monitors and Beep after the merge.':
@@ -2382,7 +2382,7 @@ export const arAlternativesDictionary: Record<string, string> = {
     'يراقب المراقبون الاستخدام و نقاط النهاية و يتصاعد الإنذار إلى هاتفك مع بيب',
   'Prepaid $1 credits': '1 - الأرصدة الدائنة المدفوعة مقدما بمبلغ 1 دولار',
   'Shared by the organization, with no seat fees.':
-    'تشترك فيها المنظمة، دون رسوم الجلوس.',
+    'تشترك فيها المؤسسة، دون رسوم الجلوس.',
   '1, 3, or 10 credits a review': 'أو 3 أو 10 يُؤخّرُ استعراض',
   'Base, Plus, or Apex, plus 3 for a TREX run.':
     'القاعدة، زائد، أو أبكس، بالإضافة إلى 3 لـ TREX تشغيل.',
@@ -2416,7 +2416,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Greptile reviews code. Appwrite also runs it.':
     'Greptile reviews code. Appwrite also runs it.',
   'Appwrite Reviews comes with auth, databases, storage, functions, messaging, realtime, and hosting in the same project.':
-    'مراجعات Appwrite تأتي مع وث، قواعد بيانات، تخزين، وظائف، رسائل، وقت حقيقي، واستضافة في نفس المشروع.',
+    'مراجعات Appwrite تأتي مع وث، قواعد بيانات، تخزين، دوال، رسائل، وقت حقيقي، واستضافة في نفس المشروع.',
   'Greptile is closed source. Appwrite and its review service are open source, so you can audit how your code is reviewed and run it on your own servers.':
     'جبابتيل هو مصدر مغلق Appwrite و خدمة مراجعتها مفتوحة المصدر، لذا يمكنك مراجعة كيفية مراجعة شفرتك وتشغيلها على خوادمك الخاصة.',
   'Review features, side by side': 'استعراض السمات، جنبا إلى جنب',
@@ -2511,7 +2511,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Autofix with the cloud agent, billed as agent usage':
     'أُتمت مع عامل السحابة، وُضع كعامل استخدام كعامل',
   'Learns team rules': 'يتعلم قواعد الفريق',
-  'Learned rules and BUGBOT.md': 'قواعد متعلّمة و BUGBOT.mdddddd',
+  'Learned rules and BUGBOT.md': 'القواعد المستخلصة وملف BUGBOT.md',
   'Status check on the commit': 'أثبتت حالة الالتزام',
   'Review analytics': 'استعراض التحليلات',
   'Approvals, useful findings, review time':
@@ -2529,7 +2529,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Billed to whoever enabled it': 'مُرسلة إلى من يُمكنها من ذلك',
   'Hosts customer-facing apps': 'مضيفون تطبيقات مواجهات العملاء',
   'Sites and Functions with custom domains':
-    'المواقع والوظائف ذات المجالات المخصصة',
+    'المواقع والدوال ذات النطاقات المخصصة',
   'Databases, storage, messaging, and realtime':
     'قواعد البيانات، التخزين، الرسائل، و في الوقت الحقيقي',
   'Hosts your Git repositories': 'يستضيف مستودعك الخاص بـ(غيت)',
@@ -2555,12 +2555,12 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Enterprise only': 'المؤسسة فقط',
   'Included every month': 'يشمل كل شهر كل شهر',
   '$1 each, shared by the organization':
-    'دولار واحد لكل منهما، تتقاسمه المنظمة',
+    'دولار واحد لكل منهما، تتقاسمه المؤسسة',
   'Credits per review': 'الأرصدة الدائنة لكل استعراض',
   'Basic, Normal, or Expert': 'أساسي أو عادي أو خبير',
   'Base, Plus, or Apex': 'القاعدة، زائد، أو قمة',
   'Free tier': 'مجال حرّ',
-  'For the organization': 'للمنظمة',
+  'For the organization': 'للمؤسسة',
   'One active developer': 'مطور نشط واحد',
   'When credits run out': 'عندما تنفذ مني القروض',
   '$1 per 100, up to your budget cap':
@@ -2610,7 +2610,7 @@ export const arAlternativesDictionary: Record<string, string> = {
     'Greptile هو مراجع مركز مع سياق قاعدة شفرات عميقة و وكيل الذي يختبر التطبيق. إذا كنت تريد من المراجع أن ينقر خلال تطبيقك قبل دمجه، فإنه مبني لذلك.',
   'Code review on every pull request, next to your deploys.':
     'مراجعة رمزية لكل طلب سحب بجانب عمليات نشركم',
-  'Appwrite Functions': 'Appwrite الوظائف',
+  'Appwrite Functions': 'Appwrite Functions',
   'Alerts when your project crosses a threshold you set.':
     'تنبيهات عندما مشروعك يعبر عتبة وضعت.',
   'Your project updates on your phone, on your terms.':
@@ -2618,8 +2618,8 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Appwrite pricing': 'تسعير Appwrite',
   'One plan for your backend, hosting, and reviews.':
     'خطة واحدة لنهاية ظهرك، استضافة، واستعراض.',
-  'Appwrite Auth': 'Appwrite أوث',
-  'Appwrite Databases': 'Appwrite قواعد بيانات',
+  'Appwrite Auth': 'Appwrite Auth',
+  'Appwrite Databases': 'Appwrite Databases',
   'Is Appwrite Reviews a good CodeRabbit alternative?':
     'هل يقوم Appwrite بمراجعة بديل جيد لشفرة رابيت؟',
   'Yes, especially if your code ships on Appwrite. Appwrite Reviews posts a summary, findings on the lines they concern, a verdict, and a merge confidence grade on every pull request, from the same Appwrite project that deploys your Sites and Functions, monitors production, and pages you with Beep. CodeRabbit is a dedicated reviewer you add as another vendor, priced per developer.':
@@ -2639,9 +2639,9 @@ export const arAlternativesDictionary: Record<string, string> = {
   'No. The reviewer reads the pull request: the diff, the repository at its head, the description, linked issues, failed checks, and rule files such as AGENTS.md. What Appwrite adds is everything around the review: the same Git connection deploys the code, and the same project hosts, monitors, and alerts on it after you merge.':
     'لا، يقرأ المستعرض طلب السحب: Diff، المستودع في رأسه، الوصف، القضايا المرتبطة، وفشل التحقق، وملفات قواعد مثل AGENTS.md. ما يضيفه Appwrite هو كل شيء حول الاستعراض: نفس الاتصال Get ينشر الرمز، ونفس مضيفي المشروع، وشاشاته، وتحذيراته بعد دمجك.',
   'How does it work with Appwrite Sites and Functions?':
-    'كيف يعمل مع مواقع ووظائف Appwrite؟',
+    'كيف يعمل مع مواقع ودوال Appwrite؟',
   'Review pull requests is on by default when you create a site or function from a repository, every site and function has a Reviews tab, and the review comment sits next to the deployment comment from the same Appwrite app on the pull request.':
-    'طلبات سحب المراجعة تعمل افتراضياً عندما تنشئ موقعاً أو وظيفة من مستودع، كل موقع و وظيفة لديهما لسان مراجعات، و تعليق المراجعة يجلس بجانب تعليق النشر من نفس تطبيق Appwrite على طلب السحب.',
+    'طلبات سحب المراجعة تعمل افتراضياً عندما تنشئ موقعاً أو دالة من مستودع، كل موقع و دالة لديهما لسان مراجعات، و تعليق المراجعة يجلس بجانب تعليق النشر من نفس تطبيق Appwrite على طلب السحب.',
   'Is Appwrite open source?': 'هل Appwrite مصدر مفتوح؟',
   'Yes. Appwrite and its review service are open source, and you can self-host them. CodeRabbit is closed source, with self-hosting on Enterprise plans for 500 or more seats.':
     'نعم، Appwrite وخدمة المراجعة الخاصة بها مفتوحة المصدر، ويمكنك استضافة أنفسهم. الشفرة هي مصدر مغلق، مع استضافة ذاتية على خطط الشركة ل500 مقعد أو أكثر.',
@@ -2661,7 +2661,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Can I use both on the same pull request?':
     'هل يمكنني استخدام كلاهما على نفس الطلب؟',
   'Yes. Each posts its own review. Appwrite Reviews is on by default for the repositories behind new Appwrite Sites and Functions, and you choose any other repositories in the Console.':
-    'نعم، كلّ واحد منها يضع مراجعته الخاصة. مراجعات Appwrite تعمل افتراضياً للمستودعات خلف مواقع ووظائف Appwrite الجديدة،',
+    'نعم، كلّ واحد منها يضع مراجعته الخاصة. مراجعات Appwrite تعمل افتراضياً للمستودعات خلف مواقع ودوال Appwrite الجديدة،',
   'Does Appwrite Reviews read my production data?':
     'هل قرأت مراجعات Appwrite بيانات إنتاجي؟',
   'Yes. Appwrite and its review service are open source, and you can self-host them. Copilot is closed source and is not available on GitHub Enterprise Server.':
@@ -2671,7 +2671,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Does Cursor host my app or its database?':
     'هل يستضيف المؤشر تطبيقي أو قاعدة بياناته؟',
   'No. Cursor doesn’t host sites or run PostgreSQL for your app. Origin hosts Git repositories in early beta, and Rollouts checks deploys against an observability tool you connect. Appwrite is a production backend for customer-facing apps: auth for your own users, managed PostgreSQL and other databases, storage, functions, messaging, realtime, and hosting with custom domains, open source and self-hostable.':
-    'لا، لا يستضيف المؤشر مواقع أو يدير PostgreSQL لتطبيقك. يستضيف المصدر مستودعات Get في بيتا المبكرة، وتشغيلات التحقق من استخدامات الـ Get ضد أداة ملاحظة يمكنك الاتصال بها. Appwrite هو نهاية خلفية لإنتاج تطبيقات معاينة العملاء: auth لمستخدميك الخاص، يدير PostgreSQL وقواعد بيانات أخرى، التخزين، الوظائف، الرسائل، الوقت الحقيقي، والاستضافة مع مجالات مخصصة، المصدر المفتوح واستضافة ذاتية.',
+    'لا، لا يستضيف المؤشر مواقع أو يدير PostgreSQL لتطبيقك. يستضيف المصدر مستودعات Get في بيتا المبكرة، وتشغيلات التحقق من استخدامات الـ Get ضد أداة ملاحظة يمكنك الاتصال بها. Appwrite هو نهاية خلفية لإنتاج تطبيقات معاينة العملاء: auth لمستخدميك الخاص، يدير PostgreSQL وقواعد بيانات أخرى، التخزين، الدوال، الرسائل، الوقت الحقيقي، والاستضافة مع نطاقات مخصصة، المصدر المفتوح واستضافة ذاتية.',
   'How does pricing compare?': 'كيف يقارن السعر؟',
   'Bugbot bills each review, about $1.00 to $1.50 on average, and needs Cursor Premium or a Teams plan. Appwrite Reviews uses credits from your Appwrite plan: 10, 50, or 500 credits per review, 100 a month on Free, 2,000 a month for each project on Pro, and extra credits at $1 per 100.':
     'كل استعراض من فواتير باغبوت، حوالي 1.00 دولار إلى 1.50 دولار في المتوسط، ويحتاج إلى سعر سعر فائدة المؤشر أو خطة للأفرقة. Appwrite Reviews يستخدم ائتمانات من خطتك Appwrite: 10، 50، أو 500 رصيد لكل استعراض، 100 في الشهر على حساب مجانا، 2000 في الشهر لكل مشروع على Pro، وأرصدة إضافية بسعر 1 دولار لكل 100.',
@@ -2752,7 +2752,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Appwrite Analytics vs PostHog: a cookieless PostHog alternative':
     'Appwrite Analytics ضد PostHog: بديل ما بعد Hog غير معدني',
   'Compare Appwrite Analytics and PostHog for web analytics. No cookies, no stored IP addresses, daily-rotating visitor IDs, bot and AI traffic built in, and your backend and hosting in the same project.':
-    'مقارنة Appwrite التحليل و Posthog لـ شبكة تحليل لا كعكات لا IP مخزن عنوان IP زائر IDs و Pot و AI حركة مرور في و الخلفية و الاستضافة في نفس المشروع.',
+    'مقارنة Appwrite التحليل و Posthog لـ شبكة تحليل لا ملفات تعريف الارتباط لا IP مخزن عنوان IP زائر IDs و Pot و AI حركة مرور في و الخلفية و الاستضافة في نفس المشروع.',
   'Web analytics that are private by default.': 'تحليل الويب الخاص بالافتراض.',
   'Privacy-friendly web analytics': 'الشبكة الصديقة للخصوصية',
   'Appwrite Analytics vs Plausible: a privacy-first Plausible alternative':
@@ -2779,7 +2779,7 @@ export const arAlternativesDictionary: Record<string, string> = {
   'Appwrite Reviews vs Cursor Bugbot: code review next to a production backend':
     'Appwrite مراجعات ضد Corsor Bagbot: مراجعة شفرات بجانب نهاية إنتاج خلفية',
   'Compare Appwrite Reviews and Cursor Bugbot. AI review on every pull request from the open-source platform that hosts your customer-facing app, with auth, databases, functions, monitors, and on-call pushes in the same project.':
-    'قارن مراجعات Appwrite و Cursor Bugbot. AI مراجعة على كل طلب سحب من منصة المصدر المفتوح التي تستضيف تطبيقك الخاص بالوجهة مع فتحات، قواعد البيانات، الوظائف، الشاشات، و الدفعات تحت الطلب في نفس المشروع.',
+    'قارن مراجعات Appwrite و Cursor Bugbot. AI مراجعة على كل طلب سحب من منصة المصدر المفتوح التي تستضيف تطبيقك الخاص بالوجهة مع فتحات، قواعد البيانات، الدوال، الشاشات، و الدفعات تحت الطلب في نفس المشروع.',
   'Review, host, and monitor customer-facing apps.':
     'مراجعة واستضافة ورصد تطبيقات مواجهات العملاء.',
   'Appwrite Reviews vs Greptile: AI code review from your deploy platform':
