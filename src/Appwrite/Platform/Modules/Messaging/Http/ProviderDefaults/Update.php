@@ -4,7 +4,7 @@ namespace Appwrite\Platform\Modules\Messaging\Http\ProviderDefaults;
 
 use Appwrite\Extend\Exception;
 use Appwrite\Messaging\ProviderDefaults;
-use Appwrite\Messaging\WhatsAppPhoneLogin;
+use Appwrite\Messaging\WhatsAppProject;
 use Appwrite\Utopia\Response;
 use Utopia\Database\Database;
 use Utopia\Database\Document;
@@ -69,7 +69,7 @@ class Update extends Action
             $options = $provider->getAttribute('options', []);
             if ($kind === 'whatsapp-web') {
                 $token = System::getEnv('_APP_WHATSAPP_WEB_TOKEN', '');
-                if (! WhatsAppPhoneLogin::isConfigured($project) || $token === '' || ! \hash_equals($token, $credentials['authToken'] ?? '')) {
+                if (! (new WhatsAppProject($dbForPlatform))->isBound($project) || $token === '' || ! \hash_equals($token, $credentials['authToken'] ?? '')) {
                     throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Link WhatsApp Web on this server before selecting it.');
                 }
             }

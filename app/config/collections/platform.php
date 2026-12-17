@@ -549,6 +549,17 @@ $platformCollections = [
         'indexes' => [],
     ],
 
+    'whatsAppSettings' => [
+        '$collection' => Id::custom(Database::METADATA),
+        '$id' => Id::custom('whatsAppSettings'),
+        'name' => 'WhatsApp bridge settings',
+        'attributes' => [
+            Attribute::id(key: 'projectId', required: true),
+            Attribute::id(key: 'projectInternalId', required: true),
+        ],
+        'indexes' => [],
+    ],
+
     'vcsSettings' => [
         '$collection' => Id::custom(Database::METADATA),
         '$id' => Id::custom('vcsSettings'),

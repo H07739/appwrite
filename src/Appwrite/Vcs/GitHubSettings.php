@@ -3,12 +3,11 @@
 namespace Appwrite\Vcs;
 
 use Appwrite\Auth\EncryptionKey;
-use Appwrite\Network\ManagedConsoleDomain;
+use Appwrite\Auth\ServerOperator;
 use Appwrite\Utopia\Database\Documents\User;
 use Utopia\Database\Database;
 use Utopia\Database\Document;
 use Utopia\Database\Exception\NotFound;
-use Utopia\System\System;
 
 final class GitHubSettings
 {
@@ -42,23 +41,7 @@ final class GitHubSettings
 
     public function canConfigure(User $user): bool
     {
-        if ($user->isEmpty() || System::getEnv('_APP_EDITION', 'self-hosted') !== 'self-hosted'
-            || EncryptionKey::isInsecure(EncryptionKey::current())) {
-            return false;
-        }
-
-        $operatorTeam = ManagedConsoleDomain::team();
-        if ($operatorTeam !== '') {
-            return $this->db->getAuthorization()->skip(function () use ($operatorTeam, $user) {
-                $team = $this->db->getDocument('teams', $operatorTeam);
-                return !$team->isEmpty() && $user->isOwner($this->db, (string) $team->getSequence());
-            });
-        }
-
-        // With root-only signup, the first Console account is the bootstrap administrator.
-        // Check its immutable sequence rather than granting access to the next user after deletion.
-        return System::getEnv('_APP_CONSOLE_WHITELIST_ROOT', 'enabled') === 'enabled'
-            && (string) $user->getSequence() === '1';
+        return ServerOperator::canConfigure($this->db, $user);
     }
 
     /** @return list<string> */

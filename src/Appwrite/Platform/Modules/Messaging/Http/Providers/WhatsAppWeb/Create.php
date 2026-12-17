@@ -5,9 +5,11 @@ namespace Appwrite\Platform\Modules\Messaging\Http\Providers\WhatsAppWeb;
 use Appwrite\Auth\Key;
 use Appwrite\Event\Event;
 use Appwrite\Extend\Exception;
+use Appwrite\Messaging\WhatsAppProject;
 use Appwrite\SDK\AuthType;
 use Appwrite\SDK\Method;
 use Appwrite\SDK\Response as SDKResponse;
+use Appwrite\Utopia\Database\Documents\User;
 use Appwrite\Utopia\Database\Validator\CustomId;
 use Appwrite\Utopia\Response;
 use Utopia\Database\Database;
@@ -47,7 +49,7 @@ class Create extends Action
                 group: 'providers',
                 name: 'createWhatsAppWebProvider',
                 description: <<<'EOT'
-                    Create a provider for a self-hosted WhatsApp Web session.
+                    Create a provider for a self-hosted WhatsApp Web session. A Console server administrator can assign an unused bridge to the current project by creating the provider without a token.
                     EOT,
                 auth: [AuthType::ADMIN, AuthType::KEY],
                 responses: [
@@ -67,6 +69,8 @@ class Create extends Action
             ->inject('queueForEvents')
             ->inject('dbForProject')
             ->inject('response')
+            ->inject('user')
+            ->inject('dbForPlatform')
             ->callback($this->action(...));
     }
 
@@ -81,17 +85,19 @@ class Create extends Action
         Event $queueForEvents,
         Database $dbForProject,
         Response $response,
+        User $user,
+        Database $dbForPlatform,
     ): void {
         if ($authToken === '') {
             if ($mode !== APP_MODE_ADMIN || $apiKey !== null) {
                 throw new Exception(Exception::USER_UNAUTHORIZED);
             }
 
-            $configuredProject = System::getEnv('_APP_WHATSAPP_WEB_PROJECT_ID', '');
             $authToken = System::getEnv('_APP_WHATSAPP_WEB_TOKEN', '');
-            if ($configuredProject === '' || $project->getId() !== $configuredProject || ! preg_match('/^[a-f0-9]{64}$/D', $authToken)) {
+            if (! preg_match('/^[a-f0-9]{64}$/D', $authToken)) {
                 throw new Exception(Exception::PROVIDER_MISSING_CREDENTIALS, 'WhatsApp Web is not configured for this project on the server.');
             }
+            (new WhatsAppProject($dbForPlatform))->bind($project, $user);
             $enabled = false;
         }
 

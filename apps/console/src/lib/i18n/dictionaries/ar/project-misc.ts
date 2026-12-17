@@ -1,4 +1,7 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  'Configure the default OTP provider': 'إعداد مزوّد رموز التحقق الافتراضي',
+  'Generating a QR code assigns the WhatsApp bridge to this project. Scan the code with WhatsApp on your phone.':
+    'عند إنشاء رمز QR يرتبط جسر واتساب بهذا المشروع. امسح الرمز عبر واتساب على هاتفك.',
   'Link your number with WAHA': 'اربط رقمك عبر WAHA',
   'WhatsApp is linked through WAHA.': 'واتساب مرتبط عبر WAHA.',
   "{finished} of {total} providers finished": "انتهى {finished} من أصل {total} مزوّدًا",

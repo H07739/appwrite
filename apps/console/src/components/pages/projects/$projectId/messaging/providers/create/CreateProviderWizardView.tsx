@@ -5,7 +5,7 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate, useParams, useSearch } from '@tanstack/react-router'
+import { Link, useNavigate, useParams, useSearch } from '@tanstack/react-router'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ID, Query, SmtpEncryption } from '@appwrite.io/console'
 import { z } from 'zod'
@@ -1056,6 +1056,16 @@ export function CreateProviderWizardView() {
                 providerId={pairingProviderId}
                 enabled={whatsAppProvider?.enabled ?? false}
               />
+              {whatsAppProvider?.enabled && (
+                <Button asChild size="sm" variant="outline">
+                  <Link
+                    to="/projects/$projectId/messaging/providers/$providerId/settings"
+                    params={{ projectId: pid, providerId: pairingProviderId }}
+                  >
+                    {t('Configure the default OTP provider')}
+                  </Link>
+                </Button>
+              )}
             </>
           )}
           {needsWhatsAppQr && whatsAppProviders.isPending && (
@@ -1073,7 +1083,9 @@ export function CreateProviderWizardView() {
           )}
           {needsWhatsAppQr && !whatsAppProviders.isPending && !whatsAppProviders.isError && (
             <p className="text-sm text-muted-foreground">
-              {t('Generate a QR code, then scan it with WhatsApp on your phone.')}
+              {t(
+                'Generating a QR code assigns the WhatsApp bridge to this project. Scan the code with WhatsApp on your phone.',
+              )}
             </p>
           )}
           {!configuringWhatsApp && (
