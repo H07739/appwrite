@@ -35,7 +35,7 @@ test('WAHA pairing, cutover, and duplicate prevention', async () => {
       })
       sent++
       response.statusCode = sendError ? 500 : 200
-      response.end(JSON.stringify(sendError ? {} : { id: 'message-id' }))
+      response.end(JSON.stringify(sendError ? {} : { key: { fromMe: true, id: 'message-id' } }))
     } else {
       response.statusCode = 404
       response.end('{}')

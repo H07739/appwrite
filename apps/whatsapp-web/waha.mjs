@@ -99,7 +99,9 @@ export function createWahaTransport({ url, apiKey, sessionDir }) {
           chatId: to.slice(1) + '@c.us',
           text,
         })
-        if (typeof result.id !== 'string' || !result.id) return uncertain
+        // NOWEB returns the Baileys message object with its ID under key.
+        const id = result.id ?? (result.key?.fromMe === true ? result.key.id : null)
+        if (typeof id !== 'string' || !id) return uncertain
 
         await writeFile(record + '.sent', 'sent', { mode: 0o600 })
         await rename(record + '.sent', record)
