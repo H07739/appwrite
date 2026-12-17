@@ -13,7 +13,6 @@ use Utopia\Database\Filter;
 use Utopia\Database\Id;
 use Utopia\Database\Index;
 use Utopia\Database\Query;
-use Utopia\System\System;
 
 final class SupportStore
 {
@@ -25,6 +24,8 @@ final class SupportStore
 
     public static function deleteProject(Database $db, string $project): void
     {
+        CallSettings::forget($db, $project);
+
         $db->getAuthorization()->skip(function () use ($db, $project) {
             $scope = [Query::equal('project', [$project])];
             if (self::hasCollection($db, self::ROOMS)) {
@@ -215,30 +216,13 @@ final class SupportStore
         return $out;
     }
 
-    private function iceServers(): array
-    {
-        $servers = [['urls' => System::getEnv('_APP_SUPPORT_STUN_URL', 'stun:stun.l.google.com:19302')]];
-        $turnUrl = System::getEnv('_APP_SUPPORT_TURN_URL', '');
-        $secret = System::getEnv('_APP_SUPPORT_TURN_SECRET', '');
-        if ($turnUrl !== '' && $secret !== '') {
-            $username = (time() + 3600).':'.$this->project.':'.$this->actorId();
-            $servers[] = [
-                'urls' => $turnUrl,
-                'username' => $username,
-                'credential' => base64_encode(hash_hmac('sha1', $username, $secret, true)),
-            ];
-        }
-
-        return $servers;
-    }
-
     public function overview(string $centerId, string $before): array
     {
         return $this->db->getAuthorization()->skip(function () use ($centerId, $before) {
             $result = [
                 'operator' => $this->operator, 'name' => $this->name(),
                 'canManage' => $this->canManage, 'employee' => $this->employee,
-                'iceServers' => $this->iceServers(), 'centers' => [], 'conversations' => [], 'before' => null,
+                'iceServers' => (new CallSettings($this->db, $this->project))->iceServers($this->actorId()), 'centers' => [], 'conversations' => [], 'before' => null,
             ];
             if (! $this->prepare()) {
                 return $result;

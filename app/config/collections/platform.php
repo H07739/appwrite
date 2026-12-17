@@ -549,6 +549,16 @@ $platformCollections = [
         'indexes' => [],
     ],
 
+    'supportCallSettings' => [
+        '$collection' => Id::custom(Database::METADATA),
+        '$id' => Id::custom('supportCallSettings'),
+        'name' => 'Support call configuration',
+        'attributes' => [
+            Attribute::text(key: 'settings', size: 65535, required: true, filters: [Filter::Json, 'encrypt']),
+        ],
+        'indexes' => [],
+    ],
+
     'whatsAppSettings' => [
         '$collection' => Id::custom(Database::METADATA),
         '$id' => Id::custom('whatsAppSettings'),

@@ -196,6 +196,40 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
       },
     }),
   },
+  '/support/settings': {
+    get: operation({
+      id: 'getSupportCallSettings',
+      summary: 'Read call settings',
+      group: 'Call settings',
+      auth: 'admin',
+      description:
+        'Read the project STUN and TURN server URLs and whether a TURN secret is set.',
+      example: {
+        stunUrl: 'stun:stun.example.com:19302',
+        turnUrl: '',
+        hasTurnSecret: false,
+      },
+    }),
+    patch: operation({
+      id: 'updateSupportCallSettings',
+      summary: 'Update call settings',
+      group: 'Call settings',
+      auth: 'admin',
+      description:
+        'Set the project’s WebRTC relay settings. A blank TURN URL disables TURN. Supply a shared secret when setting a new TURN server.',
+      properties: {
+        stunUrl: { type: 'string' },
+        turnUrl: { type: 'string' },
+        turnSecret: { type: 'string', format: 'password' },
+      },
+      required: ['stunUrl', 'turnUrl'],
+      example: {
+        stunUrl: 'stun:stun.example.com:19302',
+        turnUrl: 'turns:relay.example.com:5349',
+        hasTurnSecret: true,
+      },
+    }),
+  },
   '/support/phone-otp/{tokenId}/delivery': {
     get: operation({
       id: 'getSupportPhoneOtpDelivery',

@@ -1,4 +1,14 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  'Call settings': 'إعدادات المكالمات',
+  'Call settings saved': 'تم حفظ إعدادات المكالمات',
+  'Set the network servers used for voice and video calls in this project.':
+    'اضبط خوادم الاتصال لمكالمات الصوت والفيديو في هذا المشروع.',
+  'STUN server': 'خادم STUN',
+  'TURN server': 'خادم TURN',
+  'TURN shared secret': 'السر المشترك لخادم TURN',
+  'Clear the server address to disable TURN.': 'احذف عنوان الخادم لتعطيل TURN.',
+  'Leave the secret field empty to keep it for the current TURN server.':
+    'اترك حقل السر فارغًا للإبقاء على السر الحالي لهذا الخادم.',
   'Configure the default OTP provider': 'إعداد مزوّد رموز التحقق الافتراضي',
   'Generating a QR code assigns the WhatsApp bridge to this project. Scan the code with WhatsApp on your phone.':
     'عند إنشاء رمز QR يرتبط جسر واتساب بهذا المشروع. امسح الرمز عبر واتساب على هاتفك.',

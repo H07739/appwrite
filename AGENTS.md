@@ -33,7 +33,9 @@ Include deployment support in the same change as each new fork feature. A fresh 
 
 - Add any required services and runtime configuration to [the fork Compose files](docker/fork/), and wire new images into [the deployment command](bin/appwrite-fork). Provide defaults for missing settings on upgrades and preserve administrator settings, credentials, and persistent data.
 - Use the existing database bootstrap and migration paths for feature schema and required runtime records. Initialization must be safe to rerun. Keep test fixtures, demo providers, and sample project data out of deployment initialization.
-- Keep account linking, project-specific choices, and deployment secrets in the Console or private environment file. Update the [Arabic Docker deployment guide](docs/docker-install-ar.md) and document new API operations in the Playground using the existing conventions.
+- Provide Console controls for enabling, configuring, disconnecting, and monitoring current and new fork features where those actions apply. Administrators must be able to complete feature setup after deployment through the Console without editing source, Compose, or environment files. Generate internal credentials and install any required feature services through the fork deployment entry point. Treat file-based settings from older releases as compatible defaults while providing an equivalent Console workflow.
+- Scope controls to the appropriate project, organization, or server administrator. Keep secrets server-side, encrypted at rest, and write-only in the Console. Update the [Arabic Docker deployment guide](docs/docker-install-ar.md) and document new API operations in the Playground using the existing conventions.
+- Bootstrap the host, TLS listener, database storage, and the first administrator through deployment. Surface readiness and configuration errors in the Console once the application is available.
 - Verify the feature using the fork Docker entry point, including the configuration it receives on both a fresh install and an existing rebuild.
 
 ## Stack

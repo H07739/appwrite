@@ -32,6 +32,11 @@ test('the Playground exposes the support workflow and live routes', async () => 
   ).toEqual(['invite', 'answer', 'end'])
   const remove = support?.methods.find(({ id }) => id === 'deleteSupportAgent')
   expect(remove?.rawResponses).toHaveProperty('204')
+  const settings = support?.methods.find(
+    ({ id }) => id === 'updateSupportCallSettings',
+  )
+  expect(settings?.path).toBe('/support/settings')
+  expect(settings?.xAppwrite?.documentationOnly).toBe(true)
 })
 
 test('support cURL examples match the route authentication', async () => {

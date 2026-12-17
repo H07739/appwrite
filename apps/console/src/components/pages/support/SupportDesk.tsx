@@ -15,6 +15,7 @@ import {
 import { supportApi, type SupportOverview, type SupportRoom } from './api'
 import { ConversationPane } from './ConversationPane'
 import { SupportAgents } from './SupportAgents'
+import { SupportCallSettings } from './SupportCallSettings'
 
 export function SupportDesk({
   client,
@@ -139,6 +140,7 @@ export function SupportDesk({
         </div>
         {staff && canManage && (
           <div className="flex flex-wrap gap-2">
+            <SupportCallSettings client={client} projectId={projectId} identity={identity} />
             <Button asChild variant="outline">
               <Link
                 to="/projects/$projectId/playground"
