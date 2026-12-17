@@ -14,8 +14,9 @@ function missing(error) {
 export function createWahaTransport({ url, apiKey, sessionDir }) {
   const activeFile = join(sessionDir, 'waha-active')
   let active = false
+  let lastPairingRestart = 0
 
-  async function request(path, body) {
+  async function request(path, body, timeout = body ? 12_000 : 4_000) {
     const response = await fetch(new URL(path, url), {
       method: body ? 'POST' : 'GET',
       headers: {
@@ -24,7 +25,7 @@ export function createWahaTransport({ url, apiKey, sessionDir }) {
         ...(body && { 'Content-Type': 'application/json' }),
       },
       body: body && JSON.stringify(body),
-      signal: AbortSignal.timeout(body ? 12_000 : 4_000),
+      signal: AbortSignal.timeout(timeout),
       redirect: 'error',
     })
     if (!response.ok) throw new Error('WAHA request failed: ' + response.status)
@@ -50,6 +51,14 @@ export function createWahaTransport({ url, apiKey, sessionDir }) {
     async pairing() {
       const state = await status()
       if (state === 'WORKING') return { status: 'linked', engine: 'waha' }
+      // NOWEB can stop offering QR codes after the linking window expires.
+      // Only a pairing request restarts that session, never an OTP send.
+      if (['FAILED', 'STOPPED'].includes(state) && Date.now() - lastPairingRestart >= 30_000) {
+        lastPairingRestart = Date.now()
+        const action = state === 'FAILED' ? '/restart' : '/start'
+        await request(sessionPath + action, {}, 5_000).catch(() => {})
+        return { status: 'waiting', engine: 'waha' }
+      }
       if (state !== 'SCAN_QR_CODE') return { status: 'waiting', engine: 'waha' }
 
       const qr = await request('/api/' + session + '/auth/qr?format=image')

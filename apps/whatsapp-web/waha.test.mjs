@@ -12,11 +12,16 @@ test('WAHA pairing, cutover, and duplicate prevention', async () => {
   let state = 'SCAN_QR_CODE'
   let sendError = false
   let sent = 0
+  let restartedSessions = 0
   const upstream = createServer(async (request, response) => {
     assert.equal(request.headers['x-api-key'], 'synthetic-key')
     response.setHeader('Content-Type', 'application/json')
     if (request.url === '/api/sessions/default') {
       response.end(JSON.stringify({ status: state }))
+    } else if (request.url === '/api/sessions/default/restart') {
+      assert.equal(request.method, 'POST')
+      restartedSessions++
+      response.end('{}')
     } else if (request.url === '/api/default/auth/qr?format=image') {
       response.end(JSON.stringify({ mimetype: 'image/png', data: 'cXJjb2Rl' }))
     } else if (request.url === '/api/sendText') {
@@ -46,6 +51,10 @@ test('WAHA pairing, cutover, and duplicate prevention', async () => {
 
     assert.equal(await transport.sendIfReady(first), null)
     assert.deepEqual(await transport.pairing(), { status: 'qr', qr: 'cXJjb2Rl', engine: 'waha' })
+    state = 'FAILED'
+    assert.deepEqual(await transport.pairing(), { status: 'waiting', engine: 'waha' })
+    await transport.pairing()
+    assert.equal(restartedSessions, 1)
     state = 'WORKING'
     assert.deepEqual(await transport.pairing(), { status: 'linked', engine: 'waha' })
     assert.deepEqual(await transport.sendIfReady(first), { status: 200 })
