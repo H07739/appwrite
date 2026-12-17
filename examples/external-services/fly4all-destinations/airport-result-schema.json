@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "iata": { "type": "string", "title": "IATA code" },
+    "name": { "type": "string", "title": "Airport" },
+    "city": { "type": "string", "title": "City" },
+    "countryCode": { "type": "string" },
+    "countryName": { "type": "string" },
+    "source": { "type": "string" }
+  },
+  "required": ["id", "iata", "name", "city", "countryCode", "countryName", "source"],
+  "additionalProperties": false
+}

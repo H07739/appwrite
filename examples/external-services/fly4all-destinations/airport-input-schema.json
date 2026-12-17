@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "query": { "type": "string", "title": "Airport, city or IATA code", "minLength": 2, "maxLength": 80 },
+    "countryCode": { "type": "string", "title": "Country code (optional)", "minLength": 2, "maxLength": 2 }
+  },
+  "required": ["query"],
+  "additionalProperties": false
+}

@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "city": { "type": "string", "title": "City name", "minLength": 2, "maxLength": 80 },
+    "countryCode": { "type": "string", "title": "Country code (optional)", "minLength": 2, "maxLength": 2 }
+  },
+  "required": ["city"],
+  "additionalProperties": false
+}
