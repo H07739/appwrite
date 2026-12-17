@@ -1,7 +1,8 @@
 import { randomUUID, timingSafeEqual } from 'node:crypto'
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { chromium } from 'playwright'
+import { createWahaTransport } from './waha.mjs'
 
 const sendToken = process.env.WHATSAPP_SEND_TOKEN ?? ''
 if (!/^[a-f0-9]{64}$/.test(sendToken)) {
@@ -15,13 +16,47 @@ const qrSelector = '[data-ref] canvas'
 const messageSelector = '#main [data-id]'
 const uncertain = { status: 409, message: 'WhatsApp send could not be confirmed. Check the chat before retrying.' }
 const notReady = { status: 503, message: 'Link the WhatsApp Web session first.' }
-const context = await chromium.launchPersistentContext('/session', {
-  headless: false,
-  locale: 'en-US',
-  acceptDownloads: false,
-})
-context.on('close', () => process.exit(1))
-const page = context.pages()[0]
+const waha = process.env.WHATSAPP_WAHA_URL
+  ? createWahaTransport({ url: process.env.WHATSAPP_WAHA_URL, apiKey: sendToken, sessionDir: '/session' })
+  : null
+let browser
+let browserStart
+
+async function openBrowser() {
+  const context = await chromium.launchPersistentContext('/session', {
+    headless: false,
+    locale: 'en-US',
+    acceptDownloads: false,
+  })
+  browser = context
+  context.on('close', () => {
+    if (browser === context) {
+      browser = undefined
+      browserStart = undefined
+    }
+  })
+  const page = context.pages()[0]
+  await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 30_000 }).catch(() => {})
+  return page
+}
+
+async function stopBrowser() {
+  if (!browserStart) return
+  const starting = browserStart
+  await starting.catch(() => {})
+  const context = browser
+  browser = undefined
+  browserStart = undefined
+  await context?.close()
+}
+
+function browserPage() {
+  browserStart ??= openBrowser().catch(error => {
+    browserStart = undefined
+    throw error
+  })
+  return browserStart
+}
 
 function matches(actual, expected) {
   const supplied = Buffer.from(actual ?? '')
@@ -55,7 +90,7 @@ async function readMessage(request) {
 let pending = 0
 let queue = Promise.resolve()
 
-async function sendAttempt({ id, to, text }) {
+async function sendAttempt(page, { id, to, text }) {
   const record = '/session/sends/' + id
   const previous = await readFile(record, 'utf8').catch(error => {
     if (error.code !== 'ENOENT') throw error
@@ -122,7 +157,16 @@ async function sendAttempt({ id, to, text }) {
 }
 
 async function send(message) {
-  const result = await sendAttempt(message)
+  if (waha) {
+    const result = await waha.sendIfReady(message)
+    if (await waha.isActivated()) {
+      void stopBrowser().catch(() => {})
+      return result ?? notReady
+    }
+    if (result) return result
+  }
+  const page = await browserPage()
+  const result = await sendAttempt(page, message)
   if (result.status !== 422) return result
 
   // The first attempt stopped before clicking Send. Refresh the linked session
@@ -130,10 +174,16 @@ async function send(message) {
   await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 12_000 }).catch(() => {})
   const linked = page.locator('#pane-side')
   if (!await linked.waitFor({ timeout: 12_000 }).then(() => true, () => false)) return notReady
-  return sendAttempt(message)
+  return sendAttempt(page, message)
 }
 
 async function pairingStatus() {
+  if (waha) {
+    const result = await waha.pairing()
+    if (result.status === 'linked' && pending === 0) void stopBrowser().catch(() => {})
+    return result
+  }
+  const page = await browserPage()
   if (await page.locator('#pane-side').isVisible()) return { status: 'linked' }
   const qr = page.locator(qrSelector).first()
   if (pending > 0 || !await qr.isVisible()) return { status: 'waiting' }
@@ -173,12 +223,15 @@ const sendServer = createServer(async (request, response) => {
 })
 sendServer.requestTimeout = 10_000
 
-// A fresh Docker installation can start the bridge before assigning it to a project.
-if (process.env.WHATSAPP_APPWRITE_PROJECT_ID !== '') {
-  await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 30_000 })
-}
 sendServer.listen(9205, '0.0.0.0')
+
+// Warm the existing linked browser during migration without opening a
+// second WhatsApp client for new WAHA installations.
+if ((!waha || !await waha.isActivated())
+  && await stat('/session/Default/Local Storage').then(() => true, () => false)) {
+  void browserPage().catch(() => {})
+}
 process.on('SIGTERM', async () => {
   sendServer.close()
-  await context.close()
+  await stopBrowser()
 })

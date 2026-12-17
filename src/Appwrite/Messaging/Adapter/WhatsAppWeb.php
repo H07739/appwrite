@@ -31,14 +31,14 @@ final class WhatsAppWeb extends SMS
         return new Anywhere;
     }
 
-    /** @return array{status: string, qr?: string} */
+    /** @return array{status: string, qr?: string, engine?: 'waha'} */
     public function getPairing(): array
     {
         $result = $this->request(
             method: 'GET',
             url: 'http://whatsapp-web:9205/pairing',
             headers: ['Authorization: Bearer '.$this->authToken],
-            timeout: 6,
+            timeout: 10,
             connectTimeout: 2,
         );
 
@@ -47,16 +47,17 @@ final class WhatsAppWeb extends SMS
         }
 
         $pairing = $result['response'];
+        $engine = ($pairing['engine'] ?? null) === 'waha' ? ['engine' => 'waha'] : [];
 
         if (($pairing['status'] ?? '') === 'linked') {
-            return ['status' => 'linked'];
+            return ['status' => 'linked', ...$engine];
         }
 
         if (($pairing['status'] ?? '') === 'qr' && is_string($pairing['qr'] ?? null)) {
-            return ['status' => 'qr', 'qr' => $pairing['qr']];
+            return ['status' => 'qr', 'qr' => $pairing['qr'], ...$engine];
         }
 
-        return ['status' => 'waiting'];
+        return ['status' => 'waiting', ...$engine];
     }
 
     protected function process(SMSMessage $message): array

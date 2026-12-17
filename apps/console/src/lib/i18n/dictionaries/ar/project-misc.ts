@@ -1,4 +1,6 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  'Link your number with WAHA': 'اربط رقمك عبر WAHA',
+  'WhatsApp is linked through WAHA.': 'واتساب مرتبط عبر WAHA.',
   "{finished} of {total} providers finished": "انتهى {finished} من أصل {total} مزوّدًا",
   "Results will appear after filtering.": "تظهر النتائج بعد تطبيق الفلتر.",
   "No usable results were returned.": "تعذّر إرجاع نتائج صالحة.",

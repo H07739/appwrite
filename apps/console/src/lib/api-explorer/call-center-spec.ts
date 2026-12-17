@@ -17,6 +17,7 @@ const otpGuide = [
   'Send `X-Appwrite-Project: <PROJECT_ID>` on each API request. For examples below, paths are relative to `/v1`.',
   'To request an email OTP, send `POST /account/tokens/email` with `{"userId":"unique()","email":"agent@example.com","supportAgent":true}`.',
   'To request a phone OTP, send `POST /account/tokens/phone` with `{"userId":"unique()","phone":"+12025550123","supportAgent":true}`. Use an international number and configure the project’s phone OTP provider.',
+  'For a personal WhatsApp number on the self-hosted fork, link the WAHA QR code under Messaging → Providers → WhatsApp Web and select the provider as the phone OTP default.',
   'In both cases, use the returned token `$id` as `tokenId` in `POST /account/sessions/token` with `{"tokenId":"<TOKEN_ID>","secret":"<OTP_CODE>"}`. Retain the project session cookie and confirm `employee: true` in this endpoint’s response.',
 ].join('\n\n')
 

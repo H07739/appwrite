@@ -89,6 +89,9 @@ export function WhatsAppWebPairingPanel({
               'In WhatsApp, open Linked devices and choose Link a device. Scan this code with your phone.',
             )}
           </p>
+          {pairing.data.engine === 'waha' && (
+            <p className="text-sm font-medium">{t('Link your number with WAHA')}</p>
+          )}
           <img
             src={`data:image/png;base64,${pairing.data.qr}`}
             width={264}
@@ -100,7 +103,7 @@ export function WhatsAppWebPairingPanel({
       )}
       {status === 'linked' && (
         <p role="status" className="text-sm">
-          {t('WhatsApp is linked.')}
+          {pairing.data?.engine === 'waha' ? t('WhatsApp is linked through WAHA.') : t('WhatsApp is linked.')}
         </p>
       )}
       {status === 'linked' && (enabled || enable.isSuccess) && (

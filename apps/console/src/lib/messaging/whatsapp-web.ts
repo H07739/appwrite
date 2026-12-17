@@ -23,9 +23,10 @@ export function whatsappWebProviderRequest(
   )
 }
 
-export type WhatsAppWebPairing =
+export type WhatsAppWebPairing = (
   | { status: 'qr'; qr: string }
   | { status: 'linked' | 'waiting' | 'unavailable' }
+) & { engine?: 'waha' }
 
 export function getWhatsAppWebPairing(
   client: Client,

@@ -6,15 +6,40 @@ services:
     shm_size: 256mb
     environment:
       WHATSAPP_SEND_TOKEN: ${WHATSAPP_SEND_TOKEN:?Set WHATSAPP_SEND_TOKEN}
+      WHATSAPP_WAHA_URL: http://whatsapp-waha:3000
     volumes:
       - whatsapp-session:/session
     networks:
       - appwrite
+      - whatsapp-transport
+    depends_on:
+      - whatsapp-waha
+
+  whatsapp-waha:
+    image: ${WHATSAPP_WAHA_IMAGE:-devlikeapro/waha:noweb-2026.11.1@sha256:64aa714ae0c25441e2e94f2bcc91ad2174656c5598d7861be4052c9fe5b53022}
+    restart: unless-stopped
+    environment:
+      WHATSAPP_DEFAULT_ENGINE: NOWEB
+      WHATSAPP_START_SESSION: default
+      WAHA_NOWEB_WA_VERSION: auto-web
+      WAHA_API_KEY: ${WHATSAPP_SEND_TOKEN:?Set WHATSAPP_SEND_TOKEN}
+      WAHA_PRINT_QR: "false"
+      WAHA_DASHBOARD_ENABLED: "false"
+      WHATSAPP_SWAGGER_ENABLED: "false"
+      WAHA_EVENTS_DOWNLOAD_MEDIA: "false"
+      WAHA_LOG_LEVEL: error
+    volumes:
+      - waha-session:/app/.sessions
+    networks:
+      - whatsapp-transport
+
 
 networks:
+  whatsapp-transport:
   appwrite:
     external: true
     name: ${WHATSAPP_APPWRITE_NETWORK:-appwrite}
 
 volumes:
   whatsapp-session:
+  waha-session:
