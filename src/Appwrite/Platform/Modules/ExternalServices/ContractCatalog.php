@@ -4,6 +4,7 @@ namespace Appwrite\Platform\Modules\ExternalServices;
 
 use Appwrite\Extend\Exception;
 use stdClass;
+use UnexpectedValueException;
 use Utopia\Database\Attribute;
 use Utopia\Database\Collection;
 use Utopia\Database\Database;
@@ -82,6 +83,47 @@ final class ContractCatalog
             $id = substr(hash('sha256', $contractId.':'.$name), 0, 32);
             return $this->insert($id, $sectionId, $contractId, $name, (object) ['inputSchema' => $input, 'resultSchema' => $output]);
         });
+    }
+
+    public static function validateSchemas(mixed $inputSchema, mixed $resultSchema): array
+    {
+        $input = json_decode(json_encode($inputSchema, JSON_THROW_ON_ERROR), flags: JSON_THROW_ON_ERROR);
+        $result = json_decode(json_encode($resultSchema, JSON_THROW_ON_ERROR), flags: JSON_THROW_ON_ERROR);
+        if (! $input instanceof stdClass || ! $result instanceof stdClass) {
+            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Input and result schemas must be objects.');
+        }
+        try {
+            new ItemContract($input, input: true, strict: true);
+            new ItemContract($result, strict: true);
+        } catch (UnexpectedValueException $error) {
+            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, $error->getMessage());
+        }
+        return [$input, $result];
+    }
+
+    public function updateOperation(string $sectionId, string $contractId, string $operationId, stdClass $input, stdClass $result): array
+    {
+        return $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($sectionId, $contractId, $operationId, $input, $result) {
+            $this->requireSection($sectionId);
+            try {
+                $row = $this->db->getDocument(self::COLLECTION, $operationId, forUpdate: true);
+            } catch (NotFound) {
+                $row = new Document;
+            }
+            if ($row->isEmpty() || (string) $row->getAttribute('project') !== $this->project
+                || $row->getAttribute('section') !== $sectionId || $row->getAttribute('parent') !== $contractId) {
+                throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service contract operation not found.');
+            }
+
+            $configuration = json_decode($row->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR);
+            $configuration->inputSchema = $input;
+            $configuration->resultSchema = $result;
+            $saved = $this->db->updateDocument(self::COLLECTION, $operationId, new Document([
+                'configuration' => json_encode($configuration, JSON_THROW_ON_ERROR),
+            ]));
+
+            return $this->present($saved);
+        }));
     }
 
     public static function deleteProject(Database $db, string $project): void

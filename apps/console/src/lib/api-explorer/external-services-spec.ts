@@ -166,23 +166,41 @@ function method({
   }
 }
 
-const sectionId = { ...endpointId, name: 'sectionId', description: 'Section ID.' }
-const contractId = { ...endpointId, name: 'contractId', description: 'Contract ID.' }
+const sectionId = {
+  ...endpointId,
+  name: 'sectionId',
+  description: 'Section ID.',
+}
+const contractId = {
+  ...endpointId,
+  name: 'contractId',
+  description: 'Contract ID.',
+}
 const contractPath = '/external-service-sections/{sectionId}/contracts'
 
 const paths: NonNullable<OpenApiSpec['paths']> = {
   [contractPath]: {
     get: method({
-      name: 'listContracts', summary: 'List section contracts',
-      description: 'Returns the contracts and operation schemas in this section.',
-      group: 'Sections', consoleOnly: true, parameters: [sectionId],
+      name: 'listContracts',
+      summary: 'List section contracts',
+      description:
+        'Returns the contracts and operation schemas in this section.',
+      group: 'Sections',
+      consoleOnly: true,
+      parameters: [sectionId],
     }),
     post: {
       ...method({
-        name: 'createContract', summary: 'Create a section contract',
+        name: 'createContract',
+        summary: 'Create a section contract',
         description: 'Creates a named contract inside the section.',
-        group: 'Sections', consoleOnly: true, parameters: [sectionId],
-        body: requestBody({ name: { type: 'string', example: 'Hotel reservations' } }, ['name']),
+        group: 'Sections',
+        consoleOnly: true,
+        parameters: [sectionId],
+        body: requestBody(
+          { name: { type: 'string', example: 'Hotel reservations' } },
+          ['name'],
+        ),
       }),
       responses: { '201': { description: 'Contract created' } },
     },
@@ -190,14 +208,27 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
   [contractPath + '/{contractId}/operations']: {
     post: {
       ...method({
-        name: 'createContractOperation', summary: 'Create a contract operation',
-        description: 'Saves an operation with its input and result item schemas. Set additionalProperties to false for each object. Operation execution is configured separately.',
-        group: 'Sections', consoleOnly: true, parameters: [sectionId, contractId],
-        body: requestBody({
-          name: { type: 'string', example: 'search' },
-          inputSchema: { type: 'object', example: { type: 'object', additionalProperties: false } },
-          resultSchema: { type: 'object', example: { type: 'object', additionalProperties: false } },
-        }, ['name', 'inputSchema', 'resultSchema']),
+        name: 'createContractOperation',
+        summary: 'Create a contract operation',
+        description:
+          'Saves an operation with its input and result item schemas. Set additionalProperties to false for each object. Operation execution is configured separately.',
+        group: 'Sections',
+        consoleOnly: true,
+        parameters: [sectionId, contractId],
+        body: requestBody(
+          {
+            name: { type: 'string', example: 'search' },
+            inputSchema: {
+              type: 'object',
+              example: { type: 'object', additionalProperties: false },
+            },
+            resultSchema: {
+              type: 'object',
+              example: { type: 'object', additionalProperties: false },
+            },
+          },
+          ['name', 'inputSchema', 'resultSchema'],
+        ),
       }),
       responses: { '201': { description: 'Operation created' } },
     },
@@ -207,7 +238,8 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
     get: method({
       name: 'listSections',
       summary: 'List external service sections',
-      description: 'Returns the saved sections and their environments in this project.',
+      description:
+        'Returns the saved sections and their environments in this project.',
       group: 'Sections',
       consoleOnly: true,
     }),
@@ -215,16 +247,52 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
       ...method({
         name: 'createSection',
         summary: 'Create an external service section',
-        description: 'Creates a section by name and environment. The service generates the section identifier.',
+        description:
+          'Creates a section by name and environment. The service generates the section identifier.',
         group: 'Sections',
         consoleOnly: true,
-        body: requestBody({
-          name: { type: 'string', example: 'Hotels' },
-          environment: { type: 'string', enum: ['test', 'production'] },
-        }, ['name', 'environment']),
+        body: requestBody(
+          {
+            name: { type: 'string', example: 'Hotels' },
+            environment: { type: 'string', enum: ['test', 'production'] },
+          },
+          ['name', 'environment'],
+        ),
       }),
       responses: { '201': { description: 'Section created' } },
     },
+  },
+  [contractPath + '/{contractId}/operations/{operationId}']: {
+    put: method({
+      name: 'updateContractOperation',
+      summary: 'Update contract operation schemas',
+      description:
+        'Replaces the input and result item schemas of an existing operation. Each object must set additionalProperties to false.',
+      group: 'Sections',
+      consoleOnly: true,
+      parameters: [
+        sectionId,
+        contractId,
+        {
+          ...endpointId,
+          name: 'operationId',
+          description: 'Contract operation ID.',
+        },
+      ],
+      body: requestBody(
+        {
+          inputSchema: {
+            type: 'object',
+            example: { type: 'object', additionalProperties: false },
+          },
+          resultSchema: {
+            type: 'object',
+            example: { type: 'object', additionalProperties: false },
+          },
+        },
+        ['inputSchema', 'resultSchema'],
+      ),
+    }),
   },
   [base]: {
     get: method({

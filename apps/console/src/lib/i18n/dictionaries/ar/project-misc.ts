@@ -1,4 +1,5 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  'Edit operation schemas': 'تعديل المدخلات والمخرجات',
   'Contracts': 'العقود',
   'New contract': 'عقد جديد',
   'Contract name': 'اسم العقد',

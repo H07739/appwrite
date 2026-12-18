@@ -12,9 +12,6 @@ use Utopia\Database\Document;
 use Utopia\Database\Validator\UID;
 use Utopia\Validator\Text;
 use Utopia\Validator\JSON\ObjectValidator;
-use Appwrite\Platform\Modules\ExternalServices\ItemContract;
-use stdClass;
-use UnexpectedValueException;
 
 class CreateOperation extends Admin
 {
@@ -49,17 +46,7 @@ class CreateOperation extends Admin
         if (! preg_match('/^[A-Za-z][A-Za-z0-9_-]{0,35}$/D', $name)) {
             throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Use an operation name like search or hotel-details.');
         }
-        $input = json_decode(json_encode($inputSchema, JSON_THROW_ON_ERROR), flags: JSON_THROW_ON_ERROR);
-        $result = json_decode(json_encode($resultSchema, JSON_THROW_ON_ERROR), flags: JSON_THROW_ON_ERROR);
-        if (! $input instanceof stdClass || ! $result instanceof stdClass) {
-            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Input and result schemas must be objects.');
-        }
-        try {
-            new ItemContract($input, input: true, strict: true);
-            new ItemContract($result, strict: true);
-        } catch (UnexpectedValueException $error) {
-            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, $error->getMessage());
-        }
+        [$input, $result] = ContractCatalog::validateSchemas($inputSchema, $resultSchema);
         $store = new ContractCatalog($db, (string) $project->getSequence());
         $response->addHeader('Cache-Control', 'private, no-store')->setStatusCode(201)->json($store->createOperation($sectionId, $contractId, $name, $input, $result));
     }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -158,19 +158,35 @@ export function Contracts({
         <Operations
           key={contract.id}
           operations={contract.operations}
-          save={async (body) => {
+          save={async (body, operationId) => {
             const operation = (await client.call(
-              'post',
-              new URL(operationsPath),
+              operationId ? 'put' : 'post',
+              new URL(
+                operationId
+                  ? operationsPath + '/' + encodeURIComponent(operationId)
+                  : operationsPath,
+              ),
               { 'content-type': 'application/json' },
-              body,
+              operationId
+                ? {
+                    inputSchema: body.inputSchema,
+                    resultSchema: body.resultSchema,
+                  }
+                : body,
             )) as Operation
             cache.setQueryData<{ contracts: Contract[] }>(
               queryKey,
               (previous) => ({
                 contracts: (previous?.contracts ?? []).map((item) =>
                   item.id === contract.id
-                    ? { ...item, operations: [...item.operations, operation] }
+                    ? {
+                        ...item,
+                        operations: operationId
+                          ? item.operations.map((saved) =>
+                              saved.id === operationId ? operation : saved,
+                            )
+                          : [...item.operations, operation],
+                      }
                     : item,
                 ),
               }),
@@ -188,14 +204,22 @@ function Operations({
   save,
 }: {
   operations: Operation[]
-  save: (body: {
-    name: string
-    inputSchema: object
-    resultSchema: object
-  }) => Promise<void>
+  save: (
+    body: {
+      name: string
+      inputSchema: object
+      resultSchema: object
+    },
+    operationId?: string,
+  ) => Promise<void>
 }) {
   const t = useT()
   const [adding, setAdding] = useState(false)
+  const [editing, setEditing] = useState<string>()
+  const editorRef = useRef<HTMLFormElement>(null)
+  useEffect(() => {
+    if (adding && editing) editorRef.current?.scrollIntoView({ block: 'start' })
+  }, [adding, editing])
   const [name, setName] = useState('')
   const [input, setInput] = useState(emptySchema)
   const [output, setOutput] = useState(emptySchema)
@@ -209,15 +233,28 @@ function Operations({
       } catch {
         throw new Error(t('Enter valid JSON for both schemas.'))
       }
-      await save({ name: name.trim(), inputSchema, resultSchema })
+      await save({ name: name.trim(), inputSchema, resultSchema }, editing)
     },
     onSuccess: () => {
       setAdding(false)
+      setEditing(undefined)
       setName('')
       setInput(emptySchema)
       setOutput(emptySchema)
     },
   })
+  function openEditor(operation?: Operation) {
+    create.reset()
+    setEditing(operation?.id)
+    setName(operation?.name ?? '')
+    setInput(
+      operation ? JSON.stringify(operation.inputSchema, null, 2) : emptySchema,
+    )
+    setOutput(
+      operation ? JSON.stringify(operation.resultSchema, null, 2) : emptySchema,
+    )
+    setAdding(true)
+  }
   return (
     <section
       className="space-y-3 rounded-xl border border-border p-4"
@@ -226,21 +263,15 @@ function Operations({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-semibold">{t('Operations')}</h3>
         {!adding && (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => {
-              create.reset()
-              setAdding(true)
-            }}
-          >
+          <Button type="button" variant="outline" onClick={() => openEditor()}>
             {t('Add operation')}
           </Button>
         )}
       </div>
       {adding && (
         <form
-          className="grid gap-4"
+          ref={editorRef}
+          className="grid scroll-mt-4 gap-4"
           onSubmit={(event) => {
             event.preventDefault()
             if (!create.isPending) create.mutate()
@@ -250,7 +281,8 @@ function Operations({
             <label className="grid gap-2">
               {t('Operation name')}
               <Input
-                autoFocus
+                autoFocus={!editing}
+                readOnly={Boolean(editing)}
                 dir="ltr"
                 required
                 maxLength={36}
@@ -315,6 +347,16 @@ function Operations({
           <summary className="cursor-pointer">
             <bdi>{operation.name}</bdi>
           </summary>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="mt-3"
+            disabled={adding}
+            onClick={() => openEditor(operation)}
+          >
+            {t('Edit operation schemas')}
+          </Button>
           {(
             [
               ['Request input schema', operation.inputSchema],
