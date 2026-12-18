@@ -194,3 +194,7 @@ In the project Playground, use the **External service sections** menu to open a 
 ### Airport search example
 
 The [OurAirports provider](../examples/external-services/airport-search/README.md) supplies a `search-airports` operation using bundled public airport data. Try `بغدا`, `Iraq`, `Bagdad`, or an IATA code such as `BGW` in Playground. The generated contract reference lists the request fields and response schema.
+
+### Flight search example
+
+The [flight search adapter](../examples/external-services/flight-search/README.md) supports one-way, round-trip, and multi-city searches with four cabin classes and separate counts for adults, children, and lap infants. In Playground, open `search-flights` under the flight contract and use the segment rows to select airports and dates. The example adapter can return labelled demo results in Test. Add a Duffel token as a secret Function variable to query the provider.

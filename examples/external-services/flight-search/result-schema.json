@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "offerId": { "type": "string", "title": "معرّف العرض" },
+    "source": { "type": "string", "title": "مصدر العرض", "enum": ["demo", "duffel-test", "duffel-live"] },
+    "airline": { "type": "string", "title": "شركة الطيران" },
+    "cabin": { "type": "string", "title": "درجة السفر" },
+    "amount": { "type": "string", "title": "السعر الإجمالي" },
+    "currency": { "type": "string", "title": "العملة" },
+    "segments": {
+      "type": "array", "title": "مقاطع الرحلة",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "origin": { "type": "string" },
+          "destination": { "type": "string" },
+          "departingAt": { "type": "string" },
+          "arrivingAt": { "type": "string" },
+          "carrier": { "type": "string" },
+          "flightNumber": { "type": "string" }
+        },
+        "required": ["origin", "destination", "departingAt", "arrivingAt", "carrier", "flightNumber"]
+      }
+    }
+  },
+  "required": ["offerId", "source", "airline", "cabin", "amount", "currency", "segments"]
+}

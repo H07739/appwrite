@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "tripType": { "type": "string", "title": "نوع الرحلة", "enum": ["one_way", "round_trip", "multi_city"], "default": "one_way" },
+    "cabin": { "type": "string", "title": "درجة السفر", "enum": ["economy", "premium_economy", "business", "first"], "default": "economy" },
+    "adults": { "type": "integer", "title": "البالغون", "minimum": 1, "maximum": 9, "default": 1 },
+    "children": { "type": "integer", "title": "الأطفال", "minimum": 0, "maximum": 8, "default": 0 },
+    "infants": { "type": "integer", "title": "الرضّع دون مقعد", "minimum": 0, "maximum": 9, "default": 0 },
+    "segments": {
+      "type": "array",
+      "title": "مسار الرحلة",
+      "description": "أضف مقطعًا واحدًا للذهاب أو للذهاب والعودة. للرحلة متعددة الوجهات، أضف من مقطعين إلى ستة مقاطع. استخدم رمز IATA من عملية البحث عن المطارات.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "origin": { "type": "string", "title": "مطار المغادرة", "minLength": 3, "maxLength": 3, "description": "مثل BGW" },
+          "destination": { "type": "string", "title": "مطار الوصول", "minLength": 3, "maxLength": 3, "description": "مثل IST" },
+          "date": { "type": "string", "title": "تاريخ المغادرة", "format": "date" }
+        },
+        "required": ["origin", "destination", "date"]
+      }
+    },
+    "returnDate": { "type": "string", "title": "تاريخ العودة", "format": "date", "description": "مطلوب للذهاب والعودة فقط. تُعكس المطارات تلقائيًا في رحلة العودة." }
+  },
+  "required": ["tripType", "cabin", "adults", "segments"]
+}

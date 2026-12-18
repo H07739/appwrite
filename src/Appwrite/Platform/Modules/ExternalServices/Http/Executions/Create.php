@@ -155,10 +155,19 @@ class Create extends Action
                 }
             }
         }
-        // JSON object validators can represent an empty object as an empty PHP array.
-        $input = is_string($input) ? json_decode($input, depth: 32) : $input;
-        if (is_array($input) && ($input === [] || ! array_is_list($input))) {
-            $input = (object) $input;
+        // The parsed HTTP parameter uses associative arrays for nested JSON objects.
+        // Decode the equivalent JSON body to preserve the distinction between {} and [].
+        if (is_array($input)) {
+            $payload = json_decode($request->getRawPayload(), depth: 64);
+            $bodyInput = $payload instanceof stdClass ? ($payload->input ?? null) : null;
+            $reconstructed = json_encode($bodyInput);
+            if ($bodyInput instanceof stdClass && $reconstructed !== false && json_decode($reconstructed, true, 64) === $input) {
+                $input = $bodyInput;
+            } elseif ($input === [] || ! array_is_list($input)) {
+                $input = json_decode(json_encode((object) $input, JSON_THROW_ON_ERROR), depth: 32);
+            }
+        } elseif (is_string($input)) {
+            $input = json_decode($input, depth: 32);
         }
         if (! $input instanceof stdClass) {
             throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Input must be a JSON object.');

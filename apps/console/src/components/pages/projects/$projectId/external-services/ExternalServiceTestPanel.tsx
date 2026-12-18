@@ -28,6 +28,9 @@ type FieldSchema = {
   default?: unknown
   enum?: (string | number | boolean | null)[]
   format?: 'date'
+  items?: FieldSchema
+  properties?: Record<string, FieldSchema>
+  required?: string[]
   minLength?: number
   maxLength?: number
   minimum?: number
@@ -100,6 +103,109 @@ export function fieldValue(field: FieldSchema, value: string): unknown {
   }
 }
 
+const flightOptionLabels: Record<string, string> = {
+  one_way: 'One-way',
+  round_trip: 'Round trip',
+  multi_city: 'Multi-city',
+  economy: 'Economy',
+  premium_economy: 'Premium economy',
+  business: 'Business class',
+  first: 'First class',
+}
+
+function TestObjectArray({
+  item,
+  value,
+  required,
+  onChange,
+}: {
+  item: FieldSchema
+  value: string
+  required: boolean
+  onChange: (value: string) => void
+}) {
+  const t = useT()
+  const rows = value
+    ? (JSON.parse(value) as Record<string, unknown>[])
+    : required
+      ? [{}]
+      : []
+  const fields = Object.entries(item.properties ?? {})
+
+  function setRows(next: Record<string, unknown>[]) {
+    onChange(next.length ? JSON.stringify(next) : '')
+  }
+
+  return (
+    <div className="space-y-3">
+      {rows.map((row, index) => (
+        <fieldset
+          key={index}
+          className="grid min-w-0 gap-3 rounded-lg border border-border p-3"
+        >
+          <legend className="px-1 text-sm font-medium">
+            {t('Item')} {index + 1}
+          </legend>
+          {fields.map(([name, field]) => {
+            const fieldRequired = item.required?.includes(name) ?? false
+            return (
+              <TestField
+                key={name}
+                name={name}
+                field={field}
+                required={fieldRequired}
+                value={
+                  Object.hasOwn(row, name)
+                    ? initialValue({ ...field, default: row[name] })
+                    : initialValue(field)
+                }
+                onChange={(raw) => {
+                  const updated = { ...row }
+                  if (!raw && !fieldRequired) {
+                    delete updated[name]
+                  } else {
+                    try {
+                      updated[name] = fieldValue(field, raw)
+                    } catch {
+                      updated[name] = raw
+                    }
+                  }
+                  setRows(
+                    rows.map((entry, rowIndex) =>
+                      rowIndex === index ? updated : entry,
+                    ),
+                  )
+                }}
+              />
+            )
+          })}
+          {(rows.length > 1 || !required) && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="justify-self-start"
+              onClick={() =>
+                setRows(rows.filter((_, rowIndex) => rowIndex !== index))
+              }
+            >
+              {t('Remove item')}
+            </Button>
+          )}
+        </fieldset>
+      ))}
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        onClick={() => setRows([...rows, {}])}
+      >
+        {t('Add item')}
+      </Button>
+    </div>
+  )
+}
+
 function TestField({
   field,
   name,
@@ -124,7 +230,15 @@ function TestField({
 
   return (
     <div className="space-y-1.5">
-      <Label htmlFor={id}>{field.title ? t(field.title) : name}</Label>
+      {field.type === 'array' &&
+      field.items?.type === 'object' &&
+      field.items.properties ? (
+        <p className="text-sm font-medium">
+          {field.title ? t(field.title) : name}
+        </p>
+      ) : (
+        <Label htmlFor={id}>{field.title ? t(field.title) : name}</Label>
+      )}
       {field.enum?.length ? (
         <select
           {...props}
@@ -138,7 +252,12 @@ function TestField({
           </option>
           {field.enum.map((option, index) => (
             <option key={index} value={String(index)}>
-              {option === '' ? t('Empty string') : String(option)}
+              {option === ''
+                ? t('Empty string')
+                : typeof option === 'string' &&
+                    Object.hasOwn(flightOptionLabels, option)
+                  ? t(flightOptionLabels[option]!)
+                  : String(option)}
             </option>
           ))}
         </select>
@@ -163,6 +282,15 @@ function TestField({
             <option value="null">null</option>
           )}
         </select>
+      ) : field.type === 'array' &&
+        field.items?.type === 'object' &&
+        field.items.properties ? (
+        <TestObjectArray
+          item={field.items}
+          required={required}
+          value={value}
+          onChange={onChange}
+        />
       ) : field.type === 'object' || field.type === 'array' ? (
         <Textarea
           {...props}
@@ -285,16 +413,27 @@ export function ExternalServiceTestPanel({
           {schema ? (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {fields.map(([name, field]) => (
-                <TestField
+                <div
                   key={name}
-                  name={name}
-                  field={field}
-                  required={schema.required?.includes(name) ?? false}
-                  value={values.get(name) ?? ''}
-                  onChange={(value) =>
-                    setValues((previous) => new Map(previous).set(name, value))
+                  className={
+                    field.type === 'array' && field.items?.type === 'object'
+                      ? 'sm:col-span-2 xl:col-span-3'
+                      : undefined
                   }
-                />
+                >
+                  <TestField
+                    key={name}
+                    name={name}
+                    field={field}
+                    required={schema.required?.includes(name) ?? false}
+                    value={values.get(name) ?? ''}
+                    onChange={(value) =>
+                      setValues((previous) =>
+                        new Map(previous).set(name, value),
+                      )
+                    }
+                  />
+                </div>
               ))}
             </div>
           ) : (
