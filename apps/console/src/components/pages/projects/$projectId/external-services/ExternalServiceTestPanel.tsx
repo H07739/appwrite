@@ -14,6 +14,8 @@ import type {
 } from './ExternalServiceTestResult'
 import type { TestStreamProgress } from './external-service-stream'
 
+import { validateFlightTestInput } from './flight-test-input'
+
 type FieldSchema = {
   type:
     | 'string'
@@ -118,10 +120,12 @@ function TestObjectArray({
   value,
   required,
   onChange,
+  routeLimit,
 }: {
   item: FieldSchema
   value: string
   required: boolean
+  routeLimit?: number
   onChange: (value: string) => void
 }) {
   const t = useT()
@@ -130,6 +134,7 @@ function TestObjectArray({
     : required
       ? [{}]
       : []
+  const visibleRows = routeLimit === 1 ? rows.slice(0, 1) : rows
   const fields = Object.entries(item.properties ?? {})
 
   function setRows(next: Record<string, unknown>[]) {
@@ -138,13 +143,14 @@ function TestObjectArray({
 
   return (
     <div className="space-y-3">
-      {rows.map((row, index) => (
+      {visibleRows.map((row, index) => (
         <fieldset
           key={index}
           className="grid min-w-0 gap-3 rounded-lg border border-border p-3"
         >
           <legend className="px-1 text-sm font-medium">
-            {t('Item')} {index + 1}
+            {t(routeLimit === undefined ? 'Item' : 'Flight segment')}{' '}
+            {index + 1}
           </legend>
           {fields.map(([name, field]) => {
             const fieldRequired = item.required?.includes(name) ?? false
@@ -152,6 +158,10 @@ function TestObjectArray({
               <TestField
                 key={name}
                 name={name}
+                airportCode={
+                  routeLimit !== undefined &&
+                  (name === 'origin' || name === 'destination')
+                }
                 field={field}
                 required={fieldRequired}
                 value={
@@ -179,7 +189,7 @@ function TestObjectArray({
               />
             )
           })}
-          {(rows.length > 1 || !required) && (
+          {(visibleRows.length > 1 || !required) && (
             <Button
               type="button"
               variant="outline"
@@ -194,14 +204,16 @@ function TestObjectArray({
           )}
         </fieldset>
       ))}
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        onClick={() => setRows([...rows, {}])}
-      >
-        {t('Add item')}
-      </Button>
+      {(routeLimit === undefined || rows.length < routeLimit) && (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => setRows([...rows, {}])}
+        >
+          {t(routeLimit === undefined ? 'Add item' : 'Add flight segment')}
+        </Button>
+      )}
     </div>
   )
 }
@@ -212,10 +224,14 @@ function TestField({
   required,
   value,
   onChange,
+  airportCode = false,
+  routeLimit,
 }: {
   field: FieldSchema
   name: string
   required: boolean
+  airportCode?: boolean
+  routeLimit?: number
   value: string
   onChange: (value: string) => void
 }) {
@@ -290,6 +306,7 @@ function TestField({
           required={required}
           value={value}
           onChange={onChange}
+          routeLimit={routeLimit}
         />
       ) : field.type === 'object' || field.type === 'array' ? (
         <Textarea
@@ -316,12 +333,20 @@ function TestField({
       ) : (
         <Input
           {...props}
-          dir={field.format === 'date' ? 'ltr' : 'auto'}
+          dir={field.format === 'date' || airportCode ? 'ltr' : 'auto'}
           type={field.format === 'date' ? 'date' : 'text'}
           minLength={field.minLength}
           maxLength={field.maxLength}
           value={value}
-          onChange={(event) => onChange(event.target.value)}
+          autoCapitalize={airportCode ? 'characters' : undefined}
+          spellCheck={airportCode ? false : undefined}
+          onChange={(event) =>
+            onChange(
+              airportCode
+                ? event.target.value.toUpperCase()
+                : event.target.value,
+            )
+          }
         />
       )}
       {field.description && (
@@ -335,6 +360,7 @@ function TestField({
 
 export function ExternalServiceTestPanel({
   schema,
+  flightSearch = false,
   resultSchema,
   disabled,
   testing,
@@ -346,6 +372,7 @@ export function ExternalServiceTestPanel({
   onTest,
 }: {
   schema?: InputSchema | null
+  flightSearch?: boolean
   resultSchema: ResultSchema
   disabled: boolean
   testing: boolean
@@ -369,6 +396,16 @@ export function ExternalServiceTestPanel({
   const [validationError, setValidationError] = useState('')
   const rawId = useId()
 
+  const tripTypes = flightSearch
+    ? schema?.properties?.tripType?.enum
+    : undefined
+  const tripType = tripTypes?.[Number(values.get('tripType') ?? '0')]
+  const routeLimit = tripTypes ? (tripType === 'multi_city' ? 6 : 1) : undefined
+  const visibleFields =
+    tripTypes && tripType !== 'round_trip'
+      ? fields.filter(([name]) => name !== 'returnDate')
+      : fields
+
   function runTest() {
     setValidationError('')
     if (!schema) {
@@ -381,11 +418,22 @@ export function ExternalServiceTestPanel({
     }
 
     const entries: [string, unknown][] = []
-    for (const [name, field] of fields) {
+    for (const [name, field] of visibleFields) {
       const value = values.get(name) ?? ''
-      if (value === '' && !schema.required?.includes(name)) continue
+      if (
+        value === '' &&
+        !schema.required?.includes(name) &&
+        !(tripType === 'round_trip' && name === 'returnDate')
+      )
+        continue
       try {
-        entries.push([name, fieldValue(field, value)])
+        const parsed = fieldValue(field, value)
+        entries.push([
+          name,
+          name === 'segments' && routeLimit === 1 && Array.isArray(parsed)
+            ? parsed.slice(0, 1)
+            : parsed,
+        ])
       } catch {
         setValidationError(
           t('Check the value for {field}.').replace(
@@ -396,7 +444,13 @@ export function ExternalServiceTestPanel({
         return
       }
     }
-    onTest(Object.fromEntries(entries))
+    const input = Object.fromEntries(entries)
+    const issue = tripTypes ? validateFlightTestInput(input) : undefined
+    if (issue) {
+      setValidationError(t(issue))
+      return
+    }
+    onTest(input)
   }
 
   return (
@@ -412,7 +466,7 @@ export function ExternalServiceTestPanel({
         <fieldset disabled={testing} className="min-w-0">
           {schema ? (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {fields.map(([name, field]) => (
+              {visibleFields.map(([name, field]) => (
                 <div
                   key={name}
                   className={
@@ -425,13 +479,18 @@ export function ExternalServiceTestPanel({
                     key={name}
                     name={name}
                     field={field}
-                    required={schema.required?.includes(name) ?? false}
+                    required={
+                      (schema.required?.includes(name) ?? false) ||
+                      (tripType === 'round_trip' && name === 'returnDate')
+                    }
+                    routeLimit={name === 'segments' ? routeLimit : undefined}
                     value={values.get(name) ?? ''}
-                    onChange={(value) =>
+                    onChange={(value) => {
+                      setValidationError('')
                       setValues((previous) =>
                         new Map(previous).set(name, value),
                       )
-                    }
+                    }}
                   />
                 </div>
               ))}

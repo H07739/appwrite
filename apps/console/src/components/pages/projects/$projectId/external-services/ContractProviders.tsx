@@ -311,6 +311,7 @@ function ProviderTest({
         <ExternalServiceTestPanel
           key={operation.id}
           schema={operation.inputSchema}
+          flightSearch={operation.name === 'search-flights'}
           resultSchema={operation.resultSchema}
           disabled={test.isPending}
           testing={test.isPending}

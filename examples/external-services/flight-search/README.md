@@ -32,3 +32,5 @@ The four cabin values are `economy`, `premium_economy`, `business`, and `first`.
 Add `DUFFEL_ACCESS_TOKEN` as a **secret Function variable** in the Appwrite Console to query [Duffel Flight Offers](https://duffel.com/docs/api/offer-requests/create-offer-request). The `source` field distinguishes Duffel sandbox offers (`duffel-test`) and live offers (`duffel-live`). Without a token, `FLIGHT_SEARCH_DEMO=true` enables an example offer in Test only. Example offers carry `source: "demo"` and are for verifying the form and request flow. Production requires a live token.
 
 Run adapter tests with `node --test index.test.js`.
+
+The Console and Playground validate airport codes before sending the request. Use IATA codes with three English letters. The return date is shown only for a round trip, and additional segments are available only for multi-city travel.

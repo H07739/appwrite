@@ -16,12 +16,14 @@ export function SectionOperationTest({
   path,
   providers,
   inputSchema,
+  flightSearch,
   resultSchema,
 }: {
   projectId: string
   path: string
   providers: { id: string; name: string }[]
   inputSchema: InputSchema
+  flightSearch: boolean
   resultSchema: ResultSchema
 }) {
   const t = useT()
@@ -85,6 +87,7 @@ export function SectionOperationTest({
       <ExternalServiceTestPanel
         key={providerId}
         schema={inputSchema}
+        flightSearch={flightSearch}
         resultSchema={resultSchema}
         disabled={test.isPending}
         testing={test.isPending}

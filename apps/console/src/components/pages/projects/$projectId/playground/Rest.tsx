@@ -112,6 +112,7 @@ export function Rest() {
             path={method.path}
             providers={completeContractProviders(contract)}
             inputSchema={operation.inputSchema as InputSchema}
+            flightSearch={operation.name === 'search-flights'}
             resultSchema={operation.resultSchema}
           />
         )
