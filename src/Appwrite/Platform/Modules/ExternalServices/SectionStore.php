@@ -75,6 +75,17 @@ final class SectionStore
         });
     }
 
+    public static function deleteProject(Database $db, string $project): void
+    {
+        $db->getAuthorization()->skip(function () use ($db, $project) {
+            try {
+                $db->deleteDocuments(self::COLLECTION, [Query::equal('project', [$project])]);
+            } catch (NotFound) {
+                // No project has created sections yet.
+            }
+        });
+    }
+
     private function present(Document $document): array
     {
         return [
