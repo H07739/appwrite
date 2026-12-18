@@ -123,6 +123,7 @@ import {
   isProjectExternalOperation,
   withProjectExternalServices,
   type ExternalServiceDocumentation,
+  type SectionContractDocumentation,
 } from '@/lib/api-explorer/project-external-services'
 import { API_EXPLORER_SEND_REQUEST_SHORTCUT_RAW } from '@/lib/api-explorer/shortcuts'
 import { useApiExplorerShortcuts } from '@/lib/api-explorer/use-api-explorer-shortcuts'
@@ -164,6 +165,7 @@ export type ApiExplorerProps = {
   initialServiceId?: string
   initialOperationId?: string
   externalServiceDocumentation?: ExternalServiceDocumentation[]
+  sectionContractDocumentation?: SectionContractDocumentation[]
   onSelectionChange?: (selection: {
     serviceId: string
     operationId: string
@@ -319,6 +321,7 @@ export function ApiExplorer({
   initialServiceId,
   initialOperationId,
   externalServiceDocumentation,
+  sectionContractDocumentation,
   onSelectionChange,
   platform: controlledPlatform,
   onPlatformChange,
@@ -382,8 +385,13 @@ export function ApiExplorer({
       withProjectExternalServices(
         parsedSpec?.services ?? [],
         externalServiceDocumentation ?? [],
+        sectionContractDocumentation,
       ),
-    [parsedSpec?.services, externalServiceDocumentation],
+    [
+      parsedSpec?.services,
+      externalServiceDocumentation,
+      sectionContractDocumentation,
+    ],
   )
   const visibleServices = useMemo(
     () => filterAllowedServices(documentedServices, allowedServices),

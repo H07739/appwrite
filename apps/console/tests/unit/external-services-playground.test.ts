@@ -3,6 +3,8 @@ import { buildCurlCommand } from '@/lib/api-explorer/build-curl-command'
 import { loadParsedApiSpec } from '@/lib/api-explorer/load-spec'
 import {
   projectExternalOperationId,
+  sectionContractOperationId,
+  type SectionContractDocumentation,
   withProjectExternalServices,
   type ExternalServiceDocumentation,
 } from '@/lib/api-explorer/project-external-services'
@@ -43,10 +45,9 @@ test('Playground documents nested operations and their scoped variables', async 
   const clientService = client.services.find(
     ({ id }) => id === 'externalServices',
   )
-  expect(clientService?.methods.map(({ id }) => id).sort()).toEqual([
-    'runOperation',
-    'runService',
-  ])
+  expect(clientService?.methods.map(({ id }) => id).sort()).toEqual(
+    ['runOperation', 'runService', 'executeSectionContractOperation'].sort(),
+  )
 })
 
 test('Playground generates project-specific methods from saved contracts', async () => {
@@ -113,4 +114,76 @@ test('Playground generates project-specific methods from saved contracts', async
   expect(
     parsed.services.find(({ id }) => id === 'externalServices')?.methods,
   ).not.toContain(production)
+})
+
+test('saved section operations generate environment-specific references', async () => {
+  const parsed = await loadParsedApiSpec('server')
+  const sections: SectionContractDocumentation[] = [
+    {
+      id: 'ip-section',
+      name: 'IP lookups',
+      environment: 'test',
+      contracts: [
+        {
+          id: 'ip-contract',
+          name: 'IP information',
+          operations: [
+            {
+              id: 'country',
+              name: 'get-country',
+              inputSchema: {
+                type: 'object',
+                required: ['ip'],
+                properties: { ip: { type: 'string' } },
+              },
+              resultSchema: {
+                type: 'object',
+                properties: { countryCode: { type: 'string' } },
+              },
+            },
+          ],
+          providers: [
+            {
+              id: 'ready',
+              name: 'IP lookup',
+              bindings: { country: 'internal-function' },
+            },
+            { id: 'incomplete', name: 'Pending', bindings: {} },
+          ],
+        },
+      ],
+    },
+  ]
+  const section = sections[0]!
+  const operation = section.contracts[0]!.operations[0]!
+  const find = (environment: 'test' | 'production') =>
+    withProjectExternalServices(parsed.services, [], sections)
+      .find(({ id }) => id === 'externalServices')
+      ?.methods.find(
+        ({ id }) => id === sectionContractOperationId('country', environment),
+      )
+
+  const testMethod = find('test')
+  expect(testMethod?.resourceGroup).toBe('IP lookups')
+  expect(testMethod?.path).toBe(
+    '/external-service-sections/ip-section/contracts/ip-contract/operations/country/test',
+  )
+  expect(testMethod?.xAppwrite?.documentationOnly).toBe(true)
+  expect(
+    testMethod?.requestBody?.content?.['application/json']?.schema?.properties
+      ?.providerId?.enum,
+  ).toEqual(['ready'])
+  expect(testMethod?.description).toContain('"countryCode"')
+  expect(testMethod?.description).not.toContain('internal-function')
+  expect(find('production')).toBeUndefined()
+
+  section.environment = 'production'
+  operation.resultSchema.properties = { countryName: { type: 'string' } }
+  expect(find('production')?.description).toContain('"countryName"')
+  expect(find('production')?.description).not.toContain('"countryCode"')
+  expect(find('production')?.xAppwrite?.documentationOnly).toBeUndefined()
+  expect(find('test')).toBeUndefined()
+
+  section.contracts[0]!.operations = []
+  expect(find('production')).toBeUndefined()
 })

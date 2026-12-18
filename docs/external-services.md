@@ -182,3 +182,7 @@ In Playground, open **External services → Sections → Execute a Node.js contr
 Open a provider and select **Test provider operation**. Choose an operation, fill the generated fields, and select **Run test**. The result uses the operation’s output schema. The test runs in the section’s configured environment, so running a Production operation can change live data.
 
 Open an operation and select **Delete operation** to remove it and its provider mappings. **Delete contract** removes the contract, all its operations and provider mappings. Both actions require confirmation and preserve the linked Functions. The Playground lists both delete endpoints under **External services → Sections**.
+
+### Generated contract documentation
+
+Open a saved operation and select **View in Playground** to see its generated reference. Playground groups operations by section and displays the contract and operation names, environment, configured provider IDs, request schema, result schema, and a cURL command. Changes to a contract, operation schema, or provider mapping are reflected in the generated reference after saving. Deleting an operation removes its reference. Test operations use the section’s provider test panel or a Console administrator session.

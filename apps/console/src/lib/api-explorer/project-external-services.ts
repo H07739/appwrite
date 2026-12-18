@@ -25,11 +25,47 @@ export type ExternalServiceDocumentation = {
   }
 }
 
+export type SectionContractDocumentation = {
+  id: string
+  name: string
+  environment: Environment
+  contracts: {
+    id: string
+    name: string
+    operations: {
+      id: string
+      name: string
+      inputSchema: OpenApiSchema
+      resultSchema: OpenApiSchema
+    }[]
+    providers?: {
+      id: string
+      name: string
+      bindings: Record<string, string>
+    }[]
+  }[]
+}
+
+export function sectionContractDocumentationKey(projectId?: string) {
+  return ['project', projectId, 'section-contract-documentation'] as const
+}
+
+export function sectionContractOperationId(
+  operationId: string,
+  environment: Environment,
+) {
+  return projectExternalOperationId('contract.' + operationId, environment)
+}
+
 export function projectExternalOperationId(
   endpointId: string,
   environment: Environment = 'production',
 ) {
   return operationPrefix + endpointId + '.' + environment
+}
+
+export function isSectionContractOperation(operationId?: string) {
+  return operationId?.startsWith(operationPrefix + 'contract.') ?? false
 }
 
 export function isProjectExternalOperation(operationId?: string) {
@@ -45,9 +81,10 @@ function jsonSection(title: string, value: unknown) {
 export function withProjectExternalServices(
   services: ApiExplorerService[],
   endpoints: ExternalServiceDocumentation[],
+  sections: SectionContractDocumentation[] = [],
 ): ApiExplorerService[] {
   const service = services.find(({ id }) => id === EXTERNAL_SERVICES_API_ID)
-  if (!service || !endpoints.length) return services
+  if (!service || (!endpoints.length && !sections.length)) return services
 
   const templates = new Map(
     service.methods.map((method) => [method.id, method]),
@@ -174,6 +211,111 @@ export function withProjectExternalServices(
           .filter(Boolean)
           .join('\n\n'),
       })
+    }
+  }
+
+  for (const section of sections) {
+    const template = templates.get(
+      section.environment === 'test'
+        ? 'testOperation'
+        : 'executeSectionContractOperation',
+    )
+    if (!template) continue
+
+    for (const contract of section.contracts) {
+      const providers = (contract.providers ?? []).filter(({ bindings }) =>
+        contract.operations.every(({ id }) => Boolean(bindings[id])),
+      )
+      for (const operation of contract.operations) {
+        const operationId = sectionContractOperationId(
+          operation.id,
+          section.environment,
+        )
+        const path =
+          '/external-service-sections/' +
+          encodeURIComponent(section.id) +
+          '/contracts/' +
+          encodeURIComponent(contract.id) +
+          '/operations/' +
+          encodeURIComponent(operation.id) +
+          '/' +
+          section.environment
+        const result: OpenApiSchema = {
+          type: 'object',
+          required: ['data', 'providerId', 'correlationId'],
+          properties: {
+            data: { type: 'array', items: operation.resultSchema },
+            providerId: { type: 'string' },
+            correlationId: { type: 'string' },
+            ...(section.environment === 'test' && {
+              metrics: { type: 'object' },
+            }),
+          },
+        }
+        methods.push({
+          ...template,
+          id: operationId,
+          operationId,
+          summary:
+            contract.name +
+            ' / ' +
+            operation.name +
+            (section.environment === 'test' ? ' (Test)' : ''),
+          resourceGroup: section.name,
+          path,
+          parameters: template.parameters.filter(
+            ({ in: location }) => location !== 'path',
+          ),
+          requestBody: {
+            required: true,
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  required: [
+                    'providerId',
+                    ...(operation.inputSchema.required?.length
+                      ? ['input']
+                      : []),
+                  ],
+                  properties: {
+                    providerId: {
+                      type: 'string',
+                      ...(providers.length > 0 && {
+                        enum: providers.map(({ id }) => id),
+                      }),
+                    },
+                    input: operation.inputSchema,
+                    offerId: {
+                      type: 'string',
+                      description: 'Optional reference passed to the Function.',
+                    },
+                  },
+                },
+              },
+            },
+          },
+          rawResponses: {
+            '200': {
+              description: 'Operation result',
+              content: { 'application/json': { schema: result } },
+            },
+          } as ApiExplorerMethod['rawResponses'],
+          description: [
+            section.environment === 'test'
+              ? 'Runs in Test. Use the provider test panel or a Console administrator session with X-Appwrite-Mode: admin.'
+              : 'Runs in Production and can change live data. The caller needs execute access to the mapped Function.',
+            providers.length
+              ? jsonSection(
+                  'Configured providers',
+                  providers.map(({ id, name }) => ({ id, name })),
+                )
+              : 'Add a provider that maps all contract operations before calling this endpoint.',
+            jsonSection('Request input schema', operation.inputSchema),
+            jsonSection('Response data schema', result),
+          ].join('\n\n'),
+        })
+      }
     }
   }
 

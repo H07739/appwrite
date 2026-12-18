@@ -9,6 +9,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
+import { Link } from '@tanstack/react-router'
+import { EXTERNAL_SERVICES_API_ID } from '@/lib/api-explorer/external-services-spec'
+import {
+  sectionContractDocumentationKey,
+  sectionContractOperationId,
+} from '@/lib/api-explorer/project-external-services'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { sdk } from '@/lib/appwrite/sdk'
@@ -54,6 +60,7 @@ export function Contracts({
     encodeURIComponent(sectionId) +
     '/contracts'
   const cache = useQueryClient()
+  const docsKey = sectionContractDocumentationKey(projectId)
   const queryKey = ['project', projectId, 'contracts', sectionId]
   const list = useQuery<{ contracts: Contract[] }>({
     queryKey,
@@ -80,7 +87,10 @@ export function Contracts({
       setSelected(contract.id)
       setName('')
       setCreating(false)
-      await cache.invalidateQueries({ queryKey })
+      await Promise.all([
+        cache.invalidateQueries({ queryKey }),
+        cache.invalidateQueries({ queryKey: docsKey }),
+      ])
     },
   })
   const contract = list.data?.contracts.find((item) => item.id === selected)
@@ -106,7 +116,10 @@ export function Contracts({
         setSelected((current) =>
           current === target.contractId ? undefined : current,
         )
-      await cache.invalidateQueries({ queryKey })
+      await Promise.all([
+        cache.invalidateQueries({ queryKey }),
+        cache.invalidateQueries({ queryKey: docsKey }),
+      ])
       setDeletion(undefined)
     },
   })
@@ -223,6 +236,8 @@ export function Contracts({
         <Operations
           key={'operations-' + contract.id}
           operations={contract.operations}
+          projectId={projectId}
+          environment={environment}
           onDelete={(operationId) => {
             remove.reset()
             setDeletion({ contractId: contract.id, operationId })
@@ -261,6 +276,7 @@ export function Contracts({
               }),
             )
             void cache.invalidateQueries({ queryKey })
+            void cache.invalidateQueries({ queryKey: docsKey })
           }}
         />
       )}
@@ -294,7 +310,10 @@ export function Contracts({
               { 'content-type': 'application/json' },
               { ...provider, providerId },
             )
-            await cache.invalidateQueries({ queryKey })
+            await Promise.all([
+              cache.invalidateQueries({ queryKey }),
+              cache.invalidateQueries({ queryKey: docsKey }),
+            ])
           }}
         />
       )}
@@ -346,10 +365,14 @@ export function Contracts({
 
 function Operations({
   operations,
+  projectId,
+  environment,
   onDelete,
   save,
 }: {
   operations: Operation[]
+  projectId: string
+  environment: 'test' | 'production'
   onDelete: (operationId: string) => void
   save: (
     body: {
@@ -503,6 +526,21 @@ function Operations({
               onClick={() => openEditor(operation)}
             >
               {t('Edit operation schemas')}
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link
+                to="/projects/$projectId/playground"
+                params={{ projectId }}
+                search={{
+                  service: EXTERNAL_SERVICES_API_ID,
+                  operation: sectionContractOperationId(
+                    operation.id,
+                    environment,
+                  ),
+                }}
+              >
+                {t('View in Playground')}
+              </Link>
             </Button>
             <Button
               type="button"

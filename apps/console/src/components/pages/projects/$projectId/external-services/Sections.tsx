@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input'
 import { sdk } from '@/lib/appwrite/sdk'
 import { useT } from '@/lib/i18n/translate'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
+import { sectionContractDocumentationKey } from '@/lib/api-explorer/project-external-services'
 import { Contracts } from './Contracts'
 
 type Environment = 'test' | 'production'
@@ -38,6 +39,9 @@ export function Sections({ projectId }: { projectId: string }) {
         sections: [...(previous?.sections ?? []), section],
       }))
       void cache.invalidateQueries({ queryKey })
+      void cache.invalidateQueries({
+        queryKey: sectionContractDocumentationKey(projectId),
+      })
       setAdding(false)
       setName('')
       setEnvironment('test')

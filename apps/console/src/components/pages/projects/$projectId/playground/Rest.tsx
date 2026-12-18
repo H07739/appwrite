@@ -6,7 +6,10 @@ import { useProject } from '@/lib/react-query/hooks'
 import { getProjectApiEndpoint, sdk } from '@/lib/appwrite/sdk'
 import {
   isProjectExternalOperation,
+  isSectionContractOperation,
+  sectionContractDocumentationKey,
   type ExternalServiceDocumentation,
+  type SectionContractDocumentation,
 } from '@/lib/api-explorer/project-external-services'
 import { useT } from '@/lib/i18n/translate'
 
@@ -29,6 +32,32 @@ export function Rest() {
           return client.call(
             'get',
             new URL(client.config.endpoint + '/external-services'),
+          )
+        }
+      : skipToken,
+  })
+
+  const contractDocs = useQuery({
+    queryKey: sectionContractDocumentationKey(projectId),
+    queryFn: projectId
+      ? async () => {
+          const client = sdk.forProject(projectId).project.client
+          const path = client.config.endpoint + '/external-service-sections'
+          const { sections } = (await client.call('get', new URL(path))) as {
+            sections: Omit<SectionContractDocumentation, 'contracts'>[]
+          }
+          return Promise.all(
+            sections.map(
+              async (section): Promise<SectionContractDocumentation> => {
+                const { contracts } = (await client.call(
+                  'get',
+                  new URL(
+                    path + '/' + encodeURIComponent(section.id) + '/contracts',
+                  ),
+                )) as Pick<SectionContractDocumentation, 'contracts'>
+                return { ...section, contracts }
+              },
+            ),
           )
         }
       : skipToken,
@@ -58,7 +87,10 @@ export function Rest() {
 
   if (!projectId) return null
 
-  if (isPending && isProjectExternalOperation(search.operation)) {
+  const loadingOperation = isSectionContractOperation(search.operation)
+    ? contractDocs.isPending
+    : isPending
+  if (loadingOperation && isProjectExternalOperation(search.operation)) {
     return (
       <p role="status" className="p-4 text-sm text-muted-foreground">
         {t('Loading…')}
@@ -69,17 +101,25 @@ export function Rest() {
   const endpoint = getProjectApiEndpoint(projectId)
 
   return (
-    <ApiExplorer
-      config={{
-        endpoint,
-        projectId,
-        platform: 'server',
-      }}
-      initialServiceId={search.service}
-      initialOperationId={search.operation}
-      externalServiceDocumentation={data?.endpoints}
-      onSelectionChange={handleSelectionChange}
-      className="min-h-0 flex-1"
-    />
+    <>
+      {contractDocs.isError && (
+        <p role="alert" className="px-4 py-2 text-sm text-destructive">
+          {t('Could not load the saved contract documentation.')}
+        </p>
+      )}
+      <ApiExplorer
+        config={{
+          endpoint,
+          projectId,
+          platform: 'server',
+        }}
+        initialServiceId={search.service}
+        initialOperationId={search.operation}
+        externalServiceDocumentation={data?.endpoints}
+        sectionContractDocumentation={contractDocs.data}
+        onSelectionChange={handleSelectionChange}
+        className="min-h-0 flex-1"
+      />
+    </>
   )
 }

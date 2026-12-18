@@ -17,6 +17,8 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'This test runs the real operation in Production and can change live data.': 'يشغّل الاختبار العملية الفعلية في بيئة الإنتاج وقد يغيّر البيانات.',
   'Operation to test': 'العملية المراد اختبارها',
   'Choose an operation': 'اختر عملية',
+  'View in Playground': 'عرض في Playground',
+  'Could not load the saved contract documentation.': 'تعذّر تحميل توثيق العقود المحفوظة.',
   'Contract providers': 'مزوّدو العقد',
   'Add contract provider': 'إضافة مزوّد',
   'Edit contract provider': 'تعديل المزوّد',
