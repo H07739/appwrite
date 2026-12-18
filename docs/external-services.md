@@ -190,3 +190,7 @@ Open a saved operation and select **View in Playground** to see its generated re
 Use **Section documentation** to open the guide for a section and browse its contracts. **Contract documentation** lists the saved operations and explains how to choose a provider. Follow an operation link for its POST URL, authentication instructions, sample JSON body, and output schema. These guides are generated even when a section has no contracts or a contract has no operations yet.
 
 In the project Playground, use the **External service sections** menu to open a saved section. Follow the contract and operation links. A Test operation shows a provider selector and input fields above the reference. Choose **Run test** to execute it using the current Console session and display the result. Production operations use the standard request builder and the project’s configured permissions.
+
+### Airport search example
+
+The [OurAirports provider](../examples/external-services/airport-search/README.md) supplies a `search-airports` operation using bundled public airport data. Try `بغدا`, `Iraq`, `Bagdad`, or an IATA code such as `BGW` in Playground. The generated contract reference lists the request fields and response schema.

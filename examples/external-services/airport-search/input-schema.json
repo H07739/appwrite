@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "query": {
+      "type": "string",
+      "title": "اسم المطار أو الدولة",
+      "description": "اكتب جزءًا من اسم المطار أو المدينة أو الدولة، مثل بغداد أو العراق، أو رمز IATA مثل BGW.",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "limit": {
+      "type": "integer",
+      "title": "عدد الاقتراحات",
+      "description": "اختياري. العدد الافتراضي 10 والحد الأقصى 30.",
+      "minimum": 1,
+      "maximum": 30
+    }
+  },
+  "required": ["query"]
+}

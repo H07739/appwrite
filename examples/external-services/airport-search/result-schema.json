@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "iataCode": { "type": "string", "title": "رمز IATA" },
+    "name": { "type": "string", "title": "اسم المطار" },
+    "city": { "type": "string", "title": "المدينة" },
+    "country": { "type": "string", "title": "الدولة" },
+    "countryArabic": { "type": "string", "title": "الدولة بالعربية" },
+    "countryCode": { "type": "string", "title": "رمز الدولة" }
+  },
+  "required": ["iataCode", "name", "city", "country", "countryArabic", "countryCode"]
+}
