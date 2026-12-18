@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { FolderPlus, Plus } from 'lucide-react'
@@ -6,7 +7,11 @@ import { Input } from '@/components/ui/input'
 import { sdk } from '@/lib/appwrite/sdk'
 import { useT } from '@/lib/i18n/translate'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
-import { sectionContractDocumentationKey } from '@/lib/api-explorer/project-external-services'
+import { EXTERNAL_SERVICES_API_ID } from '@/lib/api-explorer/external-services-spec'
+import {
+  sectionContractDocumentationKey,
+  sectionOverviewId,
+} from '@/lib/api-explorer/project-external-services'
 import { Contracts } from './Contracts'
 
 type Environment = 'test' | 'production'
@@ -57,9 +62,23 @@ export function Sections({ projectId }: { projectId: string }) {
         >
           {t('Back to sections')}
         </Button>
-        <h1 className="break-all text-2xl font-semibold">
-          <bdi>{selected.name}</bdi>
-        </h1>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="min-w-0 break-all text-2xl font-semibold">
+            <bdi>{selected.name}</bdi>
+          </h1>
+          <Button asChild variant="outline">
+            <Link
+              to="/projects/$projectId/playground"
+              params={{ projectId }}
+              search={{
+                service: EXTERNAL_SERVICES_API_ID,
+                operation: sectionOverviewId(selected.id, selected.environment),
+              }}
+            >
+              {t('Section documentation')}
+            </Link>
+          </Button>
+        </div>
         <Contracts
           key={selected.id}
           projectId={projectId}

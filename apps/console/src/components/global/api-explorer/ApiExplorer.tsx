@@ -1272,21 +1272,23 @@ function MethodListPanel({
               <span className="min-w-0 truncate text-[13px] font-medium">
                 {t(method.summary)}
               </span>
-              <div className="flex w-full min-w-0 max-w-full items-center gap-2">
-                <Badge
-                  variant={getHttpMethodVariant(method.httpMethod)}
-                  className={cn(
-                    'text-[10px] uppercase',
-                    API_EXPLORER_PILL_CLASS,
-                  )}
-                >
-                  {method.httpMethod}
-                </Badge>
-                <StartTruncatedText
-                  text={method.path}
-                  className="min-w-0 flex-1 font-mono text-[11px] text-muted-foreground"
-                />
-              </div>
+              {!method.documentationOverview && (
+                <div className="flex w-full min-w-0 max-w-full items-center gap-2">
+                  <Badge
+                    variant={getHttpMethodVariant(method.httpMethod)}
+                    className={cn(
+                      'text-[10px] uppercase',
+                      API_EXPLORER_PILL_CLASS,
+                    )}
+                  >
+                    {method.httpMethod}
+                  </Badge>
+                  <StartTruncatedText
+                    text={method.path}
+                    className="min-w-0 flex-1 font-mono text-[11px] text-muted-foreground"
+                  />
+                </div>
+              )}
             </button>
           </li>
         )
@@ -1508,12 +1510,14 @@ function MethodRequestHeader({
   return (
     <div className={cn(COLUMN_HEADER_CLASS, 'items-center gap-2.5')}>
       <div className="hidden min-w-0 flex-1 items-center gap-2.5 @[900px]/api-explorer:flex">
-        <Badge
-          variant={getHttpMethodVariant(method.httpMethod)}
-          className={cn('text-[10px] uppercase', API_EXPLORER_PILL_CLASS)}
-        >
-          {method.httpMethod}
-        </Badge>
+        {!method.documentationOverview && (
+          <Badge
+            variant={getHttpMethodVariant(method.httpMethod)}
+            className={cn('text-[10px] uppercase', API_EXPLORER_PILL_CLASS)}
+          >
+            {method.httpMethod}
+          </Badge>
+        )}
         <p className="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">
           {t(method.summary)}
         </p>
@@ -1656,6 +1660,12 @@ function MethodDetailsCard({
 }) {
   const t = useT()
   const [copied, setCopied] = useState(false)
+  if (method.documentationOverview) {
+    return method.description ? (
+      <MethodDescriptionMarkdown content={method.description} />
+    ) : null
+  }
+
   const fullUrl = `${endpoint.replace(/\/$/, '')}${method.path}`
   const methodAccent = getHttpMethodAccentClasses(method.httpMethod)
   const rateLimit = method.xAppwrite?.['rate-limit']
@@ -1907,13 +1917,15 @@ function RequestPanel({
           </ScrollArea>
         )}
       </div>
-      <MethodRequestFooter
-        documentationOnly={!!method.xAppwrite?.documentationOnly}
-        isExecuting={isExecuting}
-        onExecute={onExecute}
-        onCopyCurl={onCopyCurl}
-        onResetRequestForm={onResetRequestForm}
-      />
+      {!method.documentationOverview && (
+        <MethodRequestFooter
+          documentationOnly={!!method.xAppwrite?.documentationOnly}
+          isExecuting={isExecuting}
+          onExecute={onExecute}
+          onCopyCurl={onCopyCurl}
+          onResetRequestForm={onResetRequestForm}
+        />
+      )}
     </div>
   )
 }

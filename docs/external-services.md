@@ -186,3 +186,5 @@ Open an operation and select **Delete operation** to remove it and its provider 
 ### Generated contract documentation
 
 Open a saved operation and select **View in Playground** to see its generated reference. Playground groups operations by section and displays the contract and operation names, environment, configured provider IDs, request schema, result schema, and a cURL command. Changes to a contract, operation schema, or provider mapping are reflected in the generated reference after saving. Deleting an operation removes its reference. Test operations use the section’s provider test panel or a Console administrator session.
+
+Use **Section documentation** to open the guide for a section and browse its contracts. **Contract documentation** lists the saved operations and explains how to choose a provider. Follow an operation link for its POST URL, authentication instructions, sample JSON body, and output schema. These guides are generated even when a section has no contracts or a contract has no operations yet.

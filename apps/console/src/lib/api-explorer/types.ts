@@ -203,6 +203,7 @@ export type ApiExplorerMethod = {
   contentType?: string
   security?: Array<Record<string, string[]>>
   rawResponses?: OpenApiOperation['responses']
+  documentationOverview?: boolean
   xAppwrite?: Omit<AppwriteOpenApiExtension, 'auth'> & { auth?: AppwriteAuth }
   authLabel: string
 }

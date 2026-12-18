@@ -1,3 +1,4 @@
+import { buildSampleValue } from './parse-spec'
 import { EXTERNAL_SERVICES_API_ID } from './external-services-spec'
 import type {
   ApiExplorerMethod,
@@ -50,6 +51,20 @@ export function sectionContractDocumentationKey(projectId?: string) {
   return ['project', projectId, 'section-contract-documentation'] as const
 }
 
+export function sectionOverviewId(sectionId: string, environment: Environment) {
+  return projectExternalOperationId('section.' + sectionId, environment)
+}
+
+export function contractOverviewId(
+  contractId: string,
+  environment: Environment,
+) {
+  return projectExternalOperationId(
+    'contract-overview.' + contractId,
+    environment,
+  )
+}
+
 export function sectionContractOperationId(
   operationId: string,
   environment: Environment,
@@ -65,7 +80,9 @@ export function projectExternalOperationId(
 }
 
 export function isSectionContractOperation(operationId?: string) {
-  return operationId?.startsWith(operationPrefix + 'contract.') ?? false
+  return ['section.', 'contract-overview.', 'contract.'].some((prefix) =>
+    operationId?.startsWith(operationPrefix + prefix),
+  )
 }
 
 export function isProjectExternalOperation(operationId?: string) {
@@ -76,6 +93,35 @@ function jsonSection(title: string, value: unknown) {
   return (
     '**' + title + '**\n\n```json\n' + JSON.stringify(value, null, 2) + '\n```'
   )
+}
+
+function docLink(name: string, operationId: string) {
+  const label = name.replace(/[\r\n]/g, ' ').replace(/[\\\[\]*_`<>]/g, '\\$&')
+  const search = new URLSearchParams({
+    service: EXTERNAL_SERVICES_API_ID,
+    operation: operationId,
+  })
+  return '[' + label + '](?' + search + ')'
+}
+
+function overview(
+  template: ApiExplorerMethod,
+  section: SectionContractDocumentation,
+  operationId: string,
+  summary: string,
+  description: string[],
+): ApiExplorerMethod {
+  return {
+    ...template,
+    id: operationId,
+    operationId,
+    summary,
+    description: description.join('\n\n'),
+    path: '',
+    resourceGroup: section.name,
+    parameters: [],
+    documentationOverview: true,
+  }
 }
 
 export function withProjectExternalServices(
@@ -214,15 +260,80 @@ export function withProjectExternalServices(
     }
   }
 
+  const catalogTemplate = templates.get('listContracts')
   for (const section of sections) {
     const template = templates.get(
       section.environment === 'test'
         ? 'testOperation'
         : 'executeSectionContractOperation',
     )
-    if (!template) continue
+    const sectionId = sectionOverviewId(section.id, section.environment)
+    const environment = section.environment === 'test' ? 'Test' : 'Production'
+    if (catalogTemplate) {
+      methods.push(
+        overview(
+          catalogTemplate,
+          section,
+          sectionId,
+          section.name + ' / Section overview',
+          [
+            '**Environment**  \n' + environment,
+            '**How to use this section**',
+            '1. Open a contract below to see what it supports.\n2. Open an operation and follow its authentication and request instructions.\n3. Use the provider test panel in the Console for Test operations or the operation URL for Production.',
+            '**Contracts**',
+            section.contracts.length
+              ? section.contracts
+                  .map(
+                    (contract) =>
+                      '- ' +
+                      docLink(
+                        contract.name,
+                        contractOverviewId(contract.id, section.environment),
+                      ) +
+                      ' (' +
+                      contract.operations.length +
+                      ')',
+                  )
+                  .join('\n')
+              : 'This section has no contracts yet.',
+          ],
+        ),
+      )
+    }
 
     for (const contract of section.contracts) {
+      const contractId = contractOverviewId(contract.id, section.environment)
+      const contractLink = docLink(contract.name, contractId)
+      if (catalogTemplate) {
+        methods.push(
+          overview(
+            catalogTemplate,
+            section,
+            contractId,
+            contract.name + ' / Contract overview',
+            [
+              '**Section**  \n' + docLink(section.name, sectionId),
+              '**Environment**  \n' + environment,
+              '**How to use this contract**',
+              'Choose an operation and a provider. Send the provider ID in `providerId` and the operation fields in `input`. Read the provider’s validated items from `data` in the response.',
+              '**Operations**',
+              contract.operations.length
+                ? contract.operations
+                    .map(
+                      ({ id, name }) =>
+                        '- ' +
+                        docLink(
+                          name,
+                          sectionContractOperationId(id, section.environment),
+                        ),
+                    )
+                    .join('\n')
+                : 'This contract has no operations yet.',
+            ],
+          ),
+        )
+      }
+      if (!template) continue
       const providers = (contract.providers ?? []).filter(({ bindings }) =>
         contract.operations.every(({ id }) => Boolean(bindings[id])),
       )
@@ -252,6 +363,14 @@ export function withProjectExternalServices(
             }),
           },
         }
+        const sampleInput = Object.fromEntries(
+          (operation.inputSchema.required ?? []).flatMap((key) => {
+            const field = operation.inputSchema.properties?.[key]
+            if (!field) return []
+            const sample = buildSampleValue(field)
+            return [[key, sample === '' ? '<' + key + '>' : sample]]
+          }),
+        )
         methods.push({
           ...template,
           id: operationId,
@@ -302,9 +421,16 @@ export function withProjectExternalServices(
             },
           } as ApiExplorerMethod['rawResponses'],
           description: [
+            docLink(section.name, sectionId) + ' / ' + contractLink,
+            '**How to call this operation**',
             section.environment === 'test'
-              ? 'Runs in Test. Use the provider test panel or a Console administrator session with X-Appwrite-Mode: admin.'
-              : 'Runs in Production and can change live data. The caller needs execute access to the mapped Function.',
+              ? 'Runs in Test. In the Console, open the contract, choose Test provider operation on the provider, select this operation, and choose Run test. For cURL, use a Console administrator session with X-Appwrite-Mode: admin.'
+              : 'Runs in Production and can change live data. Send X-Appwrite-Project and authenticate with a server API key scoped to executions.write or an authorized user session. The caller needs execute access to the mapped Function.',
+            '1. Choose a provider ID below.\n2. Replace the example values with your request data and send JSON to the POST URL above.\n3. Read the resulting items from `data`. Use `correlationId` when tracing the request.',
+            jsonSection('Example request body', {
+              providerId: providers[0]?.id ?? '<provider-id>',
+              input: sampleInput,
+            }),
             providers.length
               ? jsonSection(
                   'Configured providers',

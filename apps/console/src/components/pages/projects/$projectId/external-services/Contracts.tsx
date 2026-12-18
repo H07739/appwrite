@@ -12,6 +12,7 @@ import {
 import { Link } from '@tanstack/react-router'
 import { EXTERNAL_SERVICES_API_ID } from '@/lib/api-explorer/external-services-spec'
 import {
+  contractOverviewId,
   sectionContractDocumentationKey,
   sectionContractOperationId,
 } from '@/lib/api-explorer/project-external-services'
@@ -220,16 +221,30 @@ export function Contracts({
           <h3 className="min-w-0 break-all font-semibold">
             <bdi>{contract.name}</bdi>
           </h3>
-          <Button
-            type="button"
-            variant="destructive"
-            onClick={() => {
-              remove.reset()
-              setDeletion({ contractId: contract.id })
-            }}
-          >
-            {t('Delete contract')}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline">
+              <Link
+                to="/projects/$projectId/playground"
+                params={{ projectId }}
+                search={{
+                  service: EXTERNAL_SERVICES_API_ID,
+                  operation: contractOverviewId(contract.id, environment),
+                }}
+              >
+                {t('Contract documentation')}
+              </Link>
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              onClick={() => {
+                remove.reset()
+                setDeletion({ contractId: contract.id })
+              }}
+            >
+              {t('Delete contract')}
+            </Button>
+          </div>
         </div>
       )}
       {contract && operationsPath && (

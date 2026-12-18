@@ -2,8 +2,10 @@ import { expect, test } from 'bun:test'
 import { buildCurlCommand } from '@/lib/api-explorer/build-curl-command'
 import { loadParsedApiSpec } from '@/lib/api-explorer/load-spec'
 import {
+  contractOverviewId,
   projectExternalOperationId,
   sectionContractOperationId,
+  sectionOverviewId,
   type SectionContractDocumentation,
   withProjectExternalServices,
   type ExternalServiceDocumentation,
@@ -163,6 +165,27 @@ test('saved section operations generate environment-specific references', async 
         ({ id }) => id === sectionContractOperationId('country', environment),
       )
 
+  const guides = () =>
+    withProjectExternalServices(parsed.services, [], sections).find(
+      ({ id }) => id === 'externalServices',
+    )?.methods ?? []
+  const sectionGuide = guides().find(
+    ({ id }) => id === sectionOverviewId(section.id, 'test'),
+  )
+  const contractGuide = guides().find(
+    ({ id }) => id === contractOverviewId(section.contracts[0]!.id, 'test'),
+  )
+  expect(sectionGuide?.documentationOverview).toBe(true)
+  expect(sectionGuide?.description).toContain('How to use this section')
+  expect(sectionGuide?.description).toContain(
+    contractGuide?.id ?? 'missing guide',
+  )
+  expect(contractGuide?.documentationOverview).toBe(true)
+  expect(contractGuide?.description).toContain(
+    sectionContractOperationId(operation.id, 'test'),
+  )
+  expect(contractGuide?.description).toContain('providerId')
+
   const testMethod = find('test')
   expect(testMethod?.resourceGroup).toBe('IP lookups')
   expect(testMethod?.path).toBe(
@@ -174,6 +197,9 @@ test('saved section operations generate environment-specific references', async 
       ?.providerId?.enum,
   ).toEqual(['ready'])
   expect(testMethod?.description).toContain('"countryCode"')
+  expect(testMethod?.description).toContain('Example request body')
+  expect(testMethod?.description).toContain('"ip": "<ip>"')
+  expect(testMethod?.description).toContain('"providerId": "ready"')
   expect(testMethod?.description).not.toContain('internal-function')
   expect(find('production')).toBeUndefined()
 
@@ -186,4 +212,16 @@ test('saved section operations generate environment-specific references', async 
 
   section.contracts[0]!.operations = []
   expect(find('production')).toBeUndefined()
+  expect(
+    guides().find(
+      ({ id }) =>
+        id === contractOverviewId(section.contracts[0]!.id, 'production'),
+    )?.description,
+  ).toContain('This contract has no operations yet.')
+  section.contracts = []
+  expect(
+    guides().find(
+      ({ id }) => id === sectionOverviewId(section.id, 'production'),
+    )?.description,
+  ).toContain('This section has no contracts yet.')
 })
