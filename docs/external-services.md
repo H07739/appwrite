@@ -198,3 +198,9 @@ The [OurAirports provider](../examples/external-services/airport-search/README.m
 ### Flight search example
 
 The [flight search adapter](../examples/external-services/flight-search/README.md) supports one-way, round-trip, and multi-city searches with four cabin classes and separate counts for adults, children, and lap infants. In Playground, open `search-flights` under the flight contract and use the segment rows to select airports and dates. The example adapter can return labelled demo results in Test. Add a Duffel token as a secret Function variable to query the provider.
+
+### Provider performance and removal
+
+Open a contract provider and choose **Provider performance**. Select an operation to review request counts, average and range of provider wait times, and the ten most recent runs. Each run includes total elapsed time, the Function response status when available, result count, a safe error category for failures, and a correlation ID. The history starts when performance tracking is deployed. Requests rejected before provider execution, such as invalid contract inputs, do not appear.
+
+Use **Delete provider** and confirm to remove the provider, its operation mappings, and its performance history. Linked Functions remain available. Both administration endpoints are documented in **Playground → External service providers → Sections**.

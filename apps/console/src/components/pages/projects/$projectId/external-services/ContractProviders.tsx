@@ -1,11 +1,24 @@
 import { useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useT } from '@/lib/i18n/translate'
 import { fetchProjectFunctions } from '@/lib/react-query/hooks/functions'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
 
+import {
+  ContractProviderMetrics,
+  type ProviderMetrics,
+} from './ContractProviderMetrics'
 import type { Operation } from './Contracts'
 import { ExternalServiceTestPanel } from './ExternalServiceTestPanel'
 import type { TestResponse } from './ExternalServiceTestResult'
@@ -23,6 +36,9 @@ export function ContractProviders({
   environment,
   execute,
   save,
+  remove,
+  readMetrics,
+  metricsKey,
 }: {
   projectId: string
   operations: Operation[]
@@ -34,9 +50,25 @@ export function ContractProviders({
     input: object,
   ) => Promise<TestResponse>
   save: (provider: Omit<ContractProvider, 'id'>, id?: string) => Promise<void>
+  remove: (id: string) => Promise<void>
+  readMetrics: (
+    providerId: string,
+    operationId: string,
+  ) => Promise<ProviderMetrics>
+  metricsKey: readonly string[]
 }) {
   const t = useT()
   const [testingProvider, setTestingProvider] = useState<string>()
+  const [analyzingProvider, setAnalyzingProvider] = useState<string>()
+  const [deleting, setDeleting] = useState<ContractProvider>()
+  const deletion = useMutation({
+    mutationFn: (id: string) => remove(id),
+    onSuccess: (_, id) => {
+      setTestingProvider((current) => (current === id ? undefined : current))
+      setAnalyzingProvider((current) => (current === id ? undefined : current))
+      setDeleting(undefined)
+    },
+  })
   const [draft, setDraft] = useState<ContractProvider>()
   const functions = useQuery({
     queryKey: ['functions', 'project', projectId, 'contract-provider-choices'],
@@ -242,8 +274,44 @@ export function ContractProviders({
                 >
                   {t('Edit contract provider')}
                 </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  aria-expanded={analyzingProvider === provider.id}
+                  onClick={() =>
+                    setAnalyzingProvider(
+                      analyzingProvider === provider.id
+                        ? undefined
+                        : provider.id,
+                    )
+                  }
+                >
+                  {t('Provider performance')}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="destructive"
+                  disabled={Boolean(draft)}
+                  onClick={() => {
+                    deletion.reset()
+                    setDeleting(provider)
+                  }}
+                >
+                  {t('Delete provider')}
+                </Button>
               </div>
             </div>
+            {analyzingProvider === provider.id && (
+              <ContractProviderMetrics
+                operations={operations.filter(({ id }) =>
+                  Boolean(provider.bindings[id]),
+                )}
+                queryKey={[...metricsKey, provider.id]}
+                read={(id) => readMetrics(provider.id, id)}
+              />
+            )}
             {testingProvider === provider.id &&
               !incomplete &&
               operations.length > 0 && (
@@ -258,6 +326,46 @@ export function ContractProviders({
           </div>
         )
       })}
+      <AlertDialog
+        open={Boolean(deleting)}
+        onOpenChange={(open) => {
+          if (!open && !deletion.isPending) setDeleting(undefined)
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('Delete provider')}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t(
+                'This removes the provider, its operation mappings, and its performance history. The linked Functions are kept.',
+              )}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <p className="break-all text-sm font-medium">
+            <bdi>{deleting?.name}</bdi>
+          </p>
+          {deletion.error && (
+            <p role="alert" className="text-sm text-destructive">
+              {getErrorMessage(deletion.error)}
+            </p>
+          )}
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deletion.isPending}>
+              {t('Cancel')}
+            </AlertDialogCancel>
+            <Button
+              type="button"
+              variant="destructive"
+              disabled={deletion.isPending}
+              onClick={() => {
+                if (deleting) deletion.mutate(deleting.id)
+              }}
+            >
+              {t('Delete provider')}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </section>
   )
 }

@@ -237,10 +237,13 @@ class Create extends Action
                 $gate->pop();
             }
         };
+        $providerStatus = null;
+        $providerOutcome = null;
         $execute = function (string $functionId, string $body, int $timeout, ?float $deadline = null) use (
             $response, $request, $project, $dbForProject, $dbForPlatform, $user, $queueForEvents, $publisherForFunctions,
             $geo, $store, $proofForToken, $executor, $platform, $authorization, $publisherForDeletes, $executionsRetentionCount, $bus,
-            $variables, $providerSettings, $providerSequences, $functionSequences, $gate, $remoteRunner, $unavailable, $requestCoroutine
+            $variables, $providerSettings, $providerSequences, $functionSequences, $gate, $remoteRunner, $unavailable, $requestCoroutine,
+            $sectionExecution, &$providerStatus
         ): ?Document {
             if (isset($unavailable[$functionId])) {
                 if ($deadline !== null) {
@@ -294,6 +297,11 @@ class Create extends Action
                 $gate?->push(true);
             }
 
+            if ($sectionExecution) {
+                $status = $capture->result?->getAttribute('responseStatusCode');
+                $providerStatus = is_int($status) && $status >= 100 && $status <= 599 ? $status : null;
+            }
+
             if ($deadline !== null && $capture->result !== null) {
                 $body = $capture->result->getAttribute('responseBody', '');
                 if (is_string($body) && strlen($body) <= Pipeline::MAX_BYTES) {
@@ -311,19 +319,32 @@ class Create extends Action
         $response->addHeader('Cache-Control', 'private, no-store');
         $metrics = new RunMetrics;
         $pipeline = new Pipeline;
-        $record = function (array $run) use ($dbForPlatform, $projectSequence, $endpoints, $endpointId, $endpoint, $environment, $sectionExecution): void {
-            if ($sectionExecution) {
-                return;
-            }
+        $record = function (array $run) use (
+            $dbForPlatform, $projectSequence, $endpoints, $endpointId, $endpoint, $environment, $sectionExecution,
+            $sectionId, $contractId, $providerId, &$providerOutcome, &$providerStatus,
+        ): void {
             try {
+                if ($sectionExecution) {
+                    if ($providerOutcome !== null && isset($run['stages'][0]['functionId'])) {
+                        (new ContractCatalog($dbForPlatform, $projectSequence))->recordProviderRun(
+                            $sectionId, $contractId, $providerId, $endpointId, $environment,
+                            $run, $providerOutcome, $providerStatus, $run['stages'][0]['functionId'],
+                        );
+                    }
+
+                    return;
+                }
                 (new MetricsStore($dbForPlatform, $projectSequence))->record($endpoints, $endpointId, $endpoint['sequence'], $environment, $run);
             } catch (Throwable $error) {
                 error_log('External service metrics write failed: '.$error::class);
             }
         };
         $correlationId = $contract === null ? null : bin2hex(random_bytes(16));
-        $log = static function (array $event) use ($project, $endpointId, $environment): void {
+        $log = static function (array $event) use ($project, $endpointId, $environment, $sectionExecution, &$providerOutcome): void {
             unset($event['data'], $event['normalizedData']);
+            if ($sectionExecution && in_array($event['type'], ['provider_result', 'provider_error'], true)) {
+                $providerOutcome = $event;
+            }
             error_log(json_encode(['component' => 'external_services', 'projectId' => $project->getId(), 'endpointId' => $endpointId, 'environment' => $environment, ...$event], JSON_THROW_ON_ERROR));
         };
 

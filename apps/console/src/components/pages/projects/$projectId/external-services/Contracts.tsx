@@ -21,6 +21,7 @@ import { Input } from '@/components/ui/input'
 import { sdk } from '@/lib/appwrite/sdk'
 import { useT } from '@/lib/i18n/translate'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
+import type { ProviderMetrics } from './ContractProviderMetrics'
 import { ContractProviders, type ContractProvider } from './ContractProviders'
 import type { InputSchema } from './ExternalServiceTestPanel'
 import type { ResultSchema, TestResponse } from './ExternalServiceTestResult'
@@ -127,6 +128,16 @@ export function Contracts({
   const deleteTitle = deletion?.operationId
     ? t('Delete operation')
     : t('Delete contract')
+  const providerMetricsKey = [
+    'project',
+    projectId,
+    'contract-provider-metrics',
+    sectionId,
+    contract?.id ?? '',
+  ]
+  const providersPath = contract
+    ? base + '/' + encodeURIComponent(contract.id) + '/providers'
+    : ''
   const operationsPath = contract
     ? base + '/' + encodeURIComponent(contract.id) + '/operations'
     : null
@@ -302,26 +313,55 @@ export function Contracts({
           operations={contract.operations}
           providers={contract.providers ?? []}
           environment={environment}
-          execute={(providerId, operationId, input): Promise<TestResponse> =>
-            client.call(
-              'post',
-              new URL(
-                operationsPath +
-                  '/' +
-                  encodeURIComponent(operationId) +
-                  '/' +
-                  environment,
-              ),
-              { 'content-type': 'application/json' },
-              { providerId, input },
+          metricsKey={providerMetricsKey}
+          readMetrics={(providerId, operationId): Promise<ProviderMetrics> => {
+            const url = new URL(
+              providersPath + '/' + encodeURIComponent(providerId) + '/metrics',
             )
-          }
+            url.searchParams.set('operationId', operationId)
+            return client.call('get', url)
+          }}
+          remove={async (providerId) => {
+            await client.call(
+              'delete',
+              new URL(providersPath + '/' + encodeURIComponent(providerId)),
+            )
+            await Promise.all([
+              cache.invalidateQueries({ queryKey }),
+              cache.invalidateQueries({ queryKey: docsKey }),
+            ])
+            cache.removeQueries({
+              queryKey: [...providerMetricsKey, providerId],
+            })
+          }}
+          execute={async (
+            providerId,
+            operationId,
+            input,
+          ): Promise<TestResponse> => {
+            try {
+              return await client.call(
+                'post',
+                new URL(
+                  operationsPath +
+                    '/' +
+                    encodeURIComponent(operationId) +
+                    '/' +
+                    environment,
+                ),
+                { 'content-type': 'application/json' },
+                { providerId, input },
+              )
+            } finally {
+              void cache.invalidateQueries({
+                queryKey: [...providerMetricsKey, providerId, operationId],
+              })
+            }
+          }}
           save={async (provider, providerId) => {
             await client.call(
               'post',
-              new URL(
-                base + '/' + encodeURIComponent(contract.id) + '/providers',
-              ),
+              new URL(providersPath),
               { 'content-type': 'application/json' },
               { ...provider, providerId },
             )

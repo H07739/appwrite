@@ -54,15 +54,10 @@ final class MetricsStore
 
             $read = function (string $stage, string $functionId) use ($entries, $sequence, $environment): array {
                 $counters = $entries[$this->id($sequence, $environment, $stage, $functionId)] ?? self::emptyCounters();
-                $count = $counters['requests'];
-                $average = $count === 0 ? null : (int) round($counters['totalDurationMs'] / $count);
-                unset($counters['totalDurationMs']);
-
                 return [
                     'stage' => $stage,
                     'functionId' => $functionId,
-                    ...$counters,
-                    'averageMs' => $average,
+                    ...self::withAverage($counters),
                 ];
             };
 
@@ -72,6 +67,63 @@ final class MetricsStore
                 'filter' => $filter === '' ? null : $read('filter', $filter),
             ];
         });
+    }
+
+    public function recordContractProvider(string $operationId, string $environment, string $providerId, array $run, array $outcome, ?int $statusCode, string $functionId): void
+    {
+        $time = DateTime::now();
+        $duration = $outcome['latencyMs'];
+        $reason = $outcome['code'] ?? null;
+        if ($reason === 'execution_failed' && $statusCode === 400) {
+            $reason = 'input_rejected';
+        }
+        $this->accumulate('s:'.$operationId, $environment, 'contract-provider', $providerId, [
+            'durationMs' => $duration, 'success' => $run['success'], 'itemCount' => $run['itemCount'],
+        ], $time, [
+            'at' => $time,
+            'durationMs' => $duration,
+            'totalMs' => $run['durationMs'],
+            'success' => $run['success'],
+            'itemCount' => $run['itemCount'],
+            'errorCode' => $reason,
+            'statusCode' => $statusCode,
+            'functionId' => $functionId,
+            'correlationId' => $outcome['correlationId'],
+        ]);
+    }
+
+    public function contractProviderSummary(string $operationId, string $environment, string $providerId): array
+    {
+        $counters = self::emptyCounters();
+        if (self::exists($this->db)) {
+            $id = $this->id('s:'.$operationId, $environment, 'contract-provider', $providerId);
+            $document = $this->db->getDocument(self::COLLECTION, $id);
+            if (! $document->isEmpty()) {
+                $counters = json_decode($document->getAttribute('counters'), true, flags: JSON_THROW_ON_ERROR);
+            }
+        }
+
+        return self::withAverage($counters) + ['recent' => []];
+    }
+
+    public function deleteContractProvider(array $operationIds, string $environment, string $providerId): void
+    {
+        if ($operationIds === [] || ! self::exists($this->db)) {
+            return;
+        }
+        foreach (array_chunk($operationIds, 50) as $batch) {
+            $ids = array_map(fn (string $id) => $this->id('s:'.$id, $environment, 'contract-provider', $providerId), $batch);
+            $this->db->deleteDocuments(self::COLLECTION, [Query::equal('project', [$this->project]), Query::equal('$id', $ids)]);
+        }
+    }
+
+    private static function withAverage(array $counters): array
+    {
+        $count = $counters['requests'];
+        $average = $count === 0 ? null : (int) round($counters['totalDurationMs'] / $count);
+        unset($counters['totalDurationMs']);
+
+        return [...$counters, 'averageMs' => $average];
     }
 
     public static function deleteFor(Database $db, string $project, ?string $sequence = null): void
@@ -87,7 +139,7 @@ final class MetricsStore
         $db->deleteDocuments(self::COLLECTION, $queries);
     }
 
-    private function accumulate(string $sequence, string $environment, string $stage, string $functionId, array $sample, string $time): void
+    private function accumulate(string $sequence, string $environment, string $stage, string $functionId, array $sample, string $time, ?array $details = null): void
     {
         $id = $this->id($sequence, $environment, $stage, $functionId);
         $document = $this->db->getDocument(self::COLLECTION, $id);
@@ -105,6 +157,9 @@ final class MetricsStore
         $counters['lastSuccess'] = $sample['success'];
         $counters['lastItemCount'] = $sample['itemCount'];
         $counters['lastAt'] = $time;
+        if ($details !== null) {
+            $counters['recent'] = [$details, ...array_slice($counters['recent'] ?? [], 0, 9)];
+        }
 
         $data = new Document(['counters' => json_encode($counters, JSON_THROW_ON_ERROR)]);
         if ($document->isEmpty()) {
@@ -146,7 +201,7 @@ final class MetricsStore
         }
     }
 
-    private function prepare(): void
+    public function prepare(): void
     {
         if (self::exists($this->db)) {
             return;

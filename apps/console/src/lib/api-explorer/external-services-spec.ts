@@ -343,6 +343,48 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
       ),
     }),
   },
+  [contractPath + '/{contractId}/providers/{providerId}']: {
+    delete: method({
+      name: 'deleteContractProvider',
+      summary: 'Delete a contract provider',
+      description:
+        'Removes the provider, its operation mappings, and its performance history. The linked Functions are kept.',
+      group: 'Sections',
+      consoleOnly: true,
+      noContent: true,
+      parameters: [
+        sectionId,
+        contractId,
+        {
+          ...endpointId,
+          name: 'providerId',
+          description: 'Contract provider ID.',
+          schema: { type: 'string', example: 'provider-id' },
+        },
+      ],
+    }),
+  },
+  [contractPath + '/{contractId}/providers/{providerId}/metrics']: {
+    get: method({
+      name: 'getContractProviderMetrics',
+      summary: 'Read provider performance for an operation',
+      description:
+        'Returns request counts, provider latency, and the ten most recent runs. Each run contains timing, result count, status and correlation ID, plus a safe error category when applicable. Measurements start when performance tracking is enabled.',
+      group: 'Sections',
+      consoleOnly: true,
+      parameters: [
+        sectionId,
+        contractId,
+        {
+          ...endpointId,
+          name: 'providerId',
+          description: 'Contract provider ID.',
+          schema: { type: 'string', example: 'provider-id' },
+        },
+        { ...sectionOperationId, in: 'query' },
+      ],
+    }),
+  },
   [contractPath + '/{contractId}/operations/{operationId}/{environment}']: {
     post: method({
       name: 'executeSectionContractOperation',

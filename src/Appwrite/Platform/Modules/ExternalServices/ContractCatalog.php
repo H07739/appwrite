@@ -113,6 +113,70 @@ final class ContractCatalog
         }));
     }
 
+    public function deleteProvider(string $sectionId, string $contractId, string $providerId): void
+    {
+        $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($sectionId, $contractId, $providerId) {
+            $row = $this->lockRow($sectionId, $contractId, '');
+            $configuration = json_decode($row->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR);
+            $provider = self::requireProvider($configuration->providers ?? [], $providerId);
+            $configuration->providers = array_values(array_filter($configuration->providers, fn ($item) => $item->id !== $providerId));
+            $section = (new SectionStore($this->db, $this->project))->get($sectionId);
+            (new MetricsStore($this->db, $this->project))->deleteContractProvider(array_keys((array) $provider->bindings), $section['environment'], $providerId);
+            $this->db->updateDocument(self::COLLECTION, $contractId, new Document([
+                'configuration' => json_encode($configuration, JSON_THROW_ON_ERROR),
+            ]));
+        }));
+    }
+
+    public function providerMetrics(string $sectionId, string $contractId, string $providerId, string $operationId): array
+    {
+        return $this->db->getAuthorization()->skip(function () use ($sectionId, $contractId, $providerId, $operationId) {
+            $section = (new SectionStore($this->db, $this->project))->get($sectionId);
+            $contract = $this->contract($sectionId, $contractId);
+            $this->requireProviderOperation($contract, $providerId, $operationId);
+
+            return (new MetricsStore($this->db, $this->project))->contractProviderSummary($operationId, $section['environment'], $providerId);
+        });
+    }
+
+    public function recordProviderRun(string $sectionId, string $contractId, string $providerId, string $operationId, string $environment, array $run, array $outcome, ?int $statusCode, string $functionId): void
+    {
+        $this->db->getAuthorization()->skip(function () use ($sectionId, $contractId, $providerId, $operationId, $environment, $run, $outcome, $statusCode, $functionId) {
+            $metrics = new MetricsStore($this->db, $this->project);
+            $metrics->prepare();
+            $this->db->withTransaction(function () use ($sectionId, $contractId, $providerId, $operationId, $environment, $run, $outcome, $statusCode, $functionId, $metrics) {
+                $row = $this->lockRow($sectionId, $contractId, '');
+                $configuration = json_decode($row->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR);
+                foreach ($configuration->providers ?? [] as $provider) {
+                    if ($provider->id === $providerId && isset($provider->bindings->{$operationId})) {
+                        $metrics->recordContractProvider($operationId, $environment, $providerId, $run, $outcome, $statusCode, $functionId);
+
+                        return;
+                    }
+                }
+            });
+        });
+    }
+
+    private static function requireProvider(array $providers, string $providerId): stdClass
+    {
+        foreach ($providers as $provider) {
+            if ($provider->id === $providerId) {
+                return $provider;
+            }
+        }
+
+        throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'Contract provider not found.');
+    }
+
+    private function requireProviderOperation(array $contract, string $providerId, string $operationId): void
+    {
+        $provider = self::requireProvider($contract['providers'] ?? [], $providerId);
+        if (! isset($provider->bindings->{$operationId}) || ! in_array($operationId, array_column($contract['operations'], 'id'), true)) {
+            throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'Contract provider operation not found.');
+        }
+    }
+
     public static function isNodeFunction(Document $function): bool
     {
         return $function->getAttribute('enabled') && $function->getAttribute('deploymentId')
@@ -192,6 +256,9 @@ final class ContractCatalog
         $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($sectionId, $contractId, $operationId) {
             $contract = $this->lockRow($sectionId, $contractId, '');
             if ($operationId === null) {
+                foreach ($this->contract($sectionId, $contractId)['operations'] as $operation) {
+                    MetricsStore::deleteFor($this->db, $this->project, 's:'.$operation['id']);
+                }
                 $this->db->deleteDocuments(self::COLLECTION, [
                     Query::equal('project', [$this->project]),
                     Query::equal('section', [$sectionId]),
@@ -209,6 +276,7 @@ final class ContractCatalog
             $this->db->updateDocument(self::COLLECTION, $contractId, new Document([
                 'configuration' => json_encode($configuration, JSON_THROW_ON_ERROR),
             ]));
+            MetricsStore::deleteFor($this->db, $this->project, 's:'.$operationId);
             $this->db->deleteDocument(self::COLLECTION, $operationId);
         }));
     }
