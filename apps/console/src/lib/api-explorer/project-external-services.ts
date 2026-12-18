@@ -47,6 +47,14 @@ export type SectionContractDocumentation = {
   }[]
 }
 
+export function completeContractProviders(
+  contract: SectionContractDocumentation['contracts'][number],
+) {
+  return (contract.providers ?? []).filter(({ bindings }) =>
+    contract.operations.every(({ id }) => Boolean(bindings[id])),
+  )
+}
+
 export function sectionContractDocumentationKey(projectId?: string) {
   return ['project', projectId, 'section-contract-documentation'] as const
 }
@@ -127,17 +135,17 @@ function overview(
 export function withProjectExternalServices(
   services: ApiExplorerService[],
   endpoints: ExternalServiceDocumentation[],
-  sections: SectionContractDocumentation[] = [],
+  sections?: SectionContractDocumentation[],
 ): ApiExplorerService[] {
   const service = services.find(({ id }) => id === EXTERNAL_SERVICES_API_ID)
-  if (!service || (!endpoints.length && !sections.length)) return services
+  if (!service || (!endpoints.length && !sections)) return services
 
   const templates = new Map(
     service.methods.map((method) => [method.id, method]),
   )
   const byId = new Map(endpoints.map((endpoint) => [endpoint.id, endpoint]))
   const methods: ApiExplorerMethod[] = []
-  for (const endpoint of endpoints) {
+  for (const endpoint of sections ? [] : endpoints) {
     const parent = endpoint.parentId
     const path = parent
       ? '/external-services/' +
@@ -261,7 +269,7 @@ export function withProjectExternalServices(
   }
 
   const catalogTemplate = templates.get('listContracts')
-  for (const section of sections) {
+  for (const section of sections ?? []) {
     const template = templates.get(
       section.environment === 'test'
         ? 'testOperation'
@@ -334,9 +342,7 @@ export function withProjectExternalServices(
         )
       }
       if (!template) continue
-      const providers = (contract.providers ?? []).filter(({ bindings }) =>
-        contract.operations.every(({ id }) => Boolean(bindings[id])),
-      )
+      const providers = completeContractProviders(contract)
       for (const operation of contract.operations) {
         const operationId = sectionContractOperationId(
           operation.id,
@@ -424,7 +430,7 @@ export function withProjectExternalServices(
             docLink(section.name, sectionId) + ' / ' + contractLink,
             '**How to call this operation**',
             section.environment === 'test'
-              ? 'Runs in Test. In the Console, open the contract, choose Test provider operation on the provider, select this operation, and choose Run test. For cURL, use a Console administrator session with X-Appwrite-Mode: admin.'
+              ? 'Runs in Test. Choose a provider, enter the operation inputs, and select Run test. Playground uses your Console session. For cURL, send X-Appwrite-Mode: admin with a Console administrator session.'
               : 'Runs in Production and can change live data. Send X-Appwrite-Project and authenticate with a server API key scoped to executions.write or an authorized user session. The caller needs execute access to the mapped Function.',
             '1. Choose a provider ID below.\n2. Replace the example values with your request data and send JSON to the POST URL above.\n3. Read the resulting items from `data`. Use `correlationId` when tracing the request.',
             jsonSection('Example request body', {
@@ -447,7 +453,17 @@ export function withProjectExternalServices(
 
   return services.map((entry) =>
     entry === service
-      ? { ...entry, methods: [...entry.methods, ...methods] }
+      ? {
+          ...entry,
+          methods: sections
+            ? [
+                ...methods,
+                ...entry.methods.filter(
+                  ({ resourceGroup }) => resourceGroup === 'Sections',
+                ),
+              ]
+            : [...entry.methods, ...methods],
+        }
       : entry,
   )
 }

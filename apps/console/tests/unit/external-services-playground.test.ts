@@ -225,3 +225,35 @@ test('saved section operations generate environment-specific references', async 
     )?.description,
   ).toContain('This section has no contracts yet.')
 })
+
+test('project Playground leads with saved sections and omits legacy references and examples', async () => {
+  const { services } = await loadParsedApiSpec('server')
+  const sections = [
+    { id: 'ip', name: 'IP', environment: 'test', contracts: [] },
+  ] satisfies SectionContractDocumentation[]
+  const legacyEndpoints: ExternalServiceDocumentation[] = [
+    {
+      id: 'hotels',
+      name: 'Legacy hotel lookup',
+      configuration: { resultSchema: { type: 'object' } },
+    },
+  ]
+  const methods =
+    withProjectExternalServices(services, legacyEndpoints, sections).find(
+      ({ id }) => id === 'externalServices',
+    )?.methods ?? []
+  expect(methods[0]?.id).toBe(sectionOverviewId('ip', 'test'))
+  expect(methods.some(({ id }) => id === 'createContract')).toBe(true)
+  expect(
+    methods.some(({ path }) => path.startsWith('/external-services')),
+  ).toBe(false)
+  expect(JSON.stringify(methods)).not.toMatch(/hotel/i)
+  const emptyCatalog =
+    withProjectExternalServices(services, legacyEndpoints, []).find(
+      ({ id }) => id === 'externalServices',
+    )?.methods ?? []
+  expect(emptyCatalog.some(({ id }) => id === 'listSections')).toBe(true)
+  expect(
+    emptyCatalog.some(({ id }) => id === projectExternalOperationId('hotels')),
+  ).toBe(false)
+})

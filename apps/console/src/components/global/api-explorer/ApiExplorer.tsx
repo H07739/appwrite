@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Check, Copy, Download, ChevronDown, Loader2, AlertCircle, Search, X } from 'lucide-react'
 import { toast } from 'sonner'
@@ -166,6 +167,7 @@ export type ApiExplorerProps = {
   initialOperationId?: string
   externalServiceDocumentation?: ExternalServiceDocumentation[]
   sectionContractDocumentation?: SectionContractDocumentation[]
+  renderMethodTest?: (method: ApiExplorerMethod) => ReactNode
   onSelectionChange?: (selection: {
     serviceId: string
     operationId: string
@@ -322,6 +324,7 @@ export function ApiExplorer({
   initialOperationId,
   externalServiceDocumentation,
   sectionContractDocumentation,
+  renderMethodTest,
   onSelectionChange,
   platform: controlledPlatform,
   onPlatformChange,
@@ -948,6 +951,7 @@ export function ApiExplorer({
       projectId={config.projectId}
       platform={activePlatform}
       method={selectedMethod}
+      methodTest={selectedMethod && renderMethodTest?.(selectedMethod)}
       clientAuth={clientAuth}
       serverAuth={serverAuth}
       pathFormValues={pathFormValues}
@@ -1409,6 +1413,7 @@ type RequestPanelProps = {
   projectId: string
   platform: ApiExplorerProjectPlatform
   method?: ApiExplorerMethod
+  methodTest?: ReactNode
   clientAuth: ApiExplorerClientAuthState
   serverAuth: ApiExplorerServerAuthState
   pathFormValues: Record<string, FormValue>
@@ -1771,6 +1776,7 @@ function RequestPanel({
   projectId,
   platform,
   method,
+  methodTest,
   clientAuth,
   serverAuth,
   pathFormValues,
@@ -1825,6 +1831,7 @@ function RequestPanel({
       projectId={projectId}
       platform={platform}
       method={method}
+      methodTest={methodTest}
       clientAuth={clientAuth}
       serverAuth={serverAuth}
       pathFormValues={pathFormValues}
@@ -1932,6 +1939,7 @@ function RequestPanel({
 
 type RequestPanelContentProps = Pick<
   RequestPanelProps,
+  | 'methodTest'
   | 'endpoint'
   | 'projectId'
   | 'platform'
@@ -1963,6 +1971,7 @@ function RequestPanelContent({
   projectId,
   platform,
   method,
+  methodTest,
   clientAuth,
   serverAuth,
   pathFormValues,
@@ -2009,6 +2018,7 @@ function RequestPanelContent({
 
   return (
     <div className="space-y-6 p-4 sm:p-6 @container/request-panel">
+      {methodTest}
       <MethodDetailsCard endpoint={endpoint} method={method} />
 
       {!method.xAppwrite?.documentationOnly && (

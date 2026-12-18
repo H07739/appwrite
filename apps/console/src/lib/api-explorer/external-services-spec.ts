@@ -172,11 +172,19 @@ const sectionId = {
   ...endpointId,
   name: 'sectionId',
   description: 'Section ID.',
+  schema: { type: 'string', example: 'section-id' },
 }
 const contractId = {
   ...endpointId,
   name: 'contractId',
   description: 'Contract ID.',
+  schema: { type: 'string', example: 'contract-id' },
+}
+const sectionOperationId = {
+  ...endpointId,
+  name: 'operationId',
+  description: 'Contract operation ID.',
+  schema: { type: 'string', example: 'operation-id' },
 }
 const contractPath = '/external-service-sections/{sectionId}/contracts'
 
@@ -200,7 +208,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
         consoleOnly: true,
         parameters: [sectionId],
         body: requestBody(
-          { name: { type: 'string', example: 'Hotel reservations' } },
+          { name: { type: 'string', example: 'IP information' } },
           ['name'],
         ),
       }),
@@ -267,7 +275,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
         consoleOnly: true,
         body: requestBody(
           {
-            name: { type: 'string', example: 'Hotels' },
+            name: { type: 'string', example: 'IP lookups' },
             environment: { type: 'string', enum: ['test', 'production'] },
           },
           ['name', 'environment'],
@@ -285,15 +293,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
       group: 'Sections',
       consoleOnly: true,
       noContent: true,
-      parameters: [
-        sectionId,
-        contractId,
-        {
-          ...endpointId,
-          name: 'operationId',
-          description: 'Contract operation ID.',
-        },
-      ],
+      parameters: [sectionId, contractId, sectionOperationId],
     }),
     put: method({
       name: 'updateContractOperation',
@@ -302,15 +302,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
         'Replaces the input and result item schemas of an existing operation. Each object must set additionalProperties to false.',
       group: 'Sections',
       consoleOnly: true,
-      parameters: [
-        sectionId,
-        contractId,
-        {
-          ...endpointId,
-          name: 'operationId',
-          description: 'Contract operation ID.',
-        },
-      ],
+      parameters: [sectionId, contractId, sectionOperationId],
       body: requestBody(
         {
           inputSchema: {
@@ -363,11 +355,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
       parameters: [
         sectionId,
         contractId,
-        {
-          ...endpointId,
-          name: 'operationId',
-          description: 'Contract operation ID.',
-        },
+        sectionOperationId,
         { ...environment, description: 'The environment of the section.' },
       ],
       body: requestBody(

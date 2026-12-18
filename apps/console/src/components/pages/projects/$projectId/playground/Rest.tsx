@@ -5,13 +5,20 @@ import { ApiExplorer } from '@/components/global/api-explorer'
 import { useProject } from '@/lib/react-query/hooks'
 import { getProjectApiEndpoint, sdk } from '@/lib/appwrite/sdk'
 import {
-  isProjectExternalOperation,
+  completeContractProviders,
   isSectionContractOperation,
   sectionContractDocumentationKey,
-  type ExternalServiceDocumentation,
+  sectionContractOperationId,
+  sectionOverviewId,
   type SectionContractDocumentation,
 } from '@/lib/api-explorer/project-external-services'
+import { EXTERNAL_SERVICES_API_ID } from '@/lib/api-explorer/external-services-spec'
+import type { ApiExplorerMethod } from '@/lib/api-explorer/types'
+import type { InputSchema } from '../external-services/ExternalServiceTestPanel'
+import { SectionOperationTest } from './SectionOperationTest'
 import { useT } from '@/lib/i18n/translate'
+
+const emptySections: SectionContractDocumentation[] = []
 
 export function Rest() {
   const { projectId } = useParams({ strict: false })
@@ -22,21 +29,6 @@ export function Rest() {
   const navigate = useNavigate()
   const t = useT()
   useProject(projectId)
-  const { data, isPending } = useQuery<{
-    endpoints: ExternalServiceDocumentation[]
-  }>({
-    queryKey: ['project', projectId, 'external-services'],
-    queryFn: projectId
-      ? () => {
-          const client = sdk.forProject(projectId).project.client
-          return client.call(
-            'get',
-            new URL(client.config.endpoint + '/external-services'),
-          )
-        }
-      : skipToken,
-  })
-
   const contractDocs = useQuery({
     queryKey: sectionContractDocumentationKey(projectId),
     queryFn: projectId
@@ -87,10 +79,7 @@ export function Rest() {
 
   if (!projectId) return null
 
-  const loadingOperation = isSectionContractOperation(search.operation)
-    ? contractDocs.isPending
-    : isPending
-  if (loadingOperation && isProjectExternalOperation(search.operation)) {
+  if (contractDocs.isPending && isSectionContractOperation(search.operation)) {
     return (
       <p role="status" className="p-4 text-sm text-muted-foreground">
         {t('Loading…')}
@@ -100,12 +89,72 @@ export function Rest() {
 
   const endpoint = getProjectApiEndpoint(projectId)
 
+  const sections = contractDocs.data ?? emptySections
+  const selectedSection = sections.find(
+    (section) =>
+      sectionOverviewId(section.id, section.environment) === search.operation,
+  )
+
+  function renderMethodTest(method: ApiExplorerMethod, testProjectId: string) {
+    for (const section of sections) {
+      if (section.environment !== 'test') continue
+      for (const contract of section.contracts) {
+        const operation = contract.operations.find(
+          ({ id }) =>
+            sectionContractOperationId(id, section.environment) ===
+            method.operationId,
+        )
+        if (!operation) continue
+        return (
+          <SectionOperationTest
+            key={method.id}
+            projectId={testProjectId}
+            path={method.path}
+            providers={completeContractProviders(contract)}
+            inputSchema={operation.inputSchema as InputSchema}
+            resultSchema={operation.resultSchema}
+          />
+        )
+      }
+    }
+    return null
+  }
+
   return (
     <>
       {contractDocs.isError && (
         <p role="alert" className="px-4 py-2 text-sm text-destructive">
           {t('Could not load the saved contract documentation.')}
         </p>
+      )}
+      {sections.length > 0 && (
+        <label className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-border px-4 py-2 text-sm">
+          {t('External service sections')}
+          <select
+            className="min-h-9 max-w-full rounded-md border border-border bg-background px-3"
+            value={selectedSection?.id ?? ''}
+            onChange={(event) => {
+              const section = sections.find(
+                ({ id }) => id === event.target.value,
+              )
+              if (section)
+                handleSelectionChange({
+                  serviceId: EXTERNAL_SERVICES_API_ID,
+                  operationId: sectionOverviewId(
+                    section.id,
+                    section.environment,
+                  ),
+                })
+            }}
+          >
+            <option value="">{t('Choose a section')}</option>
+            {sections.map(({ id, name }) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
       )}
       <ApiExplorer
         config={{
@@ -115,8 +164,8 @@ export function Rest() {
         }}
         initialServiceId={search.service}
         initialOperationId={search.operation}
-        externalServiceDocumentation={data?.endpoints}
-        sectionContractDocumentation={contractDocs.data}
+        sectionContractDocumentation={sections}
+        renderMethodTest={(method) => renderMethodTest(method, projectId)}
         onSelectionChange={handleSelectionChange}
         className="min-h-0 flex-1"
       />
