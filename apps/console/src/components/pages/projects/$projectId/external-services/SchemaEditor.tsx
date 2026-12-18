@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
+import { Braces, ChevronDown, ListChecks, Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -15,15 +16,16 @@ type Schema = {
   'x-operations'?: Array<{ field: string }>
 }
 
-const types = [
-  'string',
-  'integer',
-  'number',
-  'boolean',
-  'object',
-  'array',
-  'null',
-]
+const typeLabels: Record<string, string> = {
+  string: 'Text',
+  integer: 'Whole number',
+  number: 'Decimal number',
+  boolean: 'Yes or no',
+  object: 'Group of fields',
+  array: 'List',
+  null: 'Null value',
+}
+const types = Object.keys(typeLabels)
 
 function readable(schema: unknown, root = false): schema is Schema {
   if (!schema || typeof schema !== 'object' || Array.isArray(schema))
@@ -76,6 +78,17 @@ function Builder({
 }) {
   const t = useT()
   const fields = Object.entries(schema.properties ?? {})
+  const groupId = useId()
+  const [expanded, setExpanded] = useState<string | null>(null)
+  const [nameError, setNameError] = useState('')
+  function addField() {
+    let index = fields.length + 1
+    while (Object.hasOwn(schema.properties ?? {}, `field${index}`)) index++
+    const name = `field${index}`
+    setExpanded(name)
+    setNameError('')
+    updateFields([...fields, [name, { type: 'string' }]])
+  }
   function updateFields(
     rows: Array<[string, Schema]>,
     required = schema.required ?? [],
@@ -102,13 +115,15 @@ function Builder({
             }
           >
             {types.map((type) => (
-              <option key={type}>{type}</option>
+              <option key={type} value={type}>
+                {t(typeLabels[type])}
+              </option>
             ))}
           </select>
         </label>
       )}
       {schema.type === 'array' && (
-        <div className="border-s border-border ps-2">
+        <div className="space-y-2 rounded-lg border border-border bg-muted/20 p-3">
           <div className="text-sm font-medium">{t('Array items')}</div>
           <Builder
             schema={schema.items ?? { type: 'string' }}
@@ -120,155 +135,203 @@ function Builder({
       )}
       {schema.type === 'object' && (
         <>
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={schema.additionalProperties === false}
-              onChange={(event) =>
-                change({
-                  ...schema,
-                  additionalProperties: !event.target.checked,
-                })
-              }
-            />
-            {t('Reject extra fields')}
-          </label>
-          {fields.map(([name, field]) => (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-muted/40 p-3">
+            <label className="flex min-h-9 items-center gap-2">
+              <input
+                type="checkbox"
+                checked={schema.additionalProperties === false}
+                onChange={(event) =>
+                  change({
+                    ...schema,
+                    additionalProperties: !event.target.checked,
+                  })
+                }
+              />
+              {t('Reject extra fields')}
+            </label>
+            <Button
+              type="button"
+              variant={root ? 'default' : 'outline'}
+              size="sm"
+              onClick={addField}
+            >
+              <Plus aria-hidden="true" />
+              {t('Add field')}
+            </Button>
+          </div>
+          {!fields.length && (
+            <p className="rounded-lg border border-dashed border-border px-3 py-4 text-sm text-muted-foreground">
+              {t('Add a field to define the data for this schema.')}
+            </p>
+          )}
+          {fields.map(([name, field], index) => (
             <div
               key={name}
-              className="grid min-w-0 gap-2 rounded-md border border-border p-2"
+              className="min-w-0 overflow-hidden rounded-lg border border-border"
             >
-              <div className="grid gap-2 sm:grid-cols-2">
-                <label className="grid gap-1">
-                  {t('Field name')}
-                  <Input
-                    dir="ltr"
-                    defaultValue={name}
-                    onBlur={(event) => {
-                      const next = event.target.value.trim()
-                      if (
-                        !next ||
-                        (next !== name &&
-                          Object.hasOwn(schema.properties ?? {}, next))
-                      ) {
-                        event.target.value = name
-                        return
-                      }
-                      if (next === name) return
-                      updateFields(
-                        fields.map(([key, value]) => [
-                          key === name ? next : key,
-                          value,
-                        ]),
-                        schema.required?.map((key) =>
-                          key === name ? next : key,
-                        ),
-                        schema['x-operations']?.map((action) =>
-                          action.field === name
-                            ? { ...action, field: next }
-                            : action,
-                        ),
-                      )
-                    }}
-                  />
-                </label>
-                <label className="grid gap-1">
-                  {t('Field label')}
-                  <Input
-                    value={field.title ?? ''}
-                    onChange={(event) =>
+              <button
+                type="button"
+                aria-expanded={expanded === name}
+                aria-controls={`${groupId}-${index}`}
+                className="flex min-h-12 w-full items-center gap-2 p-3 text-start hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
+                onClick={() => {
+                  setExpanded(expanded === name ? null : name)
+                  setNameError('')
+                }}
+              >
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`size-4 shrink-0 ${expanded === name ? '' : '-rotate-90 rtl:rotate-90'}`}
+                />
+                <span className="min-w-0 flex-1 break-all font-medium">
+                  <bdi>{name}</bdi>
+                </span>
+                {schema.required?.includes(name) && (
+                  <span className="text-xs text-muted-foreground">
+                    {t('Required')}
+                  </span>
+                )}
+                <span className="shrink-0 rounded-md bg-muted px-2 py-1 text-xs text-muted-foreground">
+                  {t(typeLabels[field.type ?? 'string'])}
+                </span>
+              </button>
+              {expanded === name && (
+                <div
+                  id={`${groupId}-${index}`}
+                  className="grid min-w-0 gap-3 border-t border-border bg-muted/20 p-3"
+                >
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <label className="grid gap-1">
+                      {t('Field name')}
+                      <Input
+                        dir="ltr"
+                        defaultValue={name}
+                        onBlur={(event) => {
+                          const next = event.target.value.trim()
+                          if (
+                            !next ||
+                            (next !== name &&
+                              Object.hasOwn(schema.properties ?? {}, next))
+                          ) {
+                            event.target.value = name
+                            setNameError(t('Use a unique field name.'))
+                            return
+                          }
+                          setNameError('')
+                          if (next === name) return
+                          setExpanded(next)
+                          updateFields(
+                            fields.map(([key, value]) => [
+                              key === name ? next : key,
+                              value,
+                            ]),
+                            schema.required?.map((key) =>
+                              key === name ? next : key,
+                            ),
+                            schema['x-operations']?.map((action) =>
+                              action.field === name
+                                ? { ...action, field: next }
+                                : action,
+                            ),
+                          )
+                        }}
+                      />
+                    </label>
+                    <label className="grid gap-1">
+                      {t('Field label')}
+                      <Input
+                        value={field.title ?? ''}
+                        onChange={(event) =>
+                          updateFields(
+                            fields.map(([key, value]) => [
+                              key,
+                              key === name
+                                ? { ...value, title: event.target.value }
+                                : value,
+                            ]),
+                          )
+                        }
+                      />
+                    </label>
+                  </div>
+                  {nameError && (
+                    <p role="alert" className="text-sm text-destructive">
+                      {nameError}
+                    </p>
+                  )}
+                  <Builder
+                    schema={field}
+                    change={(next) =>
                       updateFields(
                         fields.map(([key, value]) => [
                           key,
-                          key === name
-                            ? { ...value, title: event.target.value }
-                            : value,
+                          key === name ? next : value,
                         ]),
                       )
                     }
+                    closed={closed}
+                    output={output}
                   />
-                </label>
-              </div>
-              <Builder
-                schema={field}
-                change={(next) =>
-                  updateFields(
-                    fields.map(([key, value]) => [
-                      key,
-                      key === name ? next : value,
-                    ]),
-                  )
-                }
-                closed={closed}
-                output={output}
-              />
-              <div className="flex flex-wrap items-center gap-3">
-                <label className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    checked={schema.required?.includes(name) ?? false}
-                    onChange={(event) =>
-                      updateFields(
-                        fields,
-                        event.target.checked
-                          ? [...(schema.required ?? []), name]
-                          : schema.required?.filter((key) => key !== name),
-                      )
-                    }
-                  />
-                  {t('Required')}
-                </label>
-                {output && (
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={field['x-hidden'] ?? false}
-                      onChange={(event) =>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={schema.required?.includes(name) ?? false}
+                        onChange={(event) =>
+                          updateFields(
+                            fields,
+                            event.target.checked
+                              ? [...(schema.required ?? []), name]
+                              : schema.required?.filter((key) => key !== name),
+                          )
+                        }
+                      />
+                      {t('Required')}
+                    </label>
+                    {output && (
+                      <label className="flex items-center gap-2">
+                        <input
+                          type="checkbox"
+                          checked={field['x-hidden'] ?? false}
+                          onChange={(event) =>
+                            updateFields(
+                              fields.map(([key, value]) => [
+                                key,
+                                key === name
+                                  ? {
+                                      ...value,
+                                      'x-hidden': event.target.checked,
+                                    }
+                                  : value,
+                              ]),
+                            )
+                          }
+                        />
+                        {t('Hide column')}
+                      </label>
+                    )}
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() =>
                         updateFields(
-                          fields.map(([key, value]) => [
-                            key,
-                            key === name
-                              ? { ...value, 'x-hidden': event.target.checked }
-                              : value,
-                          ]),
+                          fields.filter(([key]) => key !== name),
+                          schema.required?.filter((key) => key !== name),
+                          schema['x-operations']?.filter(
+                            (action) => action.field !== name,
+                          ),
                         )
                       }
-                    />
-                    {t('Hide column')}
-                  </label>
-                )}
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    updateFields(
-                      fields.filter(([key]) => key !== name),
-                      schema.required?.filter((key) => key !== name),
-                      schema['x-operations']?.filter(
-                        (action) => action.field !== name,
-                      ),
-                    )
-                  }
-                >
-                  {t('Remove field')}
-                </Button>
-              </div>
+                    >
+                      <Trash2 aria-hidden="true" />
+                      {t('Remove field')}
+                    </Button>
+                  </div>
+                </div>
+              )}
             </div>
           ))}
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              let index = fields.length + 1
-              while (Object.hasOwn(schema.properties ?? {}, `field${index}`))
-                index++
-              updateFields([...fields, [`field${index}`, { type: 'string' }]])
-            }}
-          >
-            {t('Add field')}
-          </Button>
         </>
       )}
     </div>
@@ -289,7 +352,7 @@ export function SchemaEditor({
   output?: boolean
 }) {
   const t = useT()
-  const [visual, setVisual] = useState(false)
+  const [visual, setVisual] = useState(true)
   let schema: Schema | null = null
   try {
     const parsed: unknown = value.trim()
@@ -300,8 +363,8 @@ export function SchemaEditor({
     // Keep the JSON draft intact while it is being edited.
   }
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap gap-2">
+    <div className="min-w-0 space-y-3 rounded-xl border border-border bg-background p-3">
+      <div className="inline-flex flex-wrap gap-1 rounded-lg bg-muted/50 p-1">
         <Button
           type="button"
           size="sm"
@@ -309,6 +372,7 @@ export function SchemaEditor({
           aria-pressed={!visual}
           onClick={() => setVisual(false)}
         >
+          <Braces aria-hidden="true" />
           JSON
         </Button>
         <Button
@@ -318,6 +382,7 @@ export function SchemaEditor({
           aria-pressed={visual}
           onClick={() => setVisual(true)}
         >
+          <ListChecks aria-hidden="true" />
           {t('Visual editor')}
         </Button>
       </div>
@@ -346,9 +411,20 @@ export function SchemaEditor({
             />
           </div>
         ) : (
-          <p role="status" className="text-sm text-muted-foreground">
-            {t('This schema needs the JSON editor.')}
-          </p>
+          <div
+            className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
+            role="status"
+          >
+            <span>{t('This schema needs the JSON editor.')}</span>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => setVisual(false)}
+            >
+              {t('Open JSON editor')}
+            </Button>
+          </div>
         )
       ) : (
         <Textarea
