@@ -14,6 +14,7 @@ use Utopia\Database\Exception\NotFound;
 use Utopia\Database\Id;
 use Utopia\Database\Index;
 use Utopia\Database\Query;
+use Utopia\Database\Validator\UID;
 
 final class ContractCatalog
 {
@@ -83,6 +84,95 @@ final class ContractCatalog
             $id = substr(hash('sha256', $contractId.':'.$name), 0, 32);
             return $this->insert($id, $sectionId, $contractId, $name, (object) ['inputSchema' => $input, 'resultSchema' => $output]);
         });
+    }
+
+    public function saveProvider(Database $projectDb, string $sectionId, string $contractId, ?string $providerId, string $name, stdClass $bindings): array
+    {
+        return $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($projectDb, $sectionId, $contractId, $providerId, $name, $bindings) {
+            $this->requireSection($sectionId);
+            try {
+                $row = $this->db->getDocument(self::COLLECTION, $contractId, forUpdate: true);
+            } catch (NotFound) {
+                $row = new Document;
+            }
+            if ($row->isEmpty() || (string) $row->getAttribute('project') !== $this->project
+                || $row->getAttribute('section') !== $sectionId || $row->getAttribute('parent', '') !== '') {
+                throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service contract not found.');
+            }
+            $contract = $this->contract($sectionId, $contractId);
+            $operations = array_column($contract['operations'], 'id');
+            $mapped = (array) $bindings;
+            if ($operations === [] || array_diff($operations, array_keys($mapped)) || array_diff(array_keys($mapped), $operations)) {
+                throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Select one Node.js function for every contract operation.');
+            }
+
+            $configuration = json_decode($row->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR);
+            $providers = $configuration->providers ?? [];
+            if ($providerId !== null && ! in_array($providerId, array_column($providers, 'id'), true)) {
+                throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'Contract provider not found.');
+            }
+            foreach ($mapped as $id) {
+                if (! is_string($id) || ! (new UID)->isValid($id)) {
+                    throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Select a valid Node.js function.');
+                }
+                $function = $projectDb->getAuthorization()->skip(fn () => $projectDb->getDocument('functions', $id));
+                if ($function->isEmpty() || ! self::isNodeFunction($function)) {
+                    throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Every operation needs an enabled Node.js function with an active deployment.');
+                }
+            }
+
+            $entry = (object) ['id' => $providerId ?? Id::unique(), 'name' => $name, 'bindings' => $bindings];
+            $configuration->providers = array_values(array_filter($providers, fn ($provider) => $provider->id !== $providerId));
+            $configuration->providers[] = $entry;
+            $json = json_encode($configuration, JSON_THROW_ON_ERROR);
+            if (strlen($json) > 32768) {
+                throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'This contract exceeds the saved configuration size.');
+            }
+            $this->db->updateDocument(self::COLLECTION, $contractId, new Document(['configuration' => $json]));
+            return (array) $entry;
+        }));
+    }
+
+    public static function isNodeFunction(Document $function): bool
+    {
+        return $function->getAttribute('enabled') && $function->getAttribute('deploymentId')
+            && str_starts_with((string) $function->getAttribute('runtime'), 'node-');
+    }
+
+    public function execution(string $sectionId, string $contractId, string $operationId, string $environment, ?string $providerId): array
+    {
+        $section = (new SectionStore($this->db, $this->project))->get($sectionId);
+        if ($section['environment'] !== $environment) {
+            throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'This operation does not belong to the requested environment.');
+        }
+        $contract = $this->contract($sectionId, $contractId);
+        $operations = array_column($contract['operations'], null, 'id');
+        $operation = $operations[$operationId] ?? throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'Contract operation not found.');
+        $profile = (object) ['providers' => [], 'filter' => '', 'providerOptions' => new stdClass];
+        foreach ($contract['providers'] ?? [] as $provider) {
+            if ($provider->id !== $providerId || array_diff_key($operations, (array) $provider->bindings) !== []) {
+                continue;
+            }
+            $id = $provider->bindings->{$operationId};
+            $profile->providers[] = $id;
+            $profile->providerOptions->{$id} = (object) ['id' => $provider->id];
+        }
+        return ['configuration' => (object) [
+            'contract' => (object) ['mode' => 'direct'],
+            'inputSchema' => $operation['inputSchema'],
+            'resultSchema' => $operation['resultSchema'],
+            $environment => $profile,
+        ]];
+    }
+
+    private function contract(string $sectionId, string $contractId): array
+    {
+        foreach ($this->list($sectionId) as $contract) {
+            if ($contract['id'] === $contractId) {
+                return $contract;
+            }
+        }
+        throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service contract not found.');
     }
 
     public static function validateSchemas(mixed $inputSchema, mixed $resultSchema): array

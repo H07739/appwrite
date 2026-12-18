@@ -100,6 +100,7 @@ function method({
   consoleOnly = false,
   noContent = false,
   execution = false,
+  describeStreaming = execution,
 }: {
   name: string
   summary: string
@@ -110,13 +111,14 @@ function method({
   consoleOnly?: boolean
   noContent?: boolean
   execution?: boolean
+  describeStreaming?: boolean
 }): OpenApiOperation {
   return {
     operationId: 'externalServices' + name[0].toUpperCase() + name.slice(1),
     summary,
     description: [
       description,
-      ...(execution ? [streamingDescription] : []),
+      ...(describeStreaming ? [streamingDescription] : []),
       ...(consoleOnly ? [adminDescription] : []),
     ].join('\n\n'),
     tags: [EXTERNAL_SERVICES_API_ID],
@@ -291,6 +293,63 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
           },
         },
         ['inputSchema', 'resultSchema'],
+      ),
+    }),
+  },
+  [contractPath + '/{contractId}/providers']: {
+    post: method({
+      name: 'saveContractProvider',
+      summary: 'Save a Node.js contract provider',
+      description:
+        'Assign an enabled, deployed Node.js Function to every operation ID in this contract. Supply an existing provider ID to update its mappings.',
+      group: 'Sections',
+      consoleOnly: true,
+      parameters: [sectionId, contractId],
+      body: requestBody(
+        {
+          name: { type: 'string', example: 'IP lookup' },
+          bindings: {
+            type: 'object',
+            example: { 'operation-id': 'node-function-id' },
+          },
+          providerId: {
+            type: 'string',
+            description: 'Provider ID for an update.',
+          },
+        },
+        ['name', 'bindings'],
+      ),
+    }),
+  },
+  [contractPath + '/{contractId}/operations/{operationId}/{environment}']: {
+    post: method({
+      name: 'executeSectionContractOperation',
+      summary: 'Execute a Node.js contract operation',
+      description:
+        'Runs the selected provider and validates the input and each item in the returned data array. Use the environment of the section. Test requires a project owner or administrator in admin mode. The caller needs execute access to the mapped function.',
+      group: 'Sections',
+      execution: true,
+      describeStreaming: false,
+      parameters: [
+        sectionId,
+        contractId,
+        {
+          ...endpointId,
+          name: 'operationId',
+          description: 'Contract operation ID.',
+        },
+        { ...environment, description: 'The environment of the section.' },
+      ],
+      body: requestBody(
+        {
+          providerId: { type: 'string', example: 'provider-id' },
+          input: { type: 'object', example: {} },
+          offerId: {
+            type: 'string',
+            description: 'Optional reference passed to the function.',
+          },
+        },
+        ['providerId'],
       ),
     }),
   },

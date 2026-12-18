@@ -9,6 +9,7 @@ use Appwrite\Event\Publisher\Func as FunctionPublisher;
 use Appwrite\Extend\Exception;
 use Appwrite\Functions\SynchronousExecution;
 use Appwrite\Geo\Geo;
+use Appwrite\Platform\Modules\ExternalServices\ContractCatalog;
 use Appwrite\Platform\Modules\ExternalServices\ContractOperation;
 use Appwrite\Platform\Modules\ExternalServices\EndpointStore;
 use Appwrite\Platform\Modules\ExternalServices\ItemContract;
@@ -59,6 +60,7 @@ class Create extends Action
         $this->setHttpMethod(self::HTTP_REQUEST_METHOD_POST)
             ->setHttpPath('/v1/external-services/:endpointId/:environment')
             ->httpAlias('/v1/external-services/:parentId/operations/:endpointId/:environment')
+            ->httpAlias('/v1/external-service-sections/:sectionId/contracts/:contractId/operations/:endpointId/:environment')
             ->desc('Run configured providers and the optional result filter')
             ->groups(['api', 'external-services'])
             ->label('scope', ['executions.write', 'execution.write'])
@@ -71,6 +73,8 @@ class Create extends Action
             ->param('stream', false, new Boolean, 'Deliver provider outcomes as newline-delimited JSON.', true)
             ->param('providerId', null, new Nullable(new UID), 'Target provider ID for a direct contract operation.', true)
             ->param('offerId', null, new Nullable(new Text(4096)), 'Provider-specific offer reference for a direct operation.', true)
+            ->param('sectionId', null, new Nullable(new UID), 'Section ID.', true)
+            ->param('contractId', null, new Nullable(new UID), 'Contract ID.', true)
             ->inject('response')
             ->inject('request')
             ->inject('project')
@@ -100,6 +104,8 @@ class Create extends Action
         bool $stream,
         ?string $providerId,
         ?string $offerId,
+        ?string $sectionId,
+        ?string $contractId,
         Response $response,
         Request $request,
         Document $project,
@@ -128,15 +134,25 @@ class Create extends Action
 
         $projectSequence = (string) $project->getSequence();
         $endpoints = new EndpointStore($dbForPlatform, $projectSequence);
-        $endpoint = $endpoints->get($endpointId, includeSequence: true);
-        if ($parentId !== ($endpoint['parentId'] ?? null)) {
-            throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service endpoint not found at this URL.');
-        }
-        if ($parentId !== null) {
-            $path = rtrim((string) parse_url($request->getURI(), PHP_URL_PATH), '/');
-            if (! str_ends_with($path, '/'.$parentId.'/operations/'.$endpointId.'/'.$environment)
-                || $endpoints->get($parentId, includeSequence: true)['sequence'] !== $endpoint['parentSequence']) {
+        $path = rtrim((string) parse_url($request->getURI(), PHP_URL_PATH), '/');
+        $sectionExecution = str_starts_with($path, '/v1/external-service-sections/');
+        if ($sectionExecution) {
+            if ($sectionId === null || $contractId === null || $parentId !== null
+                || $path !== "/v1/external-service-sections/{$sectionId}/contracts/{$contractId}/operations/{$endpointId}/{$environment}") {
+                throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'Contract operation not found at this URL.');
+            }
+            $endpoint = (new ContractCatalog($dbForPlatform, $projectSequence))->execution($sectionId, $contractId, $endpointId, $environment, $providerId);
+        } else {
+            $endpoint = $endpoints->get($endpointId, includeSequence: true);
+            if ($parentId !== ($endpoint['parentId'] ?? null)) {
                 throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service endpoint not found at this URL.');
+            }
+            if ($parentId !== null) {
+                $path = rtrim((string) parse_url($request->getURI(), PHP_URL_PATH), '/');
+                if (! str_ends_with($path, '/'.$parentId.'/operations/'.$endpointId.'/'.$environment)
+                    || $endpoints->get($parentId, includeSequence: true)['sequence'] !== $endpoint['parentSequence']) {
+                    throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service endpoint not found at this URL.');
+                }
             }
         }
         // JSON object validators can represent an empty object as an empty PHP array.
@@ -179,7 +195,7 @@ class Create extends Action
         $unavailable = [];
         foreach ($functionIds as $id) {
             $function = $authorization->skip(fn () => $dbForProject->getDocument('functions', $id));
-            if ($function->isEmpty() || ! $function->getAttribute('enabled')) {
+            if ($function->isEmpty() || ! $function->getAttribute('enabled') || ($sectionExecution && ! ContractCatalog::isNodeFunction($function))) {
                 if ($stream || $contract !== null) {
                     $unavailable[$id] = true;
 
@@ -196,7 +212,7 @@ class Create extends Action
             }
         }
 
-        $variables = (new VariableStore($dbForPlatform, $projectSequence, $endpoint['parentSequence'] ?? $endpoint['sequence']))
+        $variables = $sectionExecution ? [] : (new VariableStore($dbForPlatform, $projectSequence, $endpoint['parentSequence'] ?? $endpoint['sequence']))
             ->forProviders($endpoint['sequence'], $environment, $providerSequences);
         $providerSettings = $contract === null ? [] : ContractOperation::settingsForProviders($profile, $providerSequences);
         // The request shares its database and authorization state. Serialize
@@ -286,7 +302,10 @@ class Create extends Action
         $response->addHeader('Cache-Control', 'private, no-store');
         $metrics = new RunMetrics;
         $pipeline = new Pipeline;
-        $record = function (array $run) use ($dbForPlatform, $projectSequence, $endpoints, $endpointId, $endpoint, $environment): void {
+        $record = function (array $run) use ($dbForPlatform, $projectSequence, $endpoints, $endpointId, $endpoint, $environment, $sectionExecution): void {
+            if ($sectionExecution) {
+                return;
+            }
             try {
                 (new MetricsStore($dbForPlatform, $projectSequence))->record($endpoints, $endpointId, $endpoint['sequence'], $environment, $run);
             } catch (Throwable $error) {

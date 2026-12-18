@@ -8,6 +8,21 @@ export const arProjectMiscDictionary: Record<string, string> = {
   'No contracts yet': 'ماكو عقود بعد',
   'Add operation': 'إضافة عملية',
   'Save operation': 'حفظ العملية',
+  'Contract providers': 'مزوّدو العقد',
+  'Add contract provider': 'إضافة مزوّد',
+  'Edit contract provider': 'تعديل المزوّد',
+  'Contract provider name': 'اسم المزوّد',
+  'Save contract provider': 'حفظ المزوّد',
+  'No contract providers yet': 'لم تضف أي مزوّد لهذا العقد بعد',
+  'Assign an active Node.js function to every operation.':
+    'اربط كل عملية بدالة Node.js منشورة ومفعّلة.',
+  'Add an operation before adding a provider.':
+    'أضف عملية إلى العقد أولاً حتى تتمكن من إضافة مزوّد.',
+  'Deploy a Node.js function in Functions to make it available here.':
+    'انشر دالة Node.js في قسم الدوال حتى تظهر هنا.',
+  'Choose a Node.js function': 'اختر دالة Node.js',
+  'This provider needs a function for a new operation.':
+    'اربط العملية الجديدة بدالة حتى يعمل هذا المزوّد.',
   'No operations yet': 'ماكو عمليات بعد',
   'Back to sections': 'الرجوع للأقسام',
   'Enter valid JSON for both schemas.': 'أدخل JSON صالحًا للمخططين.',

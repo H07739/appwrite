@@ -164,3 +164,9 @@ Set `contract.mode` to `direct`. Send the selected provider ID and its opaque of
 Set `contract.requireOfferId` when selecting a provider-specific offer is required. The success response includes `data`, `providerId`, and `correlationId`. A failed direct execution returns HTTP 502. To allow ordered fallback for a read-only lookup, explicitly set both `contract.readOnly` and `contract.fallback` to `true`. Requests carrying an offer ID always stay with the selected provider. Keep fallback off for booking and cancellation.
 
 The Playground generates the request schema and transport instructions from the saved configuration. Existing endpoints without a contract mode keep their original execution and event format.
+
+## Add a Node.js provider to a contract
+
+In **External service providers → Section → Contracts**, select the contract and choose **Add contract provider**. Enter a name and select an enabled Node.js Function with an active deployment for every operation. You can reuse one Function for several operations. If you add a new operation, edit each provider to map that operation before calling the provider again. Configure credentials as secret Function environment variables.
+
+Call the selected provider with `POST /v1/external-service-sections/{sectionId}/contracts/{contractId}/operations/{operationId}/{environment}`. Pass `providerId` and your schema fields in `input`. The environment must match the section. The Function receives `input`, `endpointId` (the operation ID), `providerId`, `environment` and `correlationId`, plus `offerId` when provided. Return `res.json({ data: [...] })` with each item matching the saved result schema. The Playground lists both provider management and execution under **External services → Sections**.

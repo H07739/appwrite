@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input'
 import { sdk } from '@/lib/appwrite/sdk'
 import { useT } from '@/lib/i18n/translate'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
+import { ContractProviders, type ContractProvider } from './ContractProviders'
 import { SchemaEditor } from './SchemaEditor'
 
 type Operation = {
@@ -13,7 +14,12 @@ type Operation = {
   inputSchema: object
   resultSchema: object
 }
-type Contract = { id: string; name: string; operations: Operation[] }
+type Contract = {
+  id: string
+  name: string
+  operations: Operation[]
+  providers?: ContractProvider[]
+}
 const emptySchema = JSON.stringify(
   { type: 'object', additionalProperties: false },
   null,
@@ -192,6 +198,25 @@ export function Contracts({
               }),
             )
             void cache.invalidateQueries({ queryKey })
+          }}
+        />
+      )}
+      {contract && (
+        <ContractProviders
+          key={contract.id}
+          projectId={projectId}
+          operations={contract.operations}
+          providers={contract.providers ?? []}
+          save={async (provider, providerId) => {
+            await client.call(
+              'post',
+              new URL(
+                base + '/' + encodeURIComponent(contract.id) + '/providers',
+              ),
+              { 'content-type': 'application/json' },
+              { ...provider, providerId },
+            )
+            await cache.invalidateQueries({ queryKey })
           }}
         />
       )}

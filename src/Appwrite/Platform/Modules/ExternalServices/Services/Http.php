@@ -21,6 +21,7 @@ class Http extends Service
         $this->addAction(Contracts\Create::getName(), Contracts\Create::class);
         $this->addAction(Contracts\CreateOperation::getName(), Contracts\CreateOperation::class);
         $this->addAction(Contracts\UpdateOperation::getName(), Contracts\UpdateOperation::class);
+        $this->addAction(Contracts\SaveProvider::getName(), Contracts\SaveProvider::class);
         $this->addAction(Sections\XList::getName(), Sections\XList::class);
         $this->addAction(Sections\Create::getName(), Sections\Create::class);
         $this->addAction(XList::getName(), XList::class);
