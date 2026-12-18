@@ -1,0 +1,338 @@
+import { useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { sdk } from '@/lib/appwrite/sdk'
+import { useT } from '@/lib/i18n/translate'
+import { getErrorMessage } from '@/lib/utils/error-formatting'
+import { SchemaEditor } from './SchemaEditor'
+
+type Operation = {
+  id: string
+  name: string
+  inputSchema: object
+  resultSchema: object
+}
+type Contract = { id: string; name: string; operations: Operation[] }
+const emptySchema = JSON.stringify(
+  { type: 'object', additionalProperties: false },
+  null,
+  2,
+)
+
+export function Contracts({
+  projectId,
+  sectionId,
+}: {
+  projectId: string
+  sectionId: string
+}) {
+  const t = useT()
+  const client = sdk.forProject(projectId).project.client
+  const base =
+    client.config.endpoint +
+    '/external-service-sections/' +
+    encodeURIComponent(sectionId) +
+    '/contracts'
+  const cache = useQueryClient()
+  const queryKey = ['project', projectId, 'contracts', sectionId]
+  const list = useQuery<{ contracts: Contract[] }>({
+    queryKey,
+    queryFn: () => client.call('get', new URL(base)),
+  })
+  const [creating, setCreating] = useState(false)
+  const [selected, setSelected] = useState<string>()
+  const [name, setName] = useState('')
+  const create = useMutation({
+    mutationFn: (): Promise<Contract> =>
+      client.call(
+        'post',
+        new URL(base),
+        { 'content-type': 'application/json' },
+        { name: name.trim() },
+      ),
+    onSuccess: async (contract) => {
+      cache.setQueryData<{ contracts: Contract[] }>(queryKey, (previous) => ({
+        contracts: [
+          ...(previous?.contracts ?? []),
+          { ...contract, operations: [] },
+        ],
+      }))
+      setSelected(contract.id)
+      setName('')
+      setCreating(false)
+      await cache.invalidateQueries({ queryKey })
+    },
+  })
+  const contract = list.data?.contracts.find((item) => item.id === selected)
+  const operationsPath = contract
+    ? base + '/' + encodeURIComponent(contract.id) + '/operations'
+    : null
+  return (
+    <section className="space-y-4" aria-label={t('Contracts')}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold">{t('Contracts')}</h2>
+        {!creating && (
+          <Button
+            type="button"
+            disabled={!list.isSuccess}
+            onClick={() => {
+              create.reset()
+              setCreating(true)
+            }}
+          >
+            {t('New contract')}
+          </Button>
+        )}
+      </div>
+      {creating && (
+        <form
+          className="space-y-3 rounded-xl border border-border p-4"
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (name.trim() && !create.isPending) create.mutate()
+          }}
+        >
+          <label className="grid gap-2">
+            {t('Contract name')}
+            <Input
+              autoFocus
+              required
+              maxLength={128}
+              value={name}
+              disabled={create.isPending}
+              onChange={(event) => setName(event.target.value)}
+            />
+          </label>
+          {create.error && (
+            <p role="alert" className="text-sm text-destructive">
+              {getErrorMessage(create.error)}
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit" disabled={!name.trim() || create.isPending}>
+              {t('Create contract')}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={create.isPending}
+              onClick={() => setCreating(false)}
+            >
+              {t('Cancel')}
+            </Button>
+          </div>
+        </form>
+      )}
+      {list.isPending && <p role="status">{t('Loading contracts…')}</p>}
+      {list.error && (
+        <p role="alert" className="text-sm text-destructive">
+          {getErrorMessage(list.error)}
+        </p>
+      )}
+      {list.isSuccess && !list.data.contracts.length && !creating && (
+        <p className="rounded-lg border border-dashed border-border p-5 text-muted-foreground">
+          {t('No contracts yet')}
+        </p>
+      )}
+      {!!list.data?.contracts.length && (
+        <ul className="divide-y divide-border rounded-xl border border-border">
+          {list.data.contracts.map((item) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                aria-pressed={selected === item.id}
+                className="flex min-h-11 w-full items-center justify-between gap-3 px-4 py-3 text-start hover:bg-muted aria-pressed:bg-muted"
+                onClick={() => setSelected(item.id)}
+              >
+                <bdi className="min-w-0 break-all font-medium">{item.name}</bdi>
+                <span className="shrink-0 text-sm text-muted-foreground">
+                  {item.operations.length} {t('Operations')}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {contract && operationsPath && (
+        <Operations
+          key={contract.id}
+          operations={contract.operations}
+          save={async (body) => {
+            const operation = (await client.call(
+              'post',
+              new URL(operationsPath),
+              { 'content-type': 'application/json' },
+              body,
+            )) as Operation
+            cache.setQueryData<{ contracts: Contract[] }>(
+              queryKey,
+              (previous) => ({
+                contracts: (previous?.contracts ?? []).map((item) =>
+                  item.id === contract.id
+                    ? { ...item, operations: [...item.operations, operation] }
+                    : item,
+                ),
+              }),
+            )
+            void cache.invalidateQueries({ queryKey })
+          }}
+        />
+      )}
+    </section>
+  )
+}
+
+function Operations({
+  operations,
+  save,
+}: {
+  operations: Operation[]
+  save: (body: {
+    name: string
+    inputSchema: object
+    resultSchema: object
+  }) => Promise<void>
+}) {
+  const t = useT()
+  const [adding, setAdding] = useState(false)
+  const [name, setName] = useState('')
+  const [input, setInput] = useState(emptySchema)
+  const [output, setOutput] = useState(emptySchema)
+  const create = useMutation({
+    mutationFn: async () => {
+      let inputSchema: object
+      let resultSchema: object
+      try {
+        inputSchema = JSON.parse(input)
+        resultSchema = JSON.parse(output)
+      } catch {
+        throw new Error(t('Enter valid JSON for both schemas.'))
+      }
+      await save({ name: name.trim(), inputSchema, resultSchema })
+    },
+    onSuccess: () => {
+      setAdding(false)
+      setName('')
+      setInput(emptySchema)
+      setOutput(emptySchema)
+    },
+  })
+  return (
+    <section
+      className="space-y-3 rounded-xl border border-border p-4"
+      aria-label={t('Operations')}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="font-semibold">{t('Operations')}</h3>
+        {!adding && (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              create.reset()
+              setAdding(true)
+            }}
+          >
+            {t('Add operation')}
+          </Button>
+        )}
+      </div>
+      {adding && (
+        <form
+          className="grid gap-4"
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (!create.isPending) create.mutate()
+          }}
+        >
+          <fieldset className="grid min-w-0 gap-4" disabled={create.isPending}>
+            <label className="grid gap-2">
+              {t('Operation name')}
+              <Input
+                autoFocus
+                dir="ltr"
+                required
+                maxLength={36}
+                pattern="[A-Za-z][A-Za-z0-9_\-]{0,35}"
+                placeholder="search"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+              />
+            </label>
+            <div className="space-y-2">
+              <h4 className="text-sm font-medium">
+                {t('Request input schema')}
+              </h4>
+              <SchemaEditor
+                id="contract-operation-input"
+                value={input}
+                change={setInput}
+                closed
+              />
+            </div>
+            <div className="space-y-2">
+              <h4 className="text-sm font-medium">{t('Result item schema')}</h4>
+              <SchemaEditor
+                id="contract-operation-result"
+                value={output}
+                change={setOutput}
+                closed
+                output
+              />
+            </div>
+          </fieldset>
+          {create.error && (
+            <p role="alert" className="text-sm text-destructive">
+              {getErrorMessage(create.error)}
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit" disabled={!name.trim() || create.isPending}>
+              {t('Save operation')}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={create.isPending}
+              onClick={() => setAdding(false)}
+            >
+              {t('Cancel')}
+            </Button>
+          </div>
+        </form>
+      )}
+      {!operations.length && !adding && (
+        <p className="text-sm text-muted-foreground">
+          {t('No operations yet')}
+        </p>
+      )}
+      {operations.map((operation) => (
+        <details
+          key={operation.id}
+          className="rounded-lg border border-border px-3 py-2"
+        >
+          <summary className="cursor-pointer">
+            <bdi>{operation.name}</bdi>
+          </summary>
+          {(
+            [
+              ['Request input schema', operation.inputSchema],
+              ['Result item schema', operation.resultSchema],
+            ] as const
+          ).map(([label, schema]) => (
+            <div key={label} className="mt-3 space-y-1">
+              <h4 className="text-sm font-medium">{t(label)}</h4>
+              <pre
+                dir="ltr"
+                className="max-h-60 overflow-auto rounded-md bg-muted p-3 text-xs"
+              >
+                {JSON.stringify(schema, null, 2)}
+              </pre>
+            </div>
+          ))}
+        </details>
+      ))}
+    </section>
+  )
+}

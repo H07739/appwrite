@@ -166,7 +166,43 @@ function method({
   }
 }
 
+const sectionId = { ...endpointId, name: 'sectionId', description: 'Section ID.' }
+const contractId = { ...endpointId, name: 'contractId', description: 'Contract ID.' }
+const contractPath = '/external-service-sections/{sectionId}/contracts'
+
 const paths: NonNullable<OpenApiSpec['paths']> = {
+  [contractPath]: {
+    get: method({
+      name: 'listContracts', summary: 'List section contracts',
+      description: 'Returns the contracts and operation schemas in this section.',
+      group: 'Sections', consoleOnly: true, parameters: [sectionId],
+    }),
+    post: {
+      ...method({
+        name: 'createContract', summary: 'Create a section contract',
+        description: 'Creates a named contract inside the section.',
+        group: 'Sections', consoleOnly: true, parameters: [sectionId],
+        body: requestBody({ name: { type: 'string', example: 'Hotel reservations' } }, ['name']),
+      }),
+      responses: { '201': { description: 'Contract created' } },
+    },
+  },
+  [contractPath + '/{contractId}/operations']: {
+    post: {
+      ...method({
+        name: 'createContractOperation', summary: 'Create a contract operation',
+        description: 'Saves an operation with its input and result item schemas. Set additionalProperties to false for each object. Operation execution is configured separately.',
+        group: 'Sections', consoleOnly: true, parameters: [sectionId, contractId],
+        body: requestBody({
+          name: { type: 'string', example: 'search' },
+          inputSchema: { type: 'object', example: { type: 'object', additionalProperties: false } },
+          resultSchema: { type: 'object', example: { type: 'object', additionalProperties: false } },
+        }, ['name', 'inputSchema', 'resultSchema']),
+      }),
+      responses: { '201': { description: 'Operation created' } },
+    },
+  },
+
   '/external-service-sections': {
     get: method({
       name: 'listSections',

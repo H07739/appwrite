@@ -2,6 +2,7 @@
 
 namespace Appwrite\Platform\Modules\ExternalServices\Services;
 
+use Appwrite\Platform\Modules\ExternalServices\Http\Contracts;
 use Appwrite\Platform\Modules\ExternalServices\Http\Endpoints\Delete;
 use Appwrite\Platform\Modules\ExternalServices\Http\Endpoints\Metrics;
 use Appwrite\Platform\Modules\ExternalServices\Http\Endpoints\Update;
@@ -16,6 +17,9 @@ class Http extends Service
     public function __construct()
     {
         $this->type = self::TYPE_HTTP;
+        $this->addAction(Contracts\XList::getName(), Contracts\XList::class);
+        $this->addAction(Contracts\Create::getName(), Contracts\Create::class);
+        $this->addAction(Contracts\CreateOperation::getName(), Contracts\CreateOperation::class);
         $this->addAction(Sections\XList::getName(), Sections\XList::class);
         $this->addAction(Sections\Create::getName(), Sections\Create::class);
         $this->addAction(XList::getName(), XList::class);

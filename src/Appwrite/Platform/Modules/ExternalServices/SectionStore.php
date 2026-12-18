@@ -2,6 +2,7 @@
 
 namespace Appwrite\Platform\Modules\ExternalServices;
 
+use Appwrite\Extend\Exception;
 use Utopia\Database\Attribute;
 use Utopia\Database\Collection;
 use Utopia\Database\Database;
@@ -39,6 +40,24 @@ final class SectionStore
             }
 
             return $sections;
+        });
+    }
+
+    public function get(string $id): array
+    {
+        return $this->db->getAuthorization()->skip(function () use ($id) {
+            try {
+                $document = $this->db->find(self::COLLECTION, [
+                    Query::equal('project', [$this->project]), Query::equal('$id', [$id]), Query::limit(1),
+                ])[0] ?? new Document;
+            } catch (NotFound) {
+                $document = new Document;
+            }
+            if ($document->isEmpty()) {
+                throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service section not found.');
+            }
+
+            return $this->present($document);
         });
     }
 

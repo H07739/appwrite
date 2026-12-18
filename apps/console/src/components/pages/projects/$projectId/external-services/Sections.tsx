@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input'
 import { sdk } from '@/lib/appwrite/sdk'
 import { useT } from '@/lib/i18n/translate'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
+import { Contracts } from './Contracts'
 
 type Environment = 'test' | 'production'
 type Section = { id: string; name: string; environment: Environment }
@@ -20,6 +21,7 @@ export function Sections({ projectId }: { projectId: string }) {
     queryKey,
     queryFn: () => client.call('get', url),
   })
+  const [selected, setSelected] = useState<Section | null>(null)
   const [adding, setAdding] = useState(false)
   const [name, setName] = useState('')
   const [environment, setEnvironment] = useState<Environment>('test')
@@ -41,6 +43,27 @@ export function Sections({ projectId }: { projectId: string }) {
       setEnvironment('test')
     },
   })
+  if (selected) {
+    return (
+      <main className="mx-auto w-full max-w-3xl space-y-5 p-4 sm:p-6">
+        <Button
+          variant="outline"
+          type="button"
+          onClick={() => setSelected(null)}
+        >
+          {t('Back to sections')}
+        </Button>
+        <h1 className="break-all text-2xl font-semibold">
+          <bdi>{selected.name}</bdi>
+        </h1>
+        <Contracts
+          key={selected.id}
+          projectId={projectId}
+          sectionId={selected.id}
+        />
+      </main>
+    )
+  }
   return (
     <main className="mx-auto w-full max-w-3xl space-y-5 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -129,16 +152,19 @@ export function Sections({ projectId }: { projectId: string }) {
       ) : list.data.sections.length ? (
         <ul className="divide-y divide-border rounded-xl border border-border">
           {list.data.sections.map((section) => (
-            <li
-              key={section.id}
-              className="flex items-center justify-between gap-3 p-4"
-            >
-              <bdi className="min-w-0 break-all font-medium">
-                {section.name}
-              </bdi>
-              <span className="shrink-0 rounded-full bg-muted px-3 py-1 text-xs">
-                {t(section.environment === 'test' ? 'Test' : 'Production')}
-              </span>
+            <li key={section.id}>
+              <button
+                type="button"
+                className="flex min-h-12 w-full items-center justify-between gap-3 p-4 text-start hover:bg-muted"
+                onClick={() => setSelected(section)}
+              >
+                <bdi className="min-w-0 break-all font-medium">
+                  {section.name}
+                </bdi>
+                <span className="shrink-0 rounded-full bg-muted px-3 py-1 text-xs">
+                  {t(section.environment === 'test' ? 'Test' : 'Production')}
+                </span>
+              </button>
             </li>
           ))}
         </ul>
