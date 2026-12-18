@@ -7,6 +7,7 @@ use Appwrite\Platform\Modules\ExternalServices\Http\Endpoints\Metrics;
 use Appwrite\Platform\Modules\ExternalServices\Http\Endpoints\Update;
 use Appwrite\Platform\Modules\ExternalServices\Http\Endpoints\XList;
 use Appwrite\Platform\Modules\ExternalServices\Http\Executions\Create;
+use Appwrite\Platform\Modules\ExternalServices\Http\Sections;
 use Appwrite\Platform\Modules\ExternalServices\Http\Variables;
 use Utopia\Platform\Service;
 
@@ -15,6 +16,8 @@ class Http extends Service
     public function __construct()
     {
         $this->type = self::TYPE_HTTP;
+        $this->addAction(Sections\XList::getName(), Sections\XList::class);
+        $this->addAction(Sections\Create::getName(), Sections\Create::class);
         $this->addAction(XList::getName(), XList::class);
         $this->addAction(Update::getName(), Update::class);
         $this->addAction(Delete::getName(), Delete::class);

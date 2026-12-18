@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ExternalServices } from '@/components/pages/projects/$projectId/external-services/ExternalServices'
+import { Sections } from '@/components/pages/projects/$projectId/external-services/Sections'
 import { pageTitle } from '@/lib/utils/page-title'
 
 export const Route = createFileRoute(
@@ -11,5 +11,5 @@ export const Route = createFileRoute(
 
 function ExternalServicesPage() {
   const { projectId } = Route.useParams()
-  return <ExternalServices key={projectId} projectId={projectId} />
+  return <Sections key={projectId} projectId={projectId} />
 }

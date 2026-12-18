@@ -167,6 +167,29 @@ function method({
 }
 
 const paths: NonNullable<OpenApiSpec['paths']> = {
+  '/external-service-sections': {
+    get: method({
+      name: 'listSections',
+      summary: 'List external service sections',
+      description: 'Returns the saved sections and their environments in this project.',
+      group: 'Sections',
+      consoleOnly: true,
+    }),
+    post: {
+      ...method({
+        name: 'createSection',
+        summary: 'Create an external service section',
+        description: 'Creates a section by name and environment. The service generates the section identifier.',
+        group: 'Sections',
+        consoleOnly: true,
+        body: requestBody({
+          name: { type: 'string', example: 'Hotels' },
+          environment: { type: 'string', enum: ['test', 'production'] },
+        }, ['name', 'environment']),
+      }),
+      responses: { '201': { description: 'Section created' } },
+    },
+  },
   [base]: {
     get: method({
       name: 'listEndpoints',

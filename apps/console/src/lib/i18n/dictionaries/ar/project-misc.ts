@@ -1,4 +1,11 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  'External service sections': 'أقسام الخدمات الخارجية',
+  'New section': 'قسم جديد',
+  'Section name': 'اسم القسم',
+  'Section environment': 'حالة القسم',
+  'Create section': 'إنشاء القسم',
+  'Loading sections…': 'جارٍ تحميل الأقسام…',
+  'No sections yet': 'ماكو أقسام بعد',
   'Text': 'نص',
   'Whole number': 'عدد صحيح',
   'Decimal number': 'عدد عشري',
