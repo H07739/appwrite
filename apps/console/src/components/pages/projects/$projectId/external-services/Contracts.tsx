@@ -221,7 +221,7 @@ export function Contracts({
       )}
       {contract && operationsPath && (
         <Operations
-          key={contract.id}
+          key={'operations-' + contract.id}
           operations={contract.operations}
           onDelete={(operationId) => {
             remove.reset()
@@ -266,7 +266,7 @@ export function Contracts({
       )}
       {contract && operationsPath && (
         <ContractProviders
-          key={contract.id}
+          key={'providers-' + contract.id}
           projectId={projectId}
           operations={contract.operations}
           providers={contract.providers ?? []}
