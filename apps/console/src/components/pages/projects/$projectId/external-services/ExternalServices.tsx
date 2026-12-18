@@ -64,6 +64,7 @@ import {
   failedTestMetrics,
 } from './ExternalServiceMetrics'
 import type { EndpointMetrics, RunMetrics } from './ExternalServiceMetrics'
+import { SchemaEditor } from './SchemaEditor'
 import { ExternalServiceVariables } from './ExternalServiceVariables'
 import {
   readExternalServiceTest,
@@ -1255,17 +1256,11 @@ function EndpointEditor({
                   <Label htmlFor="external-input-schema">
                     {t('Request input schema')}
                   </Label>
-                  <Textarea
+                  <SchemaEditor
                     id="external-input-schema"
-                    dir="ltr"
-                    rows={6}
-                    spellCheck={false}
-                    aria-describedby="external-input-schema-help"
-                    className="font-mono text-xs"
                     value={draft.inputSchema}
-                    onChange={(event) =>
-                      setDraft({ ...draft, inputSchema: event.target.value })
-                    }
+                    closed={Boolean(draft.contract)}
+                    change={(value) => setDraft((previous) => previous ? { ...previous, inputSchema: value } : previous)}
                   />
                   <p
                     id="external-input-schema-help"
@@ -1300,17 +1295,12 @@ function EndpointEditor({
                   <Label htmlFor="external-result-schema">
                     {t('Result item schema')}
                   </Label>
-                  <Textarea
+                  <SchemaEditor
                     id="external-result-schema"
-                    dir="ltr"
-                    rows={9}
-                    spellCheck={false}
-                    className="font-mono text-xs"
                     value={draft.resultSchema}
-                    onChange={(event) =>
-                      setDraft({ ...draft, resultSchema: event.target.value })
-                    }
-                    aria-describedby="external-result-schema-help"
+                    closed={Boolean(draft.contract)}
+                    output
+                    change={(value) => setDraft((previous) => previous ? { ...previous, resultSchema: value } : previous)}
                   />
                   <p
                     id="external-result-schema-help"
@@ -1339,18 +1329,14 @@ function EndpointEditor({
                   <Label htmlFor="external-provider-schema">
                     {t('Provider item schema')}
                   </Label>
-                  <Textarea
+                  <SchemaEditor
                     id="external-provider-schema"
-                    dir="ltr"
-                    rows={4}
-                    spellCheck={false}
-                    className="font-mono text-xs"
                     value={draft.providerSchema}
-                    onChange={(event) =>
-                      setDraft({ ...draft, providerSchema: event.target.value })
-                    }
+                    closed={Boolean(draft.contract)}
+                    output
+                    change={(value) => setDraft((previous) => previous ? { ...previous, providerSchema: value } : previous)}
                   />
-                  <p className="text-xs text-muted-foreground">
+                  <p id="external-provider-schema-help" className="text-xs text-muted-foreground">
                     {t(
                       'Leave blank to use the result schema for provider items.',
                     )}

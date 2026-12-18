@@ -1,4 +1,13 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  'Visual editor': 'محرّر الحقول',
+  'Reject extra fields': 'رفض الحقول الإضافية',
+  'Array items': 'عناصر القائمة',
+  'Field label': 'تسمية الحقل',
+  'Hide column': 'إخفاء العمود',
+  'Use empty object': 'إنشاء مخطط بلا حقول',
+  'This schema needs the JSON editor.': 'هذا المخطط يحتاج محرّر JSON.',
+  'Remove field': 'حذف الحقل',
+  'Add field': 'إضافة حقل',
   'Call settings': 'إعدادات المكالمات',
   'Call settings saved': 'تم حفظ إعدادات المكالمات',
   'Set the network servers used for voice and video calls in this project.':
