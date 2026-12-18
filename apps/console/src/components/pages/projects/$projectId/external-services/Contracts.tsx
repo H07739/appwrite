@@ -1,18 +1,29 @@
 import { useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { sdk } from '@/lib/appwrite/sdk'
 import { useT } from '@/lib/i18n/translate'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
 import { ContractProviders, type ContractProvider } from './ContractProviders'
+import type { InputSchema } from './ExternalServiceTestPanel'
+import type { ResultSchema, TestResponse } from './ExternalServiceTestResult'
 import { SchemaEditor } from './SchemaEditor'
 
-type Operation = {
+export type Operation = {
   id: string
   name: string
-  inputSchema: object
-  resultSchema: object
+  inputSchema: InputSchema
+  resultSchema: ResultSchema
 }
 type Contract = {
   id: string
@@ -29,9 +40,11 @@ const emptySchema = JSON.stringify(
 export function Contracts({
   projectId,
   sectionId,
+  environment,
 }: {
   projectId: string
   sectionId: string
+  environment: 'test' | 'production'
 }) {
   const t = useT()
   const client = sdk.forProject(projectId).project.client
@@ -71,6 +84,35 @@ export function Contracts({
     },
   })
   const contract = list.data?.contracts.find((item) => item.id === selected)
+  const [deletion, setDeletion] = useState<{
+    contractId: string
+    operationId?: string
+  }>()
+  const remove = useMutation({
+    mutationFn: ({ contractId, operationId }: NonNullable<typeof deletion>) =>
+      client.call(
+        'delete',
+        new URL(
+          base +
+            '/' +
+            encodeURIComponent(contractId) +
+            (operationId
+              ? '/operations/' + encodeURIComponent(operationId)
+              : ''),
+        ),
+      ),
+    onSuccess: async (_, target) => {
+      if (!target.operationId)
+        setSelected((current) =>
+          current === target.contractId ? undefined : current,
+        )
+      await cache.invalidateQueries({ queryKey })
+      setDeletion(undefined)
+    },
+  })
+  const deleteTitle = deletion?.operationId
+    ? t('Delete operation')
+    : t('Delete contract')
   const operationsPath = contract
     ? base + '/' + encodeURIComponent(contract.id) + '/operations'
     : null
@@ -160,10 +202,31 @@ export function Contracts({
           ))}
         </ul>
       )}
+      {contract && (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="min-w-0 break-all font-semibold">
+            <bdi>{contract.name}</bdi>
+          </h3>
+          <Button
+            type="button"
+            variant="destructive"
+            onClick={() => {
+              remove.reset()
+              setDeletion({ contractId: contract.id })
+            }}
+          >
+            {t('Delete contract')}
+          </Button>
+        </div>
+      )}
       {contract && operationsPath && (
         <Operations
           key={contract.id}
           operations={contract.operations}
+          onDelete={(operationId) => {
+            remove.reset()
+            setDeletion({ contractId: contract.id, operationId })
+          }}
           save={async (body, operationId) => {
             const operation = (await client.call(
               operationId ? 'put' : 'post',
@@ -201,12 +264,27 @@ export function Contracts({
           }}
         />
       )}
-      {contract && (
+      {contract && operationsPath && (
         <ContractProviders
           key={contract.id}
           projectId={projectId}
           operations={contract.operations}
           providers={contract.providers ?? []}
+          environment={environment}
+          execute={(providerId, operationId, input): Promise<TestResponse> =>
+            client.call(
+              'post',
+              new URL(
+                operationsPath +
+                  '/' +
+                  encodeURIComponent(operationId) +
+                  '/' +
+                  environment,
+              ),
+              { 'content-type': 'application/json' },
+              { providerId, input },
+            )
+          }
           save={async (provider, providerId) => {
             await client.call(
               'post',
@@ -220,15 +298,59 @@ export function Contracts({
           }}
         />
       )}
+      <AlertDialog
+        open={Boolean(deletion)}
+        onOpenChange={(open) => {
+          if (!open && !remove.isPending) setDeletion(undefined)
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{deleteTitle}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {deletion?.operationId
+                ? t(
+                    'This deletes the operation and removes its provider mappings.',
+                  )
+                : t(
+                    'This deletes the contract, its operations, and its provider mappings.',
+                  )}{' '}
+              {t('The connected Functions are kept.')}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          {remove.error && (
+            <p role="alert" className="text-sm text-destructive">
+              {getErrorMessage(remove.error)}
+            </p>
+          )}
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={remove.isPending}>
+              {t('Cancel')}
+            </AlertDialogCancel>
+            <Button
+              type="button"
+              variant="destructive"
+              disabled={remove.isPending}
+              onClick={() => {
+                if (deletion) remove.mutate(deletion)
+              }}
+            >
+              {deleteTitle}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </section>
   )
 }
 
 function Operations({
   operations,
+  onDelete,
   save,
 }: {
   operations: Operation[]
+  onDelete: (operationId: string) => void
   save: (
     body: {
       name: string
@@ -372,16 +494,26 @@ function Operations({
           <summary className="cursor-pointer">
             <bdi>{operation.name}</bdi>
           </summary>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="mt-3"
-            disabled={adding}
-            onClick={() => openEditor(operation)}
-          >
-            {t('Edit operation schemas')}
-          </Button>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={adding}
+              onClick={() => openEditor(operation)}
+            >
+              {t('Edit operation schemas')}
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              size="sm"
+              disabled={adding}
+              onClick={() => onDelete(operation.id)}
+            >
+              {t('Delete operation')}
+            </Button>
+          </div>
           {(
             [
               ['Request input schema', operation.inputSchema],

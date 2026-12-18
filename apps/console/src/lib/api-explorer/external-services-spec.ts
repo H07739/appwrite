@@ -207,6 +207,18 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
       responses: { '201': { description: 'Contract created' } },
     },
   },
+  [contractPath + '/{contractId}']: {
+    delete: method({
+      name: 'deleteContract',
+      summary: 'Delete a section contract',
+      description:
+        'Deletes the contract, its operations and provider mappings. Existing Functions remain available.',
+      group: 'Sections',
+      consoleOnly: true,
+      noContent: true,
+      parameters: [sectionId, contractId],
+    }),
+  },
   [contractPath + '/{contractId}/operations']: {
     post: {
       ...method({
@@ -265,6 +277,24 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
     },
   },
   [contractPath + '/{contractId}/operations/{operationId}']: {
+    delete: method({
+      name: 'deleteContractOperation',
+      summary: 'Delete a contract operation',
+      description:
+        'Deletes the operation and removes its bindings from every provider in the contract. Other operations and Functions remain available.',
+      group: 'Sections',
+      consoleOnly: true,
+      noContent: true,
+      parameters: [
+        sectionId,
+        contractId,
+        {
+          ...endpointId,
+          name: 'operationId',
+          description: 'Contract operation ID.',
+        },
+      ],
+    }),
     put: method({
       name: 'updateContractOperation',
       summary: 'Update contract operation schemas',

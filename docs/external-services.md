@@ -176,3 +176,9 @@ Call the selected provider with `POST /v1/external-service-sections/{sectionId}/
 Deploy [the IPWhois adapter](../examples/external-services/ipwhois/index.js) as a Node.js Function with `index.js` as the entrypoint. Add a Function variable named `IP_CONTRACT_ID` with the ID of your IP contract. In the contract, save a provider that maps `get-ip`, `get-ip-country`, and `get-ip-isp` to that Function.
 
 In Playground, open **External services → Sections → Execute a Node.js contract operation**. Select the corresponding operation ID and send `{"providerId":"<provider-id>","input":{}}` for `get-ip`. The adapter returns the caller address observed by Appwrite. For the other two operations, put a public IPv4 or IPv6 address in `input.ip`. The adapter sends that address to the [IPWhois Free endpoint](https://ipwhois.io/documentation), which has a shared limit of 1,000 requests per day per outbound IP. The `get-ip` operation uses no lookup quota.
+
+### Test or delete contract operations
+
+Open a provider and select **Test provider operation**. Choose an operation, fill the generated fields, and select **Run test**. The result uses the operation’s output schema. The test runs in the section’s configured environment, so running a Production operation can change live data.
+
+Open an operation and select **Delete operation** to remove it and its provider mappings. **Delete contract** removes the contract, all its operations and provider mappings. Both actions require confirmation and preserve the linked Functions. The Playground lists both delete endpoints under **External services → Sections**.

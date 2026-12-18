@@ -67,38 +67,18 @@ final class ContractCatalog
 
     public function createOperation(string $sectionId, string $contractId, string $name, stdClass $input, stdClass $output): array
     {
-        return $this->db->getAuthorization()->skip(function () use ($sectionId, $contractId, $name, $input, $output) {
-            $this->requireSection($sectionId);
-            try {
-                $contract = $this->db->find(self::COLLECTION, [
-                    Query::equal('project', [$this->project]), Query::equal('section', [$sectionId]),
-                    Query::equal('$id', [$contractId]), Query::limit(1),
-                ])[0] ?? new Document;
-            } catch (NotFound) {
-                $contract = new Document;
-            }
-            if ($contract->isEmpty() || $contract->getAttribute('parent', '') !== '') {
-                throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service contract not found.');
-            }
+        return $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($sectionId, $contractId, $name, $input, $output) {
+            $this->lockRow($sectionId, $contractId, '');
 
             $id = substr(hash('sha256', $contractId.':'.$name), 0, 32);
             return $this->insert($id, $sectionId, $contractId, $name, (object) ['inputSchema' => $input, 'resultSchema' => $output]);
-        });
+        }));
     }
 
     public function saveProvider(Database $projectDb, string $sectionId, string $contractId, ?string $providerId, string $name, stdClass $bindings): array
     {
         return $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($projectDb, $sectionId, $contractId, $providerId, $name, $bindings) {
-            $this->requireSection($sectionId);
-            try {
-                $row = $this->db->getDocument(self::COLLECTION, $contractId, forUpdate: true);
-            } catch (NotFound) {
-                $row = new Document;
-            }
-            if ($row->isEmpty() || (string) $row->getAttribute('project') !== $this->project
-                || $row->getAttribute('section') !== $sectionId || $row->getAttribute('parent', '') !== '') {
-                throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service contract not found.');
-            }
+            $row = $this->lockRow($sectionId, $contractId, '');
             $contract = $this->contract($sectionId, $contractId);
             $operations = array_column($contract['operations'], 'id');
             $mapped = (array) $bindings;
@@ -194,16 +174,7 @@ final class ContractCatalog
     public function updateOperation(string $sectionId, string $contractId, string $operationId, stdClass $input, stdClass $result): array
     {
         return $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($sectionId, $contractId, $operationId, $input, $result) {
-            $this->requireSection($sectionId);
-            try {
-                $row = $this->db->getDocument(self::COLLECTION, $operationId, forUpdate: true);
-            } catch (NotFound) {
-                $row = new Document;
-            }
-            if ($row->isEmpty() || (string) $row->getAttribute('project') !== $this->project
-                || $row->getAttribute('section') !== $sectionId || $row->getAttribute('parent') !== $contractId) {
-                throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service contract operation not found.');
-            }
+            $row = $this->lockRow($sectionId, $operationId, $contractId);
 
             $configuration = json_decode($row->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR);
             $configuration->inputSchema = $input;
@@ -214,6 +185,48 @@ final class ContractCatalog
 
             return $this->present($saved);
         }));
+    }
+
+    public function delete(string $sectionId, string $contractId, ?string $operationId = null): void
+    {
+        $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($sectionId, $contractId, $operationId) {
+            $contract = $this->lockRow($sectionId, $contractId, '');
+            if ($operationId === null) {
+                $this->db->deleteDocuments(self::COLLECTION, [
+                    Query::equal('project', [$this->project]),
+                    Query::equal('section', [$sectionId]),
+                    Query::equal('parent', [$contractId]),
+                ]);
+                $this->db->deleteDocument(self::COLLECTION, $contractId);
+                return;
+            }
+
+            $this->lockRow($sectionId, $operationId, $contractId);
+            $configuration = json_decode($contract->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR);
+            foreach ($configuration->providers ?? [] as $provider) {
+                unset($provider->bindings->{$operationId});
+            }
+            $this->db->updateDocument(self::COLLECTION, $contractId, new Document([
+                'configuration' => json_encode($configuration, JSON_THROW_ON_ERROR),
+            ]));
+            $this->db->deleteDocument(self::COLLECTION, $operationId);
+        }));
+    }
+
+    private function lockRow(string $sectionId, string $id, string $parent): Document
+    {
+        $this->requireSection($sectionId);
+        try {
+            $row = $this->db->getDocument(self::COLLECTION, $id, forUpdate: true);
+        } catch (NotFound) {
+            $row = new Document;
+        }
+        if ($row->isEmpty() || (string) $row->getAttribute('project') !== $this->project
+            || $row->getAttribute('section') !== $sectionId || $row->getAttribute('parent', '') !== $parent) {
+            throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'External service contract or operation not found.');
+        }
+
+        return $row;
     }
 
     public static function deleteProject(Database $db, string $project): void

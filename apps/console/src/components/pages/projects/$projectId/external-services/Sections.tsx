@@ -60,6 +60,7 @@ export function Sections({ projectId }: { projectId: string }) {
           key={selected.id}
           projectId={projectId}
           sectionId={selected.id}
+          environment={selected.environment}
         />
       </main>
     )

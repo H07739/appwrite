@@ -6,6 +6,10 @@ import { useT } from '@/lib/i18n/translate'
 import { fetchProjectFunctions } from '@/lib/react-query/hooks/functions'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
 
+import type { Operation } from './Contracts'
+import { ExternalServiceTestPanel } from './ExternalServiceTestPanel'
+import type { TestResponse } from './ExternalServiceTestResult'
+
 export type ContractProvider = {
   id: string
   name: string
@@ -16,14 +20,23 @@ export function ContractProviders({
   projectId,
   operations,
   providers,
+  environment,
+  execute,
   save,
 }: {
   projectId: string
-  operations: { id: string; name: string }[]
+  operations: Operation[]
   providers: ContractProvider[]
+  environment: 'test' | 'production'
+  execute: (
+    providerId: string,
+    operationId: string,
+    input: object,
+  ) => Promise<TestResponse>
   save: (provider: Omit<ContractProvider, 'id'>, id?: string) => Promise<void>
 }) {
   const t = useT()
+  const [testingProvider, setTestingProvider] = useState<string>()
   const [draft, setDraft] = useState<ContractProvider>()
   const functions = useQuery({
     queryKey: ['functions', 'project', projectId, 'contract-provider-choices'],
@@ -179,39 +192,133 @@ export function ContractProviders({
           {t('No contract providers yet')}
         </p>
       )}
-      {providers.map((provider) => (
-        <div
-          key={provider.id}
-          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border p-3"
-        >
-          <div className="grid min-w-0 gap-1">
-            <bdi className="break-all font-medium">{provider.name}</bdi>
-            <code
-              dir="ltr"
-              className="break-all text-start text-xs text-muted-foreground"
-            >
-              {provider.id}
-            </code>
-            {operations.some(({ id }) => !provider.bindings[id]) && (
-              <span className="text-sm text-destructive">
-                {t('This provider needs a function for a new operation.')}
-              </span>
-            )}
-          </div>
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            disabled={Boolean(draft)}
-            onClick={() => {
-              mutation.reset()
-              setDraft(provider)
-            }}
+      {providers.map((provider) => {
+        const incomplete = operations.some(({ id }) => !provider.bindings[id])
+        return (
+          <div
+            key={provider.id}
+            className="space-y-3 rounded-lg border border-border p-3"
           >
-            {t('Edit contract provider')}
-          </Button>
-        </div>
-      ))}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="grid min-w-0 gap-1">
+                <bdi className="break-all font-medium">{provider.name}</bdi>
+                <code
+                  dir="ltr"
+                  className="break-all text-start text-xs text-muted-foreground"
+                >
+                  {provider.id}
+                </code>
+                {incomplete && (
+                  <span className="text-sm text-destructive">
+                    {t('This provider needs a function for a new operation.')}
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={Boolean(draft) || incomplete || !operations.length}
+                  aria-expanded={testingProvider === provider.id}
+                  onClick={() =>
+                    setTestingProvider(
+                      testingProvider === provider.id ? undefined : provider.id,
+                    )
+                  }
+                >
+                  {t('Test provider operation')}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={Boolean(draft)}
+                  onClick={() => {
+                    mutation.reset()
+                    setTestingProvider(undefined)
+                    setDraft(provider)
+                  }}
+                >
+                  {t('Edit contract provider')}
+                </Button>
+              </div>
+            </div>
+            {testingProvider === provider.id &&
+              !incomplete &&
+              operations.length > 0 && (
+                <ProviderTest
+                  operations={operations}
+                  environment={environment}
+                  execute={(operationId, input) =>
+                    execute(provider.id, operationId, input)
+                  }
+                />
+              )}
+          </div>
+        )
+      })}
     </section>
+  )
+}
+
+function ProviderTest({
+  operations,
+  environment,
+  execute,
+}: {
+  operations: Operation[]
+  environment: 'test' | 'production'
+  execute: (operationId: string, input: object) => Promise<TestResponse>
+}) {
+  const t = useT()
+  const [selected, setSelected] = useState('')
+  const operation = operations.find(({ id }) => id === selected)
+  const test = useMutation({
+    mutationFn: ({ id, input }: { id: string; input: object }) =>
+      execute(id, input),
+  })
+
+  return (
+    <div className="space-y-3">
+      {environment === 'production' && (
+        <p role="note" className="text-sm text-muted-foreground">
+          {t(
+            'This test runs the real operation in Production and can change live data.',
+          )}
+        </p>
+      )}
+      <label className="grid gap-2 text-sm font-medium">
+        {t('Operation to test')}
+        <select
+          className="min-h-10 w-full min-w-0 rounded-md border border-border bg-background px-3"
+          value={selected}
+          disabled={test.isPending}
+          onChange={(event) => {
+            test.reset()
+            setSelected(event.target.value)
+          }}
+        >
+          <option value="">{t('Choose an operation')}</option>
+          {operations.map(({ id, name }) => (
+            <option key={id} value={id}>
+              {name}
+            </option>
+          ))}
+        </select>
+      </label>
+      {operation && (
+        <ExternalServiceTestPanel
+          key={operation.id}
+          schema={operation.inputSchema}
+          resultSchema={operation.resultSchema}
+          disabled={test.isPending}
+          testing={test.isPending}
+          error={test.error}
+          result={test.data}
+          onTest={(input) => test.mutate({ id: operation.id, input })}
+        />
+      )}
+    </div>
   )
 }
