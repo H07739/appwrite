@@ -60,7 +60,7 @@ export async function loadParsedApiSpec(
   return parsed
 }
 
-function downloadJsonFile(content: string, filename: string): void {
+export function downloadJsonFile(content: string, filename: string): void {
   const blob = new Blob([content], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
@@ -69,7 +69,7 @@ function downloadJsonFile(content: string, filename: string): void {
   document.body.appendChild(link)
   link.click()
   document.body.removeChild(link)
-  URL.revokeObjectURL(url)
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 export async function downloadOpenApiSpec(

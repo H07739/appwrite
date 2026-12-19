@@ -191,6 +191,8 @@ Use **Section documentation** to open the guide for a section and browse its con
 
 In the project Playground, use the **External service sections** menu to open a saved section. Follow the contract and operation links. A Test operation shows a provider selector and input fields above the reference. Choose **Run test** to execute it using the current Console session and display the result. Production operations use the standard request builder and the project’s configured permissions.
 
+From the section overview, a contract or an operation in Playground, choose **Export section OpenAPI** to download an OpenAPI 3.1 JSON file. It includes the operations in the selected environment and groups them by contract. Paths and schemas follow the saved definitions at download time. The file lists eligible provider IDs and the required authentication method, without Function bindings, API keys or session values. Review project IDs, schema descriptions and defaults before sharing. Download a fresh file after changes. The button appears after the first operation is saved.
+
 ### Airport search example
 
 The [OurAirports provider](../examples/external-services/airport-search/README.md) supplies a `search-airports` operation using bundled public airport data. Try `بغدا`, `Iraq`, `Bagdad`, or an IATA code such as `BGW` in Playground. The generated contract reference lists the request fields and response schema.

@@ -58,6 +58,88 @@ export function completeContractProviders(
   )
 }
 
+type SectionContract = SectionContractDocumentation['contracts'][number]
+
+export function currentSection(
+  sections: SectionContractDocumentation[],
+  operationId?: string,
+) {
+  if (!isSectionContractOperation(operationId)) return undefined
+  return sections.find(
+    (section) =>
+      sectionOverviewId(section.id, section.environment) === operationId ||
+      section.contracts.some(
+        (contract) =>
+          contractOverviewId(contract.id, section.environment) ===
+            operationId ||
+          contract.operations.some(
+            (operation) =>
+              sectionContractOperationId(operation.id, section.environment) ===
+              operationId,
+          ),
+      ),
+  )
+}
+
+// Both the Playground and the standalone OpenAPI download use the same contract.
+export function sectionOperationDefinition(
+  section: SectionContractDocumentation,
+  contract: SectionContract,
+  operation: SectionContract['operations'][number],
+  providers = completeContractProviders(contract),
+) {
+  const path =
+    '/external-service-sections/' +
+    encodeURIComponent(section.id) +
+    '/contracts/' +
+    encodeURIComponent(contract.id) +
+    '/operations/' +
+    encodeURIComponent(operation.id) +
+    '/' +
+    section.environment
+  const result: OpenApiSchema = {
+    type: 'object',
+    required: ['data', 'providerId', 'correlationId'],
+    properties: {
+      data: { type: 'array', items: operation.resultSchema },
+      providerId: { type: 'string' },
+      correlationId: { type: 'string' },
+      ...(section.environment === 'test' && {
+        metrics: { type: 'object' },
+      }),
+    },
+  }
+
+  const requestBody = {
+    required: true,
+    content: {
+      'application/json': {
+        schema: {
+          type: 'object',
+          required: [
+            'providerId',
+            ...(operation.inputSchema.required?.length ? ['input'] : []),
+          ],
+          properties: {
+            providerId: {
+              type: 'string',
+              ...(providers.length > 0 && {
+                enum: providers.map(({ id }) => id),
+              }),
+            },
+            input: operation.inputSchema,
+            offerId: {
+              type: 'string',
+              description: 'Optional reference passed to the Function.',
+            },
+          },
+        },
+      },
+    },
+  }
+  return { path, result, requestBody }
+}
+
 export function sectionContractDocumentationKey(projectId?: string) {
   return ['project', projectId, 'section-contract-documentation'] as const
 }
@@ -351,27 +433,12 @@ export function withProjectExternalServices(
           operation.id,
           section.environment,
         )
-        const path =
-          '/external-service-sections/' +
-          encodeURIComponent(section.id) +
-          '/contracts/' +
-          encodeURIComponent(contract.id) +
-          '/operations/' +
-          encodeURIComponent(operation.id) +
-          '/' +
-          section.environment
-        const result: OpenApiSchema = {
-          type: 'object',
-          required: ['data', 'providerId', 'correlationId'],
-          properties: {
-            data: { type: 'array', items: operation.resultSchema },
-            providerId: { type: 'string' },
-            correlationId: { type: 'string' },
-            ...(section.environment === 'test' && {
-              metrics: { type: 'object' },
-            }),
-          },
-        }
+        const { path, result, requestBody } = sectionOperationDefinition(
+          section,
+          contract,
+          operation,
+          providers,
+        )
         const sampleInput = Object.fromEntries(
           (operation.inputSchema.required ?? []).flatMap((key) => {
             const field = operation.inputSchema.properties?.[key]
@@ -394,35 +461,7 @@ export function withProjectExternalServices(
           parameters: template.parameters.filter(
             ({ in: location }) => location !== 'path',
           ),
-          requestBody: {
-            required: true,
-            content: {
-              'application/json': {
-                schema: {
-                  type: 'object',
-                  required: [
-                    'providerId',
-                    ...(operation.inputSchema.required?.length
-                      ? ['input']
-                      : []),
-                  ],
-                  properties: {
-                    providerId: {
-                      type: 'string',
-                      ...(providers.length > 0 && {
-                        enum: providers.map(({ id }) => id),
-                      }),
-                    },
-                    input: operation.inputSchema,
-                    offerId: {
-                      type: 'string',
-                      description: 'Optional reference passed to the Function.',
-                    },
-                  },
-                },
-              },
-            },
-          },
+          requestBody,
           rawResponses: {
             '200': {
               description: 'Operation result',

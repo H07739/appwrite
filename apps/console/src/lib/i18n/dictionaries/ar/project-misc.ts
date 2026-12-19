@@ -1,4 +1,5 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  'Export section OpenAPI': 'تصدير توثيق القسم بصيغة OpenAPI',
   'Announcement title': 'عنوان الإعلان',
   'Announcement text': 'نص الإعلان',
   'Announcement style': 'نمط الإعلان',

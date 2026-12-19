@@ -6,6 +6,7 @@ import { useProject } from '@/lib/react-query/hooks'
 import { getProjectApiEndpoint, sdk } from '@/lib/appwrite/sdk'
 import {
   completeContractProviders,
+  currentSection,
   isSectionContractOperation,
   sectionContractDocumentationKey,
   sectionContractOperationId,
@@ -17,6 +18,10 @@ import type { ApiExplorerMethod } from '@/lib/api-explorer/types'
 import type { InputSchema } from '../external-services/ExternalServiceTestPanel'
 import { findAirportLookupOperation } from '../external-services/AirportTestPicker'
 import { SectionOperationTest } from './SectionOperationTest'
+import { Button } from '@/components/ui/button'
+import { Download } from 'lucide-react'
+import { downloadJsonFile } from '@/lib/api-explorer/load-spec'
+import { sectionOpenApi } from '@/lib/api-explorer/section-openapi'
 import { useT } from '@/lib/i18n/translate'
 
 const emptySections: SectionContractDocumentation[] = []
@@ -91,10 +96,7 @@ export function Rest() {
   const endpoint = getProjectApiEndpoint(projectId)
 
   const sections = contractDocs.data ?? emptySections
-  const selectedSection = sections.find(
-    (section) =>
-      sectionOverviewId(section.id, section.environment) === search.operation,
-  )
+  const selectedSection = currentSection(sections, search.operation)
 
   function renderMethodTest(method: ApiExplorerMethod, testProjectId: string) {
     for (const section of sections) {
@@ -143,33 +145,63 @@ export function Rest() {
         </p>
       )}
       {sections.length > 0 && (
-        <label className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-border px-4 py-2 text-sm">
-          {t('External service sections')}
-          <select
-            className="min-h-9 max-w-full rounded-md border border-border bg-background px-3"
-            value={selectedSection?.id ?? ''}
-            onChange={(event) => {
-              const section = sections.find(
-                ({ id }) => id === event.target.value,
-              )
-              if (section)
-                handleSelectionChange({
-                  serviceId: EXTERNAL_SERVICES_API_ID,
-                  operationId: sectionOverviewId(
-                    section.id,
-                    section.environment,
-                  ),
-                })
-            }}
-          >
-            <option value="">{t('Choose a section')}</option>
-            {sections.map(({ id, name }) => (
-              <option key={id} value={id}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="flex min-w-0 shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-border px-4 py-2 text-sm">
+          <label className="flex min-w-0 flex-wrap items-center gap-2">
+            {t('External service sections')}
+            <select
+              className="min-h-9 max-w-full rounded-md border border-border bg-background px-3"
+              value={selectedSection?.id ?? ''}
+              onChange={(event) => {
+                const section = sections.find(
+                  ({ id }) => id === event.target.value,
+                )
+                if (section)
+                  handleSelectionChange({
+                    serviceId: EXTERNAL_SERVICES_API_ID,
+                    operationId: sectionOverviewId(
+                      section.id,
+                      section.environment,
+                    ),
+                  })
+              }}
+            >
+              <option value="">{t('Choose a section')}</option>
+              {sections.map(({ id, name }) => (
+                <option key={id} value={id}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+          {selectedSection?.contracts.some(
+            (contract) => contract.operations.length > 0,
+          ) && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={contractDocs.isFetching || contractDocs.isError}
+              onClick={() => {
+                const spec = sectionOpenApi(
+                  selectedSection,
+                  endpoint,
+                  projectId,
+                )
+                downloadJsonFile(
+                  JSON.stringify(spec, null, 2),
+                  'appwrite-' +
+                    selectedSection.id +
+                    '-' +
+                    selectedSection.environment +
+                    '.openapi.json',
+                )
+              }}
+            >
+              <Download className="size-4" aria-hidden />
+              {t('Export section OpenAPI')}
+            </Button>
+          )}
+        </div>
       )}
       <ApiExplorer
         config={{
