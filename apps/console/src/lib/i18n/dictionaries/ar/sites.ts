@@ -5,43 +5,43 @@ export const arSitesDictionary: Record<string, string> = {
   'Configure DNS settings to verify your domain':
     'اضبط إعدادات DNS للتحقق من نطاقك',
   Sites: 'المواقع',
-  'Search sites...': '.... مواقع البحث',
+  'Search sites...': 'البحث في المواقع…',
   'Create site': 'إنشاء موقع',
   "You don't have permission to create sites.": 'ليس لديك إذن لإنشاء مواقع',
-  'Loading sites...': 'تحميل المواقع...',
+  'Loading sites...': 'جارٍ تحميل المواقع…',
   Preview: 'معاينة',
   Site: 'الموقع',
   Status: 'الحالة',
-  'Last deployed': 'آخر منتشر',
+  'Last deployed': 'آخر نشر',
   Created: 'تاريخ الإنشاء',
   Updated: 'آخر تحديث',
-  'Unnamed Site': 'لم يُسمّى الموقع',
+  'Unnamed Site': 'موقع بلا اسم',
   Never:
     'أبدًا',
   'No sites yet': 'لا توجد مواقع حتى الآن',
   'Create your first site to get started': 'أنشئ موقعك الأول للبدء',
   Deployed: 'نُشر',
-  preview: 'معاينة معاينة',
+  preview: 'معاينة',
   'Preview not available': 'معاينة غير متوفرة',
   sites: 'مواقع',
   site: 'الموقع',
   selected: 'محدّد',
   Cancel: 'إلغاء',
   Delete: 'حذف',
-  'Delete log': 'احذف سجلّ',
-  'Delete logs': 'احذف سجلات',
-  'Delete Sites': 'احذف المواقع',
+  'Delete log': 'حذف السجل',
+  'Delete logs': 'حذف السجلات',
+  'Delete Sites': 'حذف المواقع',
   'Are you sure you want to delete': 'هل تريد حذف',
   'Are you sure you want to delete this log? This action cannot be undone.':
     'هل أنت متأكد أنك تريد حذف هذا السجل؟ هذا الإجراء لا يمكن التراجع عنه.',
   'This action cannot be undone.': 'لا يمكن التراجع عن هذا الإجراء.',
   'Site deleted successfully': 'تم حذف الموقع بنجاح',
   'Successfully deleted': 'تم حذفها بنجاح',
-  'Log deleted': 'لغ مُحِذَ',
-  'Failed to delete log': 'فشل في حذف سجلّ التسجيل',
-  'Failed to delete logs': 'فشل في حذف السجلات',
-  'Failed to delete sites': 'فشل في حذف المواقع',
-  'Loading deployments...': 'تحميل عمليات النشر...',
+  'Log deleted': 'تم حذف السجل',
+  'Failed to delete log': 'تعذّر حذف السجل',
+  'Failed to delete logs': 'تعذّر حذف السجلات',
+  'Failed to delete sites': 'تعذّر حذف المواقع',
+  'Loading deployments...': 'جارٍ تحميل عمليات النشر…',
   'Download started': 'بدأ التنزيل',
   'Failed to download source code': 'تعذّر تنزيل الشفرة المصدرية',
   'Failed to download build output': 'تعذّر تنزيل مخرجات البناء',
@@ -62,7 +62,7 @@ export const arSitesDictionary: Record<string, string> = {
   'Deployment screenshot': '(أ) نشر لقطات الشاشة',
   'Light screenshot': 'لق',
   'Dark screenshot': 'لق',
-  'Build duration': 'مدة بناء البناء لمدة البناء بناء البناء',
+  'Build duration': 'مدة البناء',
   'Total size': 'الحجم الإجمالي',
   Source: 'المصدر',
   'Global CDN': '(ج) Global CDN',
@@ -135,7 +135,7 @@ export const arSitesDictionary: Record<string, string> = {
   'No logs yet': 'لا سجلات حتى الآن',
   'Logs will appear here when your site runs.':
     'السجلات ستظهر هنا عندما يعمل موقعك.',
-  log: '(ب) سجل سجل البيانات',
+  log: 'سجل',
   logs: 'السجلات',
   'No executions yet': 'لا توجد عمليات تنفيذ بعد',
   'Executions will appear here when your site runs.':
@@ -151,7 +151,7 @@ export const arSitesDictionary: Record<string, string> = {
   'View logs': 'عرض السجلات',
   Retry: 'إعادة المحاولة',
   Logs: 'السجلات',
-  Records: 'أما بالنسبة للسجلات، فهُناك الكثير من السجلات',
+  Records: 'السجلات',
   'Update domain': 'تحديث النطاق',
   'Its DNS records and certificate stay the same.':
     'تبقى سجلات DNS والشهادة الخاصة بالنطاق كما هي.',
@@ -194,8 +194,8 @@ export const arSitesDictionary: Record<string, string> = {
   'and {n} more': 'و{n} أخرى',
   'DNS is set up': 'تم ضبط سجلات DNS',
   'Certificate expired':
-    'شهادة شهادة الشهادة المنتهية  صلاحية شهادة الشهادة المنتهية  شهادة الشهادة',
-  'Renewal failed': 'لقد فشلت التجديدة',
+    'انتهت صلاحية الشهادة',
+  'Renewal failed': 'فشل تجديد الشهادة',
   'Certificate blocked':
     'إصدار الشهادة محظور',
   'The certificate is waiting on a DNS record. Add the record shown in View logs, then Retry.':
@@ -204,7 +204,7 @@ export const arSitesDictionary: Record<string, string> = {
     'إصدار الشهادة بانتظار سجل DNS. أضف السجل الذي يظهر عند اختيار «عرض السجلات».',
   'The SSL certificate could not be issued. Check View logs, then Retry.':
     'تعذّر إصدار شهادة SSL. راجع التفاصيل في «عرض السجلات»، ثم أعِد المحاولة.',
-  'Renewal blocked': 'أغلقتُ الباب أمام التجديد',
+  'Renewal blocked': 'تجديد الشهادة محظور',
   'Certificate renewal started': 'بدأ تجديد الشهادة',
   'Certificate expires on {date}.': 'تنتهي صلاحية الشهادة في {date}.',
   "This certificate has expired. Check that the domain's DNS still points to Appwrite.":
@@ -261,7 +261,7 @@ export const arSitesDictionary: Record<string, string> = {
   "from this site? This will remove the Git integration but won't affect your deployments.":
     'هذا سيزيل دمج جيت لكن لن يؤثر على عمليات نشركم',
   'Branch Settings': 'إعدادات الفرع',
-  'Production branch': 'فرع فرع الإنتاج الإنتاجي',
+  'Production branch': 'فرع الإنتاج',
   'Root directory': 'المجلد الجذر',
   'Choose the directory containing your site code':
     'اختر الدليل الذي يحتوي على رمز موقعك',
@@ -275,7 +275,7 @@ export const arSitesDictionary: Record<string, string> = {
   'Please select an installation and repository': 'يرجى اختيار تثبيت ومستودع',
   'Learn more': 'معرفة المزيد',
   'Server side rendering':
-    'جانب تقديم عرض جانب جانبي في تقديم تقديم عرض عرض جانب عرض جانب عرض جانب',
+    'التصيير على الخادم',
   'Static site': 'موقع ثابت',
   Adapter: 'مُتَحَوِّل',
   'Choose how your site is rendered at runtime.':
@@ -317,7 +317,7 @@ export const arSitesDictionary: Record<string, string> = {
   'No images are available for this framework yet.':
     'لا توجد صور لهذا الإطار بعد.',
   'Choose a framework in build settings to see compatible images.':
-    'اختر إطار بوصة بناء خصائص إلى رؤية متوافق.',
+    'اختر إطار عمل في إعدادات البناء لعرض الصور المتوافقة.',
   'Runtime settings updated successfully': 'تحديث إعدادات وقت التشغيل بنجاح',
   'Failed to update runtime settings': 'فشل في تحديث إعدادات وقت التشغيل',
   'Start command': 'بدء',
@@ -402,7 +402,7 @@ export const arSitesDictionary: Record<string, string> = {
   "This domain's DNS is managed by another organization. Add this TXT record to that domain's DNS, or ask that organization's owners to add it, then verify. The domain stays in that organization.":
     'تدير مؤسسة أخرى سجلات DNS لهذا النطاق. أضف سجل TXT التالي إلى سجلات النطاق أو اطلب من مالكي المؤسسة إضافته، ثم تحقّق من النطاق. سيظل النطاق تابعًا لتلك المؤسسة.',
   Required: 'إلزامي',
-  Invalid: 'غير غير صحيح',
+  Invalid: 'غير صالح',
   'Invalid URL': 'الرابط غير صالح',
   'Enter URL': 'أدخل URL',
   'Select branch': 'انتقِ فرعاً',
@@ -422,7 +422,7 @@ export const arSitesDictionary: Record<string, string> = {
   Messaging: 'المراسلة',
   'Dev tools': 'أدوات ديف',
   Utilities:
-    'المرافق العامة ) المرافق العامة( ) المرافق العامة ) المرافق العامة ) المرافق ) المرافق ) المرافق ) المرافق ) المرافق المرافق )',
+    'الأدوات',
   'Import repository': '1 - مستودع الواردات',
   'Connect Git provider': 'اتصل بجهة تقديم Get',
   'Import repositories for automatic deployments':
@@ -433,7 +433,7 @@ export const arSitesDictionary: Record<string, string> = {
   'Connect Gitea': 'اتصل بـ (جيتيا)',
   'Connect Origin': 'الاتصال بمصدر المصدر',
   'Select organization': 'اختيار المؤسسة',
-  'Add account': 'إضافة حساب مضافاً مضافاً إلى حساب الحساب',
+  'Add account': 'إضافة حساب',
   'Search...': 'ابحث...',
   'No repositories found': 'لم يُعثر على مستودعات',
   'No repositories available': 'لا توجد مستودعات متاحة',
@@ -490,7 +490,7 @@ export const arSitesDictionary: Record<string, string> = {
   'Production branch for the repo linked to the site. Successful deployments from this branch get activated automatically.':
     'فرع الإنتاج للإعادة إلى الموقع. عمليات النشر الناجحة من هذا الفرع يتم تفعيلها تلقائياً.',
   'Path to site code in the linked repo. Use the repository root (./) or a subdirectory that contains your app (e.g. ./apps/web).':
-    'المسار إلى الموقع رمز بوصة ربو استخدام مستودع جذر أو تنفيذ مثل.',
+    'مسار كود الموقع في المستودع المرتبط. استخدم جذر المستودع (./) أو مجلدًا فرعيًا يحتوي على تطبيقك مثل (./apps/web).',
   configured: 'تم تجهيزه',
   'Ready to deploy': 'جاهز للنشر',
   Build: 'بناء',
@@ -498,7 +498,7 @@ export const arSitesDictionary: Record<string, string> = {
   'Template not found': 'لم يعثر على قالب',
   'Please select a repository': 'رجاء تحديد مستودع',
   'Template is missing repository information':
-    'قالب هو مفقود مستودع معلومات معلومات',
+    'معلومات المستودع مفقودة من القالب',
   Version: 'الإصدار',
   required: 'يلزم توفيرها في شكل مبسّط',
   'View source': 'أعرض المصدر',
@@ -516,7 +516,7 @@ export const arSitesDictionary: Record<string, string> = {
   'Configure the environment variables for this template':
     'اضبط المتغيرات البيئية لهذا النموذج',
   'This template grants these scopes to the ephemeral key generated for every site build and SSR execution. You can change them in the site settings.':
-    'هذا قالب إلى مفتاح لـ موقع و SSR تنفيذ أنت تغيير بوصة موقع خصائص موقع خصائص.',
+    'يمنح القالب هذه الصلاحيات للمفتاح المؤقت الذي يُنشأ عند كل بناء للموقع أو تصيير على الخادم. يمكنك تغييرها في إعدادات الموقع.',
   'Optional variables': 'المتغيرات الاختيارية',
   Secret: 'السر',
   'Deployment cancelled': 'إلغاء النشر',
@@ -577,7 +577,7 @@ export const arSitesDictionary: Record<string, string> = {
   'Deploy a working site in a few clicks, then make it yours.':
     'انشر موقع عمل بعد عدة نقرات ثم اجعله لك',
   "This site's Git installation can no longer reach its repository, so pushes can't deploy. If the repository was removed from the installation's repository access, add it back with Update repository access. If it was deleted or moved to another installation, disconnect it and connect it again.":
-    'هذا الموقع s تثبيت ليس وصول إلى مستودع الإيطالية إذا إذا مستودع من تثبيت s وصول إضافة مع تحديث وصول إذا مسح أو إلى تثبيت فصل الإيطالية و وصل الإيطالية ثانية.',
+    'لم يعد تكامل Git لهذا الموقع قادرًا على الوصول إلى المستودع، فتوقّف النشر عند دفع التغييرات. إذا أُزيل المستودع من قائمة المستودعات المصرّح بها، فأضفه مجددًا عبر «تحديث صلاحيات الوصول إلى المستودعات». إذا حُذف أو نُقل إلى تثبيت آخر، فافصل الربط وأعده.',
   'Action needed': 'ويلزم اتخاذ إجراءات في هذا الصدد',
   'Last check': 'آخر فحص',
   'Found:': 'القيمة المرصودة:',
@@ -655,9 +655,9 @@ export const arSitesDictionary: Record<string, string> = {
     'خادم معاينة من نطاق أنت ملفّ كل معاينة وصلة متطابق علامة تجارية مخصص معاينة نطاق هو متوفر على مشروع خطط.',
   'Use an account already connected in another project of this organization, or install the app on a new one.':
     'استخدم حساباً متصلاً بالفعل بمشروع آخر لهذه المؤسسة، أو تثبيت التطبيق على حساب جديد.',
-  Personal: '1- شخصية',
-  Use: 'استخدم استخدام استخدم استخدام استخدم استخدام استخدم استخدام',
-  'Connecting...': 'جاري الاتصال...',
+  Personal: 'شخصي',
+  Use: 'استخدام',
+  'Connecting...': 'جارٍ الاتصال…',
   'Install on another account': 'ثبت على حساب آخر',
   'Failed to connect GitHub account': 'فشل في ربط حساب GitHub',
   Usage: 'الاستخدام',

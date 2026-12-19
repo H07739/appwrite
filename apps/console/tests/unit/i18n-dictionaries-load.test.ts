@@ -26,6 +26,14 @@ describe('language dictionaries', () => {
     expect(translateText('Leave blank to auto-generate', 'ar')).toBe(
       'اتركه فارغًا للإنشاء تلقائيًا',
     )
+    expect(translateText('New Password', 'ar')).toBe('كلمة المرور الجديدة')
+    expect(translateText('Show value', 'ar')).toBe('إظهار القيمة')
+    expect(translateText('Wed', 'ar')).toBe('الأربعاء')
+    expect(translateText('PM', 'ar')).toBe('م')
+    expect(translateText('Build duration', 'ar')).toBe('مدة البناء')
+    expect(translateText('Feedback inbox', 'ar')).toBe(
+      'صندوق ملاحظات المستخدمين',
+    )
     expect(translateText('constructor', 'ar')).toBe('constructor')
   })
 })

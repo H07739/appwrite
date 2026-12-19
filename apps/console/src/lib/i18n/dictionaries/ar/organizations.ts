@@ -31,7 +31,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'A backup payment method ensures uninterrupted service if your primary method fails.':
     'طريقة الدفع الاحتياطي تضمن الخدمة المستمرة إذا فشلت طريقتك الأولية.',
   'A card was entered in a previous attempt. Complete the details below to finish adding it.':
-    'بطاقة أدخل بوصة سابق محاولة أكمل التفاصيل أسفل إلى نهاية الإيطالية.',
+    'أدخلت بطاقة في محاولة سابقة. أكمل التفاصيل أدناه لإضافتها.',
   'Use a different card': 'استخدم بطاقة مختلفة',
   'A new payment method has been added to your account':
     'لقد أضيفت طريقة دفع جديدة إلى حسابك',
@@ -73,11 +73,11 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Add alert': 'إضافة تنبيه',
   'Add another member': 'إضافة عضو آخر',
   'The app is created in your current team. Switch teams to create it in another team.':
-    'التطبيق هو في فريقك الحالي. بدّل الفرق لإنشاءه في فريق آخر.',
-  'Add backup': 'إضافة إضافة دعم احتياطي',
-  'Add credits': 'إضافة ائتمانات تضاف إلى مضافــة',
-  'Add email and press Enter': 'أضف بريد إلكتروني واضغط على "إدخل"',
-  'Add image URL and press Enter': 'أضف صورة URL واضغط على إدخال',
+    'سيُنشأ التطبيق ضمن فريقك الحالي. بدّل الفريق لإنشائه ضمن فريق آخر.',
+  'Add backup': 'إضافة وسيلة دفع احتياطية',
+  'Add credits': 'إضافة رصيد',
+  'Add email and press Enter': 'أدخل البريد الإلكتروني واضغط Enter',
+  'Add image URL and press Enter': 'أدخل رابط الصورة واضغط Enter',
   'Add new address': 'إضافة عنوان جديد',
   'Add new card': 'إضافة جديد بطاقة',
   'Add post-logout URI and press Enter':
@@ -103,7 +103,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Add project': 'مشروع إضافة مشروع',
   'Add at least one project to grant access.':
     'أضف مشروعًا واحدًا على الأقل لمنح الوصول.',
-  'Remove project': 'احذف مشروع مشروع',
+  'Remove project': 'إزالة المشروع',
   'Specific projects': 'مشاريع محدّدة',
   'All resources except team management and billing writes.':
     'جميع الموارد ما عدا إدارة الفريق و إعداد الفواتير تكتب',
@@ -115,7 +115,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'An error occurred': 'حدث خطأ',
   Analyst: 'محلل',
   'App created': 'أنشئ التطبيق',
-  'App logo preview': 'الشعار المعاينة معاينة',
+  'App logo preview': 'معاينة شعار التطبيق',
   'App status': 'حالة الطلب',
   'App settings': '(أ) إعدادات التطبيق',
   'App settings sections': 'أضفْ أنّهُ يُمكنُكَ أنْ تُعَدّلَ',
@@ -187,7 +187,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Billing and payment management only.': 'إدارة الفواتير والمدفوعات فقط.',
   'Billing, team, cross-project. One key for the whole org.':
     'فواتير، فريق، مشروع مشترك مفتاح واحد لكلّ الطّريق',
-  'Brief summary of your issue': 'موجز موجز لعددكم',
+  'Brief summary of your issue': 'ملخّص قصير للمشكلة',
   'Browse by category': 'تصفح حسب الفئة',
   'Browse files': 'تصفح الملفات',
   'Budget cap': 'الحد الأقصى للميزانية',
@@ -223,7 +223,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Change plan': 'تغيير الخطة',
   'Changes to projects and services are limited until the outstanding invoice is paid. Complete payment to restore full access.':
     'وتقتصر التغييرات في المشاريع والخدمات إلى حين دفع الفاتورة المستحقة الدفع.',
-  Check: 'كِشْ كِشْ كِشْفَ كِشْفَ فِي',
+  Check: 'تحقّق',
   'Choose File': 'اختر ملفًا',
   'Choose a PNG from the app assets bucket or upload a new one.':
     'اختر PNG من حاوية التخزين الخاص بأصول التطبيق أو ارفع واحدة جديدة.',
@@ -329,7 +329,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Current Plan': 'الخطة الحالية',
   'Current billing cycle': 'دورة إعداد الفواتير الحالية',
   'Current plan': 'الخطة الحالية',
-  'Custom plan': 'خطة خطة مخصصة',
+  'Custom plan': 'خطة مخصّصة',
   'Custom plans for teams that need negotiated limits, compliance, premium support, and tailored billing.':
     'خطط مخصصة للأفرقة التي تحتاج إلى حدود تفاوضية، والامتثال، ودعم الأقساط، وإعداد الفواتير المصممة خصيصاً.',
   'DNS changes can take up to 48 hours to propagate. Confirm the records below at your DNS provider, wait a bit, then try again.':
@@ -358,7 +358,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
     'صف عددك أو سؤالك بالتفصيل. تضمين أي سياق ذي صلة (مثل مشروع، نسخة SDK، رسائل الخطأ) حتى نتمكن من المساعدة بشكل أسرع.',
   Developer: 'مطور',
   'Developer tools': 'أدوات المطورين',
-  Discount: 'الخصم الخصم',
+  Discount: 'الخصم',
   Discover: 'اكتشفوا ذلك',
   'Docs, status, and community': 'الوثائق، المركز، والمجتمع المحلي',
   'Domain limit reached': 'حد النطاق الذي تم الوصول إليه',
@@ -377,10 +377,10 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Downgrading to Free Plan': 'التقلّص إلى خطة حرّة',
   'Downgrading your plan': 'تخفض من مستوى خطتك',
   'Download DPA': 'نزّلْ DPAZ',
-  'Download invoice': 'ايّان فواتير فواتير تنزيلات',
+  'Download invoice': 'تنزيل الفاتورة',
   'Download the DPA, review it with your legal team, sign it, and send a copy to':
     'نزّل الـ DPA، راجعه مع فريقك القانوني، وقّعه، وأرسل نسخة إلى',
-  'Due Date': 'تاريخ الاستحقاق التاريخ التاريخ',
+  'Due Date': 'تاريخ الاستحقاق',
   'Duplicate email': 'عنوان البريد الإلكتروني مكرّر',
   Editor: 'رئيس التحرير',
   'Email is required': 'ويلزم البريد الإلكتروني',
@@ -425,7 +425,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Estimated fees from the registry before you pay.':
     'الرسوم المقدرة من السجل قبل أن تدفع.',
   'Estimated total':
-    'المجموع الإجمالي المقدر المجموع الإجمالي التقديري المقدر الكلي تقدير المجموع التقديري المقدر الكلي تقدير المجموع الإجمالي تقدير المجموع تقدير تقدير المجموع',
+    'الإجمالي التقديري',
   'Expiry date': 'تاريخ انتهاء الصلاحية',
   'Explore all apps available in the marketplace.':
     'استكشف كل التطبيقات المتاحة في السوق.',
@@ -551,7 +551,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   '{count} installs': '(ز) يُثبّتُ {count}',
   'Invalid Selection': 'لا يمكن أن يكون هناك أيّ شيء',
   'Invalid email address': 'عنوان البريد الإلكتروني غير صالح',
-  'Invalid payment method response': 'رد رد على طريقة الدفع غير الصحيحة',
+  'Invalid payment method response': 'استجابة غير صالحة لطريقة الدفع',
   'Invitation cancelled successfully': 'الدعوة ألغيت بنجاح',
   'Invitation resent successfully': 'تمت إعادة إرسال الدعوة',
   Invite: 'دعوة',
@@ -735,7 +735,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
     'إنشاء أوّل شركاء مفتاح إلى توثيق مُثبّتات من خلفي.',
   'Learn more about Partners key scopes':
     'تعلم المزيد عن نطاقات الشركاء الرئيسية',
-  'Create Partners key': 'إنشاء شركاء مفتاح مفتاح',
+  'Create Partners key': 'إنشاء مفتاح للشركاء',
   'Create a Partners key for Console automation':
     'إنشاء شريك مفتاح لـ التشغيل الآلي كونسول',
   'Partners keys for partner platforms': 'مفاتيح الشركاء لمنابر الشركاء',
@@ -747,9 +747,9 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Pay and register': 'أدفع وسجّل',
   Payment: 'الدفع المدفوع الدفع',
   'Payment authorized':
-    'المدفوعات المأذون بدفعها المأذون بدفعها المأذون بدفعها المأذون بدفعها المأذون بدفعها المأذون المأذون بدفعها المأذون بدفعها المأذون بدفعها المأذون المأذون بدفعها المأذون الدفع المأذون المأذون بدفع الدفع',
+    'تمت الموافقة على الدفع',
   'Payment authorization required':
-    'إذن الدفع اللازم لإذن الدفع اللازم المطلوب الحصول على إذن الدفع، والإذن بالدفع، والإذن بالدفع، والإذن بالدفع، والإذن بوا إذن الدفع، والإذن بالدفع، والإذن بوا',
+    'يلزم تفويض الدفع',
   'Payment confirmed': 'المدفوعات المؤكدة تأكيد الدفع تأكيد الدفع',
   'Payment confirmed successfully': 'تم تأكيد الدفع بنجاح',
   'Payment has been successfully processed': 'وقد تم بنجاح تجهيز المدفوعات',
@@ -760,13 +760,13 @@ export const arOrganizationsDictionary: Record<string, string> = {
     'استمارة الدفع ليست جاهزة. من فضلك حاول مرة أخرى.',
   'Payment history': 'تاريخ الدفع',
   'Payment method':
-    'طريقة الدفع طريقة الدفع طريقة الدفع طريقة الدفع طريقة الدفع الدفع طريقة الدفع الدفع طريقة الدفع طريقة الدفع الدفع طريقة الدفع الدفع طريقة الدفع طريقة الدفع',
+    'طريقة الدفع',
   'Payment method failed': 'فشل طريقة الدفع',
   'Payment method has been added to your organization':
     'لقد أضيفت طريقة الدفع إلى مؤسستكم',
   'Payment method removed': 'أزيلت طريقة الدفع المزالة من طريقة الدفع',
   'Payment method required':
-    'طريقة الدفع المطلوبة المطلوبة في طريقة الدفع المطلوبة',
+    'يلزم تحديد طريقة دفع',
   'Payment retry initiated': 'إعادة طلب الدفع التي بدأت',
   'Pending admin approval': 'في انتظار الموافقة الإدارية',
   'Pending owner approval': 'ما زال ينتظر موافقة المالك',
@@ -789,7 +789,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Plan comparison': 'مقارنة بين الخطة والخطة',
   'Plan downgrade scheduled': 'خطة تخفيض المستوى المقرر',
   'Plan updated successfully': 'تم تحديث الخطة بنجاح',
-  'Play again': 'تشغيل مرة أخرى أخرى مرة أخرى',
+  'Play again': 'اللعب مجددًا',
   'Please enter a cardholder name': 'رجاء أدخل بطاقة الاسم',
   'Please enter a coupon code': 'رجاء أدخل رمز القسيمة',
   'Please enter a promo code': 'رجاء أدخل برومو رمز',
@@ -828,7 +828,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Project pinned': 'مشروع مثبت',
   'Project unpinned': 'مشروع بدون رأس',
   'Projects subtotal':
-    'المجموع الفرعي المجموع الفرعي المجموع المجموع الفرعي المجموع الفرعي المجموع الفرعي المجموع الفرعي ل مشاريع المشاريع',
+    'المجموع الفرعي للمشاريع',
   'Projects that will be deleted:': 'المشاريع التي ستحذف:',
   'Promo code': 'رمز برومو',
   'Public client': 'عميل عام',
@@ -882,7 +882,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Reply to the confirmation email to add more context or attachments.':
     'رد على رسالة التأكيد الإلكترونية لإضافة المزيد من السياق أو الملحقات.',
   'Request a transfer into this organization using the authorization code from your current registrar. Registry fees are shown in the summary as you type the domain name.':
-    'طلب نقل إلى مؤسسة استخدام تفويض رمز من الحالي مسجل رسوم سجل بوصة موجز الاسم نطاق الاسم.',
+    'اطلب نقل النطاق إلى هذه المؤسسة باستخدام رمز التفويض من المسجّل الحالي. تظهر رسوم التسجيل في الملخّص عند إدخال اسم النطاق.',
   Resend: 'إعادة الإرسال',
   'Resending...':
     'جارٍ إعادة الإرسال...',
@@ -911,7 +911,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Search projects...': 'ابحث في المشاريع...',
   'Search resource types...': 'ابحث عن أنواع المصادر...',
   'Secret ID': 'Secret ID',
-  'Secret value': 'القيمة القيمة السرية السرية',
+  'Secret value': 'قيمة السر',
   'Securing your subscription with your payment method.':
     'تأمين اشتراكك بطريقة الدفع.',
   'Select a billing address': 'اختر عنواناً للمحاسبه',
@@ -951,9 +951,9 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Show code': 'أظهري لكِ الرمز',
   Slug: 'سلوغ',
   'Space or ↑ to jump · R to restart · click arena to jump':
-    'الفضاء أو القفز ; R لإعادة تشغيل ; انقر على الساحة للقفز للقفز',
+    'اضغط مفتاح المسافة أو ↑ للقفز · R لإعادة البدء · أو انقر في ساحة اللعب للقفز',
   'Space or ↑ to jump · R to restart · tap arena to jump':
-    'الفضاء أو القفز / R لإعادة تشغيل / ساحة الصنبور للقفز للقفز',
+    'اضغط مفتاح المسافة أو ↑ للقفز · R لإعادة البدء · أو المس ساحة اللعب للقفز',
   'Start another run to beat your best.': 'ابدأي مرة أخرى لضرب أفضل ما لديكِ',
   'Start run': 'تشغيل',
   'Start transfer': 'ابدأ النقل',
@@ -973,8 +973,8 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Switch organization': 'تبديل المؤسسة',
   'TXT records store arbitrary text data in DNS, commonly used for verification purposes, such as domain ownership or email security settings.':
     'وتخزن سجلات TXT بيانات نصية تعسفية في DNS، تستخدم عادة لأغراض التحقق، مثل ملكية النطاقات أو إعدادات أمن البريد الإلكتروني.',
-  Tagline: 'وسم لاين',
-  Taken: 'المخذت مأخذات المأخوت مأخذة',
+  Tagline: 'عبارة تعريفية',
+  Taken: 'محجوز',
   'Tax ID': 'المعرّف الضريبي',
   'Tax ID (Optional)': 'ضريبـة ID (اختياريـة)',
   'Tax ID updated': 'تم تحديث المعرّف الضريبي',
@@ -1015,7 +1015,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
     'هذه السجلات DNS سوف تضاف. السجلات هذا النطاق قد تركت بالفعل بدون تغيير. لا شيء يتم إنشاء حتى تؤكد.',
   'This will add': 'هذا سيضيف',
   'This will generate a transfer authorization code for your domain. Keep it private until you use it at the receiving registrar.':
-    'هذا توليد نقل ترخيص رمز لـ نطاق إبقاء الإيطالية خاصّ الإيطالية إلى استخدام الإيطالية عند مستلم التسجيل.',
+    'سيُنشأ رمز لتفويض نقل نطاقك. احتفظ بسرّيته حتى تستخدمه لدى المسجّل الجديد.',
   'Ticket submitted': 'قُدمت التذاكر',
   'Tickets can be submitted anytime; we reply during support hours.':
     'ويمكن تقديم التذاكر في أي وقت؛ ونرد عليها خلال ساعات الدعم.',
@@ -1025,7 +1025,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
     'لإزالة هذه البطاقة، استبدلها بطريقة أخرى للدفع على حسابك أولا. بمجرد تعيين بطاقة أولية جديدة، يمكنك إزالة هذه.',
   'Token refresh and authorization flows using this secret will stop working immediately. This cannot be undone.':
     'سوف يتوقف العمل فوراً. لا يمكن إلغاء هذا.',
-  'Total due': 'مجموع مجموع المستحق من مجموع',
+  'Total due': 'إجمالي المبلغ المستحق',
   'Total due now': 'مجموع المستحق الآن',
   'Total due today': 'مجموع المستحق اليوم',
   'Total impact': 'الأثر الإجمالي',
@@ -1059,7 +1059,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Unit, floor, etc.': 'الوحدة، الطابق، الخ.',
   'Unknown Project': 'مشروع غير مشروع غير مجهول مشروع غير',
   'Unnamed app':
-    'غير الاسم غير الاسم غير الاسم اسم غير اسم اسم تطبيقات التطبيق غير الاسم غير الاسم',
+    'تطبيق بلا اسم',
   Unpin: 'إلغاء التثبيت',
   'Unpin project': 'إلغاء تثبيت المشروع',
   'Unselected domains will be deleted.': 'سيتم حذف النطاقات غير المختارة.',
@@ -1107,7 +1107,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'View detailed pricing': 'عرض تسعير مفصل',
   'View invoice': 'اعرض الفاتورة',
   'View members': 'عرض الأعضاء',
-  'View project': 'عرض مشروع مشروع',
+  'View project': 'عرض المشروع',
   'View recap': 'عرض خلاصة',
   'We could not confirm Appwrite nameservers for this domain yet. DNS changes can take up to 48 hours to propagate. Confirm the nameservers below at your registrar, wait a bit, then try again.':
     'لا يمكننا تأكيد اسم خادمات Appwrite لهذا النطاق بعد. يمكن أن تستغرق التغييرات في DNS 48 ساعة لنشرها. تأكد من أسماء الخوادم في الأسفل في المسجل الخاص بك، انتظر قليلا، ثم حاول مرة أخرى.',
@@ -1172,8 +1172,8 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'How likely are you to recommend Appwrite to someone else?':
     'ما مدى احتمال أن توصي الآخرين باستخدام Appwrite؟',
   'Not likely':
-    'من غير المحتمل أن يكون ذلك هو السبب في عدم وجود مثل هذه المعلومات',
-  'Very likely': 'من المرجح جداً أن يكون ذلك هو السبب في أن',
+    'غير مرجّح',
+  'Very likely': 'مرجّح جدًا',
   'Your last payment attempt failed. Please update your payment method and try again.':
     'فشل آخر محاولة للدفع. الرجاء تحديث طريقة الدفع و المحاولة مرة أخرى.',
   'Your card issuer needs you to confirm this payment. Use Authorize on the invoice in payment history.':
@@ -1186,7 +1186,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Zone File': 'منطقة ملفّ ملفّ منطقة',
   'Zone file downloaded': 'ملف المنطقة تم تنزيله',
   'Zone file imported successfully': 'ملف المنطقة استورد بنجاح',
-  active: 'نشط في 31 كانون الأول/ديسمبر',
+  active: 'نشط',
   'after redemption and do not roll over.': 'بعد الفداء ولا تتدحرج.',
   'and all its DNS records?': 'وجميع سجلات DNS الخاصة به؟',
   'and all its projects, databases, and files? This action cannot be undone.':
@@ -1255,7 +1255,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'will lose access': 'سيفقدون إمكانية الوصول',
   'will occur on': 'سوف يحدث على',
   'your organization': 'مؤسستكم',
-  'Creating organization': 'إنشاء مؤسسة مؤسسة',
+  'Creating organization': 'جارٍ إنشاء المؤسسة',
   'Preparing downgrade': 'إعداد تخفيض الرتبة',
   'Setting up your workspace and billing profile.':
     'إعداد مساحة العمل الخاصة بك و ملف حساب الفواتير.',
@@ -1307,7 +1307,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   Addons: '(أضـن)',
   'Dedicated DB compute credit': 'حساب الائتمان الدائن المخصص لمصرف التنمية',
   'Organization resources': 'موارد المؤسسة: موارد المؤسسة:',
-  'Project resources': 'موارد موارد المشروع من موارد المشروع',
+  'Project resources': 'موارد المشروع',
   'Compare organization usage with the selected plan. Mark extras to delete. Only selected items are removed after you confirm.':
     'قارن استخدام المؤسسة بالخطة المختارة. علّم إضافة إلى حذف. فقط العناصر المختارة يتم إزالتها بعد تأكيدك.',
   'Compare each remaining project with the selected plan. Mark extras to delete. Only selected items are removed after you confirm.':
@@ -1340,7 +1340,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
     'إضافات ما زالت فوق الخطة المحددة. احذف فقط العناصر التي تضع علامة عليها.',
   'still over limit': 'لا يزال يتجاوز الحد الأقصى',
   'Mark extras to delete in each project. Only selected items are removed after you confirm.':
-    'علامة إضافيات إلى حذف بوصة مشروع فقط مُنتقى عناصر بعد تأكيد.',
+    'حدّد العناصر الزائدة التي تريد حذفها في كل مشروع. بعد التأكيد تُحذف العناصر المحدّدة فقط.',
   'Over limit': 'فوق الحد الأقصى',
   Marked: 'مُعلّمٌ',
   'This resource type fits the selected plan.': 'هذا مورد نوع مُنتقى خطة.',
@@ -1470,7 +1470,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Email not on a verified domain':
     'البريد الإلكتروني ليس على نطاق تم التحقق منه',
   'Domain added':
-    'أضيف نطاق النطاق المضافة المضافة النطاق المضافة المضافة النطاق المضافة النطاق المضافة النطاق المضافة النطاق المضافة',
+    'تمت إضافة النطاق',
   'Domain deleted': 'نطاق النطاق الذي حذف نطاقه ممحه م حذف',
   'Only the domain, without @. Subdomains need their own entry.':
     'فقط النطاق، بدون @. subdomains تحتاج إلى دخولها الخاص.',
@@ -1549,7 +1549,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
     'أدخل الاكتشاف URL، أو ضع جميع نقاط النهاية الثلاثة يدويا.',
   'Identity provider updated': 'مقدم الهوية المحدّث',
   'Identity provider added':
-    'وأضاف مقدم الهوية مقدم مقدم الهوية المضافة إلى مقدم الهوية',
+    'تمت إضافة مزوّد الهوية',
   'Failed to save identity provider': 'لم يُنجِز مقدّم الهوية',
   'People can sign in through this identity provider.':
     'الناس يمكنهم الدخول عبر مزود الهوية هذا',
@@ -1742,7 +1742,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'Confirming payment...': 'تأكيد الدفع...',
   'Activating {plan}...': 'تنشيط {plan}...',
   'Finishing up...': '...أنهي',
-  'Upgrade complete': 'الترقية الكاملة الكاملة',
+  'Upgrade complete': 'اكتملت الترقية',
   'Organization created': 'المؤسسة التي أنشئت',
   '{organization} is on {plan}': '{organization} is on {plan}',
   'Billed to {card}. Invoices are in billing.':

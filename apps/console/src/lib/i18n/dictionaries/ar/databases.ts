@@ -7,10 +7,10 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Appwrite Start, a plan built for Indian developers.':
     'Appwrite بدء، خطة بنيت للمطورين الهنود.',
   'Dismiss banner': 'إخفاء التنبيه',
-  'Namaste India': 'نام مع الهند الهند',
+  'Namaste India': 'مرحبًا بالهند',
   'Namaste Nepal': 'نام',
   'How far, Nigeria': 'إلى أي مدى، نيجيريا',
-  'Salaam Pakistan': 'السلام السلام في باكستان',
+  'Salaam Pakistan': 'السلام عليكم يا باكستان',
   'Appwrite Start, a plan built for Nepali developers.':
     'Appwrite بدء، خطة بنيت لمطوري نيبال.',
   'Appwrite Start, a plan built for Nigerian developers.':
@@ -40,7 +40,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Woezor Togo': '(ووزور)',
   'Bonjour Burkina Faso': 'صباح',
   'Muraho Rwanda': 'رو',
-  'Mulishani Zambia': 'موليشاني زامبيا زامبيا',
+  'Mulishani Zambia': 'مرحبًا بزامبيا',
   'Mhoro Zimbabwe': 'مهورو زمبابوي',
   'Moni Malawi': 'موني ملاوي',
   'Mbote DR Congo': '(مبوتي در كونغو)',
@@ -145,7 +145,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Add read-only instances to scale query traffic and improve failover resilience alongside your primary database.':
     'أضف حالات للقراءة فقط لمقياس حركة الإستفسار وتحسين القدرة على الصمود مع قاعدة بياناتك الرئيسية.',
   'Add Ring': 'إضافة حلقة',
-  Age: 'السن العمرية التي تبلغ فيها السن',
+  Age: 'العمر',
   'AI column suggestions': 'اقتراحات أعمدة بالذكاء الاصطناعي',
   'AI index suggestions': 'AI فهرس اقتراحات',
   'AI is analyzing your table structure and generating column suggestions...':
@@ -186,7 +186,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Always-on dedicated databases for PostgreSQL, MySQL, MongoDB, and product-backed engines.':
     'دائماً ما تكون قواعد البيانات مخصصة لـ PostgreSQL، MySQL، MongoDB، والمحركات المدعومة بمنتج.',
   Apply: 'تطبيق',
-  Approve: 'الموافقة على الموافقة على الموافقة على',
+  Approve: 'موافقة',
   'Approve all': 'الموافقة على كل شيء',
   'Archive snapshot': 'صورة سريعة في المحفوظات',
   'Are you sure you want to delete the backup from':
@@ -218,22 +218,22 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Backup deleted successfully': 'نسخ النسخ المنسخ المزززز النسخ المز',
   'Backup Enabled': 'دعم النسخ المكّم الم مك',
   'Backup ID': 'معرّف النسخة الاحتياطية',
-  'Backup ID copied to clipboard': 'نسخ نسخ احتياطي من ID إلى الحافظة',
-  'Backup policies have been created': 'وقد وضعت سياسات احتياطية',
-  'Backup policies': 'سياسات الدعم الاحتياطي',
-  'backup policies': 'سياسات الدعم الاحتياطي للسياسات',
-  'backup policy': 'سياسة الدعم الاحتياطي',
-  'Backup policy has been deleted': 'تم حذف سياسة الدعم الاحتياطي',
+  'Backup ID copied to clipboard': 'نُسخ معرّف النسخة الاحتياطية إلى الحافظة',
+  'Backup policies have been created': 'تم إنشاء سياسات النسخ الاحتياطي',
+  'Backup policies': 'سياسات النسخ الاحتياطي',
+  'backup policies': 'سياسات النسخ الاحتياطي',
+  'backup policy': 'سياسة النسخ الاحتياطي',
+  'Backup policy has been deleted': 'تم حذف سياسة النسخ الاحتياطي',
   'Backups already taken by this policy are kept until their retention expires.':
-    'وتُحتفظ بالنسخ الاحتياطية التي أخذتها هذه السياسة بالفعل حتى انتهاء فترة الاحتفاظ بها.',
-  'backup selected': 'أجل، أنتِ منظّمة',
+    'تبقى النسخ الاحتياطية التي أنشأتها هذه السياسة حتى نهاية مدة الاحتفاظ بها.',
+  'backup selected': 'نسخة احتياطية محدّدة',
   Backups: 'النسخ الاحتياطية',
-  backups: 'الدعم الاحتياطي الاحتياطي',
+  backups: 'النسخ الاحتياطية',
   'Backups are available on Appwrite Cloud Pro and higher plans.':
-    'النسخ الاحتياطية متاحة على Appwrite Gloood Pro والخطط العليا.',
-  'Backups deleted successfully': 'النسخ المُحِكّر المُحِكّر',
-  'Backups not enabled': 'النسخ الاحتياطي غير ممكن',
-  'backups selected': 'النسخ الاحتياطي المختار',
+    'تتوفر النسخ الاحتياطية في خطة Appwrite Cloud Pro والخطط الأعلى.',
+  'Backups deleted successfully': 'تم حذف النسخ الاحتياطية',
+  'Backups not enabled': 'النسخ الاحتياطي غير مفعّل',
+  'backups selected': 'نسخ احتياطية محدّدة',
   Beta: 'بيتا',
   'Blocks read from disk per minute. Rising disk reads alongside a falling cache hit ratio can signal memory pressure.':
     'الأقفال تقرأ من القرص في الدقيقة. القرص الصاعد تقرأ بجانب نسبة هبوط ضغط المخبأ يمكن أن تشير إلى ضغط الذاكرة.',
@@ -245,14 +245,14 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Calculating...': '.... حساب',
   'Cancel query': 'إلغاء الاستعلام',
   'Cancel query?': 'إلغاء سؤال؟',
-  'Cancel the active query for PID': 'إلغاء نشط استعلام استعلام لـ PIDZ',
+  'Cancel the active query for PID': 'إلغاء الاستعلام النشط لمعرّف العملية PID',
   'Change spec': 'غير تغيير هذا',
   'Changes saved': 'التغييرات التي تم حفظها',
-  'Choose database type': 'انتِ نوع قاعدة بيانات بيانات',
+  'Choose database type': 'اختر نوع قاعدة البيانات',
   'Choose a display name and optional custom ID.':
     'اختر عرض الاسم و اختياري مخصص ID.',
   'Choose when automated backups run for this database. You can change policies later from the Backups tab.':
-    'اختر متى تشغيل النسخ الاحتياطي الآلي لقاعدة البيانات هذه. يمكنك تغيير السياسات لاحقا من لسان النسخ الاحتياطي.',
+    'اختر موعد النسخ الاحتياطي التلقائي لقاعدة البيانات هذه. يمكنك تعديل السياسات لاحقًا في تبويب النسخ الاحتياطية.',
   'Choose preset policies or create custom backup schedules.':
     'اختر سياسات تعيين مسبق أو إنشاء مُخصص احتياطي جداول.',
   'Clear filters': 'مسح المرشّحات',
@@ -274,10 +274,10 @@ export const arDatabasesDictionary: Record<string, string> = {
   Column: 'العمود',
   'Column created successfully': 'لقد تم إنشاء العمود بنجاح',
   'Column deleted': 'حُذِف العمود',
-  'Column name copied': 'ن نُ نسخ اسم عمود عمود العمود',
+  'Column name copied': 'تم نسخ اسم العمود',
   'Check constraint': 'قيد الفحص',
   'Column name is required': 'اسم العمود مطلوب',
-  Constraints: 'القيود القيود،',
+  Constraints: 'القيود',
   'Column updated successfully': 'تم تحديث العمود بنجاح',
   Columns: 'الأعمدة',
   'Combined ingress and egress.': 'الدخول والهجن معاً',
@@ -345,11 +345,11 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Create a collection to store JSON documents with flexible schemas.':
     'أنشئ مجموعة لتخزين مستندات JSON مع مخيّمات مرنة.',
   'Create a collection with a fixed embedding dimension for vector similarity search.':
-    'إنشاء جمع مع ثابت تأطير بُعد لـ متجه بحث.',
+    'أنشئ مجموعة بأبعاد تضمين ثابتة للبحث عن تشابه المتجهات.',
   'Create a new table to store structured data with columns and rows.':
     'إنشاء جديد جدول إلى تخزين البيانات مع أعمدة و صف.',
   'Create a new table with the same column structure as the source table.':
-    'إنشاء جديد جدول مع عمود بنية مثل المصدر جدول جدول.',
+    'أنشئ جدولًا جديدًا ببنية أعمدة مطابقة للجدول المصدر.',
   'Create a PostgreSQL, MySQL, or MongoDB database to get started with dedicated compute.':
     'إنشاء a PostgreSQL أو MySQL أو MongoDB قاعدة بيانات إلى بدء مع مخصص حسابي.',
   'Create an index to improve query performance on this table.':
@@ -378,7 +378,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Allocating dedicated compute for your database.':
     'تخصيص حساب مخصص لقاعدة بياناتك.',
   'Configuring continuous backups for your database.':
-    'جاري ضبط النسخ الاحتياطي المستمر لقاعدة بياناتك.',
+    'جارٍ إعداد النسخ الاحتياطي المستمر لقاعدة البيانات.',
   'Configuring continuous recovery for your database.':
     'جاري ضبط الاستعادة المستمرة لقاعدة بياناتك.',
   'Configuring high availability': 'ضبط توافر كبير',
@@ -422,7 +422,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'No embedding models found': 'لا يوجد نماذج مُدمجة وجدت',
   'No schema selected': 'لا مخطط مُنتقى مُنتقى',
   'Use Create enum in the header to define your first enum type for this schema.':
-    'إستعمل إنشاء بوصة ترويسة إلى تعريف الأوّل نوع لـ مخطط.',
+    'اختر «إنشاء تعداد» أعلى الصفحة لتعريف أول نوع تعداد في هذا المخطط.',
   'This schema has no enum types yet.': 'هذه الخطة ليس لها نوع من الاغراء بعد',
   'Create your first enum type for this schema.':
     'أنشئ نوع الإينوم الأول لهذا المخطط.',
@@ -430,7 +430,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'In use': 'قيد الاستخدام',
   'Not used': 'غير مستعملة',
   'Define a named list of allowed values for columns in this schema.':
-    'عرّف قائمة من المسموح بها لـ بوصة مخطط.',
+    'حدّد قائمة مسمّاة بالقيم المسموح بها لأعمدة هذا المخطط.',
   'Rename the enum, add new values, or update its description.':
     'إعادة تسمية المُنتقى إضافة جديد أو تحديث الوصف.',
   'Existing enum values cannot be removed from the Console.':
@@ -443,9 +443,9 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Drag to reorder value': 'اسحب لإعادة طلب قيمة',
   'Remove value': 'احذف قيمة',
   'Drag values to set their sort order in the enum type.':
-    'اسحب القيم إلى set نوع ترتيب ترتيب بوصة نوع.',
+    'اسحب القيم لتحديد ترتيبها في التعداد.',
   'Rename existing values inline, add new rows, and drag to choose where new values are inserted.':
-    'إعادة تسمية موجود بوصة سطر إضافة جديد سطور و سحب إلى اختيار حيث جديد مُدخل.',
+    'عدّل أسماء القيم في مكانها، وأضف صفوفًا جديدة، واسحب القيم لاختيار مكان إدراجها.',
   'Update the enum name, values, and description for this schema.':
     'تحديث اسم المُنتقى، القيم، وصف لـ مخطط.',
   'Basic details for this enum type.': 'تفاصيل أساسية لهذا النوع من المُنتقى.',
@@ -464,7 +464,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Duplicate enum value.': 'تكرار مُزَاوِد:: مُزَاوِد:: مُزَو',
   'One value from a fixed list': 'قيمة واحدة من قائمة ثابتة',
   'Allowed values': 'القيم المسموح بها',
-  'Add value': 'القيمة المضافة القيمة المضافة القيمة المضافة',
+  'Add value': 'إضافة قيمة',
   'Drag to set the order of allowed values.':
     'اسحب لتحديد ترتيب القيم المسموح بها.',
   'Removing a value fails if existing rows still use it.':
@@ -477,8 +477,8 @@ export const arDatabasesDictionary: Record<string, string> = {
   'No changes to save.': 'لا تغييرات للحفظ.',
   'e.g. status': 'مثلاً، الوضع القانوني',
   'e.g. archived': 'مثل الأرشيف',
-  'Create manual backup': 'إنشاء دعم دعم دليل',
-  'Create operations': 'إنشاء عمليات عمليات إنشاء عمليات',
+  'Create manual backup': 'إنشاء نسخة احتياطية يدويًا',
+  'Create operations': 'عمليات الإنشاء',
   'Create policy': 'إنشاء سياسة',
   'Create row': 'إنشاء صف',
   'Create schema': 'إنشاء مخطط',
@@ -527,7 +527,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Database not found': 'لم يُعثر على قاعدة البيانات',
   'Database restore initiated': 'بدأت استعادة قاعدة البيانات',
   'Preparing restore': 'أعدّ الاستعادة',
-  'Restore completed': 'استعادة استعادة أُستكملت',
+  'Restore completed': 'اكتملت الاستعادة',
   'Restore failed': 'استرجاع فشل',
   'Restoring database': 'إعادة فتح قاعدة البيانات',
   'Open database': 'افتح قاعدة البيانات',
@@ -541,7 +541,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Database summary': 'قاعدة البيانات ملخص موجز قاعدة البيانات',
   databases: 'قاعدة بيانات',
   'Databases deleted successfully': 'تم حذف قواعد البيانات بنجاح',
-  'databases selected': 'قواعد بيانات مختارة مختارة',
+  'databases selected': 'قواعد بيانات محدّدة',
   'Day of Month': 'يوم الشهر',
   'Day of Week': 'يوم الأسبوع يوم الأسبوع',
   Days: 'أيام',
@@ -557,15 +557,15 @@ export const arDatabasesDictionary: Record<string, string> = {
   unlimited: 'غير محدود',
   'e.g. true or false': 'مثلاً، صحيح أو خاطئ',
   'e.g. gen_random_uuid()': 'مثل gen_random_uid ()',
-  'e.g. now()': '(13) على سبيل المثال الآن () الآن ()؛',
+  'e.g. now()': 'مثل now()',
   "e.g. '{}'::jsonb": "على سبيل المثال ' {}': Jessonb",
   "e.g. 'draft' or 0": 'مثلاً "مشروع" أو 0',
   'Default value': 'القيمة الافتراضية',
   'Data type':
-    'نوع نوع البيانات في نوع البيانات نوع نوع البيانات نوع البيانات نوع',
+    'نوع البيانات',
   'Define as array': 'يُعرّف كصفيفة',
   'Unlimited length text':
-    'غير محدود غير محدود لا لا محدود لا لا محدود لا محدود لا محدود لا محدود طول نص لا طول',
+    'نص غير محدود الطول',
   'Variable-length text': 'نص متغير- طول',
   'Fixed-length text': 'نص ثابت الطول',
   '2-byte integer': '2 بايت عدد صحيح',
@@ -591,7 +591,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Binary data': 'بيانات ثنائية',
   'Fixed-length bit string': 'سلسلة نصية ثابتة الطول',
   'Variable-length bit string':
-    '(د) أيّ نوع من أنواع المعلومات التي يمكن أن تكون ذات صلة بـ (ك) أو (ك) أو (ك) أو (ك) أو (ك) أو (',
+    'سلسلة بتات متغيّرة الطول',
   'IPv4 or IPv6 address': 'IPv4 or IPv6 address',
   'IPv4 or IPv6 network': 'IPv4 أو IPv6 شبكة',
   'MAC address': 'MAC address',
@@ -658,7 +658,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Optional JSON object stored with the vector. Use keys like title, source, or tags. Must be an object, not an array or string.':
     'كائن اختياري JSON مخزن مع متجه إستعمل مفاتيح مثل عنوان أو مصدر أو بطاقات يجب أن يكون كائن ليس صفيفة أو سلسلة نصية.',
   Embedding: 'هل أنت بخير؟',
-  'Document data': 'بيانات وثيقة بيانات وثيقة بيانات وثيقة',
+  'Document data': 'بيانات المستند',
   'Generate an embedding from text, or paste a vector from an external model.':
     'توليد من نص أو متجه من خارجي نموذج.',
   'Enter text to embed when you save, or edit the vector as a JSON array.':
@@ -763,7 +763,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Failed to start CSV import': 'فشل في بدء استيراد CSV',
   False: 'خطأ',
   'File uploaded': 'تم رفع الملف',
-  'First of month': 'أول الشهر من الشهر: 1 كانون الأول/ديسمبر',
+  'First of month': 'أول الشهر',
   'Fit to view': 'ملاءمة مساحة العرض',
   'Fix validation errors before saving.': 'أصلح أخطاء المصادقة قبل الحفظ.',
   'For me': 'لي أنا',
@@ -776,7 +776,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'General-purpose English embeddings with an 8K context window.':
     'عام الغرض الإنجليزي مع سياق نافذة.',
   'Generate data for testing': 'إنشاء بيانات للاختبار',
-  'Generate Sample Data': 'خلق عينة البيانات البيانات',
+  'Generate Sample Data': 'إنشاء بيانات نموذجية',
   'Generate sample data': 'إنشاء بيانات نموذجية',
   'Generate suggestions': 'اقترحي أن تُحدثي اقتراحات',
   'Generating suggestions': 'توليد الاقتراحات',
@@ -785,7 +785,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Hash indexes support one key column.':
     'تدعم الفهارس الحشائية عموداً رئيسياً واحداً.',
   'Hide database tools': 'إخفاء قاعدة بيانات أدوات',
-  'Hide encrypted values': 'إخفاء إخفاء',
+  'Hide encrypted values': 'إخفاء القيم المشفّرة',
   Host: 'المضيف',
   Hourly: 'كل ساعة',
   ID: 'ID',
@@ -864,14 +864,14 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Maximum size: 16,383 characters.': 'الحد الأقصى للحجم: 383 16 حرفا.',
   'Maximum size: 4,194,303 characters.': 'الحد الأقصى للحجم: 303 194 4 محارف.',
   Memory: 'الذاكرة',
-  'Memory usage': 'استخدام ذاكرة الذاكرة المستخدمة لاستخدام استخدام الذاكرة',
+  'Memory usage': 'استخدام الذاكرة',
   'Memory utilization relative to provisioned RAM.':
     'استخدام الذاكرة بالنسبة إلى RAM.',
   Metrics: 'المقاييس',
   'Metrics are collected from live PostgreSQL statistics via the SQL API. Time-series charts use samples gathered while this view is open across the selected range.':
     'يتم جمع المقاييس من إحصاءات PostgreSQL الحية عبر SQL API ZXQXZ. تستخدم خرائط السلسلة الزمنية عينات جمعت بينما هذا العرض مفتوح عبر النطاق المختار.',
   'Middle (15th)': 'المتوسطة (15th)',
-  Min: 'مين مين',
+  Min: 'الحد الأدنى',
   Monday: 'الاثنين،',
   Monitor: 'المراقب',
   'Monitor metrics': 'مقاييس الرصد',
@@ -933,7 +933,7 @@ export const arDatabasesDictionary: Record<string, string> = {
     'لا نقاط نقر إضافة نقطة إلى إضافة إحداثيات n',
   'No queries match your search.': 'لا استفسارات تطابق بحثك',
   'No query history yet. Run a query in the editor to see it here.':
-    'لا استعلام التاريخ تشغيل استعلام بوصة محرّر إلى الإيطالية.',
+    'لا توجد استعلامات سابقة. شغّل استعلامًا في المحرّر ليظهر هنا.',
   'No query results yet': 'لم تُسفر أي من نتائج الاستفسار بعد عن نتائج',
   'No query running on this connection.': 'لا استفسار يعمل على هذا الاتصال.',
   'No records match your filters': 'لا سجلات تطابق مرشحاتك',
@@ -954,17 +954,17 @@ export const arDatabasesDictionary: Record<string, string> = {
   'No document selected': 'لم يتم اختيار أي وثيقة',
   'No row selected': 'لا صف مُنتقى',
   'Select a row in the table to view and edit, or use Create document in the header.':
-    'انتقِ صف بوصة جدول إلى اعرض و حرّر أو استخدام إنشاء مستند بوصة الترويسة.',
+    'اختر صفًا في الجدول لعرضه وتعديله، أو اختر «إنشاء مستند» أعلى الصفحة.',
   'Select a row in the table to view and edit, or use Create row in the header.':
-    'انتقِ صف بوصة جدول إلى اعرض و حرّر أو استخدام إنشاء صف بوصة الترويسة.',
+    'اختر صفًا في الجدول لعرضه وتعديله، أو اختر «إنشاء صف» أعلى الصفحة.',
   'No documents yet': 'لا توجد وثائق حتى الآن',
   'No rows yet': 'لا صفوفَ لحد الآن',
   'No documents match your filters': 'لا توجد وثائق تطابق مرشحاتك',
   'No rows match your filters': 'لا صفوف تطابق مرشحاتك',
   'Use Create document in the header to add your first document.':
-    'إستعمل إنشاء مستند بوصة ترويسة إلى اضف مستند الأوّل مستند.',
+    'اختر «إنشاء مستند» أعلى الصفحة لإضافة مستندك الأول.',
   'Use Create row in the header to add your first row.':
-    'إستعمل إنشاء صف بوصة الترويسة إلى اضف الأول صف.',
+    'اختر «إنشاء صف» أعلى الصفحة لإضافة صفّك الأول.',
   'No columns yet': 'لا أعمدة بعد',
   'No attributes yet': 'لا توجد صفات بعد',
   'No rows found': 'لم تجد أي صفوف',
@@ -1014,16 +1014,16 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Failed to update document': 'فشل في تحديث الوثيقة',
   'Failed to create document': 'فشل في إنشاء مستند',
   'Failed to duplicate document': 'لم يُجرِد تكراراً للوثيقة',
-  table: 'الجدول الجدول 1',
+  table: 'جدول',
   tables: 'الجداول',
   row: 'صف',
   rows: 'صفوف',
   collection: 'جمع البيانات',
   collections: 'مجموعات',
-  document: 'الوثيقة التي تتضمن وثيقة في شكلها',
-  documents: 'الوثائق الرسمية للمجلس الاقتصادي والاجتماعي',
+  document: 'مستند',
+  documents: 'مستندات',
   columns: 'أعمدة',
-  attributes: 'الصفات الصفات',
+  attributes: 'السمات',
   'Update document': 'تحديث الوثيقة',
   'Row ID': '(ج) صف ID',
   'Document ID': 'الوثيقة ID',
@@ -1050,10 +1050,10 @@ export const arDatabasesDictionary: Record<string, string> = {
   'and all its collections and data? This action cannot be undone.':
     'وكل ما يجمعه من بيانات؟ لا يمكن إلغاء هذا الإجراء.',
   'Use Create column in the header to add your first column.':
-    'إستعمل إنشاء عمود بوصة ترويسة إلى اضف الأول عمود.',
+    'اختر «إنشاء عمود» أعلى الصفحة لإضافة عمودك الأول.',
   'No indexes yet': 'لا توجد فهارس حتى الآن',
   'Use Create index in the header to add your first index.':
-    'إستعمل إنشاء فهرس بوصة ترويسة إلى اضف أول فهرس.',
+    'اختر «إنشاء فهرس» أعلى الصفحة لإضافة فهرسك الأول.',
   'Are you sure you want to delete the column':
     'هل أنت متأكد أنك تريد حذف العمود؟',
   'This action cannot be undone and may affect existing rows.':
@@ -1116,7 +1116,7 @@ export const arDatabasesDictionary: Record<string, string> = {
     'جارٍ فتح Grok Build مع سياق المخطط...',
   'Opening Lovable with schema context...': 'جارٍ فتح Lovable مع سياق المخطط...',
   'Optional table comment': 'تعليق الجدول الاختياري',
-  Order: 'أمر الأمر بتفويض الأمر',
+  Order: 'الترتيب',
   'Order (Optional)': 'الأمر (الخياري)',
   Overview: 'نظرة عامة',
   'Permissions are configured at the collection or document level. You can select the permission model for each collection in its settings. When document level security is enabled, you can also modify permissions per document when updating individual documents.':
@@ -1189,8 +1189,8 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Query duration': 'دال- مدة الاستفسار عن فترة الطلب',
   'Query explanation is running.': 'تفسير السؤال جاري التنفيذ.',
   'Query is running.': 'السؤال يجري',
-  'Query name': 'سُئل سُئل اسم اسم',
-  'Query performance': 'است السؤال استعلام استعلام طلب أداء',
+  'Query name': 'اسم الاستعلام',
+  'Query performance': 'أداء الاستعلام',
   'Query plan': 'خطة الإستعلام',
   'Query results': 'أطلب النتائج',
   'Query start': 'است السؤال است السؤال بدء',
@@ -1212,7 +1212,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Refreshes every 30 seconds': 'يُنشّطُ كُلّ 30 ثانية',
   Reject: 'رفض م',
   'Relationship Type':
-    'نوع العلاقة نوع العلاقة نوع العلاقة نوع العلاقة نوع العلاقة',
+    'نوع العلاقة',
   'Remove column': 'احذف عمود',
   'Remove display name column': 'احذف هذا العرض',
   'Remove enum value': 'احذف قيمة',
@@ -1227,12 +1227,12 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Resize table and document preview': 'أعد تحجيم الجدول و معاينة الوثيقة',
   Restore: 'استعادة',
   'Restore backup':
-    'استرجاع الاسترجاع الاحتياطي الاحتياطي الاسترجاع الاحتياطي الاسترجاع ال احتياطي ال احتياطي الاستعادة ال',
+    'استعادة نسخة احتياطية',
   'Restore this database from the selected backup. All current data will be replaced.':
     'استرجع قاعدة البيانات هذه من النسخة الاحتياطية المحددة. سيتم استبدال كل البيانات الحالية.',
   'Restore target': 'استعادة الهدف المستهدف',
   'Restore your database to a specific moment in time, beyond the latest scheduled backup. Useful for recovering from accidental deletes, failed migrations, or bad writes.':
-    'أعد قاعدة بياناتك إلى لحظة معينة في الوقت المناسب، بعد آخر النسخ الاحتياطي المقرر. مفيد للتعافي من عمليات حذف عرضية، أو هجرة فاشلة، أو كتابة سيئة.',
+    'استعد قاعدة بياناتك إلى لحظة محدّدة تلي آخر نسخة احتياطية مجدولة. يفيد ذلك عند الحذف غير المقصود أو فشل الترحيل أو كتابة بيانات خاطئة.',
   'Reset database password': 'إعادة تعيين كلمة المرور',
   'Reset database password?': 'أعد تعيين قاعدة البيانات كلمة مرور؟',
   'Retained for': 'محتفظ به لـ',
@@ -1271,7 +1271,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Save this SQL query to reopen it later from the Queries panel.':
     'احفظ استعلام SQL هذا لإعادة فتحه لاحقًا من لوحة الاستعلامات.',
   'Saved query scope':
-    'لم يُحتفظ به إلا في حالة عدم وجود معلومات عن نطاق الاستفسار',
+    'نطاق الاستعلام المحفوظ',
   Schema: 'المخطط',
   'Schema tools': 'أدوات (سيما)',
   'Schema created': '(سيما) أُنشئت',
@@ -1305,9 +1305,9 @@ export const arDatabasesDictionary: Record<string, string> = {
     'جانب الوالدين: العلاقة أنشئت على هذه الطاولة.',
   'Select a schema first': 'اختر مخططاً أولاً',
   'Select a schema in the sidebar to explore tables, views, and relationships.':
-    'انتقِ بوصة جانب شريط إلى استكشاف الجداول و.',
+    'اختر مخططًا من القائمة الجانبية لاستعراض الجداول وطرق العرض والعلاقات.',
   'Select a schema in the sidebar to manage enum types.':
-    'انتقِ بوصة شريط جانبي إلى إدارة أنواع.',
+    'اختر مخططًا من القائمة الجانبية لإدارة أنواع التعداد.',
   'Select a schema to browse tables.': 'انتقِ مخطط إلى تصفح الجداول.',
   'Create a PostgreSQL schema to organize related tables.':
     'إنشاء a PostgreSQL مخطط إلى تنظيم جداول.',
@@ -1322,7 +1322,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Select date & time': 'انتقِ التاريخ الوقت',
   'Select key columns first.': 'انتقِ مفتاح أعمدة أولا.',
   'Select one or more columns in index order.':
-    'انتقِ أو أكثر عمود بوصة فهرس ترتيب.',
+    'اختر عمودًا واحدًا أو أكثر بترتيب الفهرس.',
   'Select order': 'انتقِ أمرًا',
   'Select schema': 'انتقِ مخطط',
   'Select table': 'اختر جدولاً',
@@ -1331,7 +1331,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   "Select the number of rows to generate. Sample data will be created based on your table's column types and constraints.":
     'انتقِ رقم من إلى توليد عيّنة البيانات مستند يعمل جدول s عمود و قيد.',
   'Select up to 5 string columns to display as row names in the Appwrite console. These help identify rows in places like relationships.':
-    'انتقِ إلى إلى 5 سلسلة نصي أعمدة إلى عرض صف بوصة Appwrite وحدة تحكم هذه مساعدة تعرّف صفّ بوصة مثل علاقات.',
+    'اختر حتى ٥ أعمدة نصية لاستخدام قيمها كأسماء للصفوف في لوحة Appwrite. يساعدك ذلك على تمييز الصفوف عند ربطها بعلاقات.',
   'Selected:': 'تم اختياره:',
   'Sequential scans': 'المسح السطحي',
   Serverless: 'بلا خوادم',
@@ -1343,7 +1343,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Show more':
     'عرض المزيد',
   'Show database tools': 'أظهر أدوات قاعدة البيانات',
-  'Show encrypted values': 'هذا هذا',
+  'Show encrypted values': 'إظهار القيم المشفّرة',
   'Show, hide, and reorder table columns':
     'اعرض واختبئ واعيد ترتيب اعمدة الطاولات',
   'since stats reset': 'منذ أن أعدت الإحصائيات ضبطها',
@@ -1406,7 +1406,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'One or more indexes reference unknown columns.':
     'واحد أو أكثر من الفهارس المرجعية الأعمدة غير المعروفة.',
   'Create a table with columns, indexes, and key settings in a single flow.':
-    'إنشاء جدول مع أعمدة و مفتاح خصائص بوصة وحيد تدفق.',
+    'أنشئ جدولًا واضبط الأعمدة والفهارس والمفاتيح في خطوة واحدة.',
   'Indexes are optional, but adding the most common ones now can improve query performance immediately.':
     'والفهارس اختيارية، ولكن إضافة أكثر الفهارس شيوعاً يمكن أن تحسن الآن أداء الاستفسارات على الفور.',
   'Add columns before selecting index keys.':
@@ -1462,7 +1462,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'This view is not implemented yet.': 'ولم ينفذ هذا الرأي بعد.',
   'This will also delete all backups associated with this policy.':
     'هذا أيضاً حذف الكل مع سياسة.',
-  Thursday: 'الخميس الخميس',
+  Thursday: 'الخميس',
   Tier: 'الفئة',
   Time: 'الوقت',
   'to enable automated backups.': 'لتمكين النسخ الاحتياطية الآلية.',
@@ -1488,7 +1488,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   Tuesday: 'الثلاثاء، 1 تموز/يوليه',
   'Tuple operations': 'عمليات التبل',
   'Two-way relationship': 'علاقة ذات اتجاهين',
-  'Type options': 'خيارات النوع النوع',
+  'Type options': 'خيارات النوع',
   'Type to add element': 'نوع لإضافة عنصر',
   Undo: 'تراجع',
   Unique: 'فريد',
@@ -1537,7 +1537,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   Workload: 'عبء العمل',
   'Write operations': 'عمليات الكتابة',
   'Write SQL before explaining a query.': 'اكتب SQL قبل شرح استعلام سؤال.',
-  'Write SQL before running a query.': 'اكتب SQL قبل تشغيل استعلام استعلام.',
+  'Write SQL before running a query.': 'اكتب استعلام SQL قبل تشغيله.',
   'Write SQL in the editor above and run your query. Results will appear in this panel.':
     'اكتب SQL في المحرر واعمل استعلامك. النتائج ستظهر في هذا اللوحة.',
   Years: 'سنوات',
@@ -1574,7 +1574,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Encrypted varchar columns require a minimum size of 150':
     'تتطلب الأعمدة الفارشارية المشفرة حدا أدنى من الحجم يبلغ 150 عمودا',
   'This column exceeds the remaining row space. Consider using text, mediumtext, or longtext instead.':
-    'هذا عمود فاق صف فراغ النظر استخدام نص أو نص أو نص نص نصي بدلاً من ذلك.',
+    'يتجاوز حجم العمود المساحة المتبقية في الصف. جرّب أحد الأنواع text أو mediumtext أو longtext.',
   'At least one element is required': 'ويلزم عنصر واحد على الأقل',
   'Related table is required': 'ويلزم جدول ذو صلة بهذا الموضوع',
   'Relationship type is required': 'نوع العلاقة مطلوب',
@@ -1583,7 +1583,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Must be a signed 64-bit integer between -9,223,372,036,854,775,808 and 9,223,372,036,854,775,807':
     'يجب أن يكون عدد صحيح 64 بت بين -223 372 372 036 854 775 808 و223 372 9 036 854 775 777 757 727 9',
   'Max must be greater than or equal to min':
-    'يجب أن يكون الحد الأقصى أكبر من أو يساوي دقيقة دقيقة',
+    'يجب أن يساوي الحد الأقصى الحد الأدنى أو يتجاوزه',
   'Failed to save column': 'فشل في حفظ العمود',
   'Current table': 'الجدول الحالي',
   'Related table': 'الجدول ذو الصلة',
@@ -1591,32 +1591,32 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Column key (related table)': 'مفتاح العمود (الجدول ذو الصلة)',
   'can contain one': 'يمكن أن يحتوي على واحد',
   'can contain many': 'يمكن أن يحتوي على الكثير',
-  'can belong to one': 'يمكن أن تكون واحدة',
-  'can belong to many': 'يمكن أن تكون ملكاً للكثيرين',
-  Mediumtext: 'متوسط',
+  'can belong to one': 'يمكن أن ينتمي إلى عنصر واحد',
+  'can belong to many': 'يمكن أن ينتمي إلى عدّة عناصر',
+  Mediumtext: 'نص متوسط الطول',
   Longtext: 'نص طويل',
-  Varchar: 'فشارشارار (فشار',
-  Bigint: 'مُتَحَدِّثٌ عَلَى مَسْتَ',
-  Enum: '(أ) إنمو',
+  Varchar: 'نص متغيّر الطول (Varchar)',
+  Bigint: 'عدد صحيح كبير (Bigint)',
+  Enum: 'تعداد (Enum)',
   'One to one': 'واحد إلى واحد',
-  'One to many': 'واحد إلى العديد من الناس',
-  'Many to one': 'الكثير إلى واحد',
-  'Many to many': 'كثير إلى الكثير',
+  'One to many': 'واحد إلى متعدد',
+  'Many to one': 'متعدد إلى واحد',
+  'Many to many': 'متعدد إلى متعدد',
   'Set NULL - set row ID as NULL in all related rows':
-    'ضبط NULL - مجموعة صف ID كNULL في جميع الصفوف ذات الصلة',
-  'Cascade - delete all related rows': 'تعاقبي - حذف جميع الصفوف ذات الصلة',
-  'Restrict - row can not be deleted': 'تقييد - لا يمكن حذف الصف',
+    'تعيين معرّف الصف إلى NULL في كل الصفوف المرتبطة',
+  'Cascade - delete all related rows': 'حذف متسلسل لجميع الصفوف المرتبطة',
+  'Restrict - row can not be deleted': 'تقييد الحذف عند وجود صفوف مرتبطة',
   'Values are encrypted at rest (AES-128-GCM). No plain text is stored. Encrypted columns cannot be used in filters or queries.':
-    'القيم مشفرة في الراحة (AES-128- GCM). لا يوجد نص عادي مخزن. لا يمكن استخدام الأعمدة المشفرة في المرشحات أو الاستفسارات.',
-  'Index with this key already exists': 'الفهرس مع هذا المفتاح موجود بالفعل',
+    'تُشفّر القيم عند التخزين باستخدام AES-128-GCM ولا تُحفظ كنص صريح. لا يمكن استخدام الأعمدة المشفّرة في الفلاتر أو الاستعلامات.',
+  'Index with this key already exists': 'يوجد فهرس بهذا المفتاح',
   'Spatial index requires exactly one spatial column':
-    'ويتطلب المؤشر المكاني تحديداً عموداً مكانياً واحداً بالضبط',
+    'يتطلب الفهرس المكاني عمودًا مكانيًا واحدًا فقط',
   'Selected column must be a spatial type (point, linestring, or polygon)':
-    'يجب أن يكون العمود المختار نوعا مكانيا (نقطة أو خط خط أو مضلع)',
+    'يجب أن يكون نوع العمود المختار مكانيًا مثل نقطة أو خط متصل أو مضلع',
   'All columns must have a value and order selected':
-    'يجب أن يكون لجميع الأعمدة قيمة وترتيب مختارين',
+    'اختر قيمة وترتيبًا لكل عمود',
   'Failed to save index': 'فشل في حفظ الفهرس',
-  'Index Key': 'المؤشر الرئيسي',
+  'Index Key': 'مفتاح الفهرس',
   'Index Type': 'النوع الذي يُفهَسِدُهُ',
   Spatial: 'ألف- مكان مكاني',
   'Search index types...': '.... أنواع الفهرس البحثي',
@@ -1719,14 +1719,14 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Create document': 'إنشاء مستند',
   'Create attribute': 'إنشاء لا',
   'Select attribute': 'انتقِ خصائص',
-  'Add attribute': 'إضافة إضافة صفة صفة',
+  'Add attribute': 'إضافة سمة',
   'At least one attribute is required': 'وهناك حاجة إلى خاصية واحدة على الأقل',
   'All attributes must have a value and order selected':
     'يجب أن تكون لكل الصفات قيمة وترتيب مختارين',
   'Please complete the current attribute before adding another':
     'رجاء أكمل الوصف الحالي قبل إضافة آخر',
   'Remove attribute': 'ا ازل صفة وصف',
-  'Sort collections': 'مجموعات مجموعات الفرز',
+  'Sort collections': 'ترتيب المجموعات',
   'No tables yet': 'لا توجد جداول حتى الآن',
   'No collections yet': 'لا توجد مجموعات حتى الآن',
   'Create your first table to get started': 'أنشئ أول جدول لك لتبدأ',
@@ -1771,7 +1771,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Explain failed': 'اشرح فشل',
   'Query failed': 'فشل الطلب',
   'Explaining query…': 'اشرح السؤال',
-  'Write SQL before analyzing a query.': 'اكتب SQL قبل تحليل استعلام استعلام.',
+  'Write SQL before analyzing a query.': 'اكتب استعلام SQL قبل تحليله.',
   'Executes the query and shows actual timings.':
     'ينفذ الاستفسار ويُظهر التوقيت الفعلي.',
   'Estimated plan only. The query was not executed.':
@@ -1906,7 +1906,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   Idle: 'أنا لا أَعْرفُ',
   'Idle in transaction': 'لا يوجد شيء في المعاملات',
   'Idle in transaction (aborted)': 'مُنقطع في المعاملة (المُستَأَخَذَة)',
-  'Fastpath function call': 'سرعة المسار السريعة الدالة الدالة نداء',
+  'Fastpath function call': 'استدعاء دالة Fastpath',
   System: 'النظام',
   Autovacuum: 'أوتوفاكوموم) )',
   Parallel: '(بموازاة',
@@ -1917,7 +1917,7 @@ export const arDatabasesDictionary: Record<string, string> = {
     'رفع مستوى قاعدة البيانات هذه إلى مواصفات مخصصة لإعداد نسخ مقروءة و فشل.',
   Background: 'أولاً - معلومات أساسية',
   Fulltext: 'النصوص',
-  Complete: 'كامل كامل',
+  Complete: 'مكتمل',
   Delivered: 'سلمت في إطار',
   'B-tree': '(ب) - شجرة',
   Hash: 'هاش',
@@ -1984,7 +1984,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'No cluster members are available yet.':
     'ولا يوجد حتى الآن أعضاء في المجموعة.',
   Instance:
-    '(كُلِّفت حالاتٌ على سبيل ما ما أُجّل على سبيل ما ما يُلي في حالاتٍ منها على سبيل',
+    'المثيل',
   Role: 'الدور',
   'Replication lag': 'التكرار متأخر',
   Primary: 'أساسي',
@@ -2058,11 +2058,11 @@ export const arDatabasesDictionary: Record<string, string> = {
     'اضبط الاتصالات المجمعة عندما تكون السيارة الجانبية للبولكر ملحقة بقاعدة البيانات هذه.',
   'Connection pooler is not enabled for this database.':
     'ليس مُجَمَّع الإتصالات مُمَكَّن لقاعدة البيانات هذه.',
-  'Pool mode': 'نمط وضع وضع المسبح',
+  'Pool mode': 'وضع تجميع الاتصالات',
   Transaction: 'معاملة',
   Session: 'الجلسة',
   'Max pooled connections': 'وصلات مُجمّعة بأقصى حدّ',
-  'Default pool size': 'حجم حجم المجمع الافتراضي',
+  'Default pool size': 'الحجم الافتراضي لمجموعة الاتصالات',
   'Read/write splitting': 'اقرأ/ اكتب تقسيم',
   'Connection pooler settings updated': 'تحديث إعدادات مُجمّع الإتصالات',
   'Failed to update connection pooler settings':
@@ -2071,7 +2071,7 @@ export const arDatabasesDictionary: Record<string, string> = {
     'المضيف والميناء يستخدم نقطة نهاية المسبح',
   'Update database name, compute resources, and maintenance settings.':
     'تحديث قاعدة بيانات الاسم و حساب الموارد و الصيانة خصائص.',
-  'Maintenance window': 'نافذة نافذة الصيانة والصيانة',
+  'Maintenance window': 'فترة الصيانة',
   'Minor version upgrades and maintenance tasks run during this weekly window (UTC).':
     'ويجري خلال هذه النافذة الأسبوعية تحسين النسخ الصغيرة ومهام الصيانة (UTC).',
   Day: 'اليوم',
@@ -2093,19 +2093,19 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Toggle AM or PM, then pick an exact hour for each day. The selected slot shows a check mark.':
     'تبديل أم أو PM، ثم اختيار ساعة دقيقة لكل يوم. الفتحة المختارة تظهر علامة مراقبة.',
   'Current schedule': 'الجدول الزمني الحالي',
-  'Scheduled every': 'كلّ جدولة',
-  'starting at': 'تبدأ من عند',
+  'Scheduled every': 'مبرمج كل',
+  'starting at': 'بدءًا من',
   'Time of day': 'وقت اليوم',
-  Sun: 'الشمس تُعدّ',
-  Mon: 'مون',
-  Tue: 'ه',
-  Wed: 'الزواج',
-  Thu: 'ثو ثو',
-  Fri: 'ف فري',
-  Sat: 'سَعَدَتْ',
-  AM: 'أي إم أيم آي ما',
-  PM: 'أيتها الرئيسة',
-  'Database deleted': 'قاعدة البيانات مُحِذَفتْ',
+  Sun: 'الأحد',
+  Mon: 'الاثنين',
+  Tue: 'الثلاثاء',
+  Wed: 'الأربعاء',
+  Thu: 'الخميس',
+  Fri: 'الجمعة',
+  Sat: 'السبت',
+  AM: 'ص',
+  PM: 'م',
+  'Database deleted': 'تم حذف قاعدة البيانات',
   'Failed to delete database': 'فشل حذف قاعدة البيانات',
   'This database may have been deleted or you no longer have access.':
     'قاعدة البيانات هذه ربما تكون قد حذفت أو لن يكون لديك صلاحية الوصول.',
@@ -2128,7 +2128,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Comma-separated role names. Use public for all roles.':
     'فاصلة منفصلة دور استخدام عام لـ الكل دور.',
   'Using expression':
-    'استخدام تعبير التعبير التعبير باستخدام استخدام تعبير التعبير عن استخدام',
+    'تعبير USING',
   'SQL expression that determines which rows are visible or can be modified.':
     'SQL عبارة تحدد أي صفين مرئي أو يمكن تعديله.',
   'With check expression': 'مع فحص تعبير التعبير',
@@ -2153,12 +2153,12 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Policies define which roles can read or write rows. Without a matching policy, access is denied when row level security is enabled.':
     'السياسات تعرّف الأدوار التي يمكن أن تقرأ أو تكتب الصفوف. بدون سياسة مطابقة، يُمنع الوصول عندما يتم تمكين مستوى الأمن الصفي.',
   'Manage row level security policies for this table.':
-    'إدارة مستوى مستوى الأمن في الصف السياسات الأمنية لهذا الجدول.',
+    'إدارة سياسات الأمان على مستوى الصفوف لهذا الجدول.',
   'No policies': 'لا توجد سياسات عامة',
   'This table has no row level security policies yet.':
     'هذه الطاولة لا تملك سياسات أمنية على مستوى الصف بعد',
   'Create a policy to control access to rows in this table.':
-    'إنشاء سياسة إلى تحكم وصول إلى بوصة جدول.',
+    'أنشئ سياسة للتحكّم في الوصول إلى صفوف الجدول.',
   'No policies match your search': 'لا توجد سياسات تطابق بحثك',
   'Policy deleted': 'السياسة محذوفة',
   'Failed to delete policy': 'فشل في حذف السياسة العامة',
@@ -2196,7 +2196,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Loading roles…': 'جاري التحميل أدوار',
   'No roles yet': 'لا أدوار بعد',
   'Create roles to reference in RLS policies and control database access.':
-    'إنشاء إلى الإشارة بوصة RLS سياسات و تحكم وصول قاعدة بيانات.',
+    'أنشئ أدوارًا لاستخدامها في سياسات أمان الصفوف والتحكّم في الوصول إلى قاعدة البيانات.',
   'Connection limit': 'حد الاتصال الأقصى',
   'Valid until': 'صحيح حتى الآن',
   Expiry: 'إنتهاء صلاحية العمل',
@@ -2219,7 +2219,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Failed to update role': 'لم يُحدّث الدور',
   'Identity and authentication settings for this role.':
     'هويّة و توثيق خصائص لـ دور.',
-  Privileges: 'الامتيازات والامتيازات والامتياز',
+  Privileges: 'الصلاحيات',
   'Cluster-level capabilities granted to this role.':
     'القدرات الممنوحة لهذا الدور على مستوى المجموعات.',
   Limits: 'حدود',
@@ -2307,7 +2307,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Filter by category': 'مرشح حسب الفئة',
   'Install PostgreSQL extensions to add capabilities like vector search, geospatial data, and advanced indexing.':
     'تثبيت PostgreSQL امتدادات لإضافة قدرات مثل البحث عن المتجهات، البيانات الجغرافية المكانية، والفهرسة المتقدمة.',
-  'Disk IOPS': 'عمليات الإدخال والإخراج في الثانية للقرص (IOPS)',
+  'Disk IOPS': 'عمليات الإدخال والإخراج على القرص في الثانية',
   'Disk read and write operations per second for instance storage.':
     'القرص يقرأ ويكتب العمليات في الثانية على سبيل المثال التخزين.',
   'Inbound and outbound data transferred by this database instance during the selected period.':
@@ -2361,7 +2361,7 @@ export const arDatabasesDictionary: Record<string, string> = {
     'التخزين المستخدم بواسطة حالة قاعدة البيانات هذه خلال الفترة المختارة.',
   utilization: 'الاستخدام',
   read: 'إقرأْ',
-  write: 'كتابة كتابة',
+  write: 'كتابة',
   inbound: 'لا يوجد أيّ شيء',
   outbound: 'خارج الحدود',
   Inbound: 'لا يوجد أيّ شيء',
@@ -2397,7 +2397,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'I understand that all current database data will be permanently replaced, and everything after this time will be discarded.':
     'أفهم أن كل بيانات قاعدة البيانات الحالية سيتم استبدالها بشكل دائم، وكل شيء بعد هذا الوقت سيتم التخلص منه.',
   'Failed to restore to this point in time': 'لم يُرد إلى هذه النقطة الزمنية',
-  'Choose a restore time inside the recovery window.': 'اختر وقت بوصة نافذة.',
+  'Choose a restore time inside the recovery window.': 'اختر وقت استعادة ضمن فترة الاسترداد المتاحة.',
   'Restore PITR': '(أ) استعادة PITRZ',
   'Enable PITR first to restore to a specific moment.':
     'مكّن PITR أولاً إلى إستعادة إلى دقيقة.',
@@ -2484,7 +2484,7 @@ export const arDatabasesDictionary: Record<string, string> = {
   'This database is not fully protected': 'وقاعدة البيانات هذه غير محمية تماما',
   'No read replicas, so a primary failure takes it offline.':
     'لا توجد نسخ مطابقة للقراءة، لذا الفشل الأساسي يزيلها عن الشبكة.',
-  'Point-in-time recovery is off.': 'التعافي في الوقت المحدد قد انتهى',
+  'Point-in-time recovery is off.': 'الاستعادة إلى نقطة زمنية محدّدة معطّلة.',
   'No scheduled backups.': 'لا يوجد نسخ احتياطية مقررة',
   'Add replicas': 'أضف نسخ مطابقة',
   'Add daily backup': 'أضف احتياطي يومي',
@@ -2492,12 +2492,12 @@ export const arDatabasesDictionary: Record<string, string> = {
   'Replicas keep a copy of this database on separate nodes. One takes over if the primary fails, and they serve read traffic.':
     'يحتفظ Replicas بنسخة من قاعدة البيانات هذه على عقد منفصلة. واحد يتولى المهمة إذا فشلت القاعدة ، و هم يخدمون قراءة حركة المرور.',
   'Price per replica': 'السعر لكل نسخة طبق الأصل',
-  'Additional cost': 'التكلفة الإضافية الإضافية والتكلفة الإضافية',
+  'Additional cost': 'التكلفة الإضافية',
   'Enable point-in-time recovery': 'تمكين استعادة نقطة في الوقت المناسب',
   'Add a daily backup policy': 'إضافة سياسة نسخ احتياطي يومية',
   'Back up this database every day at 02:00 UTC and keep each backup for 7 days.':
     'أنشئ نسخة احتياطية من قاعدة البيانات يوميًا عند 02:00 UTC واحتفظ بكل نسخة لمدة 7 أيام.',
-  'Daily backup policy created': 'وضعت سياسة الدعم الاحتياطي اليومي',
+  'Daily backup policy created': 'تم إنشاء سياسة نسخ احتياطي يومية',
   'Some dedicated databases are not fully protected':
     'وبعض قواعد البيانات المكرسة غير محمية حماية كاملة',
   'They have no read replicas or no point-in-time recovery. Open a database to add them.':
