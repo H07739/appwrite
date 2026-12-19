@@ -127,7 +127,7 @@ export function addProjectTasksToSpec(spec: OpenApiSpec): OpenApiSpec {
           ...taskMethod(
             'createProjectTask',
             'Create a project task',
-            'Create a task with a title and optional details.',
+            'Create a task with a title and optional details. Duplicate task in the Console copies the title, description and priority into a new draft with no due date and status todo. Review the draft and save to create the task.',
             201,
           ),
           requestBody: taskBody(false),

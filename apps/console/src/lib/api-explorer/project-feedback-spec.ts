@@ -86,7 +86,7 @@ export function addProjectFeedbackToSpec(spec: OpenApiSpec): OpenApiSpec {
         get: admin(
           'listProjectFeedback',
           'List feedback and settings',
-          'Read enabled, revision, items and more. Use the last item ID as cursor for the next 50 entries.',
+          'Read enabled, revision, items and more. Use the last item ID as cursor for the next 50 entries. In the Console, Create task opens a draft for POST /project-tasks. Remove private details before saving. The independent task survives feedback deletion and leaves the review status unchanged.',
           [
             {
               name: 'cursor',

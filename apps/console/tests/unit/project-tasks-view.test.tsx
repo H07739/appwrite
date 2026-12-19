@@ -91,3 +91,24 @@ test('keeps an open edit read-only for saving after a newer revision arrives', a
     (within(modal).getByLabelText('Task title') as HTMLInputElement).value,
   ).toBe('Confirm shipment')
 })
+
+test('duplicating a completed task opens an independent unscheduled draft', async () => {
+  const { view, queryClient } = setup()
+  const completed = within(view.getByRole('region', { name: 'Done' }))
+  fireEvent.click(completed.getByRole('button', { name: 'Duplicate task' }))
+  const draft = within(await view.findByRole('dialog', { name: 'Add task' }))
+  expect((draft.getByLabelText('Task title') as HTMLInputElement).value).toBe(
+    done.title,
+  )
+  expect((draft.getByLabelText('Due date') as HTMLInputElement).value).toBe('')
+  expect((draft.getByLabelText('Status') as HTMLSelectElement).value).toBe(
+    'todo',
+  )
+  expect((draft.getByLabelText('Priority') as HTMLSelectElement).value).toBe(
+    'low',
+  )
+  fireEvent.click(draft.getByRole('button', { name: 'Cancel' }))
+  expect(queryClient.getQueryData<{ tasks: unknown[] }>(key)).toEqual({
+    tasks: [unpaid, done],
+  })
+})

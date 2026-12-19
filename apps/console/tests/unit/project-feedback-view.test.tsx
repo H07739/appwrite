@@ -1,8 +1,8 @@
 import { afterAll, afterEach, expect, spyOn, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
-import { sdk } from '@/lib/appwrite/sdk'
 
 GlobalRegistrator.register({ url: 'https://console.example.test' })
+const { sdk } = await import('@/lib/appwrite/sdk')
 const { QueryClient, QueryClientProvider } = await import(
   '@tanstack/react-query'
 )
@@ -154,6 +154,76 @@ test('ratings filter the loaded page and next page uses its last feedback id', a
     await page.findByText('Add more destinations.')
     expect(page.getByText('Page 2')).toBeTruthy()
     expect(queries).toEqual([null, 'feedback1'])
+  } finally {
+    spy.mockRestore()
+  }
+})
+
+test('creating a task from feedback saves only the reviewed draft on explicit confirmation', async () => {
+  const writes: unknown[] = []
+  const call = async (
+    method: string,
+    url: URL,
+    _headers: object,
+    body: object,
+  ) => {
+    if (method === 'get')
+      return { enabled: true, revision: 2, items: [item], more: false }
+    writes.push({ method, path: url.pathname, body })
+    return { ...body, id: 'task-new', revision: 1 }
+  }
+  const client = {
+    config: { endpoint: 'https://backend.example.test/v1' },
+    call,
+  }
+  const spy = spyOn(sdk, 'forProject').mockImplementation(
+    () =>
+      ({ project: { client } }) as unknown as ReturnType<typeof sdk.forProject>,
+  )
+  const cache = new QueryClient()
+  const key = ['project', 'project1', 'tasks']
+  cache.setQueryData(key, { tasks: [] })
+  try {
+    const page = render(
+      <QueryClientProvider client={cache}>
+        <View projectId="project1" />
+      </QueryClientProvider>,
+    )
+    const trigger = await page.findByRole('button', { name: 'Create task' })
+    fireEvent.click(trigger)
+    const dialog = within(await page.findByRole('dialog', { name: 'Add task' }))
+    expect(
+      (dialog.getByLabelText('Description') as HTMLTextAreaElement).value,
+    ).toBe(item.comment)
+    fireEvent.click(dialog.getByRole('button', { name: 'Cancel' }))
+    await waitFor(() => expect(page.queryByRole('dialog')).toBeNull())
+    expect(writes).toEqual([])
+    fireEvent.click(trigger)
+    const editor = within(await page.findByRole('dialog'))
+    fireEvent.change(editor.getByLabelText('Priority'), {
+      target: { value: 'high' },
+    })
+    fireEvent.click(editor.getByRole('button', { name: 'Save' }))
+    await page.findByText(
+      'Task saved to Project tasks. Feedback status is unchanged.',
+    )
+    expect(writes).toEqual([
+      {
+        method: 'post',
+        path: '/v1/project-tasks',
+        body: {
+          title: 'Review feedback (4/5)',
+          description: item.comment,
+          status: 'todo',
+          priority: 'high',
+          dueDate: '',
+        },
+      },
+    ])
+    expect(cache.getQueryData<{ tasks: unknown[] }>(key)).toEqual({
+      tasks: [expect.objectContaining({ id: 'task-new' })],
+    })
+    expect(page.getByText(item.comment)).toBeTruthy()
   } finally {
     spy.mockRestore()
   }

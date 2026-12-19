@@ -11,16 +11,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
 import { sdk } from '@/lib/appwrite/sdk'
 import { useI18n } from '@/lib/i18n'
 import { useT } from '@/lib/i18n/translate'
@@ -31,49 +22,23 @@ import {
   type DeadlineFilter,
 } from './deadlines'
 
-const statuses = {
-  todo: 'Not started',
-  doing: 'In progress',
-  done: 'Done',
-} as const
-const priorities = {
-  low: 'Low priority',
-  normal: 'Normal priority',
-  high: 'High priority',
-} as const
-
-type Status = keyof typeof statuses
-type Priority = keyof typeof priorities
-type TaskFields = {
-  title: string
-  description: string
-  status: Status
-  priority: Priority
-  dueDate: string
-}
-type Task = TaskFields & {
-  id: string
-  revision: number
-  createdBy: string
-  updatedBy: string
-  createdAt: string
-  updatedAt: string
-}
-type Draft = { fields: TaskFields; existing?: Task }
-type SaveTask = { fields: TaskFields; existing?: Task }
-type TaskList = { tasks: Task[] }
-
-const statusList: Status[] = ['todo', 'doing', 'done']
-const priorityList: Priority[] = ['low', 'normal', 'high']
-const emptyFields: TaskFields = {
-  title: '',
-  description: '',
-  status: 'todo',
-  priority: 'normal',
-  dueDate: '',
-}
-const selectClass =
-  'min-h-9 w-full rounded-md border border-input bg-background px-2 text-sm focus-visible:outline-ring'
+import {
+  TaskEditor,
+  emptyFields,
+  isConflict,
+  priorities,
+  priorityList,
+  selectClass,
+  statusList,
+  statuses,
+  useTaskSave,
+  type Draft,
+  type Priority,
+  type Status,
+  type Task,
+  type TaskFields,
+  type TaskList,
+} from './TaskEditor'
 
 function localToday() {
   const now = new Date()
@@ -85,10 +50,6 @@ function localToday() {
 function fieldsFromTask(task: Task): TaskFields {
   const { title, description, status, priority, dueDate } = task
   return { title, description, status, priority, dueDate }
-}
-
-function isConflict(error: unknown) {
-  return error instanceof Error && 'code' in error && error.code === 409
 }
 
 export function View({ projectId }: { projectId: string }) {
@@ -109,28 +70,6 @@ export function View({ projectId }: { projectId: string }) {
     queryFn: () => client.call('get', new URL(base)),
   })
 
-  async function saveTask({ fields, existing }: SaveTask): Promise<Task> {
-    const headers = { 'content-type': 'application/json' }
-    return existing
-      ? client.call(
-          'put',
-          new URL(base + '/' + encodeURIComponent(existing.id)),
-          headers,
-          { ...fields, revision: existing.revision },
-        )
-      : client.call('post', new URL(base), headers, fields)
-  }
-
-  async function updateTaskList(task: Task, previous?: Task) {
-    await cache.cancelQueries({ queryKey })
-    cache.setQueryData<TaskList>(queryKey, (data) => ({
-      tasks: previous
-        ? (data?.tasks ?? []).map((item) => (item.id === task.id ? task : item))
-        : [...(data?.tasks ?? []), task],
-    }))
-    await cache.invalidateQueries({ queryKey })
-  }
-
   function refreshOnConflict(error: unknown) {
     if (isConflict(error)) return cache.invalidateQueries({ queryKey })
   }
@@ -141,20 +80,7 @@ export function View({ projectId }: { projectId: string }) {
       : getErrorMessage(error)
   }
 
-  const save = useMutation({
-    mutationFn: saveTask,
-    onSuccess: async (task, { existing }) => {
-      await updateTaskList(task, existing)
-      setDraft(undefined)
-    },
-    onError: refreshOnConflict,
-  })
-  const move = useMutation({
-    mutationFn: ({ task, status }: { task: Task; status: Status }) =>
-      saveTask({ fields: { ...fieldsFromTask(task), status }, existing: task }),
-    onSuccess: (task, { task: previous }) => updateTaskList(task, previous),
-    onError: refreshOnConflict,
-  })
+  const move = useTaskSave(projectId)
   const remove = useMutation({
     mutationFn: (task: Task) => {
       const url = new URL(base + '/' + encodeURIComponent(task.id))
@@ -209,10 +135,9 @@ export function View({ projectId }: { projectId: string }) {
     dateStyle: 'medium',
     timeZone: 'UTC',
   })
-  const busy = save.isPending || move.isPending || remove.isPending
+  const busy = move.isPending || remove.isPending
 
   function openEditor(task?: Task) {
-    save.reset()
     setDraft({
       fields: task ? fieldsFromTask(task) : { ...emptyFields },
       existing: task,
@@ -424,8 +349,11 @@ export function View({ projectId }: { projectId: string }) {
                                 disabled={busy}
                                 onChange={(event) =>
                                   move.mutate({
-                                    task,
-                                    status: event.target.value as Status,
+                                    existing: task,
+                                    fields: {
+                                      ...fieldsFromTask(task),
+                                      status: event.target.value as Status,
+                                    },
                                   })
                                 }
                               >
@@ -452,6 +380,25 @@ export function View({ projectId }: { projectId: string }) {
                               variant="outline"
                               aria-describedby={'project-task-' + task.id}
                               disabled={busy}
+                              onClick={() =>
+                                setDraft({
+                                  fields: {
+                                    ...emptyFields,
+                                    title: task.title,
+                                    description: task.description,
+                                    priority: task.priority,
+                                  },
+                                })
+                              }
+                            >
+                              {t('Duplicate task')}
+                            </Button>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              aria-describedby={'project-task-' + task.id}
+                              disabled={busy}
                               onClick={() => {
                                 remove.reset()
                                 setDeleting(task)
@@ -470,168 +417,12 @@ export function View({ projectId }: { projectId: string }) {
           })}
         </div>
       )}
-      <Dialog
-        open={Boolean(draft)}
-        onOpenChange={(open) => {
-          if (!open && !save.isPending) setDraft(undefined)
-        }}
-      >
-        {draft && (
-          <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
-            <DialogHeader>
-              <DialogTitle>
-                {draft.existing ? t('Edit task') : t('Add task')}
-              </DialogTitle>
-              <DialogDescription>
-                {t('Set a title, status, priority, and optional due date.')}
-              </DialogDescription>
-            </DialogHeader>
-            <form
-              className="grid gap-4"
-              onSubmit={(event) => {
-                event.preventDefault()
-                if (
-                  draft.fields.title.trim() &&
-                  !save.isPending &&
-                  !isConflict(save.error) &&
-                  !draftStale
-                ) {
-                  save.mutate({
-                    ...draft,
-                    fields: {
-                      ...draft.fields,
-                      title: draft.fields.title.trim(),
-                    },
-                  })
-                }
-              }}
-            >
-              <fieldset className="grid gap-3" disabled={save.isPending}>
-                <label className="grid gap-1 text-sm">
-                  {t('Task title')}
-                  <Input
-                    required
-                    maxLength={128}
-                    value={draft.fields.title}
-                    onChange={(event) =>
-                      setDraft({
-                        ...draft,
-                        fields: { ...draft.fields, title: event.target.value },
-                      })
-                    }
-                  />
-                </label>
-                <label className="grid gap-1 text-sm">
-                  {t('Description')}
-                  <Textarea
-                    maxLength={2000}
-                    value={draft.fields.description}
-                    onChange={(event) =>
-                      setDraft({
-                        ...draft,
-                        fields: {
-                          ...draft.fields,
-                          description: event.target.value,
-                        },
-                      })
-                    }
-                  />
-                </label>
-                <label className="grid gap-1 text-sm">
-                  {t('Status')}
-                  <select
-                    className={selectClass}
-                    value={draft.fields.status}
-                    onChange={(event) =>
-                      setDraft({
-                        ...draft,
-                        fields: {
-                          ...draft.fields,
-                          status: event.target.value as Status,
-                        },
-                      })
-                    }
-                  >
-                    {statusList.map((value) => (
-                      <option key={value} value={value}>
-                        {t(statuses[value])}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="grid gap-1 text-sm">
-                  {t('Priority')}
-                  <select
-                    className={selectClass}
-                    value={draft.fields.priority}
-                    onChange={(event) =>
-                      setDraft({
-                        ...draft,
-                        fields: {
-                          ...draft.fields,
-                          priority: event.target.value as Priority,
-                        },
-                      })
-                    }
-                  >
-                    {priorityList.map((value) => (
-                      <option key={value} value={value}>
-                        {t(priorities[value])}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="grid gap-1 text-sm">
-                  {t('Due date')}
-                  <Input
-                    type="date"
-                    value={draft.fields.dueDate}
-                    onChange={(event) =>
-                      setDraft({
-                        ...draft,
-                        fields: {
-                          ...draft.fields,
-                          dueDate: event.target.value,
-                        },
-                      })
-                    }
-                  />
-                </label>
-              </fieldset>
-              {(save.error || draftStale) && (
-                <p role="alert" className="text-sm text-destructive">
-                  {draftStale
-                    ? t(
-                        'This task changed. Reopen it to use the latest version.',
-                      )
-                    : mutationError(save.error)}
-                </p>
-              )}
-              <DialogFooter>
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={save.isPending}
-                  onClick={() => setDraft(undefined)}
-                >
-                  {t('Cancel')}
-                </Button>
-                <Button
-                  type="submit"
-                  disabled={
-                    !draft.fields.title.trim() ||
-                    save.isPending ||
-                    isConflict(save.error) ||
-                    draftStale
-                  }
-                >
-                  {t('Save')}
-                </Button>
-              </DialogFooter>
-            </form>
-          </DialogContent>
-        )}
-      </Dialog>
+      <TaskEditor
+        projectId={projectId}
+        draft={draft}
+        setDraft={setDraft}
+        draftStale={draftStale}
+      />
       <AlertDialog
         open={Boolean(deleting)}
         onOpenChange={(open) => {

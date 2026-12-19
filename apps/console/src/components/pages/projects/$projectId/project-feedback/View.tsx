@@ -1,3 +1,8 @@
+import {
+  TaskEditor,
+  emptyFields,
+  type Draft,
+} from '../project-tasks/TaskEditor'
 import { FeedbackEmbed } from './FeedbackEmbed'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -87,6 +92,8 @@ export function View({ projectId }: { projectId: string }) {
   const [search, setSearch] = useState('')
   const [rating, setRating] = useState('')
   const [status, setStatus] = useState<Status | ''>('')
+  const [draft, setDraft] = useState<Draft>()
+  const [taskCreated, setTaskCreated] = useState(false)
   const [deleting, setDeleting] = useState<Feedback>()
   const list = useQuery<Inbox>({
     queryKey,
@@ -225,6 +232,20 @@ export function View({ projectId }: { projectId: string }) {
         </Button>
       </header>
       <FeedbackEmbed projectId={projectId} />
+      <TaskEditor
+        projectId={projectId}
+        draft={draft}
+        setDraft={setDraft}
+        onSaved={() => setTaskCreated(true)}
+        description={t(
+          'Review the comment and remove private details. The task stays on the board even if you delete the feedback.',
+        )}
+      />
+      {taskCreated && (
+        <p className="text-sm text-muted-foreground" role="status">
+          {t('Task saved to Project tasks. Feedback status is unchanged.')}
+        </p>
+      )}
 
       {list.isPending && <p role="status">{t('Loading feedback…')}</p>}
       {list.error && (
@@ -395,7 +416,7 @@ export function View({ projectId }: { projectId: string }) {
                       {item.comment || t('No comment')}
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-end gap-2">
+                  <div className="flex max-w-sm flex-wrap items-end gap-2">
                     <label className="grid min-w-32 flex-1 gap-1 text-sm">
                       {t('Status')}
                       <select
@@ -420,6 +441,27 @@ export function View({ projectId }: { projectId: string }) {
                         ))}
                       </select>
                     </label>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      type="button"
+                      disabled={busy || list.isFetching}
+                      onClick={() => {
+                        setTaskCreated(false)
+                        setDraft({
+                          fields: {
+                            ...emptyFields,
+                            title: t('Review feedback ({rating}/5)').replace(
+                              '{rating}',
+                              String(item.rating),
+                            ),
+                            description: item.comment,
+                          },
+                        })
+                      }}
+                    >
+                      {t('Create task')}
+                    </Button>
                     <Button
                       variant="outline"
                       size="sm"
