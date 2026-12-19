@@ -6,6 +6,7 @@ use Appwrite\Platform\Modules\Account;
 use Appwrite\Platform\Modules\Advisor;
 use Appwrite\Platform\Modules\Alerts;
 use Appwrite\Platform\Modules\Avatars;
+use Appwrite\Platform\Modules\Chats;
 use Appwrite\Platform\Modules\Console;
 use Appwrite\Platform\Modules\Core;
 use Appwrite\Platform\Modules\Databases;
@@ -75,6 +76,7 @@ class Appwrite extends Platform
         $this->addModule(new Migrations\Module());
         $this->addModule(new Organization\Module());
         $this->addModule(new Project\Module());
+        $this->addModule(new Chats\Module());
         $this->addModule(new ProjectFeedback\Module());
         $this->addModule(new ProjectTasks\Module());
         $this->addModule(new Advisor\Module());

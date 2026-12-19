@@ -80,6 +80,7 @@ import { Route as PublicResetRouteImport } from './routes/_public/reset'
 import { Route as PublicSalesRouteImport } from './routes/_public/sales'
 import { Route as PublicUpgradeRouteImport } from './routes/_public/upgrade'
 import { Route as BlogLlmsDottxtRouteImport } from './routes/blog.llms[.]txt'
+import { Route as ChatProjectIdRouteImport } from './routes/chat.$projectId'
 import { Route as CliInstallDotps1RouteImport } from './routes/cli.install[.]ps1'
 import { Route as CliInstallDotshRouteImport } from './routes/cli.install[.]sh'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
@@ -218,6 +219,7 @@ import { Route as PublicProjectsProjectIdAnalyticsRouteImport } from './routes/_
 import { Route as PublicProjectsProjectIdApiKeysRouteImport } from './routes/_public/projects.$projectId.api-keys'
 import { Route as PublicProjectsProjectIdAppsRouteImport } from './routes/_public/projects.$projectId.apps'
 import { Route as PublicProjectsProjectIdAuthRouteImport } from './routes/_public/projects.$projectId.auth'
+import { Route as PublicProjectsProjectIdChatsRouteImport } from './routes/_public/projects.$projectId.chats'
 import { Route as PublicProjectsProjectIdDatabasesRouteImport } from './routes/_public/projects.$projectId.databases'
 import { Route as PublicProjectsProjectIdExplorerRouteImport } from './routes/_public/projects.$projectId.explorer'
 import { Route as PublicProjectsProjectIdExternalServicesRouteImport } from './routes/_public/projects.$projectId.external-services'
@@ -915,6 +917,11 @@ const PublicUpgradeRoute = PublicUpgradeRouteImport.update({
 const BlogLlmsDottxtRoute = BlogLlmsDottxtRouteImport.update({
   id: '/blog/llms.txt',
   path: '/blog/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatProjectIdRoute = ChatProjectIdRouteImport.update({
+  id: '/chat/$projectId',
+  path: '/chat/$projectId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CliInstallDotps1Route = CliInstallDotps1RouteImport.update({
@@ -1668,6 +1675,12 @@ const PublicProjectsProjectIdAuthRoute =
   PublicProjectsProjectIdAuthRouteImport.update({
     id: '/auth',
     path: '/auth',
+    getParentRoute: () => PublicProjectsProjectIdRoute,
+  } as any)
+const PublicProjectsProjectIdChatsRoute =
+  PublicProjectsProjectIdChatsRouteImport.update({
+    id: '/chats',
+    path: '/chats',
     getParentRoute: () => PublicProjectsProjectIdRoute,
   } as any)
 const PublicProjectsProjectIdDatabasesRoute =
@@ -4043,6 +4056,7 @@ export interface FileRoutesByFullPath {
   '/sales': typeof PublicSalesRoute
   '/upgrade': typeof PublicUpgradeRoute
   '/blog/llms.txt': typeof BlogLlmsDottxtRoute
+  '/chat/$projectId': typeof ChatProjectIdRoute
   '/cli/install.ps1': typeof CliInstallDotps1Route
   '/cli/install.sh': typeof CliInstallDotshRoute
   '/docs/$': typeof DocsSplatRoute
@@ -4177,6 +4191,7 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/api-keys': typeof PublicProjectsProjectIdApiKeysRoute
   '/projects/$projectId/apps': typeof PublicProjectsProjectIdAppsRouteWithChildren
   '/projects/$projectId/auth': typeof PublicProjectsProjectIdAuthRouteWithChildren
+  '/projects/$projectId/chats': typeof PublicProjectsProjectIdChatsRoute
   '/projects/$projectId/databases': typeof PublicProjectsProjectIdDatabasesRouteWithChildren
   '/projects/$projectId/explorer': typeof PublicProjectsProjectIdExplorerRoute
   '/projects/$projectId/external-services': typeof PublicProjectsProjectIdExternalServicesRoute
@@ -4591,6 +4606,7 @@ export interface FileRoutesByTo {
   '/sales': typeof PublicSalesRoute
   '/upgrade': typeof PublicUpgradeRoute
   '/blog/llms.txt': typeof BlogLlmsDottxtRoute
+  '/chat/$projectId': typeof ChatProjectIdRoute
   '/cli/install.ps1': typeof CliInstallDotps1Route
   '/cli/install.sh': typeof CliInstallDotshRoute
   '/docs/$': typeof DocsSplatRoute
@@ -4716,6 +4732,7 @@ export interface FileRoutesByTo {
   '/projects/$projectId/analytics': typeof PublicProjectsProjectIdAnalyticsRouteWithChildren
   '/projects/$projectId/api-keys': typeof PublicProjectsProjectIdApiKeysRoute
   '/projects/$projectId/apps': typeof PublicProjectsProjectIdAppsRouteWithChildren
+  '/projects/$projectId/chats': typeof PublicProjectsProjectIdChatsRoute
   '/projects/$projectId/explorer': typeof PublicProjectsProjectIdExplorerRoute
   '/projects/$projectId/external-services': typeof PublicProjectsProjectIdExternalServicesRoute
   '/projects/$projectId/imagine': typeof PublicProjectsProjectIdImagineRoute
@@ -5092,6 +5109,7 @@ export interface FileRoutesById {
   '/_public/sales': typeof PublicSalesRoute
   '/_public/upgrade': typeof PublicUpgradeRoute
   '/blog/llms.txt': typeof BlogLlmsDottxtRoute
+  '/chat/$projectId': typeof ChatProjectIdRoute
   '/cli/install.ps1': typeof CliInstallDotps1Route
   '/cli/install.sh': typeof CliInstallDotshRoute
   '/docs/$': typeof DocsSplatRoute
@@ -5227,6 +5245,7 @@ export interface FileRoutesById {
   '/_public/projects/$projectId/api-keys': typeof PublicProjectsProjectIdApiKeysRoute
   '/_public/projects/$projectId/apps': typeof PublicProjectsProjectIdAppsRouteWithChildren
   '/_public/projects/$projectId/auth': typeof PublicProjectsProjectIdAuthRouteWithChildren
+  '/_public/projects/$projectId/chats': typeof PublicProjectsProjectIdChatsRoute
   '/_public/projects/$projectId/databases': typeof PublicProjectsProjectIdDatabasesRouteWithChildren
   '/_public/projects/$projectId/explorer': typeof PublicProjectsProjectIdExplorerRoute
   '/_public/projects/$projectId/external-services': typeof PublicProjectsProjectIdExternalServicesRoute
@@ -5647,6 +5666,7 @@ export interface FileRouteTypes {
     | '/sales'
     | '/upgrade'
     | '/blog/llms.txt'
+    | '/chat/$projectId'
     | '/cli/install.ps1'
     | '/cli/install.sh'
     | '/docs/$'
@@ -5781,6 +5801,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/api-keys'
     | '/projects/$projectId/apps'
     | '/projects/$projectId/auth'
+    | '/projects/$projectId/chats'
     | '/projects/$projectId/databases'
     | '/projects/$projectId/explorer'
     | '/projects/$projectId/external-services'
@@ -6195,6 +6216,7 @@ export interface FileRouteTypes {
     | '/sales'
     | '/upgrade'
     | '/blog/llms.txt'
+    | '/chat/$projectId'
     | '/cli/install.ps1'
     | '/cli/install.sh'
     | '/docs/$'
@@ -6320,6 +6342,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/analytics'
     | '/projects/$projectId/api-keys'
     | '/projects/$projectId/apps'
+    | '/projects/$projectId/chats'
     | '/projects/$projectId/explorer'
     | '/projects/$projectId/external-services'
     | '/projects/$projectId/imagine'
@@ -6695,6 +6718,7 @@ export interface FileRouteTypes {
     | '/_public/sales'
     | '/_public/upgrade'
     | '/blog/llms.txt'
+    | '/chat/$projectId'
     | '/cli/install.ps1'
     | '/cli/install.sh'
     | '/docs/$'
@@ -6830,6 +6854,7 @@ export interface FileRouteTypes {
     | '/_public/projects/$projectId/api-keys'
     | '/_public/projects/$projectId/apps'
     | '/_public/projects/$projectId/auth'
+    | '/_public/projects/$projectId/chats'
     | '/_public/projects/$projectId/databases'
     | '/_public/projects/$projectId/explorer'
     | '/_public/projects/$projectId/external-services'
@@ -7212,6 +7237,7 @@ export interface RootRouteChildren {
   ApiOpenapiDotjsonRoute: typeof ApiOpenapiDotjsonRoute
   ApiSchemamapDotxmlRoute: typeof ApiSchemamapDotxmlRoute
   BlogLlmsDottxtRoute: typeof BlogLlmsDottxtRoute
+  ChatProjectIdRoute: typeof ChatProjectIdRoute
   CliInstallDotps1Route: typeof CliInstallDotps1Route
   CliInstallDotshRoute: typeof CliInstallDotshRoute
   DomainsContinueRoute: typeof DomainsContinueRoute
@@ -7740,6 +7766,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/llms.txt'
       fullPath: '/blog/llms.txt'
       preLoaderRoute: typeof BlogLlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat/$projectId': {
+      id: '/chat/$projectId'
+      path: '/chat/$projectId'
+      fullPath: '/chat/$projectId'
+      preLoaderRoute: typeof ChatProjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cli/install.ps1': {
@@ -8706,6 +8739,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/projects/$projectId/auth'
       preLoaderRoute: typeof PublicProjectsProjectIdAuthRouteImport
+      parentRoute: typeof PublicProjectsProjectIdRoute
+    }
+    '/_public/projects/$projectId/chats': {
+      id: '/_public/projects/$projectId/chats'
+      path: '/chats'
+      fullPath: '/projects/$projectId/chats'
+      preLoaderRoute: typeof PublicProjectsProjectIdChatsRouteImport
       parentRoute: typeof PublicProjectsProjectIdRoute
     }
     '/_public/projects/$projectId/databases': {
@@ -13170,6 +13210,7 @@ interface PublicProjectsProjectIdRouteChildren {
   PublicProjectsProjectIdApiKeysRoute: typeof PublicProjectsProjectIdApiKeysRoute
   PublicProjectsProjectIdAppsRoute: typeof PublicProjectsProjectIdAppsRouteWithChildren
   PublicProjectsProjectIdAuthRoute: typeof PublicProjectsProjectIdAuthRouteWithChildren
+  PublicProjectsProjectIdChatsRoute: typeof PublicProjectsProjectIdChatsRoute
   PublicProjectsProjectIdDatabasesRoute: typeof PublicProjectsProjectIdDatabasesRouteWithChildren
   PublicProjectsProjectIdExplorerRoute: typeof PublicProjectsProjectIdExplorerRoute
   PublicProjectsProjectIdExternalServicesRoute: typeof PublicProjectsProjectIdExternalServicesRoute
@@ -13215,6 +13256,7 @@ const PublicProjectsProjectIdRouteChildren: PublicProjectsProjectIdRouteChildren
       PublicProjectsProjectIdAppsRouteWithChildren,
     PublicProjectsProjectIdAuthRoute:
       PublicProjectsProjectIdAuthRouteWithChildren,
+    PublicProjectsProjectIdChatsRoute: PublicProjectsProjectIdChatsRoute,
     PublicProjectsProjectIdDatabasesRoute:
       PublicProjectsProjectIdDatabasesRouteWithChildren,
     PublicProjectsProjectIdExplorerRoute: PublicProjectsProjectIdExplorerRoute,
@@ -13440,6 +13482,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiOpenapiDotjsonRoute: ApiOpenapiDotjsonRoute,
   ApiSchemamapDotxmlRoute: ApiSchemamapDotxmlRoute,
   BlogLlmsDottxtRoute: BlogLlmsDottxtRoute,
+  ChatProjectIdRoute: ChatProjectIdRoute,
   CliInstallDotps1Route: CliInstallDotps1Route,
   CliInstallDotshRoute: CliInstallDotshRoute,
   DomainsContinueRoute: DomainsContinueRoute,

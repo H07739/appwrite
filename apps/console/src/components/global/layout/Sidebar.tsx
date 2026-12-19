@@ -49,6 +49,7 @@ import {
   ListChecks,
   SlidersHorizontal,
   MessageSquareHeart,
+  MessagesSquare,
   Pin,
   PinOff,
   Database,
@@ -193,6 +194,7 @@ const getNavItems = (
   tasksLabel: string,
   configLabel: string,
   feedbackLabel: string,
+  chatsLabel: string,
 ) => {
   const overviewItem: NavItem = {
     id: 'overview',
@@ -275,6 +277,12 @@ const getNavItems = (
           label: externalServicesLabel,
           icon: Workflow,
           path: `/projects/${projectId}/external-services`,
+        },
+        {
+          id: 'chats',
+          label: chatsLabel,
+          icon: MessagesSquare,
+          path: `/projects/${projectId}/chats`,
         },
         {
           id: 'support',
@@ -439,6 +447,7 @@ export function ConsoleSidebar({
   const visitorMapLabel = t('Visitor map')
   const tasksLabel = t('Project tasks')
   const configLabel = t('Remote config')
+  const chatsLabel = t('Chats')
   const feedbackLabel = t('Feedback inbox')
   const accountWithPrefs = account as
     | { prefs?: Record<string, unknown> }
@@ -462,6 +471,7 @@ export function ConsoleSidebar({
     tasksLabel,
     configLabel,
     feedbackLabel,
+    chatsLabel,
   )
 
   const visibleCategories = useMemo(() => {
@@ -474,6 +484,7 @@ export function ConsoleSidebar({
       tasksLabel,
       configLabel,
       feedbackLabel,
+      chatsLabel,
     )
     // Logs leaves "Soon" once runtime logs are on. Cloud only: self-hosted
     // doesn't serve `/v1/logs`.
@@ -536,6 +547,7 @@ export function ConsoleSidebar({
     tasksLabel,
     configLabel,
     feedbackLabel,
+    chatsLabel,
     reviewsEnabled,
     projectData?.parentId,
   ])

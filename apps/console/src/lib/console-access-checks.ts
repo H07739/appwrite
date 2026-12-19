@@ -351,6 +351,7 @@ export function canSeeProjectNavItem(
   if (!features.orgRoles) return true
   switch (itemId) {
     case 'remote-config':
+    case 'chats':
     case 'project-feedback':
     case 'project-tasks':
       return access.canWriteProjects && access.canSeeProjects

@@ -2,14 +2,6 @@
 
 namespace Appwrite\Platform\Workers;
 
-use Appwrite\Platform\Modules\Support\SupportRoster;
-use Appwrite\Platform\Modules\ExternalServices\ContractCatalog;
-use Appwrite\Platform\Modules\ExternalServices\EndpointStore;
-use Appwrite\Platform\Modules\ExternalServices\SectionStore;
-use Appwrite\Platform\Modules\ProjectFeedback\Inbox as FeedbackInbox;
-use Appwrite\Platform\Modules\ProjectTasks\TaskStore;
-use Appwrite\Platform\Modules\RemoteConfig\EntryStore as RemoteConfigStore;
-use Appwrite\Platform\Modules\Support\SupportStore;
 use Appwrite\Alert\Monitors;
 use Appwrite\Bus\Events\RuleDeleted;
 use Appwrite\Deletes\Identities;
@@ -25,8 +17,18 @@ use Appwrite\Event\Realtime;
 use Appwrite\Execution\Store;
 use Appwrite\Extend\Exception;
 use Appwrite\Logs\Logs;
-use Appwrite\Network\SpaceshipDnsConnection;
 use Appwrite\Messaging\Adapter\Mqtt;
+use Appwrite\Network\SpaceshipDnsConnection;
+use Appwrite\Platform\Modules\Chats\Chat;
+use Appwrite\Platform\Modules\Chats\Settings as ChatSettings;
+use Appwrite\Platform\Modules\ExternalServices\ContractCatalog;
+use Appwrite\Platform\Modules\ExternalServices\EndpointStore;
+use Appwrite\Platform\Modules\ExternalServices\SectionStore;
+use Appwrite\Platform\Modules\ProjectFeedback\Inbox as FeedbackInbox;
+use Appwrite\Platform\Modules\ProjectTasks\TaskStore;
+use Appwrite\Platform\Modules\RemoteConfig\EntryStore as RemoteConfigStore;
+use Appwrite\Platform\Modules\Support\SupportRoster;
+use Appwrite\Platform\Modules\Support\SupportStore;
 use Appwrite\Platform\Modules\Videos\Base as VideosBase;
 use Appwrite\Presences\State as PresenceState;
 use Appwrite\Storage\Uploads;
@@ -1375,6 +1377,8 @@ class Deletes extends Action
         EndpointStore::deleteProject($dbForPlatform, (string) $document->getSequence());
         ContractCatalog::deleteProject($dbForPlatform, (string) $document->getSequence());
         SectionStore::deleteProject($dbForPlatform, (string) $document->getSequence());
+        ChatSettings::deleteProject($dbForPlatform, (string) $projectInternalId);
+        Chat::deleteProject($dbForPlatform, (string) $projectInternalId);
         FeedbackInbox::deleteProject($dbForPlatform, (string) $projectInternalId);
         TaskStore::deleteProject($dbForPlatform, (string) $projectInternalId);
         RemoteConfigStore::deleteProject($dbForPlatform, (string) $projectInternalId);

@@ -1,3 +1,4 @@
+import { CHATS_API_ID } from './chats-spec'
 import type {
   ApiExplorerProductGroupDefinition,
   ApiExplorerService,
@@ -33,6 +34,7 @@ export const API_SERVICE_ORDER = [
   'functions',
   EXTERNAL_SERVICES_API_ID,
   'messaging',
+  CHATS_API_ID,
   CALL_CENTER_API_ID,
   VISITOR_MAP_API_ID,
   PROJECT_TASKS_API_ID,
@@ -136,7 +138,7 @@ export const API_EXPLORER_PRODUCT_GROUPS: ApiExplorerProductGroupDefinition[] =
     {
       id: 'messaging',
       label: 'Messaging',
-      services: ['messaging', CALL_CENTER_API_ID],
+      services: ['messaging', CHATS_API_ID, CALL_CENTER_API_ID],
     },
     {
       id: 'platform',
@@ -172,6 +174,7 @@ export const PROJECT_API_EXPLORER_BASE_ALLOWED_SERVICES: readonly string[] = [
   'functions',
   EXTERNAL_SERVICES_API_ID,
   'messaging',
+  CHATS_API_ID,
   CALL_CENTER_API_ID,
   VISITOR_MAP_API_ID,
   PROJECT_TASKS_API_ID,
@@ -243,6 +246,7 @@ export const API_SERVICE_LABELS: Record<string, string> = {
   [VISITOR_MAP_API_ID]: 'Visitor map',
   [PROJECT_TASKS_API_ID]: 'Project tasks',
   [REMOTE_CONFIG_API_ID]: 'Remote config',
+  [CHATS_API_ID]: 'Chats',
   [PROJECT_FEEDBACK_API_ID]: 'Feedback inbox',
   [GITHUB_SETUP_API_ID]: 'GitHub setup',
   [ORGANIZATION_DNS_API_ID]: 'Organization DNS',

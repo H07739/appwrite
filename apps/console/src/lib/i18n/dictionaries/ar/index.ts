@@ -1,3 +1,4 @@
+import { chatStrings } from './chats'
 import { signInArabicMessages } from '@/lib/i18n/messages/sign-in-ar'
 import { arSitesDictionary } from './sites'
 import { arCampaignsDictionary } from './campaigns'
@@ -42,4 +43,5 @@ export const arDictionary: Record<string, string> = {
   ...arEnterpriseDictionary,
   ...arAdditionalDictionary,
   ...signInArabicMessages,
+  ...chatStrings,
 }

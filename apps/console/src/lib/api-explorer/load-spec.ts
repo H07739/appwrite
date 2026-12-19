@@ -1,3 +1,4 @@
+import { addChatsToSpec } from './chats-spec'
 import type { ApiSpecPlatform, OpenApiSpec, ParsedApiSpec } from './types'
 import { parseOpenApiSpec } from './parse-spec'
 import { addExternalServicesToSpec } from './external-services-spec'
@@ -30,13 +31,15 @@ export async function loadRawApiSpec(
 
   const loader = specLoaders[platform]
   const module = await loader()
-  const spec = addProjectFeedbackToSpec(
-    addRemoteConfigToSpec(
-      addProjectTasksToSpec(
-        addOrganizationDnsToSpec(
-          addVisitorMapToSpec(
-            addGitHubSetupToSpec(
-              addCallCenterToSpec(addExternalServicesToSpec(module.default)),
+  const spec = addChatsToSpec(
+    addProjectFeedbackToSpec(
+      addRemoteConfigToSpec(
+        addProjectTasksToSpec(
+          addOrganizationDnsToSpec(
+            addVisitorMapToSpec(
+              addGitHubSetupToSpec(
+                addCallCenterToSpec(addExternalServicesToSpec(module.default)),
+              ),
             ),
           ),
         ),
