@@ -199,6 +199,9 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const jaProjectMiscDictionary: Record<string, string> = {
+  'WebSocket endpoint': 'WebSocket エンドポイント',
+  'Use WebSocket for live events and REST to send messages and fetch history. Omit roomId to follow all your conversations. Call stop() on sign-out.':
+    'リアルタイムのイベントは WebSocket で受信し、メッセージの送信や履歴の取得には REST を使用します。すべての会話を購読するには roomId を省略してください。サインアウト時に stop() を呼び出してください。',
   'Generate QR code': 'QR コードを生成',
   'Generating QR code…': 'QR コードを生成中…',
   'Generate a QR code, then scan it with WhatsApp on your phone.': 'QR コードを生成し、スマートフォンの WhatsApp でスキャンしてください。',

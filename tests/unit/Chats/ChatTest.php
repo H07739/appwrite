@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Tests\Unit\Chats;
 
 use Appwrite\Extend\Exception;
+use Appwrite\Messaging\Adapter\Realtime;
 use Appwrite\Platform\Modules\Chats\Chat;
+use Appwrite\Platform\Modules\Chats\ChatEvents;
 use PHPUnit\Framework\TestCase;
 use Utopia\Database\Collection;
 use Utopia\Database\Database;
@@ -21,6 +23,56 @@ final class ChatTest extends TestCase
     private const ALICE = ['id' => 'alice', 'name' => 'Alice', 'key' => '101'];
     private const BOB = ['id' => 'bob', 'name' => 'Bob', 'key' => '202'];
     private const CHRIS = ['id' => 'chris', 'name' => 'Chris', 'key' => '303'];
+
+    public function test_realtime_events_are_private_and_only_committed_changes_are_published(): void
+    {
+        $realtime = new class () extends Realtime {
+            public array $events = [];
+
+            public function send(string $projectId, array $payload, array $events, array $channels, array $roles, array $options = []): void
+            {
+                $this->events[] = [
+                    'project' => $projectId,
+                    'roles' => $roles,
+                    'data' => compact('events', 'channels', 'payload'),
+                    ...$options,
+                ];
+            }
+        };
+        $events = new ChatEvents(new Document(['$id' => 'demo', '$sequence' => '1']), $realtime);
+        $db = new ChatDatabase();
+        $alice = new Chat($db, '1', 'app', self::ALICE, $events);
+        $bob = new Chat($db, '1', 'app', self::BOB, $events);
+        $room = $alice->create('direct', '', [self::BOB])['id'];
+        $bob->create('direct', '', [self::ALICE]);
+        $message = $alice->send($room, 'Hello', '', 'retry');
+        $alice->send($room, 'Hello', '', 'retry');
+        $bob->update($room, 'star', $message['id']);
+        $bob->update($room, 'mute', '1');
+        $bob->update($room, 'read', $message['id']);
+        $bob->update($room, 'read', $message['id']);
+        self::assertSame([['room.created'], ['message.created'], ['message.read']], array_column(array_column($realtime->events, 'data'), 'events'));
+        $event = $realtime->events[1];
+        self::assertSame(['roomId' => $room, 'actorId' => 'alice', 'message' => $message], $event['data']['payload']);
+        self::assertSame(['chats', 'chats.'.$room], $event['data']['channels']);
+        self::assertArrayNotHasKey('chatAudience', $event['data']);
+
+        foreach ([1 => '1:202', 2 => '1:999', 3 => '2:202', 4 => null] as $id => $identity) {
+            $realtime->subscribe('demo', $id, 'all', ['user:bob'], ['chats'], [], 'bob');
+            $realtime->connections[$id]['chatIdentity'] = $identity;
+            $realtime->subscribe('demo', $id, 'one', ['user:bob'], ['chats.'.$room]);
+        }
+        $realtime->subscribe('demo', 5, 'all', ['user:chris'], ['chats'], [], 'chris');
+        $realtime->connections[5]['chatIdentity'] = '1:303';
+        self::assertSame([1 => ['all', 'one']], array_map(array_keys(...), $realtime->getSubscribers($event)));
+        unset($event['chatAudience']);
+        self::assertSame([], $realtime->getSubscribers($event));
+
+        $group = $alice->create('group', 'Demo', [self::BOB, self::CHRIS])['id'];
+        $bob->update($group, 'leave', '1');
+        $alice->send($group, 'After leaving', '', 'next');
+        self::assertSame([5], array_keys($realtime->getSubscribers(end($realtime->events))));
+    }
 
     public function test_direct_room_is_idempotent_and_project_space_and_actor_are_isolated(): void
     {

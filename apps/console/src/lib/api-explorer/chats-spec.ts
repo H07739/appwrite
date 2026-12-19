@@ -194,7 +194,7 @@ export function addChatsToSpec(spec: OpenApiSpec): OpenApiSpec {
         get: operation(
           'listChatRooms',
           'List conversations',
-          'List conversations for the signed-in account. When more is true, use the last room ID to request the next page.',
+          'List conversations for the signed-in account. For live updates connect to wss://HOST/v1/realtime?project=PROJECT_ID with a project session. After connected, send {"type":"subscribe","data":[{"subscriptionId":"chat","channels":["chats"]}]}. With a user JWT, send {"type":"authentication","data":{"jwt":"USER_JWT"}} first and wait for authentication success. Use chats.ROOM_ID to listen to one room. Read data.events[0] and data.payload from event frames. When more is true, use the last room ID to request the next page.',
           'Conversations',
           object({ rooms: array(room), more: boolean }),
           [cursor('Last room ID from the previous page.')],
@@ -260,7 +260,7 @@ export function addChatsToSpec(spec: OpenApiSpec): OpenApiSpec {
         get: operation(
           'listChatMessages',
           'List messages',
-          'Read up to 40 messages in chronological order. Use cursor for older history or after for newer messages. When more is true, continue with the first ID for older history or the last ID for newer messages. The after parameter returns new messages only. Reload history for edits, reactions and deletions. Use view=starred without pagination to see your private stars, newest star first.',
+          'Subscribe to chats.ROOM_ID over Appwrite Realtime WebSocket for message.created, message.updated, message.deleted, message.reaction, message.read and user.typing. On reconnect, recover missing messages with after. Read up to 40 messages in chronological order. Use cursor for older history or after for newer messages. When more is true, continue with the first ID for older history or the last ID for newer messages. The after parameter returns new messages only. Reload history for edits, reactions and deletions. Use view=starred without pagination to see your private stars, newest star first.',
           'Messages',
           object({ room, messages: array(message), more: boolean }),
           [
@@ -347,6 +347,16 @@ export function addChatsToSpec(spec: OpenApiSpec): OpenApiSpec {
   }
 }
 
+export function chatWebSocketUrl(endpoint: string, projectId: string) {
+  const url = new URL(endpoint)
+  url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:'
+  url.pathname = url.pathname.replace(/\/+$/, '') + '/realtime'
+  url.search = new URLSearchParams({ project: projectId }).toString()
+  url.hash = ''
+  url.username = url.password = ''
+  return url.href
+}
+
 // Export the app-facing subset of the same operations displayed by Playground.
 // Never bundle Console capabilities, session values or credentials in this file.
 export function chatOpenApi(endpoint: string, projectId: string) {
@@ -390,7 +400,30 @@ export function chatOpenApi(endpoint: string, projectId: string) {
   }
   return {
     openapi: '3.0.3',
-    info: { title: 'Appwrite Chat API', version: '1.0.0' },
+    info: { title: 'Appwrite Chat API', version: '1.1.0' },
+    'x-appwrite-realtime': {
+      url: chatWebSocketUrl(endpoint, projectId),
+      authentication:
+        'Use a project session cookie or send the authentication frame after connected and wait for success before subscribing.',
+      authenticate: { type: 'authentication', data: { jwt: 'USER_JWT' } },
+      subscribe: {
+        type: 'subscribe',
+        data: [{ subscriptionId: 'chat', channels: ['chats'] }],
+      },
+      channels: ['chats', 'chats.{roomId}'],
+      events: [
+        'room.created',
+        'message.created',
+        'message.updated',
+        'message.deleted',
+        'message.reaction',
+        'message.read',
+        'user.typing',
+        'member.left',
+      ],
+      delivery:
+        'Read data.events[0] and data.payload (roomId, actorId and event fields). Subscribe before fetching history. Deduplicate by message.id and use after to catch up on reconnect.',
+    },
     servers: [{ url: api.origin + api.pathname.replace(/\/+$/, '') }],
     components: {
       securitySchemes: {

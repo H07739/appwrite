@@ -222,7 +222,7 @@ class Realtime extends MessagingAdapter
 
         // Recorded once by the connection handler or a presence write; every later (re)subscribe
         // keeps it, so a `subscribe` message after a presence message never drops the hold stash.
-        foreach (['authorization', 'sessionId', 'impersonatedUserId', 'impersonator', 'admin', 'expire', 'jwtExpire', 'presence', 'limits', 'closing'] as $key) {
+        foreach (['authorization', 'sessionId', 'chatIdentity', 'impersonatedUserId', 'impersonator', 'admin', 'expire', 'jwtExpire', 'presence', 'limits', 'closing'] as $key) {
             if (\array_key_exists($key, $existing)) {
                 $entry[$key] = $existing[$key];
             }
@@ -653,6 +653,8 @@ class Realtime extends MessagingAdapter
             'roles' => $roles,
             'permissionsChanged' => $permissionsChanged,
             'userId' => $userId,
+            // Internal routing only. Never put the audience inside the wire data.
+            ...(isset($options['chatAudience']) ? ['chatAudience' => $options['chatAudience']] : []),
             'data' => [
                 'events' => $events,
                 'channels' => $channels,
@@ -711,6 +713,13 @@ class Realtime extends MessagingAdapter
                 foreach ($subscriptionsByChannel[$channel] as $id => $subscriptions) {
                     if ($this->isClosing($id)) {
                         continue;
+                    }
+
+                    if ($channel === 'chats' || str_starts_with((string) $channel, 'chats.')) {
+                        $identity = $this->connections[$id]['chatIdentity'] ?? null;
+                        if (!$identity || $identity !== ($event['chatAudience'][$role] ?? null)) {
+                            continue;
+                        }
                     }
 
                     $matched = [];

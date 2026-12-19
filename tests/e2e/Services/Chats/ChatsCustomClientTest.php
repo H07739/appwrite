@@ -8,6 +8,7 @@ use Tests\E2E\Client;
 use Tests\E2E\Scopes\ProjectCustom;
 use Tests\E2E\Scopes\Scope;
 use Tests\E2E\Scopes\SideClient;
+use WebSocket\Client as WebSocketClient;
 
 final class ChatsCustomClientTest extends Scope
 {
@@ -66,7 +67,30 @@ final class ChatsCustomClientTest extends Scope
             $this->request(Client::METHOD_GET, $messages, $staff, [], 401);
             $this->request(Client::METHOD_GET, $messages, $eve, [], 404);
             $body = ['clientId' => 'retry', 'text' => 'أهلاً'];
-            $sent = $this->request(Client::METHOD_POST, $messages, $jwt, $body);
+            $socket = new WebSocketClient('ws://appwrite.test/v1/realtime?project='.rawurlencode($project), [
+                'headers' => ['origin' => 'http://localhost'],
+                'timeout' => 5,
+            ]);
+            try {
+                $next = static fn (): array => json_decode($socket->receive(), true, flags: JSON_THROW_ON_ERROR);
+                $send = static fn (string $type, array $data) => $socket->send(json_encode(compact('type', 'data'), JSON_THROW_ON_ERROR));
+                self::assertSame('connected', $next()['type']);
+                $send('authentication', ['jwt' => $token['body']['jwt']]);
+                self::assertTrue($next()['data']['success']);
+                $send('subscribe', [['subscriptionId' => 'chat', 'channels' => ['chats.'.$dm['id']]]]);
+                self::assertTrue($next()['data']['success']);
+                $sent = $this->request(Client::METHOD_POST, $messages, $jwt, $body);
+                $event = $next();
+                self::assertSame('event', $event['type']);
+                self::assertSame(['chat'], $event['data']['subscriptions']);
+                self::assertSame(['message.created'], $event['data']['events']);
+                self::assertSame($dm['id'], $event['data']['payload']['roomId']);
+                self::assertSame($sent['id'], $event['data']['payload']['message']['id']);
+                self::assertSame($body['text'], $event['data']['payload']['message']['text']);
+                self::assertArrayNotHasKey('chatAudience', $event['data']);
+            } finally {
+                $socket->close();
+            }
             self::assertSame($sent['id'], $this->request(Client::METHOD_POST, $messages, $alice, $body)['id']);
             self::assertSame(1, $this->request(Client::METHOD_GET, $messages, $bob)['room']['unread']);
             $reply = $this->request(Client::METHOD_POST, $messages, $bob, [

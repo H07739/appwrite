@@ -107,7 +107,9 @@ class Handler
             }
 
             $this->enter('tail');
-            $this->tail($event);
+            if (!isset($event['chatAudience'])) {
+                $this->tail($event);
+            }
         } catch (\Throwable $th) {
             $error = $th;
             try {
@@ -323,6 +325,7 @@ class Handler
         $impersonator = $realtime->connections[$connection]['impersonator'] ?? null;
         $presence = $realtime->connections[$connection]['presence'] ?? null;
         $jwtExpire = $realtime->connections[$connection]['jwtExpire'] ?? null;
+        $chatIdentity = $realtime->connections[$connection]['chatIdentity'] ?? null;
         $limits = $realtime->connections[$connection]['limits'] ?? null;
         // Re-read, as extending the session moves it; impersonated connections keep theirs.
         $expire = $sessionId !== null
@@ -363,6 +366,7 @@ class Handler
             $realtime->connections[$connection]['sessionId'] = $sessionId;
             $realtime->connections[$connection]['expire'] = $expire;
             $realtime->connections[$connection]['jwtExpire'] = $jwtExpire;
+            $realtime->connections[$connection]['chatIdentity'] = $chatIdentity;
             // Kept, or closing the socket later cannot release this worker's presence count.
             if ($presence !== null) {
                 $realtime->connections[$connection]['presence'] = $presence;
@@ -636,7 +640,9 @@ class Handler
             Console::log("[Debug][Worker {$this->workerId}] Receivers: " . \count($receivers));
             Console::log("[Debug][Worker {$this->workerId}] Connection IDs: " . \json_encode(\array_keys($receivers)));
             Console::log("[Debug][Worker {$this->workerId}] Matched: " . \json_encode(\array_values($receivers)));
-            Console::log("[Debug][Worker {$this->workerId}] Event: " . $payload);
+            if (!isset($event['chatAudience'])) {
+                Console::log("[Debug][Worker {$this->workerId}] Event: " . $payload);
+            }
         }
 
         $total = 0;

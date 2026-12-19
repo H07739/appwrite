@@ -191,3 +191,15 @@ test('exports seven project user operations without admin routes or credentials'
     'project-one',
   )
 })
+
+test('documents private realtime channels without putting credentials in the URL', () => {
+  const api = chatOpenApi('https://example.com/v1/?debug=private', 'demo')
+  const realtime = api['x-appwrite-realtime']
+  expect(realtime.url).toBe('wss://example.com/v1/realtime?project=demo')
+  expect(realtime.channels).toEqual(['chats', 'chats.{roomId}'])
+  expect(realtime.events).toContain('message.created')
+  expect(api.paths['/chats'].get.description).toContain('wss://')
+  expect(api.paths['/chats/{roomId}/messages'].get.description).toContain(
+    'chats.ROOM_ID',
+  )
+})

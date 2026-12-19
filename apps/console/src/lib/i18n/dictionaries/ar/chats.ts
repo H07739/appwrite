@@ -10,6 +10,9 @@ export const chatStrings: Record<string, string> = {
   'Only signed-in project users can participate. Pausing stops access and preserves existing messages.':
     'تقتصر المشاركة على مستخدمي المشروع المسجّلين. يوقف التعطيل الوصول إلى المحادثات مع الاحتفاظ بالرسائل.',
   'Connect your application': 'ربط تطبيقك',
+  'WebSocket endpoint': 'رابط الاتصال اللحظي WebSocket',
+  'Use WebSocket for live events and REST to send messages and fetch history. Omit roomId to follow all your conversations. Call stop() on sign-out.':
+    'استقبل الأحداث فورًا عبر WebSocket، واستخدم REST لإرسال الرسائل وجلب السجل. لمتابعة جميع محادثاتك احذف roomId من خيارات الاشتراك. عند تسجيل الخروج استدعِ stop().',
   'Chat endpoint': 'رابط واجهة المحادثات',
   'Integration example': 'مثال على الربط',
   'Download OpenAPI': 'تنزيل OpenAPI',

@@ -4,6 +4,7 @@ namespace Appwrite\Realtime\Message\Handlers;
 
 use Appwrite\Extend\Exception;
 use Appwrite\Messaging\Adapter\Realtime;
+use Appwrite\Platform\Modules\Chats\ChatEvents;
 use Appwrite\Realtime\EventTailRegistry;
 use Appwrite\Realtime\Message\Dispatcher;
 use Appwrite\Realtime\Message\Validators\SubscribePayload as SubscribePayloadValidator;
@@ -84,6 +85,13 @@ class Subscribe extends Action
                 'queries' => $convertedQueries,
             ];
         }
+
+        ChatEvents::authorize(
+            array_merge(...array_column($parsedPayloads, 'convertedChannels')),
+            $realtime->connections[$connectionId]['chatIdentity'] ?? null,
+            $project,
+            $dbForConsole,
+        );
 
         // Console live event tail: authorize every `console.tail.<projectId>` channel
         // FIRST — before any subscription state is mutated — so a batch mixing authorized

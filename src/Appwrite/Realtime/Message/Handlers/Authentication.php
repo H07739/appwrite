@@ -2,11 +2,15 @@
 
 namespace Appwrite\Realtime\Message\Handlers;
 
+use Ahc\Jwt\JWTException;
+use Appwrite\Auth\EncryptionKey;
 use Appwrite\Event\Event as QueueEvent;
 use Appwrite\Event\Publisher\Usage as UsagePublisher;
 use Appwrite\Event\Realtime as QueueRealtime;
 use Appwrite\Extend\Exception;
 use Appwrite\Messaging\Adapter\Realtime;
+use Appwrite\Platform\Modules\Chats\ChatEvents;
+use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\Presences\State as PresenceState;
 use Appwrite\Realtime\EventTailRegistry;
 use Appwrite\Realtime\Message\Dispatcher;
@@ -31,7 +35,8 @@ class Authentication extends Action
         $this
             ->desc('Authenticate the connection with a session token')
             ->label(Dispatcher::LABEL_MESSAGE_TYPE, 'authentication')
-            ->param('session', '', new Text(2048), 'Encoded session token')
+            ->param('session', '', new Text(2048), 'Encoded session token', true)
+            ->param('jwt', '', new Text(4096), 'Session-bound project Account JWT', true)
             ->inject('connectionId')
             ->inject('realtime')
             ->inject('database')
@@ -52,6 +57,7 @@ class Authentication extends Action
      */
     public function action(
         string $session,
+        string $jwt,
         int $connectionId,
         Realtime $realtime,
         Database $database,
@@ -66,9 +72,33 @@ class Authentication extends Action
         EventTailRegistry $eventTailRegistry,
     ): array {
         $store = new Store();
-        $store->decode($session);
-
-        $userId = $store->getProperty('id', '');
+        $jwtExpire = null;
+        $projectId = $realtime->connections[$connectionId]['projectId'] ?? null;
+        if ($jwt !== '') {
+            // Browser WebSocket clients cannot set X-Appwrite-JWT. Accept a
+            // project Account JWT in the first frame without putting it in URLs.
+            if ($session !== '' || !$projectId || $projectId === 'console' || $project?->getId() !== $projectId) {
+                throw new Exception(Exception::USER_UNAUTHORIZED);
+            }
+            try {
+                $claims = EncryptionKey::decode($jwt);
+            } catch (JWTException) {
+                throw new Exception(Exception::USER_JWT_INVALID);
+            }
+            $userId = $claims['userId'] ?? null;
+            $jwtExpire = $claims['exp'] ?? null;
+            if (($claims['projectId'] ?? null) !== $projectId || !is_string($userId) || $userId === ''
+                || !is_string($claims['sessionId'] ?? null) || $claims['sessionId'] === ''
+                || !is_int($jwtExpire) || $jwtExpire <= time() || SupportRoster::isAgentAccount($userId)) {
+                throw new Exception(Exception::USER_JWT_INVALID);
+            }
+        } else {
+            if ($session === '') {
+                throw new Exception(Exception::REALTIME_MESSAGE_FORMAT_INVALID, 'Payload is not valid. Session is required');
+            }
+            $store->decode($session);
+            $userId = $store->getProperty('id', '');
+        }
         if ($userId !== '') {
             $database->purgeCachedDocument('users', $userId);
         }
@@ -82,8 +112,6 @@ class Authentication extends Action
 
         $authorization = $realtime->connections[$connectionId]['authorization'] ?? null;
         $impersonatedUserId = $realtime->connections[$connectionId]['impersonatedUserId'] ?? null;
-        $projectId = $realtime->connections[$connectionId]['projectId'] ?? null;
-
         $invalidatedAt = null;
 
         if ($projectId !== null && $projectId !== '') {
@@ -96,7 +124,14 @@ class Authentication extends Action
             $invalidatedAt = $invalidatedAtProject->getAttribute('auths', [])['sessionsInvalidatedAt'] ?? null;
         }
 
-        $sessionId = $user->sessionVerify($store->getProperty('secret', ''), $proofForToken, $invalidatedAt);
+        if ($jwt !== '') {
+            $sessionId = $claims['sessionId'];
+            if ($user->isEmpty() || !$user->sessionActive($sessionId, $invalidatedAt) || $jwtExpire <= time()) {
+                throw new Exception(Exception::USER_JWT_INVALID);
+            }
+        } else {
+            $sessionId = $user->sessionVerify($store->getProperty('secret', ''), $proofForToken, $invalidatedAt);
+        }
 
         if (empty($user->getId()) || $sessionId === false) {
             throw new Exception(Exception::REALTIME_MESSAGE_FORMAT_INVALID, 'Session is not valid.');
@@ -173,8 +208,8 @@ class Authentication extends Action
             $realtime->connections[$connectionId]['impersonatedUserId'] = $impersonatedUserId;
             $realtime->connections[$connectionId]['sessionId'] = $sessionId;
             $realtime->connections[$connectionId]['expire'] = $user->getSessionExpiry($sessionId);
-            // Now authenticated by this session, not by any JWT it was opened with.
-            $realtime->connections[$connectionId]['jwtExpire'] = null;
+            $realtime->connections[$connectionId]['jwtExpire'] = $jwtExpire;
+            $realtime->connections[$connectionId]['chatIdentity'] = ChatEvents::identity($project, $user, $sessionId);
         }
         if ($limits !== null) {
             $realtime->connections[$connectionId]['limits'] = $limits;

@@ -9,6 +9,7 @@ use Appwrite\Event\Realtime as QueueRealtime;
 use Appwrite\Extend\Exception;
 use Appwrite\Extend\Exception as AppwriteException;
 use Appwrite\Messaging\Adapter\Realtime;
+use Appwrite\Platform\Modules\Chats\ChatEvents;
 use Appwrite\Presences\State as PresenceState;
 use Appwrite\PubSub\Adapter\Pool as PubSubPool;
 use Appwrite\Realtime\Event\Handler as EventHandler;
@@ -1039,6 +1040,12 @@ $server->onOpen(function (int $connection, SwooleRequest $request) use ($server,
             }
         }
 
+        $chatIdentity = $admin === null && $impersonator === null
+            ? ChatEvents::identity($project, $targetUser, $sessionId)
+            : null;
+        if ($requestedChannels !== []) {
+            ChatEvents::authorize($requestedChannels, $chatIdentity, $project, getConsoleDB());
+        }
         $channels = Realtime::convertChannels($requestedChannels, $subscriberId);
         $channelCount = \count($channels);
 
@@ -1085,6 +1092,7 @@ $server->onOpen(function (int $connection, SwooleRequest $request) use ($server,
             $realtime->connections[$connection]['authorization'] = $authorization;
             $realtime->connections[$connection]['impersonatedUserId'] = $impersonatorUser->isEmpty() ? null : $targetUser->getId();
             $realtime->connections[$connection]['sessionId'] = $sessionId;
+            $realtime->connections[$connection]['chatIdentity'] = $chatIdentity;
             $realtime->connections[$connection]['impersonator'] = $impersonator;
             $realtime->connections[$connection]['admin'] = $admin;
             $realtime->connections[$connection]['expire'] = $expire;
@@ -1159,6 +1167,7 @@ $server->onOpen(function (int $connection, SwooleRequest $request) use ($server,
         $realtime->connections[$connection]['authorization'] = $authorization;
         $realtime->connections[$connection]['impersonatedUserId'] = $impersonatorUser->isEmpty() ? null : $targetUser->getId();
         $realtime->connections[$connection]['sessionId'] = $sessionId;
+        $realtime->connections[$connection]['chatIdentity'] = $chatIdentity;
         $realtime->connections[$connection]['impersonator'] = $impersonator;
         $realtime->connections[$connection]['admin'] = $admin;
         $realtime->connections[$connection]['expire'] = $expire;

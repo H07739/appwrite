@@ -200,6 +200,9 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const heProjectMiscDictionary: Record<string, string> = {
+  'WebSocket endpoint': 'נקודת קצה של WebSocket',
+  'Use WebSocket for live events and REST to send messages and fetch history. Omit roomId to follow all your conversations. Call stop() on sign-out.':
+    'השתמשו ב-WebSocket לקבלת אירועים בזמן אמת וב-REST לשליחת הודעות ולטעינת ההיסטוריה. כדי לעקוב אחרי כל השיחות שלכם, השמיטו את roomId. ביציאה מהחשבון קראו לפונקציה stop().',
   'Generate QR code': 'יצירת קוד QR',
   'Generating QR code…': 'יוצר קוד QR…',
   'Generate a QR code, then scan it with WhatsApp on your phone.': 'צרו קוד QR וסרקו אותו ב-WhatsApp בטלפון.',

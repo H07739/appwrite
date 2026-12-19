@@ -4,6 +4,7 @@ namespace Appwrite\Platform\Modules\Chats;
 
 use Appwrite\Auth\Key;
 use Appwrite\Extend\Exception;
+use Appwrite\Messaging\Adapter\Realtime;
 use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\Utopia\Database\Documents\User;
 use Appwrite\Utopia\Request;
@@ -78,6 +79,7 @@ final class Access
             (string) $this->project->getSequence(),
             'app',
             self::person($this->user),
+            new ChatEvents($this->project, new Realtime()),
         );
     }
 

@@ -27,7 +27,7 @@ final class Chat
     private const PAGE_SIZE = 40;
     private const TYPING_SECONDS = 8;
 
-    public function __construct(private Database $db, private string $project, private string $space, private array $me)
+    public function __construct(private Database $db, private string $project, private string $space, private array $me, private ?ChatEvents $events = null)
     {
     }
 
@@ -103,11 +103,11 @@ final class Chat
         }
 
         return $this->db->getAuthorization()->skip(function () use ($id, $kind, $title, $members): array {
-            $save = fn (): Document => $this->db->withTransaction(function () use ($id, $kind, $title, $members): Document {
+            $save = fn (): array => $this->db->withTransaction(function () use ($id, $kind, $title, $members): array {
                 if ($kind === 'direct') {
                     $existing = $this->get(self::ROOMS, $id, true);
                     if ($this->canAccess($existing, self::unpack($existing, 'members'))) {
-                        return $existing;
+                        return [$existing, false];
                     }
                 }
 
@@ -133,20 +133,25 @@ final class Chat
                 }
                 $this->db->createDocuments(self::MEMBERSHIPS, $memberships);
 
-                return $room;
+                return [$room, true];
             });
             try {
                 try {
-                    $room = $save();
+                    [$room, $created] = $save();
                 } catch (NotFound) {
                     $this->prepare();
-                    $room = $save();
+                    [$room, $created] = $save();
                 }
             } catch (Duplicate $error) {
                 if ($kind !== 'direct') {
                     throw $error;
                 }
                 $room = $this->requireRoom($id);
+                $created = false;
+            }
+
+            if ($created) {
+                $this->notify('room.created', $id, $members, ['kind' => $kind]);
             }
 
             return $this->presentRoom($room);
@@ -213,13 +218,13 @@ final class Chat
         $actor = self::memberKey($this->me['key']);
         $id = $clientId === '' ? Id::unique() : $this->scopedId('message', $roomId, $this->me['key'], $clientId);
 
-        return $this->write(function () use ($roomId, $text, $replyTo, $clientId, $id, $actor): array {
+        [$result, $audience] = $this->write(function () use ($roomId, $text, $replyTo, $clientId, $id, $actor): array {
             $room = $this->requireRoom($roomId, true);
             $members = self::unpack($room, 'members');
             if ($clientId !== '') {
                 $existing = $this->message($roomId, $id);
                 if (! $existing->isEmpty()) {
-                    return self::presentMessage($existing, $members);
+                    return [self::presentMessage($existing, $members), []];
                 }
             }
             self::allowInteraction($members);
@@ -265,8 +270,12 @@ final class Chat
                 'lastMessage' => $id,
             ]));
 
-            return self::presentMessage($saved, $members);
+            return [self::presentMessage($saved, $members), $members];
         });
+
+        $this->notify('message.created', $roomId, $audience, ['message' => $result]);
+
+        return $result;
     }
 
     public function change(string $roomId, string $messageId, string $action, string $value, int $revision): array
@@ -278,7 +287,7 @@ final class Chat
             throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Choose a supported reaction.');
         }
 
-        return $this->write(function () use ($roomId, $messageId, $action, $value, $revision): array {
+        [$result, $audience] = $this->write(function () use ($roomId, $messageId, $action, $value, $revision): array {
             $room = $this->requireRoom($roomId, true);
             $members = self::unpack($room, 'members');
             $message = $this->message($roomId, $messageId);
@@ -312,8 +321,17 @@ final class Chat
                 $this->db->updateDocument(self::ROOMS, $roomId, new Document(['members' => self::pack($members)]));
             }
 
-            return self::presentMessage($saved, $members);
+            return [self::presentMessage($saved, $members), $members];
         });
+
+        $event = match ($action) {
+            'edit' => 'message.updated',
+            'delete' => 'message.deleted',
+            'react' => 'message.reaction',
+        };
+        $this->notify($event, $roomId, $audience, ['message' => $result]);
+
+        return $result;
     }
 
     public function update(string $roomId, string $action, string $value): array
@@ -323,7 +341,7 @@ final class Chat
             throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Choose a valid chat action and value.');
         }
 
-        return $this->write(function () use ($roomId, $action, $value): array {
+        [$result, $audience] = $this->write(function () use ($roomId, $action, $value): array {
             $room = $this->requireRoom($roomId, true);
             $members = self::unpack($room, 'members');
             $me = self::memberKey($this->me['key']);
@@ -334,7 +352,7 @@ final class Chat
                 }
                 $position = (int) $seen->getAttribute('position');
                 if ($position <= $members[$me]['readPosition']) {
-                    return $this->presentRoom($room);
+                    return [$this->presentRoom($room), []];
                 }
 
                 $members[$me]['readPosition'] = $position;
@@ -388,8 +406,41 @@ final class Chat
 
             $saved = $this->db->updateDocument(self::ROOMS, $roomId, new Document(['members' => self::pack($members)]));
 
-            return $this->presentRoom($saved);
+            return [$this->presentRoom($saved), $members];
         });
+
+        // Never send a viewer's private room state (including stars or unread counts).
+        if ($action === 'leave') {
+            $this->notify('member.left', $roomId, $audience);
+        } elseif ($result['canSend'] && $action === 'typing') {
+            $this->notify('user.typing', $roomId, $audience, [
+                'typing' => $value === '1',
+                'expiresIn' => $value === '1' ? self::TYPING_SECONDS : 0,
+            ]);
+        } elseif ($result['canSend'] && $action === 'read') {
+            $this->notify('message.read', $roomId, $audience, ['messageId' => $value]);
+        }
+
+        return $result;
+    }
+
+    // Publish only after commit. A broker outage must not turn a saved message
+    // into an HTTP failure. Clients can catch up from the last message ID.
+    private function notify(string $event, string $roomId, array $members, array $data = []): void
+    {
+        if (!$this->events || !$members || $this->space !== 'app') {
+            return;
+        }
+
+        try {
+            $this->events->publish($event, [
+                'roomId' => $roomId,
+                'actorId' => $this->me['id'],
+                ...$data,
+            ], $members);
+        } catch (\Throwable $error) {
+            \Utopia\Console\Console::error('Chat realtime publish failed for '.$event.' ('.$error::class.')');
+        }
     }
 
     public static function deleteProject(Database $db, string $project): void

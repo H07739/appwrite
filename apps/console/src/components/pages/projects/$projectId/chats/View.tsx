@@ -5,7 +5,11 @@ import { BookOpen, Check, Code2, Copy, Download } from 'lucide-react'
 import { useAuth } from '@/components/global/auth/RequireAuth'
 import { Button } from '@/components/ui/button'
 import { getProjectApiEndpoint, sdk } from '@/lib/appwrite/sdk'
-import { CHATS_API_ID, chatOpenApi } from '@/lib/api-explorer/chats-spec'
+import {
+  CHATS_API_ID,
+  chatOpenApi,
+  chatWebSocketUrl,
+} from '@/lib/api-explorer/chats-spec'
 import clientSource from '@/lib/chats/appwrite-chats.mjs?raw'
 import { useT } from '@/lib/i18n/translate'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
@@ -82,20 +86,25 @@ export function View({ projectId }: { projectId: string }) {
       : [
           "import { createChats } from './appwrite-chats.mjs'",
           '',
-          ...(example === 'jwt'
-            ? ['const { jwt } = await account.createJWT()']
-            : []),
           'const chats = createChats({',
           '  endpoint: ' + JSON.stringify(endpoint) + ',',
           '  projectId: ' + JSON.stringify(projectId) + ',',
-          ...(example === 'jwt' ? ['  getJWT: () => jwt,'] : []),
+          ...(example === 'jwt'
+            ? ['  getJWT: async () => (await account.createJWT()).jwt,']
+            : []),
           '})',
           '',
           "const room = await chats.direct('OTHER_USER_ID')",
-          'const clientId = crypto.randomUUID()',
-          "const sent = await chats.send(room.id, 'Hello!', { clientId })",
-          'const history = await chats.messages(room.id)',
-          'const updates = await chats.messages(room.id, { after: sent.id })',
+          'const stop = chats.subscribe(event => {',
+          "  if (event.type === 'message.created') console.log(event.message)",
+          '}, {',
+          '  roomId: room.id,',
+          '  onReady: async () => console.log(await chats.messages(room.id)),',
+          '  onError: console.error,',
+          '})',
+          '',
+          'const send = text => chats.send(room.id, text)',
+          '// Call stop() when leaving the conversation.',
         ].join('\n')
 
   return (
@@ -173,6 +182,7 @@ export function View({ projectId }: { projectId: string }) {
         <h2 className="font-semibold">{t('Connect your application')}</h2>
         {[
           [t('Chat endpoint'), endpoint + '/chats'],
+          [t('WebSocket endpoint'), chatWebSocketUrl(endpoint, projectId)],
           [t('Project ID'), projectId],
         ].map(([label, value]) => (
           <div
@@ -188,6 +198,11 @@ export function View({ projectId }: { projectId: string }) {
             <CopyValue value={value} label={t('Copy')} />
           </div>
         ))}
+        <p className="text-sm text-muted-foreground">
+          {t(
+            'Use WebSocket for live events and REST to send messages and fetch history. Omit roomId to follow all your conversations. Call stop() on sign-out.',
+          )}
+        </p>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
           <h3 className="flex items-center gap-2 text-sm font-medium">
             <Code2 aria-hidden className="size-4" />
