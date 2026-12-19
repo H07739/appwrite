@@ -6,4 +6,6 @@ Create the contract operation `search-airports` with the bundled input and resul
 
 Send a body such as `{"providerId":"<provider-id>","input":{"query":"بغدا","limit":5}}`. Search accepts a partial airport or city name, a country name in Arabic or English, or an IATA code. A two-letter IATA prefix such as `BG` can suggest airports including `BGW`. It handles common spelling errors and swapped letters. Airport names come from the source. Arabic country names and selected common Arabic airport and city aliases are indexed separately. The response contains a ranked `data` array with airport, city, country and IATA fields. The default limit is 10 and the maximum is 30.
 
+The alias list covers 160 airport codes, including all 12 Iraqi codes in the bundled snapshot. Try `مطار القيارة`, `الموصل`, `الناصرية`, `لندن هيثرو` or `طهران مهرآباد`. Multiple airports can serve the same city. Check the IATA code before selecting a suggestion. A match does not guarantee a scheduled route, seat availability or public access. Rebuild and deploy the Function after updating its code or snapshot.
+
 Run the provider tests with `node --test index.test.js`.

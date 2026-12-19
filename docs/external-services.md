@@ -1,5 +1,72 @@
 # External service providers
 
+## Create a section and contract
+
+1. Open **Build → External service providers**. Add a section with a name and an environment. Start in **Test** to try an integration with your Console session.
+2. Open the section, add a named contract and define its operations. Each operation has an input schema and a schema for each returned item. Use the field editor or JSON, then save.
+3. Deploy the Node.js Functions for that contract. Choose **Add contract provider** and select a Function for each operation.
+4. Open the provider test panel or [use the generated Playground documentation](#generated-contract-documentation). Review the operation, provider and environment before running a request.
+
+For a working example, see [airport search](#airport-search-example). New installations contain no example sections or Functions. To maintain an existing integration using `/v1/external-services/`, see the [legacy endpoint reference](#legacy-endpoint-reference) below.
+
+## Add a Node.js provider to a contract
+
+In **External service providers → Section → Contracts**, select the contract and choose **Add contract provider**. Enter a name and select an enabled Node.js Function with an active deployment for every operation. You can reuse one Function for several operations. If you add a new operation, edit each provider to map that operation before calling the provider again. Configure credentials as secret Function environment variables.
+
+Call the selected provider with `POST /v1/external-service-sections/{sectionId}/contracts/{contractId}/operations/{operationId}/{environment}`. Pass `providerId` and your schema fields in `input`. The environment must match the section. The Function receives `input`, `endpointId` (the operation ID), `providerId`, `environment` and `correlationId`, plus `offerId` when provided. Return `res.json({ data: [...] })` with each item matching the saved result schema. The Playground lists both provider management and execution under **External services → Sections**.
+
+### IPWhois Free example
+
+Deploy [the IPWhois adapter](../examples/external-services/ipwhois/index.js) as a Node.js Function with `index.js` as the entrypoint. Add a Function variable named `IP_CONTRACT_ID` with the ID of your IP contract. In the contract, save a provider that maps `get-ip`, `get-ip-country`, and `get-ip-isp` to that Function.
+
+In Playground, open **External services → Sections → Execute a Node.js contract operation**. Select the corresponding operation ID and send `{"providerId":"<provider-id>","input":{}}` for `get-ip`. The adapter returns the caller address observed by Appwrite. For the other two operations, put a public IPv4 or IPv6 address in `input.ip`. The adapter sends that address to the [IPWhois Free endpoint](https://ipwhois.io/documentation), which has a shared limit of 1,000 requests per day per outbound IP. The `get-ip` operation uses no lookup quota.
+
+### Test or delete contract operations
+
+Open a provider and select **Test provider operation**. Choose an operation, fill the generated fields, and select **Run test**. The result uses the operation’s output schema. The test runs in the section’s configured environment, so running a Production operation can change live data.
+
+Open an operation and select **Delete operation** to remove it and its provider mappings. **Delete contract** removes the contract, all its operations and provider mappings. Both actions require confirmation and preserve the linked Functions. The Playground lists both delete endpoints under **External services → Sections**.
+
+### Generated contract documentation
+
+Open a saved operation and select **View in Playground** to see its generated reference. Playground groups operations by section and displays the contract and operation names, environment, configured provider IDs, request schema, result schema, and a cURL command. Changes to a contract, operation schema, or provider mapping are reflected in the generated reference after saving. Deleting an operation removes its reference. Test operations use the section’s provider test panel or a Console administrator session.
+
+Use **Section documentation** to open the guide for a section and browse its contracts. **Contract documentation** lists the saved operations and explains how to choose a provider. Follow an operation link for its POST URL, authentication instructions, sample JSON body, and output schema. These guides are generated even when a section has no contracts or a contract has no operations yet.
+
+In the project Playground, use the **External service sections** menu to open a saved section. Follow the contract and operation links. A Test operation shows a provider selector and input fields above the reference. Choose **Run test** to execute it using the current Console session and display the result. Production operations use the standard request builder and the project’s configured permissions.
+
+From the section overview, a contract or an operation in Playground, choose **Export section OpenAPI** to download an OpenAPI 3.1 JSON file. It includes the operations in the selected environment and groups them by contract. Paths and schemas follow the saved definitions at download time. The file lists eligible provider IDs and the required authentication method, without Function bindings, API keys or session values. Review project IDs, schema descriptions and defaults before sharing. Download a fresh file after changes. The button appears after the first operation is saved.
+
+### Airport search example
+
+The [OurAirports provider](../examples/external-services/airport-search/README.md) supplies a `search-airports` operation using bundled public airport data. Try `بغدا`, `الناصرية`, `مطار القيارة`, `Iraq`, `Bagdad`, or an IATA code such as `BGW` in Playground. The generated contract reference lists the request fields and response schema.
+
+### Flight search example
+
+The [flight search adapter](../examples/external-services/flight-search/README.md) supports one-way, round-trip, and multi-city searches with four cabin classes and separate counts for adults, children, and lap infants. In Playground, open `search-flights` under the flight contract and use the segment rows to select airports and dates. In Test, choose **Find departure airport** or **Find arrival airport** to look up a city or partial IATA code, then pick a result. This runs the selected provider’s compatible `search-airports` operation in the same contract only when you submit the lookup. Manual IATA entry remains available. The example adapter can return labelled demo results in Test. Add a Duffel token as a secret Function variable to query the provider.
+
+### Pause or resume a contract provider
+
+Under **Contract providers**, choose **Pause provider** to block new executions through that provider. Calls already running can finish. Its bindings, deployed Functions and metrics remain available. Editing a paused provider keeps it paused. **Resume provider** restores execution when all operations have mappings. New and existing providers default to enabled.
+
+Project owners and administrators can use `PATCH /v1/external-service-sections/{sectionId}/contracts/{contractId}/providers/{providerId}/status` in admin mode with a Console session. Send `{"enabled":false}` to pause or `{"enabled":true}` to resume. The response includes the provider ID, name, bindings and enabled flag. Repeating the same request is safe. Playground only suggests enabled providers with a complete mapping.
+
+### Set a contract provider timeout
+
+Choose **Add provider** or **Edit provider** to set the wait limit for its operations. Send an integer `timeoutSeconds` from 1 to 24, or 0 to inherit the default. Omitting the field on update preserves the saved limit. A shorter Function timeout still applies. Timing out the caller does not undo side effects of an already running Function.
+
+### Provider performance and removal
+
+Open a contract provider and choose **Provider performance**. Select an operation to review request counts, average and range of provider wait times, and the ten most recent runs. Each run includes total elapsed time, the Function response status when available, result count, a safe error category for failures, and a correlation ID. The history starts when performance tracking is deployed. Requests rejected before provider execution, such as invalid contract inputs, do not appear.
+
+The success rate uses all recorded requests for the selected operation and provider. Filter the ten recent entries by correlation ID or select **Show failures only**. The summary stays unchanged while filtering. Copy an ID to match it against server logs. **Refresh every 30 seconds** polls while the panel is open and the tab is visible.
+
+Use **Delete provider** and confirm to remove the provider, its operation mappings, and its performance history. Linked Functions remain available. The administration endpoints are documented in **Playground → External service providers → Sections**.
+
+## Legacy endpoint reference
+
+This reference describes the previous endpoint model. Its setup screens refer to older Console versions. The current sections API uses the operation path above and a selected provider ID.
+
 In your project, open **Build → External service providers** and create an endpoint such as `hotel-search`. Assign provider Functions to **Test** and **Production** separately. Add the provider Functions for each environment and select an optional result filter. Each Function runs its active deployment in its configured Appwrite runtime. Keep provider credentials in the Function's environment variables.
 
 Use **New service** to name the service and choose a Function by name. The Console generates the endpoint ID when you save. Open **Try service** to send a test request, **Performance** to check timings, and **Setup** to change providers. The API URL, custom endpoint ID and schemas are under **Advanced settings** in Setup.
@@ -164,57 +231,3 @@ Set `contract.mode` to `direct`. Send the selected provider ID and its opaque of
 Set `contract.requireOfferId` when selecting a provider-specific offer is required. The success response includes `data`, `providerId`, and `correlationId`. A failed direct execution returns HTTP 502. To allow ordered fallback for a read-only lookup, explicitly set both `contract.readOnly` and `contract.fallback` to `true`. Requests carrying an offer ID always stay with the selected provider. Keep fallback off for booking and cancellation.
 
 The Playground generates the request schema and transport instructions from the saved configuration. Existing endpoints without a contract mode keep their original execution and event format.
-
-## Add a Node.js provider to a contract
-
-In **External service providers → Section → Contracts**, select the contract and choose **Add contract provider**. Enter a name and select an enabled Node.js Function with an active deployment for every operation. You can reuse one Function for several operations. If you add a new operation, edit each provider to map that operation before calling the provider again. Configure credentials as secret Function environment variables.
-
-Call the selected provider with `POST /v1/external-service-sections/{sectionId}/contracts/{contractId}/operations/{operationId}/{environment}`. Pass `providerId` and your schema fields in `input`. The environment must match the section. The Function receives `input`, `endpointId` (the operation ID), `providerId`, `environment` and `correlationId`, plus `offerId` when provided. Return `res.json({ data: [...] })` with each item matching the saved result schema. The Playground lists both provider management and execution under **External services → Sections**.
-
-### IPWhois Free example
-
-Deploy [the IPWhois adapter](../examples/external-services/ipwhois/index.js) as a Node.js Function with `index.js` as the entrypoint. Add a Function variable named `IP_CONTRACT_ID` with the ID of your IP contract. In the contract, save a provider that maps `get-ip`, `get-ip-country`, and `get-ip-isp` to that Function.
-
-In Playground, open **External services → Sections → Execute a Node.js contract operation**. Select the corresponding operation ID and send `{"providerId":"<provider-id>","input":{}}` for `get-ip`. The adapter returns the caller address observed by Appwrite. For the other two operations, put a public IPv4 or IPv6 address in `input.ip`. The adapter sends that address to the [IPWhois Free endpoint](https://ipwhois.io/documentation), which has a shared limit of 1,000 requests per day per outbound IP. The `get-ip` operation uses no lookup quota.
-
-### Test or delete contract operations
-
-Open a provider and select **Test provider operation**. Choose an operation, fill the generated fields, and select **Run test**. The result uses the operation’s output schema. The test runs in the section’s configured environment, so running a Production operation can change live data.
-
-Open an operation and select **Delete operation** to remove it and its provider mappings. **Delete contract** removes the contract, all its operations and provider mappings. Both actions require confirmation and preserve the linked Functions. The Playground lists both delete endpoints under **External services → Sections**.
-
-### Generated contract documentation
-
-Open a saved operation and select **View in Playground** to see its generated reference. Playground groups operations by section and displays the contract and operation names, environment, configured provider IDs, request schema, result schema, and a cURL command. Changes to a contract, operation schema, or provider mapping are reflected in the generated reference after saving. Deleting an operation removes its reference. Test operations use the section’s provider test panel or a Console administrator session.
-
-Use **Section documentation** to open the guide for a section and browse its contracts. **Contract documentation** lists the saved operations and explains how to choose a provider. Follow an operation link for its POST URL, authentication instructions, sample JSON body, and output schema. These guides are generated even when a section has no contracts or a contract has no operations yet.
-
-In the project Playground, use the **External service sections** menu to open a saved section. Follow the contract and operation links. A Test operation shows a provider selector and input fields above the reference. Choose **Run test** to execute it using the current Console session and display the result. Production operations use the standard request builder and the project’s configured permissions.
-
-From the section overview, a contract or an operation in Playground, choose **Export section OpenAPI** to download an OpenAPI 3.1 JSON file. It includes the operations in the selected environment and groups them by contract. Paths and schemas follow the saved definitions at download time. The file lists eligible provider IDs and the required authentication method, without Function bindings, API keys or session values. Review project IDs, schema descriptions and defaults before sharing. Download a fresh file after changes. The button appears after the first operation is saved.
-
-### Airport search example
-
-The [OurAirports provider](../examples/external-services/airport-search/README.md) supplies a `search-airports` operation using bundled public airport data. Try `بغدا`, `Iraq`, `Bagdad`, or an IATA code such as `BGW` in Playground. The generated contract reference lists the request fields and response schema.
-
-### Flight search example
-
-The [flight search adapter](../examples/external-services/flight-search/README.md) supports one-way, round-trip, and multi-city searches with four cabin classes and separate counts for adults, children, and lap infants. In Playground, open `search-flights` under the flight contract and use the segment rows to select airports and dates. In Test, choose **Find departure airport** or **Find arrival airport** to look up a city or partial IATA code, then pick a result. This runs the selected provider’s compatible `search-airports` operation in the same contract only when you submit the lookup. Manual IATA entry remains available. The example adapter can return labelled demo results in Test. Add a Duffel token as a secret Function variable to query the provider.
-
-### Pause or resume a contract provider
-
-Under **Contract providers**, choose **Pause provider** to block new executions through that provider. Calls already running can finish. Its bindings, deployed Functions and metrics remain available. Editing a paused provider keeps it paused. **Resume provider** restores execution when all operations have mappings. New and existing providers default to enabled.
-
-Project owners and administrators can use `PATCH /v1/external-service-sections/{sectionId}/contracts/{contractId}/providers/{providerId}/status` in admin mode with a Console session. Send `{"enabled":false}` to pause or `{"enabled":true}` to resume. The response includes the provider ID, name, bindings and enabled flag. Repeating the same request is safe. Playground only suggests enabled providers with a complete mapping.
-
-### Set a contract provider timeout
-
-Choose **Add provider** or **Edit provider** to set the wait limit for its operations. Send an integer `timeoutSeconds` from 1 to 24, or 0 to inherit the default. Omitting the field on update preserves the saved limit. A shorter Function timeout still applies. Timing out the caller does not undo side effects of an already running Function.
-
-### Provider performance and removal
-
-Open a contract provider and choose **Provider performance**. Select an operation to review request counts, average and range of provider wait times, and the ten most recent runs. Each run includes total elapsed time, the Function response status when available, result count, a safe error category for failures, and a correlation ID. The history starts when performance tracking is deployed. Requests rejected before provider execution, such as invalid contract inputs, do not appear.
-
-The success rate uses all recorded requests for the selected operation and provider. Filter the ten recent entries by correlation ID or select **Show failures only**. The summary stays unchanged while filtering. Copy an ID to match it against server logs. **Refresh every 30 seconds** polls while the panel is open and the tab is visible.
-
-Use **Delete provider** and confirm to remove the provider, its operation mappings, and its performance history. Linked Functions remain available. The administration endpoints are documented in **Playground → External service providers → Sections**.
