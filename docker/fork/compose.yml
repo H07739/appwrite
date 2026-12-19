@@ -25,6 +25,12 @@ services:
 
   appwrite-realtime:
     <<: *fork-backend
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 80) ? 0 : 1);"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 60s
 
   appwrite-mqtt:
     <<: *fork-backend
