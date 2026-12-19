@@ -9,6 +9,7 @@ import {
   Trash2,
   ExternalLink,
   Pencil,
+  QrCode,
 } from 'lucide-react'
 import { RowActionsMenuTrigger } from '@/components/global/shared/RowActionsMenuTrigger'
 import { MenuItemContent } from '@/components/global/shared/ContextMenuIcon'
@@ -36,6 +37,8 @@ import {
   useProjectSite,
   useOrganizationDomains,
 } from '@/lib/react-query/hooks'
+import { ShareSite } from './_components/ShareSite'
+import { siteShareLink } from './_components/share-link'
 import { VerifyDomain } from './_components/VerifyDomain'
 import { DomainRecordsDialog } from '@/components/pages/projects/$projectId/settings/domains/DomainRecords'
 import { ViewLogsDialog } from '@/components/pages/projects/$projectId/settings/domains/ViewLogs'
@@ -77,6 +80,7 @@ export function View() {
   const { project } = useProject(projectId)
   const [currentPage, setCurrentPage] = useState(0)
   const [pageSize, setPageSize] = useState(DOMAINS_DEFAULT_PAGE_SIZE)
+  const [shareDomain, setShareDomain] = useState<string>()
   const [verifyOpen, setVerifyOpen] = useState(false)
   const [recordsOpen, setRecordsOpen] = useState(false)
   const [viewLogsOpen, setViewLogsOpen] = useState(false)
@@ -311,6 +315,19 @@ export function View() {
                           ) : (
                             hostname
                           )}
+                          {rule.status === 'verified' && siteShareLink(rule.domain) && (
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              className="ms-1 size-8"
+                              aria-label={t('Share site {domain}').replace('{domain}', rule.domain)}
+                              title={t('Share site')}
+                              onClick={() => setShareDomain(rule.domain)}
+                            >
+                              <QrCode className="size-4" aria-hidden />
+                            </Button>
+                          )}
                           {isLocalDomain(rule.domain) && (
                             <span className="ms-2 text-[11px] text-muted-foreground">
                               {t('Local domain')}
@@ -446,6 +463,13 @@ export function View() {
   return (
     <>
       {domainsError ? domainsErrorContent : domainsContent}
+      {shareDomain && (
+        <ShareSite
+          key={shareDomain}
+          domain={shareDomain}
+          onClose={() => setShareDomain(undefined)}
+        />
+      )}
       {selectedRule && (
         <>
           <VerifyDomain

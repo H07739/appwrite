@@ -1345,7 +1345,7 @@ export const arAuthStorageDictionary: Record<string, string> = {
   prompt: 'اسرعوا',
   'Copy SVG': 'نسخ SVG',
   'Download SVG': 'نزّلْ SVGZ',
-  'Download PNG': 'نزّلْ PNGZ',
+  'Download PNG': 'تنزيل بصيغة PNG',
   'Client SDK': 'حزمة SDK للعميل',
   Web: 'الويب',
   Flutter: 'Flutter',

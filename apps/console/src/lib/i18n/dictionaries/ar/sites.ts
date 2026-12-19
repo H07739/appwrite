@@ -1,4 +1,14 @@
 export const arSitesDictionary: Record<string, string> = {
+  'Share site {domain}': 'مشاركة الموقع {domain}',
+  'Share site': 'مشاركة الموقع',
+  'Page path': 'مسار الصفحة',
+  'Generating QR code…': 'جارٍ إنشاء رمز QR…',
+  'Choose a public page. Keep private data out of links and QR codes.': 'اختر صفحة عامة وتجنّب إدخال بيانات خاصة في الرابط أو رمز QR.',
+  'Campaign parameters (optional)': 'وسوم الحملة التسويقية (اختياري)',
+  'Campaign source': 'المصدر',
+  'Campaign medium': 'الوسيلة',
+  'Campaign name': 'اسم الحملة',
+  'Use a path like /offers without query parameters or fragments. Keep the encoded link within 512 characters.': 'استخدم مسارًا مثل ‎/offers من دون معاملات أو أجزاء تبدأ بعلامة #. الحد الأقصى للرابط بعد الترميز 512 حرفًا.',
   'Add Domain': 'إضافة نطاق',
   'Add a custom domain to your site': 'أضف نطاقًا مخصّصًا لموقعك',
   'Verify Domain': 'التحقّق من النطاق',
@@ -552,7 +562,7 @@ export const arSitesDictionary: Record<string, string> = {
     'امسح رمز QR هذا لفتح موقعك على جهاز محمول',
   'QR code to open site on mobile': 'رمز QR لفتح الموقع على الهاتف المحمول',
   'QR code could not be generated. Try again in a moment.':
-    'لا يمكن توليد شفرة QR. حاول مرة أخرى في لحظة.',
+    'تعذّر إنشاء رمز QR. أعد المحاولة بعد قليل.',
   Close: 'إغلاق',
   'Site URL is not available yet': 'الموقع URL ليس متوفراً بعد',
   'Deployment successful!': '! نشر ناجح',

@@ -72,6 +72,7 @@ export function addOrganizationDnsToSpec(spec: OpenApiSpec): OpenApiSpec {
             siteDomain?.description ??
               'Adds a domain to the active deployment or a branch.',
             dnsDescription,
+            'From Sites → Domains, choose Share site beside a verified public domain to copy a page link or download a PNG. Optional UTM parameters label the campaign. The Console submits the public URL to GET /avatars/qr only when you choose Generate QR code.',
           ].join('\n\n'),
         },
       },
