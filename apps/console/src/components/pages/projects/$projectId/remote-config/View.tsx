@@ -1,3 +1,4 @@
+import { ConfigTransfer } from './ConfigTransfer'
 import { BannerFields } from './BannerFields'
 import {
   bannerExample,
@@ -96,9 +97,17 @@ export function View({ projectId }: { projectId: string }) {
   }
 
   const headers = { 'content-type': 'application/json' }
+  function createDisabled({ key, type, value }: EntryFields): Promise<Entry> {
+    return client.call('post', new URL(entriesPath), headers, {
+      key,
+      type,
+      value,
+      enabled: false,
+    })
+  }
   const save = useMutation({
     mutationFn: ({ fields, existing }: Draft): Promise<Entry> => {
-      const { key, type, value, enabled } = fields
+      const { type, value, enabled } = fields
       return existing
         ? client.call('put', entryUrl(existing.key), headers, {
             revision: existing.revision,
@@ -106,12 +115,7 @@ export function View({ projectId }: { projectId: string }) {
             value,
             enabled,
           })
-        : client.call('post', new URL(entriesPath), headers, {
-            key,
-            type,
-            value,
-            enabled: false,
-          })
+        : createDisabled(fields)
     },
     onSuccess: async (entry, { existing }) => {
       await cache.cancelQueries({ queryKey })
@@ -251,6 +255,13 @@ export function View({ projectId }: { projectId: string }) {
           >
             {t('Refresh')}
           </Button>
+          <ConfigTransfer
+            entries={entries}
+            visible={visibleEntries}
+            disabled={busy || !list.data}
+            create={createDisabled}
+            refresh={() => cache.invalidateQueries({ queryKey })}
+          />
           {(!announcement || supportsBanner) && (
             <Button
               type="button"
