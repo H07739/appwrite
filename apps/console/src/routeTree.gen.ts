@@ -230,6 +230,7 @@ import { Route as PublicProjectsProjectIdMonitorsRouteImport } from './routes/_p
 import { Route as PublicProjectsProjectIdOnboardingRouteImport } from './routes/_public/projects.$projectId.onboarding'
 import { Route as PublicProjectsProjectIdOverviewRouteImport } from './routes/_public/projects.$projectId.overview'
 import { Route as PublicProjectsProjectIdPlaygroundRouteImport } from './routes/_public/projects.$projectId.playground'
+import { Route as PublicProjectsProjectIdProjectFeedbackRouteImport } from './routes/_public/projects.$projectId.project-feedback'
 import { Route as PublicProjectsProjectIdProjectTasksRouteImport } from './routes/_public/projects.$projectId.project-tasks'
 import { Route as PublicProjectsProjectIdRealtimeRouteImport } from './routes/_public/projects.$projectId.realtime'
 import { Route as PublicProjectsProjectIdRemoteConfigRouteImport } from './routes/_public/projects.$projectId.remote-config'
@@ -1739,6 +1740,12 @@ const PublicProjectsProjectIdPlaygroundRoute =
   PublicProjectsProjectIdPlaygroundRouteImport.update({
     id: '/playground',
     path: '/playground',
+    getParentRoute: () => PublicProjectsProjectIdRoute,
+  } as any)
+const PublicProjectsProjectIdProjectFeedbackRoute =
+  PublicProjectsProjectIdProjectFeedbackRouteImport.update({
+    id: '/project-feedback',
+    path: '/project-feedback',
     getParentRoute: () => PublicProjectsProjectIdRoute,
   } as any)
 const PublicProjectsProjectIdProjectTasksRoute =
@@ -4182,6 +4189,7 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/onboarding': typeof PublicProjectsProjectIdOnboardingRoute
   '/projects/$projectId/overview': typeof PublicProjectsProjectIdOverviewRoute
   '/projects/$projectId/playground': typeof PublicProjectsProjectIdPlaygroundRoute
+  '/projects/$projectId/project-feedback': typeof PublicProjectsProjectIdProjectFeedbackRoute
   '/projects/$projectId/project-tasks': typeof PublicProjectsProjectIdProjectTasksRoute
   '/projects/$projectId/realtime': typeof PublicProjectsProjectIdRealtimeRouteWithChildren
   '/projects/$projectId/remote-config': typeof PublicProjectsProjectIdRemoteConfigRoute
@@ -4715,6 +4723,7 @@ export interface FileRoutesByTo {
   '/projects/$projectId/onboarding': typeof PublicProjectsProjectIdOnboardingRoute
   '/projects/$projectId/overview': typeof PublicProjectsProjectIdOverviewRoute
   '/projects/$projectId/playground': typeof PublicProjectsProjectIdPlaygroundRoute
+  '/projects/$projectId/project-feedback': typeof PublicProjectsProjectIdProjectFeedbackRoute
   '/projects/$projectId/project-tasks': typeof PublicProjectsProjectIdProjectTasksRoute
   '/projects/$projectId/remote-config': typeof PublicProjectsProjectIdRemoteConfigRoute
   '/projects/$projectId/support': typeof PublicProjectsProjectIdSupportRoute
@@ -5230,6 +5239,7 @@ export interface FileRoutesById {
   '/_public/projects/$projectId/onboarding': typeof PublicProjectsProjectIdOnboardingRoute
   '/_public/projects/$projectId/overview': typeof PublicProjectsProjectIdOverviewRoute
   '/_public/projects/$projectId/playground': typeof PublicProjectsProjectIdPlaygroundRoute
+  '/_public/projects/$projectId/project-feedback': typeof PublicProjectsProjectIdProjectFeedbackRoute
   '/_public/projects/$projectId/project-tasks': typeof PublicProjectsProjectIdProjectTasksRoute
   '/_public/projects/$projectId/realtime': typeof PublicProjectsProjectIdRealtimeRouteWithChildren
   '/_public/projects/$projectId/remote-config': typeof PublicProjectsProjectIdRemoteConfigRoute
@@ -5783,6 +5793,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/onboarding'
     | '/projects/$projectId/overview'
     | '/projects/$projectId/playground'
+    | '/projects/$projectId/project-feedback'
     | '/projects/$projectId/project-tasks'
     | '/projects/$projectId/realtime'
     | '/projects/$projectId/remote-config'
@@ -6316,6 +6327,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/onboarding'
     | '/projects/$projectId/overview'
     | '/projects/$projectId/playground'
+    | '/projects/$projectId/project-feedback'
     | '/projects/$projectId/project-tasks'
     | '/projects/$projectId/remote-config'
     | '/projects/$projectId/support'
@@ -6830,6 +6842,7 @@ export interface FileRouteTypes {
     | '/_public/projects/$projectId/onboarding'
     | '/_public/projects/$projectId/overview'
     | '/_public/projects/$projectId/playground'
+    | '/_public/projects/$projectId/project-feedback'
     | '/_public/projects/$projectId/project-tasks'
     | '/_public/projects/$projectId/realtime'
     | '/_public/projects/$projectId/remote-config'
@@ -8777,6 +8790,13 @@ declare module '@tanstack/react-router' {
       path: '/playground'
       fullPath: '/projects/$projectId/playground'
       preLoaderRoute: typeof PublicProjectsProjectIdPlaygroundRouteImport
+      parentRoute: typeof PublicProjectsProjectIdRoute
+    }
+    '/_public/projects/$projectId/project-feedback': {
+      id: '/_public/projects/$projectId/project-feedback'
+      path: '/project-feedback'
+      fullPath: '/projects/$projectId/project-feedback'
+      preLoaderRoute: typeof PublicProjectsProjectIdProjectFeedbackRouteImport
       parentRoute: typeof PublicProjectsProjectIdRoute
     }
     '/_public/projects/$projectId/project-tasks': {
@@ -13162,6 +13182,7 @@ interface PublicProjectsProjectIdRouteChildren {
   PublicProjectsProjectIdOnboardingRoute: typeof PublicProjectsProjectIdOnboardingRoute
   PublicProjectsProjectIdOverviewRoute: typeof PublicProjectsProjectIdOverviewRoute
   PublicProjectsProjectIdPlaygroundRoute: typeof PublicProjectsProjectIdPlaygroundRoute
+  PublicProjectsProjectIdProjectFeedbackRoute: typeof PublicProjectsProjectIdProjectFeedbackRoute
   PublicProjectsProjectIdProjectTasksRoute: typeof PublicProjectsProjectIdProjectTasksRoute
   PublicProjectsProjectIdRealtimeRoute: typeof PublicProjectsProjectIdRealtimeRouteWithChildren
   PublicProjectsProjectIdRemoteConfigRoute: typeof PublicProjectsProjectIdRemoteConfigRoute
@@ -13214,6 +13235,8 @@ const PublicProjectsProjectIdRouteChildren: PublicProjectsProjectIdRouteChildren
     PublicProjectsProjectIdOverviewRoute: PublicProjectsProjectIdOverviewRoute,
     PublicProjectsProjectIdPlaygroundRoute:
       PublicProjectsProjectIdPlaygroundRoute,
+    PublicProjectsProjectIdProjectFeedbackRoute:
+      PublicProjectsProjectIdProjectFeedbackRoute,
     PublicProjectsProjectIdProjectTasksRoute:
       PublicProjectsProjectIdProjectTasksRoute,
     PublicProjectsProjectIdRealtimeRoute:

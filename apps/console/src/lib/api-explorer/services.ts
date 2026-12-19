@@ -13,6 +13,7 @@ import { CALL_CENTER_API_ID } from './call-center-spec'
 import { EXTERNAL_SERVICES_API_ID } from './external-services-spec'
 import { PROJECT_TASKS_API_ID } from './project-tasks-spec'
 import { REMOTE_CONFIG_API_ID } from './remote-config-spec'
+import { PROJECT_FEEDBACK_API_ID } from './project-feedback-spec'
 import { VISITOR_MAP_API_ID } from './visitor-map-spec'
 import { GITHUB_SETUP_API_ID } from './github-setup-spec'
 import { ORGANIZATION_DNS_API_ID } from './organization-dns-spec'
@@ -36,6 +37,7 @@ export const API_SERVICE_ORDER = [
   VISITOR_MAP_API_ID,
   PROJECT_TASKS_API_ID,
   REMOTE_CONFIG_API_ID,
+  PROJECT_FEEDBACK_API_ID,
   GITHUB_SETUP_API_ID,
   ORGANIZATION_DNS_API_ID,
   'tokens',
@@ -143,6 +145,7 @@ export const API_EXPLORER_PRODUCT_GROUPS: ApiExplorerProductGroupDefinition[] =
         'project',
         PROJECT_TASKS_API_ID,
         REMOTE_CONFIG_API_ID,
+        PROJECT_FEEDBACK_API_ID,
         'webhooks',
         'proxy',
         ORGANIZATION_DNS_API_ID,
@@ -173,6 +176,7 @@ export const PROJECT_API_EXPLORER_BASE_ALLOWED_SERVICES: readonly string[] = [
   VISITOR_MAP_API_ID,
   PROJECT_TASKS_API_ID,
   REMOTE_CONFIG_API_ID,
+  PROJECT_FEEDBACK_API_ID,
   GITHUB_SETUP_API_ID,
   ORGANIZATION_DNS_API_ID,
   'sites',
@@ -239,6 +243,7 @@ export const API_SERVICE_LABELS: Record<string, string> = {
   [VISITOR_MAP_API_ID]: 'Visitor map',
   [PROJECT_TASKS_API_ID]: 'Project tasks',
   [REMOTE_CONFIG_API_ID]: 'Remote config',
+  [PROJECT_FEEDBACK_API_ID]: 'Feedback inbox',
   [GITHUB_SETUP_API_ID]: 'GitHub setup',
   [ORGANIZATION_DNS_API_ID]: 'Organization DNS',
   health: 'Health',

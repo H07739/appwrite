@@ -2,6 +2,7 @@ import type { ApiSpecPlatform, OpenApiSpec, ParsedApiSpec } from './types'
 import { parseOpenApiSpec } from './parse-spec'
 import { addExternalServicesToSpec } from './external-services-spec'
 import { addCallCenterToSpec } from './call-center-spec'
+import { addProjectFeedbackToSpec } from './project-feedback-spec'
 import { addRemoteConfigToSpec } from './remote-config-spec'
 import { addProjectTasksToSpec } from './project-tasks-spec'
 import { addVisitorMapToSpec } from './visitor-map-spec'
@@ -29,12 +30,14 @@ export async function loadRawApiSpec(
 
   const loader = specLoaders[platform]
   const module = await loader()
-  const spec = addRemoteConfigToSpec(
-    addProjectTasksToSpec(
-      addOrganizationDnsToSpec(
-        addVisitorMapToSpec(
-          addGitHubSetupToSpec(
-            addCallCenterToSpec(addExternalServicesToSpec(module.default)),
+  const spec = addProjectFeedbackToSpec(
+    addRemoteConfigToSpec(
+      addProjectTasksToSpec(
+        addOrganizationDnsToSpec(
+          addVisitorMapToSpec(
+            addGitHubSetupToSpec(
+              addCallCenterToSpec(addExternalServicesToSpec(module.default)),
+            ),
           ),
         ),
       ),

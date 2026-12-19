@@ -48,6 +48,7 @@ import {
   LayoutDashboard,
   ListChecks,
   SlidersHorizontal,
+  MessageSquareHeart,
   Pin,
   PinOff,
   Database,
@@ -191,6 +192,7 @@ const getNavItems = (
   visitorMapLabel: string,
   tasksLabel: string,
   configLabel: string,
+  feedbackLabel: string,
 ) => {
   const overviewItem: NavItem = {
     id: 'overview',
@@ -291,6 +293,12 @@ const getNavItems = (
           label: configLabel,
           icon: SlidersHorizontal,
           path: `/projects/${projectId}/remote-config`,
+        },
+        {
+          id: 'project-feedback',
+          label: feedbackLabel,
+          icon: MessageSquareHeart,
+          path: `/projects/${projectId}/project-feedback`,
         },
         {
           id: 'visitor-map',
@@ -431,6 +439,7 @@ export function ConsoleSidebar({
   const visitorMapLabel = t('Visitor map')
   const tasksLabel = t('Project tasks')
   const configLabel = t('Remote config')
+  const feedbackLabel = t('Feedback inbox')
   const accountWithPrefs = account as
     | { prefs?: Record<string, unknown> }
     | undefined
@@ -452,6 +461,7 @@ export function ConsoleSidebar({
     visitorMapLabel,
     tasksLabel,
     configLabel,
+    feedbackLabel,
   )
 
   const visibleCategories = useMemo(() => {
@@ -463,6 +473,7 @@ export function ConsoleSidebar({
       visitorMapLabel,
       tasksLabel,
       configLabel,
+      feedbackLabel,
     )
     // Logs leaves "Soon" once runtime logs are on. Cloud only: self-hosted
     // doesn't serve `/v1/logs`.
@@ -524,6 +535,7 @@ export function ConsoleSidebar({
     visitorMapLabel,
     tasksLabel,
     configLabel,
+    feedbackLabel,
     reviewsEnabled,
     projectData?.parentId,
   ])

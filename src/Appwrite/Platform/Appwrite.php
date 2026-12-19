@@ -21,6 +21,7 @@ use Appwrite\Platform\Modules\Notifications;
 use Appwrite\Platform\Modules\Organization;
 use Appwrite\Platform\Modules\Presences;
 use Appwrite\Platform\Modules\Project;
+use Appwrite\Platform\Modules\ProjectFeedback;
 use Appwrite\Platform\Modules\Projects;
 use Appwrite\Platform\Modules\ProjectTasks;
 use Appwrite\Platform\Modules\Proxy;
@@ -74,6 +75,7 @@ class Appwrite extends Platform
         $this->addModule(new Migrations\Module());
         $this->addModule(new Organization\Module());
         $this->addModule(new Project\Module());
+        $this->addModule(new ProjectFeedback\Module());
         $this->addModule(new ProjectTasks\Module());
         $this->addModule(new Advisor\Module());
         $this->addModule(new RemoteConfig\Module());
