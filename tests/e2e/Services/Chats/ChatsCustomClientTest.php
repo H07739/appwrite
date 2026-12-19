@@ -47,9 +47,15 @@ final class ChatsCustomClientTest extends Scope
         self::assertSame(['enabled' => false], $this->request(Client::METHOD_GET, '/status', $headers));
         $this->request(Client::METHOD_GET, '', $headers, [], 401);
         $this->request(Client::METHOD_GET, '', $alice, [], 403);
+        self::assertSame(['enabled' => false, 'revision' => 0], $this->request(Client::METHOD_GET, '/settings', $staff));
         $enabled = $this->request(Client::METHOD_PUT, '/settings', $staff, ['enabled' => true, 'revision' => 0]);
 
         try {
+            $token = $this->client->call(Client::METHOD_POST, '/account/jwts', $alice);
+            self::assertSame(201, $token['headers']['status-code']);
+            $jwt = $headers + ['x-appwrite-jwt' => $token['body']['jwt']];
+            $this->request(Client::METHOD_GET, '', $staff, [], 401);
+            $this->request(Client::METHOD_GET, '/settings', $jwt, [], 401);
             $this->request(Client::METHOD_GET, '/settings', $alice, [], 401);
             $this->request(Client::METHOD_PUT, '/settings', $staff, ['enabled' => false, 'revision' => 0], 409);
             $dm = $this->request(Client::METHOD_POST, '', $alice, ['kind' => 'direct', 'memberIds' => [$second['$id']]]);
@@ -57,12 +63,20 @@ final class ChatsCustomClientTest extends Scope
             self::assertSame($dm['id'], $same['id']);
             $room = '/'.$dm['id'];
             $messages = $room.'/messages';
-            $this->request(Client::METHOD_GET, $messages, $staff, [], 404);
+            $this->request(Client::METHOD_GET, $messages, $staff, [], 401);
             $this->request(Client::METHOD_GET, $messages, $eve, [], 404);
             $body = ['clientId' => 'retry', 'text' => 'أهلاً'];
-            $sent = $this->request(Client::METHOD_POST, $messages, $alice, $body);
+            $sent = $this->request(Client::METHOD_POST, $messages, $jwt, $body);
             self::assertSame($sent['id'], $this->request(Client::METHOD_POST, $messages, $alice, $body)['id']);
             self::assertSame(1, $this->request(Client::METHOD_GET, $messages, $bob)['room']['unread']);
+            $reply = $this->request(Client::METHOD_POST, $messages, $bob, [
+                'text' => 'Hello',
+                'clientId' => 'reply',
+                'replyTo' => $sent['id'],
+            ]);
+            $newer = $this->request(Client::METHOD_GET, $messages, $jwt, ['after' => $sent['id']]);
+            self::assertSame([$reply['id']], array_column($newer['messages'], 'id'));
+            self::assertSame($sent['id'], $newer['messages'][0]['replyTo']);
             $message = $messages.'/'.$sent['id'];
             $this->request(Client::METHOD_PATCH, $message, $bob, ['action' => 'delete', 'revision' => 1], 404);
             $this->request(Client::METHOD_PATCH, $room, $bob, ['action' => 'star', 'value' => $sent['id']]);
@@ -88,10 +102,19 @@ final class ChatsCustomClientTest extends Scope
             $history = $this->request(Client::METHOD_GET, $groupPath.'/messages', $bob);
             self::assertCount(2, $history['room']['members']);
             self::assertSame('Hello', $history['messages'][0]['text']);
+
+            $otherToken = $this->client->call(Client::METHOD_POST, '/account/jwts', $bob);
+            self::assertSame(201, $otherToken['headers']['status-code']);
+            $otherJwt = $headers + ['x-appwrite-jwt' => $otherToken['body']['jwt']];
+            $this->request(Client::METHOD_GET, $groupPath.'/messages', $otherJwt);
+            $logout = $this->client->call(Client::METHOD_DELETE, '/account/sessions/current', $bob);
+            self::assertSame(204, $logout['headers']['status-code']);
+            $this->request(Client::METHOD_GET, $groupPath.'/messages', $otherJwt, [], 401);
         } finally {
             $this->request(Client::METHOD_PUT, '/settings', $staff, ['enabled' => false, 'revision' => $enabled['revision']]);
         }
         $this->request(Client::METHOD_GET, '', $alice, [], 403);
-        $this->request(Client::METHOD_GET, '', $staff);
+        $this->request(Client::METHOD_GET, '', $jwt, [], 403);
+        $this->request(Client::METHOD_GET, '', $staff, [], 401);
     }
 }

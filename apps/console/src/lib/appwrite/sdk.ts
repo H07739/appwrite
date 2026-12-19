@@ -230,16 +230,6 @@ function installSetProjectWithHeader(client: Client) {
   }) as Client['setProject']
 }
 
-/** Isolated public project session for hosted user pages. Never inherit admin or impersonation headers. */
-export function createUserProjectClient(projectId: string) {
-  const client = new Client()
-  installSetProjectWithHeader(client)
-  return client
-    .setEndpoint(getProjectApiEndpoint(projectId))
-    .setProject(projectId)
-    .setLocale(getActiveLanguage())
-}
-
 installSetProjectWithHeader(clientConsole)
 installSetProjectWithHeader(clientProject)
 

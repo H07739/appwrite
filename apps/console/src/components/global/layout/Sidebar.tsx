@@ -447,7 +447,7 @@ export function ConsoleSidebar({
   const visitorMapLabel = t('Visitor map')
   const tasksLabel = t('Project tasks')
   const configLabel = t('Remote config')
-  const chatsLabel = t('Chats')
+  const chatsLabel = t('Chat API')
   const feedbackLabel = t('Feedback inbox')
   const accountWithPrefs = account as
     | { prefs?: Record<string, unknown> }

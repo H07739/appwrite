@@ -80,7 +80,6 @@ import { Route as PublicResetRouteImport } from './routes/_public/reset'
 import { Route as PublicSalesRouteImport } from './routes/_public/sales'
 import { Route as PublicUpgradeRouteImport } from './routes/_public/upgrade'
 import { Route as BlogLlmsDottxtRouteImport } from './routes/blog.llms[.]txt'
-import { Route as ChatProjectIdRouteImport } from './routes/chat.$projectId'
 import { Route as CliInstallDotps1RouteImport } from './routes/cli.install[.]ps1'
 import { Route as CliInstallDotshRouteImport } from './routes/cli.install[.]sh'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
@@ -917,11 +916,6 @@ const PublicUpgradeRoute = PublicUpgradeRouteImport.update({
 const BlogLlmsDottxtRoute = BlogLlmsDottxtRouteImport.update({
   id: '/blog/llms.txt',
   path: '/blog/llms.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChatProjectIdRoute = ChatProjectIdRouteImport.update({
-  id: '/chat/$projectId',
-  path: '/chat/$projectId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CliInstallDotps1Route = CliInstallDotps1RouteImport.update({
@@ -4056,7 +4050,6 @@ export interface FileRoutesByFullPath {
   '/sales': typeof PublicSalesRoute
   '/upgrade': typeof PublicUpgradeRoute
   '/blog/llms.txt': typeof BlogLlmsDottxtRoute
-  '/chat/$projectId': typeof ChatProjectIdRoute
   '/cli/install.ps1': typeof CliInstallDotps1Route
   '/cli/install.sh': typeof CliInstallDotshRoute
   '/docs/$': typeof DocsSplatRoute
@@ -4606,7 +4599,6 @@ export interface FileRoutesByTo {
   '/sales': typeof PublicSalesRoute
   '/upgrade': typeof PublicUpgradeRoute
   '/blog/llms.txt': typeof BlogLlmsDottxtRoute
-  '/chat/$projectId': typeof ChatProjectIdRoute
   '/cli/install.ps1': typeof CliInstallDotps1Route
   '/cli/install.sh': typeof CliInstallDotshRoute
   '/docs/$': typeof DocsSplatRoute
@@ -5109,7 +5101,6 @@ export interface FileRoutesById {
   '/_public/sales': typeof PublicSalesRoute
   '/_public/upgrade': typeof PublicUpgradeRoute
   '/blog/llms.txt': typeof BlogLlmsDottxtRoute
-  '/chat/$projectId': typeof ChatProjectIdRoute
   '/cli/install.ps1': typeof CliInstallDotps1Route
   '/cli/install.sh': typeof CliInstallDotshRoute
   '/docs/$': typeof DocsSplatRoute
@@ -5666,7 +5657,6 @@ export interface FileRouteTypes {
     | '/sales'
     | '/upgrade'
     | '/blog/llms.txt'
-    | '/chat/$projectId'
     | '/cli/install.ps1'
     | '/cli/install.sh'
     | '/docs/$'
@@ -6216,7 +6206,6 @@ export interface FileRouteTypes {
     | '/sales'
     | '/upgrade'
     | '/blog/llms.txt'
-    | '/chat/$projectId'
     | '/cli/install.ps1'
     | '/cli/install.sh'
     | '/docs/$'
@@ -6718,7 +6707,6 @@ export interface FileRouteTypes {
     | '/_public/sales'
     | '/_public/upgrade'
     | '/blog/llms.txt'
-    | '/chat/$projectId'
     | '/cli/install.ps1'
     | '/cli/install.sh'
     | '/docs/$'
@@ -7237,7 +7225,6 @@ export interface RootRouteChildren {
   ApiOpenapiDotjsonRoute: typeof ApiOpenapiDotjsonRoute
   ApiSchemamapDotxmlRoute: typeof ApiSchemamapDotxmlRoute
   BlogLlmsDottxtRoute: typeof BlogLlmsDottxtRoute
-  ChatProjectIdRoute: typeof ChatProjectIdRoute
   CliInstallDotps1Route: typeof CliInstallDotps1Route
   CliInstallDotshRoute: typeof CliInstallDotshRoute
   DomainsContinueRoute: typeof DomainsContinueRoute
@@ -7766,13 +7753,6 @@ declare module '@tanstack/react-router' {
       path: '/blog/llms.txt'
       fullPath: '/blog/llms.txt'
       preLoaderRoute: typeof BlogLlmsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/chat/$projectId': {
-      id: '/chat/$projectId'
-      path: '/chat/$projectId'
-      fullPath: '/chat/$projectId'
-      preLoaderRoute: typeof ChatProjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cli/install.ps1': {
@@ -13482,7 +13462,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiOpenapiDotjsonRoute: ApiOpenapiDotjsonRoute,
   ApiSchemamapDotxmlRoute: ApiSchemamapDotxmlRoute,
   BlogLlmsDottxtRoute: BlogLlmsDottxtRoute,
-  ChatProjectIdRoute: ChatProjectIdRoute,
   CliInstallDotps1Route: CliInstallDotps1Route,
   CliInstallDotshRoute: CliInstallDotshRoute,
   DomainsContinueRoute: DomainsContinueRoute,

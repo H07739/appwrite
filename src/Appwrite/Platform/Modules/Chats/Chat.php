@@ -153,9 +153,12 @@ final class Chat
         });
     }
 
-    public function messages(string $roomId, string $cursor = '', string $view = 'all'): array
+    public function messages(string $roomId, string $cursor = '', string $view = 'all', string $after = ''): array
     {
-        return $this->db->getAuthorization()->skip(function () use ($roomId, $cursor, $view): array {
+        return $this->db->getAuthorization()->skip(function () use ($roomId, $cursor, $view, $after): array {
+            if (($cursor !== '' && $after !== '') || ($view === 'starred' && ($after !== '' || $cursor !== ''))) {
+                throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Use only one of cursor, after or the starred view.');
+            }
             $room = $this->requireRoom($roomId);
             $members = self::unpack($room, 'members');
             if ($view === 'starred') {
@@ -175,18 +178,23 @@ final class Chat
             $queries = [
                 Query::equal('project', [$this->project]),
                 Query::equal('room', [$roomId]),
-                Query::orderDesc('position'),
+                $after === '' ? Query::orderDesc('position') : Query::orderAsc('position'),
                 Query::limit(self::PAGE_SIZE + 1),
             ];
-            if ($cursor !== '') {
-                $anchor = $this->message($roomId, $cursor);
+            if ($cursor !== '' || $after !== '') {
+                $anchor = $this->message($roomId, $after !== '' ? $after : $cursor);
                 if ($anchor->isEmpty()) {
                     throw new Exception(Exception::GENERAL_CURSOR_NOT_FOUND);
                 }
-                $queries[] = Query::lessThan('position', $anchor->getAttribute('position'));
+                $queries[] = $after === ''
+                    ? Query::lessThan('position', $anchor->getAttribute('position'))
+                    : Query::greaterThan('position', $anchor->getAttribute('position'));
             }
             $rows = $this->find(self::MESSAGES, $queries);
-            $items = array_reverse(array_slice($rows, 0, self::PAGE_SIZE));
+            $items = array_slice($rows, 0, self::PAGE_SIZE);
+            if ($after === '') {
+                $items = array_reverse($items);
+            }
 
             return [
                 'room' => $this->presentRoom($room),

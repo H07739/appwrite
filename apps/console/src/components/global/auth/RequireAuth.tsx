@@ -17,7 +17,7 @@ import { getActiveProfileFeatures } from '@/lib/console-profiles'
 import { EDUCATION_JOIN_PATH } from '@/lib/education/paths'
 import { isInitSurfaceEnabled } from '@/lib/init/init-surface'
 import { matchesMarketingPagePath } from '@/lib/marketing/is-marketing-page-path'
-import { isPublicChatPath, isPublicSupportPath } from '@/lib/self-hosted-route-access'
+import { isPublicSupportPath } from '@/lib/self-hosted-route-access'
 import {
   isValidRelativeRedirect,
   requiresConsoleEmailVerification,
@@ -44,8 +44,8 @@ function isAuthPage(pathname: string): boolean {
 
 /** Console routes that work without sign-in; account is optional. */
 export function isOptionalAuthPage(pathname: string): boolean {
-  // Hosted support and chat pages sign in against the app project, independently of the Console.
-  if (isPublicSupportPath(pathname) || isPublicChatPath(pathname)) return true
+  // The support page signs in against the app project, independently of the Console.
+  if (isPublicSupportPath(pathname)) return true
   // Native consent owns guest PAR/sign-in; the global guard must not preempt it.
   if (pathname === '/oauth2/consent') return true
   // Native SDK OAuth relays open in a browser with no console session.

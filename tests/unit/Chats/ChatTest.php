@@ -184,6 +184,31 @@ final class ChatTest extends TestCase
         $this->assertSame([], $alice->messages($room)['room']['typing']);
     }
 
+    public function test_after_cursor_delivers_new_messages_in_order_without_gaps_or_cross_room_reads(): void
+    {
+        $db = new ChatDatabase();
+        $alice = new Chat($db, '1', 'app', self::ALICE);
+        $bob = new Chat($db, '1', 'app', self::BOB);
+        $id = $alice->create('direct', '', [self::BOB])['id'];
+        $other = $alice->create('group', 'Group', [self::BOB])['id'];
+        $start = $alice->send($id, 'Start', '', 'start')['id'];
+        $alice->change($id, $start, 'delete', '', 1);
+        $ids = [];
+        foreach (range(1, 44) as $n) {
+            $ids[] = $alice->send($id, (string) $n, '', 'batch'.$n)['id'];
+        }
+        $first = $bob->messages($id, after: $start);
+        self::assertTrue($first['more']);
+        self::assertSame(array_slice($ids, 0, 40), array_column($first['messages'], 'id'));
+        $second = $bob->messages($id, after: $ids[39]);
+        self::assertFalse($second['more']);
+        self::assertSame(array_slice($ids, 40), array_column($second['messages'], 'id'));
+        self::assertSame([], $bob->messages($id, after: $ids[43])['messages']);
+        $this->assertError(Exception::GENERAL_CURSOR_NOT_FOUND, fn () => $bob->messages($other, after: $start));
+        $this->assertError(Exception::GENERAL_ARGUMENT_INVALID, fn () => $bob->messages($id, $ids[1], after: $start));
+        $this->assertError(Exception::GENERAL_ARGUMENT_INVALID, fn () => $bob->messages($id, view: 'starred', after: $start));
+    }
+
     public function test_rooms_messages_and_cleanup_are_bounded_and_project_scoped(): void
     {
         $database = new ChatDatabase();
@@ -360,6 +385,10 @@ final class ChatDatabase extends Database
         $limit = null;
         foreach ($queries as $query) {
             $attribute = $query->getAttribute();
+            if ($query->getMethod() === Method::OrderAsc) {
+                usort($rows, static fn (Document $left, Document $right): int => $left->getAttribute($attribute) <=> $right->getAttribute($attribute));
+                continue;
+            }
             if ($query->getMethod() === Method::OrderDesc) {
                 usort($rows, static fn (Document $left, Document $right): int => $right->getAttribute($attribute) <=> $left->getAttribute($attribute));
                 continue;

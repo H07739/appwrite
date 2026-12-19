@@ -28,7 +28,6 @@ final class Access
             $user->isEmpty() || !$user->getSequence() || !$user->getAttribute('status') ||
             $apiKey !== null || $session === null || $session->isEmpty() ||
             $session->getAttribute('provider') === SESSION_PROVIDER_ANONYMOUS ||
-            $request->getHeaderLine('x-appwrite-jwt', '') !== '' ||
             SupportRoster::isAgentAccount($user->getId())) {
             throw new Exception(Exception::USER_UNAUTHORIZED);
         }
@@ -40,7 +39,10 @@ final class Access
         }
 
         $roles = $platform->getAuthorization()->getRoles();
-        if ($mode === APP_MODE_ADMIN && array_intersect(self::TEAM_ROLES, $roles)) {
+        // The session resource also resolves JWTs bound to active user sessions.
+        // Configuration is restricted to an actual Console session.
+        if ($mode === APP_MODE_ADMIN && $request->getHeaderLine('x-appwrite-jwt', '') === ''
+            && array_intersect(self::TEAM_ROLES, $roles)) {
             return;
         }
         if ($mode !== APP_MODE_DEFAULT || !in_array(User::ROLE_USERS, $roles, true)) {
@@ -67,10 +69,14 @@ final class Access
 
     public function chat(): Chat
     {
+        if ($this->mode !== APP_MODE_DEFAULT) {
+            throw new Exception(Exception::USER_UNAUTHORIZED);
+        }
+
         return new Chat(
             $this->platform,
             (string) $this->project->getSequence(),
-            $this->mode === APP_MODE_ADMIN ? 'team' : 'app',
+            'app',
             self::person($this->user),
         );
     }
@@ -88,46 +94,6 @@ final class Access
         ];
     }
 
-    private function teamMembers(array $ids): array
-    {
-        $queries = [Query::equal('teamInternalId', [$this->project->getAttribute('teamInternalId')]), Query::limit(100)];
-        if ($ids !== []) {
-            $queries[] = Query::equal('userId', $ids);
-        }
-        $members = [];
-        foreach ($this->platform->find('memberships', $queries) as $membership) {
-            if ($membership->getAttribute('confirm') && array_intersect(self::TEAM_ROLES, $membership->getAttribute('roles', []))) {
-                $members[$membership->getAttribute('userId')] = (string) $membership->getAttribute('userInternalId');
-            }
-        }
-
-        return $members;
-    }
-
-    public function contacts(): array
-    {
-        $this->management();
-
-        return $this->platform->getAuthorization()->skip(function (): array {
-            $members = $this->teamMembers([]);
-            if (!$members) {
-                return [];
-            }
-
-            $contacts = [];
-            foreach ($this->platform->find('users', [Query::equal('$id', array_map('strval', array_keys($members))), Query::limit(100)]) as $person) {
-                if ($person->getId() !== $this->user->getId() && $person->getAttribute('status')
-                    && ($members[$person->getId()] ?? null) === (string) $person->getSequence()) {
-                    $contact = self::person($person);
-                    unset($contact['key']);
-                    $contacts[] = $contact;
-                }
-            }
-
-            return $contacts;
-        });
-    }
-
     public function recipients(Database $projectDB, array $memberIds): array
     {
         if (!array_is_list($memberIds) || !$memberIds || count($memberIds) > 29
@@ -136,17 +102,14 @@ final class Access
             throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Choose distinct accounts other than yourself.');
         }
 
-        $team = $this->mode === APP_MODE_ADMIN;
-        $db = $team ? $this->platform : $projectDB;
+        if ($this->mode !== APP_MODE_DEFAULT) {
+            throw new Exception(Exception::USER_UNAUTHORIZED);
+        }
 
-        return $db->getAuthorization()->skip(function () use ($memberIds, $db, $team): array {
-            $members = $team ? $this->teamMembers($memberIds) : [];
+        return $projectDB->getAuthorization()->skip(function () use ($memberIds, $projectDB): array {
             $people = [];
-            foreach ($db->find('users', [Query::equal('$id', $memberIds), Query::limit(count($memberIds))]) as $account) {
+            foreach ($projectDB->find('users', [Query::equal('$id', $memberIds), Query::limit(count($memberIds))]) as $account) {
                 if (!$account->getAttribute('status') || !$account->getSequence() || SupportRoster::isAgentAccount($account->getId())) {
-                    continue;
-                }
-                if ($team && ($members[$account->getId()] ?? null) !== (string) $account->getSequence()) {
                     continue;
                 }
                 $people[] = self::person($account);

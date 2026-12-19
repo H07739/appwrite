@@ -34,6 +34,7 @@ class Messages extends Action
             ->param('roomId', null, new UID(), 'Chat ID.')
             ->param('cursor', '', new Text(36, 0), 'Last item ID on the previous page.', true)
             ->param('view', 'all', new WhiteList(['all', 'starred']), 'All messages or personal starred messages.', true)
+            ->param('after', '', new Text(36, 0), 'Get newer messages after this message ID, oldest first.', true)
             ->inject('project')
             ->inject('user')
             ->inject('mode')
@@ -45,9 +46,9 @@ class Messages extends Action
             ->callback($this->action(...));
     }
 
-    public function action(string $roomId, string $cursor, string $view, Document $project, User $user, string $mode, ?Key $apiKey, ?Document $session, Request $request, Database $platform, Response $response): void
+    public function action(string $roomId, string $cursor, string $view, string $after, Document $project, User $user, string $mode, ?Key $apiKey, ?Document $session, Request $request, Database $platform, Response $response): void
     {
         $access = new Access($project, $user, $mode, $apiKey, $session, $request, $platform);
-        $response->addHeader('Cache-Control', 'private, no-store')->json($access->chat()->messages($roomId, $cursor, $view));
+        $response->addHeader('Cache-Control', 'private, no-store')->json($access->chat()->messages($roomId, $cursor, $view, $after));
     }
 }

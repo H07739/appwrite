@@ -102,7 +102,7 @@ function operation(
   const admin = group === 'Chat settings'
   const authDescription = admin
     ? 'Requires an owner or administrator Console session with X-Appwrite-Mode: admin.'
-    : 'Use an authenticated non-anonymous project user session while chats are enabled. Owners and administrators can use a Console session with X-Appwrite-Mode: admin for separate team conversations. Support accounts cannot use this service.'
+    : 'Use a signed-in project user session or X-Appwrite-JWT from POST /account/jwts with an active session. When sending a JWT, omit cookies. Console, support and anonymous accounts cannot use conversation routes.'
 
   return {
     operationId,
@@ -111,7 +111,7 @@ function operation(
       description +
       ' ' +
       authDescription +
-      ' Send the project ID in X-Appwrite-Project. API keys and JWTs are not accepted.',
+      ' Send the project ID in X-Appwrite-Project. Project API keys are not accepted.',
     tags: [CHATS_API_ID],
     parameters: admin ? [adminMode, ...parameters] : parameters,
     responses: {
@@ -124,7 +124,7 @@ function operation(
       method: operationId,
       group,
       documentationOnly: true,
-      auth: admin ? { Admin: [] } : { ProjectSession: [] },
+      auth: admin ? { Admin: [] } : { ProjectSession: [], JWT: [] },
       platforms: admin ? ['server'] : ['client', 'server'],
     },
   }
@@ -138,7 +138,7 @@ export function addChatsToSpec(spec: OpenApiSpec): OpenApiSpec {
       {
         name: CHATS_API_ID,
         description:
-          'Private and group conversations for signed-in app users and the project team.',
+          'Direct and group conversations for signed-in application users. Manage access from Build → Chat API.',
       },
     ],
     paths: {
@@ -171,13 +171,10 @@ export function addChatsToSpec(spec: OpenApiSpec): OpenApiSpec {
       '/chats/settings': {
         get: operation(
           'getChatSettings',
-          'Get chat settings and team contacts',
-          'Read the user chat setting, its revision, and up to 100 eligible team contacts. User chats start disabled.',
+          'Get chat API settings',
+          'Read the project chat setting and revision. Chat access starts disabled.',
           'Chat settings',
-          object({
-            ...settings.properties,
-            contacts: array(person),
-          }),
+          settings,
         ),
         put: {
           ...operation(
@@ -263,12 +260,19 @@ export function addChatsToSpec(spec: OpenApiSpec): OpenApiSpec {
         get: operation(
           'listChatMessages',
           'List messages',
-          'Read the conversation and its messages. When more is true, use the oldest message ID in this page to load earlier messages. Use view=starred without a cursor for your starred messages, most recently starred first. Edits are reflected and deleted messages are removed.',
+          'Read up to 40 messages in chronological order. Use cursor for older history or after for newer messages. When more is true, continue with the first ID for older history or the last ID for newer messages. The after parameter returns new messages only. Reload history for edits, reactions and deletions. Use view=starred without pagination to see your private stars, newest star first.',
           'Messages',
           object({ room, messages: array(message), more: boolean }),
           [
             roomId,
             cursor('Oldest message ID from the previous page.'),
+            {
+              name: 'after',
+              in: 'query',
+              description:
+                'Newest message ID already received. Cannot be combined with cursor or view=starred.',
+              schema: string,
+            },
             {
               name: 'view',
               in: 'query',
@@ -340,5 +344,64 @@ export function addChatsToSpec(spec: OpenApiSpec): OpenApiSpec {
         },
       },
     },
+  }
+}
+
+// Export the app-facing subset of the same operations displayed by Playground.
+// Never bundle Console capabilities, session values or credentials in this file.
+export function chatOpenApi(endpoint: string, projectId: string) {
+  const api = new URL(endpoint)
+  const spec = addChatsToSpec({})
+  const paths: NonNullable<OpenApiSpec['paths']> = {}
+  for (const [path, methods] of Object.entries(spec.paths ?? {})) {
+    for (const [method, operation] of Object.entries(methods)) {
+      const { 'x-appwrite': extension, ...rest } = operation
+      if (!extension?.platforms?.includes('client')) continue
+      paths[path] ??= {}
+      paths[path][method] = {
+        ...rest,
+        parameters: [
+          {
+            name: 'X-Appwrite-Project',
+            in: 'header',
+            required: true,
+            schema: { type: 'string', example: projectId, default: projectId },
+          },
+          ...(rest.parameters ?? []),
+        ],
+        security:
+          path === '/chats/status'
+            ? []
+            : [{ UserJWT: [] }, { ProjectSession: [] }],
+        responses: {
+          ...rest.responses,
+          400: { description: 'Invalid request or pagination parameters.' },
+          401: { description: 'User session required or interaction blocked.' },
+          403: { description: 'Chat API paused.' },
+          404: { description: 'Conversation or message unavailable.' },
+          409: {
+            description:
+              'Stale revision. Read the latest version before retrying.',
+          },
+          429: { description: 'Request rate exceeded.' },
+        },
+      }
+    }
+  }
+  return {
+    openapi: '3.0.3',
+    info: { title: 'Appwrite Chat API', version: '1.0.0' },
+    servers: [{ url: api.origin + api.pathname.replace(/\/+$/, '') }],
+    components: {
+      securitySchemes: {
+        UserJWT: { type: 'apiKey', in: 'header', name: 'X-Appwrite-JWT' },
+        ProjectSession: {
+          type: 'apiKey',
+          in: 'cookie',
+          name: 'a_session_' + projectId,
+        },
+      },
+    },
+    paths,
   }
 }

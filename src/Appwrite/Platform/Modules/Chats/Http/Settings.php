@@ -25,7 +25,7 @@ class Settings extends Action
     {
         $this->setHttpMethod(self::HTTP_REQUEST_METHOD_GET)
             ->setHttpPath('/v1/chats/settings')
-            ->desc('Get user chat settings and eligible team contacts')
+            ->desc('Get project chat API settings')
             ->groups(['api', 'chats'])
             ->label('scope', 'project.write')
             ->inject('project')
@@ -42,6 +42,6 @@ class Settings extends Action
     public function action(Document $project, User $user, string $mode, ?Key $apiKey, ?Document $session, Request $request, Database $platform, Response $response): void
     {
         $access = new Access($project, $user, $mode, $apiKey, $session, $request, $platform);
-        $response->addHeader('Cache-Control', 'private, no-store')->json([...$access->management()->get(), 'contacts' => $access->contacts()]);
+        $response->addHeader('Cache-Control', 'private, no-store')->json($access->management()->get());
     }
 }
