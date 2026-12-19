@@ -17,6 +17,7 @@ import {
 } from '@/lib/react-query/hooks'
 import { canCreateKey } from '@/lib/console-access-checks'
 import { useConsoleProfile } from '@/hooks/use-console-profile'
+import { useI18n } from '@/lib/i18n'
 import { useT } from '@/lib/i18n/translate'
 import type { ApiKey } from '../shared/ApiKeysList'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
@@ -30,7 +31,14 @@ import {
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/global/shared/EmptyState'
+import { DateTooltip } from '@/components/global/shared/DateTooltip'
 import type { Models } from '@appwrite.io/console'
+import {
+  expiryFilters,
+  matchesKeyExpiration,
+  summarizeKeyExpirations,
+  type ExpiryFilter,
+} from './key-expiration'
 
 export type ApiKeysInitialData = {
   project?: Awaited<
@@ -45,12 +53,23 @@ type ViewProps = {
   initialData?: ApiKeysInitialData
 }
 
+const expiryLabels: Record<ExpiryFilter, string> = {
+  all: 'All API keys',
+  expired: 'Expired',
+  within7: 'Expiring within 7 days',
+  within30: 'Expiring within 30 days',
+  never: 'No expiration',
+}
+
 export function View({ initialData }: ViewProps = {}) {
   const t = useT()
+  const { language } = useI18n()
   const { projectId } = useParams({
     strict: false,
   })
   const [searchValue, setSearchValue] = useState('')
+  const [expiryFilter, setExpiryFilter] = useState<ExpiryFilter>('all')
+  const [currentTime, setCurrentTime] = useState(Date.now)
   const [createDrawerOpen, setCreateDrawerOpen] = useState(false)
   const [updateDrawerOpen, setUpdateDrawerOpen] = useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
@@ -68,21 +87,37 @@ export function View({ initialData }: ViewProps = {}) {
       : (initialData?.apiKeys ?? [])
   const showLoading = isLoading && apiKeys.length === 0 && !initialData
 
-  // Filter API keys based on search
-  const filteredApiKeys = apiKeys.filter((key) =>
+  const searchedApiKeys = apiKeys.filter((key) =>
     key.name.toLowerCase().includes(searchValue.toLowerCase()),
   )
+  const filteredApiKeys = searchedApiKeys.filter(({ expire }) =>
+    matchesKeyExpiration(expire, expiryFilter, currentTime),
+  )
+  const expiration = summarizeKeyExpirations(searchedApiKeys, currentTime)
+  const numbers = new Intl.NumberFormat(language)
 
   const { project } = useProject(projectId)
   const { features } = useConsoleProfile()
   const { access } = useOrganizationScopes(project?.teamId)
   const noCreatePermission = !canCreateKey(access, features)
 
-  // Clear selection when search changes
+  // Clear selection when the user changes the list filters.
   useEffect(() => {
     setSelectedKeyId(null)
     setDeleteDialogOpen(false)
-  }, [searchValue])
+  }, [searchValue, expiryFilter, projectId])
+
+  useEffect(() => {
+    setExpiryFilter('all')
+  }, [projectId])
+
+  useEffect(() => {
+    const interval = window.setInterval(
+      () => setCurrentTime(Date.now()),
+      30_000,
+    )
+    return () => window.clearInterval(interval)
+  }, [])
 
   const handleSearchChange = (value: string) => {
     setSearchValue(value)
@@ -228,6 +263,56 @@ export function View({ initialData }: ViewProps = {}) {
       />
 
       <div className="mx-auto w-full max-w-7xl flex-1 px-4 pb-4 sm:px-6 sm:pb-6">
+        {apiKeys.length > 0 && (
+          <section
+            aria-label={t('API key expiration')}
+            className="@container mb-4 space-y-3 rounded-xl border border-border bg-card/50 p-3 sm:p-4"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 className="text-sm font-semibold">
+                {t('API key expiration')}
+              </h2>
+              {expiration.nearest === null ? (
+                <p className="text-xs text-muted-foreground">
+                  {t('No upcoming expiration')}
+                </p>
+              ) : (
+                <div className="flex flex-wrap items-baseline gap-x-2 text-xs">
+                  <span className="text-muted-foreground">
+                    {t('Next expiration')}
+                  </span>
+                  <DateTooltip
+                    date={new Date(expiration.nearest)}
+                    showFormattedDate
+                  />
+                </div>
+              )}
+            </div>
+            <div
+              role="group"
+              aria-label={t('Filter by expiration')}
+              className="grid grid-cols-2 gap-2 @[480px]:grid-cols-3 @[740px]:grid-cols-5"
+            >
+              {expiryFilters.map((filter) => (
+                <Button
+                  key={filter}
+                  type="button"
+                  variant={expiryFilter === filter ? 'secondary' : 'outline'}
+                  className="h-auto min-h-10 min-w-0 justify-between gap-2 whitespace-normal px-2 text-start text-xs sm:px-3"
+                  aria-pressed={expiryFilter === filter}
+                  onClick={() => setExpiryFilter(filter)}
+                >
+                  <span className="min-w-0 break-words">
+                    {t(expiryLabels[filter])}
+                  </span>
+                  <span className="shrink-0 tabular-nums">
+                    {numbers.format(expiration.counts[filter])}
+                  </span>
+                </Button>
+              ))}
+            </div>
+          </section>
+        )}
         {showLoading ? (
           <div className="rounded-xl border border-border bg-card/50">
             <div className="divide-y divide-border">
@@ -261,6 +346,17 @@ export function View({ initialData }: ViewProps = {}) {
               createDisabled={noCreatePermission}
               createDisabledTooltip={t(
                 "You don't have permission to create API keys.",
+              )}
+            />
+          ) : expiryFilter !== 'all' && searchedApiKeys.length > 0 ? (
+            <EmptyState
+              icon={Key}
+              variant="card"
+              isEmpty={false}
+              hasFilters
+              title={t('No API keys match this expiration filter.')}
+              description={t(
+                'Choose a different expiration range or select all API keys.',
               )}
             />
           ) : (

@@ -1,3 +1,11 @@
+import { BannerFields } from './BannerFields'
+import {
+  bannerExample,
+  bannerKey,
+  defaultBanner,
+  parseBanner,
+  validBanner,
+} from './banner'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
@@ -40,7 +48,7 @@ type EntryFields = {
 }
 type Entry = EntryFields & { revision: number; updatedAt: string }
 type Entries = { entries: Entry[] }
-type Draft = { fields: EntryFields; existing?: Entry }
+type Draft = { fields: EntryFields; existing?: Entry; bannerForm?: boolean }
 
 const typeLabels: Record<ConfigType, string> = {
   string: 'Text value',
@@ -145,6 +153,11 @@ export function View({ projectId }: { projectId: string }) {
   })
 
   const entries = list.data?.entries ?? []
+  const announcement = entries.find((entry) => entry.key === bannerKey)
+  const supportsBanner =
+    announcement?.type === 'json' && Boolean(parseBanner(announcement.value))
+  const banner = draft?.bannerForm ? parseBanner(draft.fields.value) : undefined
+  const bannerInvalid = banner && !validBanner(banner)
   const draftStale = !!(
     draft?.existing &&
     list.data &&
@@ -176,6 +189,7 @@ export function View({ projectId }: { projectId: string }) {
     '});',
     'if (!response.ok) throw new Error("Could not load remote config");',
     'const { values } = await response.json();',
+    ...(supportsBanner ? ['', bannerExample] : []),
   ].join('\n')
 
   async function copyExample() {
@@ -185,6 +199,23 @@ export function View({ projectId }: { projectId: string }) {
     } catch {
       setCopyStatus('failed')
     }
+  }
+
+  function openBanner() {
+    if (announcement) {
+      if (supportsBanner) openEditor(announcement)
+      return
+    }
+    save.reset()
+    setDraft({
+      bannerForm: true,
+      fields: {
+        key: bannerKey,
+        type: 'json',
+        value: JSON.stringify(defaultBanner),
+        enabled: false,
+      },
+    })
   }
 
   function openEditor(entry?: Entry) {
@@ -197,7 +228,11 @@ export function View({ projectId }: { projectId: string }) {
           enabled: entry.enabled,
         }
       : { ...newFields }
-    setDraft({ fields, existing: entry })
+    setDraft({
+      fields,
+      existing: entry,
+      bannerForm: entry?.key === bannerKey && supportsBanner,
+    })
   }
 
   return (
@@ -216,6 +251,16 @@ export function View({ projectId }: { projectId: string }) {
           >
             {t('Refresh')}
           </Button>
+          {(!announcement || supportsBanner) && (
+            <Button
+              type="button"
+              variant="outline"
+              disabled={busy || !list.data}
+              onClick={openBanner}
+            >
+              {t('App announcement')}
+            </Button>
+          )}
           <Button
             type="button"
             disabled={busy || !list.data}
@@ -312,6 +357,13 @@ export function View({ projectId }: { projectId: string }) {
             'Run this browser request after the user signs in to your project.',
           )}
         </p>
+        {supportsBanner && (
+          <p className="text-sm">
+            {t(
+              'Add a container with id="app-announcement" to your page. The example displays the announcement on each fetch during its date range.',
+            )}
+          </p>
+        )}
         <pre
           className="overflow-x-auto rounded-md bg-muted p-3 text-sm"
           dir="ltr"
@@ -350,9 +402,11 @@ export function View({ projectId }: { projectId: string }) {
           <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>
-                {draft.existing
-                  ? t('Edit config entry')
-                  : t('Add config entry')}
+                {banner
+                  ? t('App announcement')
+                  : draft.existing
+                    ? t('Edit config entry')
+                    : t('Add config entry')}
               </DialogTitle>
               <DialogDescription>
                 {draft.existing
@@ -367,6 +421,7 @@ export function View({ projectId }: { projectId: string }) {
                 if (
                   validConfigKey(draft.fields.key) &&
                   !valueError &&
+                  !bannerInvalid &&
                   !draftStale &&
                   !saveConflict &&
                   !save.isPending
@@ -375,111 +430,128 @@ export function View({ projectId }: { projectId: string }) {
               }}
             >
               <fieldset className="grid gap-3" disabled={save.isPending}>
-                <label className="grid gap-1 text-sm">
-                  {t('Config key')}
-                  <Input
-                    required
-                    maxLength={64}
-                    dir="ltr"
-                    readOnly={Boolean(draft.existing)}
-                    value={draft.fields.key}
-                    aria-invalid={!!errorKey}
-                    onInput={(event) =>
+                {banner ? (
+                  <BannerFields
+                    banner={banner}
+                    onChange={(next) =>
                       setDraft({
                         ...draft,
                         fields: {
                           ...draft.fields,
-                          key: event.currentTarget.value,
+                          value: JSON.stringify(next),
                         },
                       })
                     }
                   />
-                </label>
-                {errorKey && (
-                  <p role="alert" className="text-sm text-destructive">
-                    {t(
-                      'Start with an English letter and use only letters, numbers, or underscores.',
+                ) : (
+                  <>
+                    <label className="grid gap-1 text-sm">
+                      {t('Config key')}
+                      <Input
+                        required
+                        maxLength={64}
+                        dir="ltr"
+                        readOnly={Boolean(draft.existing)}
+                        value={draft.fields.key}
+                        aria-invalid={!!errorKey}
+                        onInput={(event) =>
+                          setDraft({
+                            ...draft,
+                            fields: {
+                              ...draft.fields,
+                              key: event.currentTarget.value,
+                            },
+                          })
+                        }
+                      />
+                    </label>
+                    {errorKey && (
+                      <p role="alert" className="text-sm text-destructive">
+                        {t(
+                          'Start with an English letter and use only letters, numbers, or underscores.',
+                        )}
+                      </p>
                     )}
-                  </p>
+                    <label className="grid gap-1 text-sm">
+                      {t('Type')}
+                      <select
+                        className={selectClass}
+                        value={draft.fields.type}
+                        onChange={(event) => {
+                          const type = event.target.value as ConfigType
+                          setDraft({
+                            ...draft,
+                            fields: {
+                              ...draft.fields,
+                              type,
+                              value: initialConfigValue(type),
+                            },
+                          })
+                        }}
+                      >
+                        {configTypes.map((type) => (
+                          <option key={type} value={type}>
+                            {t(typeLabels[type])}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="grid gap-1 text-sm">
+                      {t('Value')}
+                      {draft.fields.type === 'boolean' ? (
+                        <select
+                          className={selectClass}
+                          value={draft.fields.value}
+                          onChange={(event) =>
+                            setDraft({
+                              ...draft,
+                              fields: {
+                                ...draft.fields,
+                                value: event.target.value,
+                              },
+                            })
+                          }
+                        >
+                          <option value="true">{t('True')}</option>
+                          <option value="false">{t('False')}</option>
+                        </select>
+                      ) : draft.fields.type === 'json' ||
+                        draft.fields.type === 'string' ? (
+                        <Textarea
+                          dir={draft.fields.type === 'json' ? 'ltr' : 'auto'}
+                          aria-invalid={Boolean(valueError)}
+                          value={draft.fields.value}
+                          onChange={(event) =>
+                            setDraft({
+                              ...draft,
+                              fields: {
+                                ...draft.fields,
+                                value: event.target.value,
+                              },
+                            })
+                          }
+                        />
+                      ) : (
+                        <Input
+                          type="text"
+                          inputMode="decimal"
+                          dir="ltr"
+                          aria-invalid={Boolean(valueError)}
+                          value={draft.fields.value}
+                          onChange={(event) =>
+                            setDraft({
+                              ...draft,
+                              fields: {
+                                ...draft.fields,
+                                value: event.target.value,
+                              },
+                            })
+                          }
+                        />
+                      )}
+                    </label>
+                  </>
                 )}
-                <label className="grid gap-1 text-sm">
-                  {t('Type')}
-                  <select
-                    className={selectClass}
-                    value={draft.fields.type}
-                    onChange={(event) => {
-                      const type = event.target.value as ConfigType
-                      setDraft({
-                        ...draft,
-                        fields: {
-                          ...draft.fields,
-                          type,
-                          value: initialConfigValue(type),
-                        },
-                      })
-                    }}
-                  >
-                    {configTypes.map((type) => (
-                      <option key={type} value={type}>
-                        {t(typeLabels[type])}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="grid gap-1 text-sm">
-                  {t('Value')}
-                  {draft.fields.type === 'boolean' ? (
-                    <select
-                      className={selectClass}
-                      value={draft.fields.value}
-                      onChange={(event) =>
-                        setDraft({
-                          ...draft,
-                          fields: {
-                            ...draft.fields,
-                            value: event.target.value,
-                          },
-                        })
-                      }
-                    >
-                      <option value="true">{t('True')}</option>
-                      <option value="false">{t('False')}</option>
-                    </select>
-                  ) : draft.fields.type === 'json' ||
-                    draft.fields.type === 'string' ? (
-                    <Textarea
-                      dir={draft.fields.type === 'json' ? 'ltr' : 'auto'}
-                      aria-invalid={Boolean(valueError)}
-                      value={draft.fields.value}
-                      onChange={(event) =>
-                        setDraft({
-                          ...draft,
-                          fields: {
-                            ...draft.fields,
-                            value: event.target.value,
-                          },
-                        })
-                      }
-                    />
-                  ) : (
-                    <Input
-                      type="text"
-                      inputMode="decimal"
-                      dir="ltr"
-                      aria-invalid={Boolean(valueError)}
-                      value={draft.fields.value}
-                      onChange={(event) =>
-                        setDraft({
-                          ...draft,
-                          fields: {
-                            ...draft.fields,
-                            value: event.target.value,
-                          },
-                        })
-                      }
-                    />
-                  )}
-                </label>
                 {valueError && (
                   <p role="alert" className="text-sm text-destructive">
                     {t(valueErrorLabels[valueError])}
@@ -525,6 +597,7 @@ export function View({ projectId }: { projectId: string }) {
                   disabled={
                     !validConfigKey(draft.fields.key) ||
                     Boolean(valueError) ||
+                    Boolean(bannerInvalid) ||
                     draftStale ||
                     save.isPending ||
                     saveConflict

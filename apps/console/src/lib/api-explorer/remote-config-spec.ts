@@ -105,7 +105,7 @@ export function addRemoteConfigToSpec(spec: OpenApiSpec): OpenApiSpec {
           summary: 'Get enabled app settings',
           tags: [REMOTE_CONFIG_API_ID],
           description:
-            'Use a signed-in project user session to fetch enabled keys. Read the typed values from the values object, for example {"values":{"welcome_banner":"Welcome!","new_checkout":true}}. Keep a local default for missing keys. Do not use feature flags to enforce access permissions.',
+            'Use a signed-in project user session to fetch enabled keys. Read the typed values from the values object, for example {"values":{"welcome_banner":"Welcome!","new_checkout":true}}. Keep a local default for missing keys. The optional App announcement editor writes app_announcement as JSON. Its UTC dates control display in the browser example. Once enabled, its data is readable even outside that window. Do not use feature flags to enforce access permissions.',
           responses: {
             200: {
               description: 'Enabled values with their original data types.',
