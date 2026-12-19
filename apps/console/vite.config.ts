@@ -15,7 +15,10 @@ import {
   getSitesPrerenderBuildSummary,
   isMarketingPrerenderPath,
 } from './src/lib/marketing/marketing-build-paths'
-import { getSitesPrerenderConcurrency } from './src/lib/marketing/sites-prerender-scope'
+import {
+  getSitesPrerenderConcurrency,
+  getSitesPrerenderScope,
+} from './src/lib/marketing/sites-prerender-scope'
 import {
   INIT_PRERENDER_PATHS,
   isInitPrerenderPath,
@@ -267,6 +270,31 @@ function isClientRouteTreeStub(id: string): boolean {
   return rel.endsWith('.tsx') || rel.endsWith('.ts')
 }
 
+// A cold deep link loads the project layout and the selected route together.
+// In self-hosted builds, group their static dependencies to avoid exhausting
+// the browser's request pool. Earlier groups claim their dependencies first,
+// keeping the router and sign-in path independent of the project tools.
+function selfHostedConsoleChunks() {
+  const group = (name: string, modulePath: string) => ({
+    name,
+    test: (id: string) =>
+      id.replaceAll('\\', '/').includes('/src/' + modulePath),
+  })
+
+  return [
+    group('console-root', 'router.tsx'),
+    group('console-base', 'routes/_public.tsx'),
+    group('console-login', 'routes/_auth/sign-in.tsx?'),
+    {
+      name: 'shared-icons',
+      test: /lucide-react[\\/]dist[\\/]esm[\\/]icons[\\/]/,
+      minShareCount: 3,
+    },
+    group('account-frame', 'routes/_public/account.tsx?'),
+    group('project-frame', 'routes/_public/projects.$projectId.tsx?'),
+  ]
+}
+
 function splitRouteLoaders({
   routeId,
 }: {
@@ -464,6 +492,9 @@ export default defineConfig(async ({ command }): Promise<UserConfig> => {
                     name: 'route-tree',
                     test: isClientRouteTreeStub,
                   },
+                  ...(isSitesBuild && getSitesPrerenderScope() === 'none'
+                    ? selfHostedConsoleChunks()
+                    : []),
                 ],
               },
             },
