@@ -127,6 +127,8 @@ export type OpenApiSchema = {
   anyOf?: OpenApiSchema[]
   not?: OpenApiSchema
   additionalProperties?: boolean | OpenApiSchema
+  minimum?: number
+  maximum?: number
   minProperties?: number
   maxProperties?: number
   discriminator?: OpenApiDiscriminator

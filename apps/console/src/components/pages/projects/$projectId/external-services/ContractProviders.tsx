@@ -9,6 +9,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useT } from '@/lib/i18n/translate'
@@ -20,6 +21,7 @@ import {
   type ProviderMetrics,
 } from './ContractProviderMetrics'
 import type { Operation } from './Contracts'
+import { findAirportLookupOperation } from './AirportTestPicker'
 import { ExternalServiceTestPanel } from './ExternalServiceTestPanel'
 import type { TestResponse } from './ExternalServiceTestResult'
 
@@ -27,6 +29,7 @@ export type ContractProvider = {
   id: string
   name: string
   bindings: Record<string, string>
+  enabled?: boolean
 }
 
 export function ContractProviders({
@@ -36,6 +39,7 @@ export function ContractProviders({
   environment,
   execute,
   save,
+  setEnabled,
   remove,
   readMetrics,
   metricsKey,
@@ -49,7 +53,11 @@ export function ContractProviders({
     operationId: string,
     input: object,
   ) => Promise<TestResponse>
-  save: (provider: Omit<ContractProvider, 'id'>, id?: string) => Promise<void>
+  save: (
+    provider: Pick<ContractProvider, 'name' | 'bindings'>,
+    id?: string,
+  ) => Promise<void>
+  setEnabled: (id: string, enabled: boolean) => Promise<void>
   remove: (id: string) => Promise<void>
   readMetrics: (
     providerId: string,
@@ -61,6 +69,15 @@ export function ContractProviders({
   const [testingProvider, setTestingProvider] = useState<string>()
   const [analyzingProvider, setAnalyzingProvider] = useState<string>()
   const [deleting, setDeleting] = useState<ContractProvider>()
+  const status = useMutation({
+    mutationFn: ({ id, enabled }: { id: string; enabled: boolean }) =>
+      setEnabled(id, enabled),
+    onSuccess: (_, { id, enabled }) => {
+      if (!enabled) {
+        setTestingProvider((current) => (current === id ? undefined : current))
+      }
+    },
+  })
   const deletion = useMutation({
     mutationFn: (id: string) => remove(id),
     onSuccess: (_, id) => {
@@ -226,6 +243,9 @@ export function ContractProviders({
       )}
       {providers.map((provider) => {
         const incomplete = operations.some(({ id }) => !provider.bindings[id])
+        const paused = provider.enabled === false
+        const changingStatus =
+          status.isPending && status.variables?.id === provider.id
         return (
           <div
             key={provider.id}
@@ -233,7 +253,12 @@ export function ContractProviders({
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="grid min-w-0 gap-1">
-                <bdi className="break-all font-medium">{provider.name}</bdi>
+                <div className="flex flex-wrap items-center gap-2">
+                  <bdi className="break-all font-medium">{provider.name}</bdi>
+                  <Badge variant={paused ? 'inactive' : 'active'} role="status">
+                    {paused ? t('Paused') : t('Active')}
+                  </Badge>
+                </div>
                 <code
                   dir="ltr"
                   className="break-all text-start text-xs text-muted-foreground"
@@ -251,7 +276,13 @@ export function ContractProviders({
                   type="button"
                   size="sm"
                   variant="outline"
-                  disabled={Boolean(draft) || incomplete || !operations.length}
+                  disabled={
+                    Boolean(draft) ||
+                    incomplete ||
+                    !operations.length ||
+                    paused ||
+                    changingStatus
+                  }
                   aria-expanded={testingProvider === provider.id}
                   onClick={() =>
                     setTestingProvider(
@@ -265,7 +296,7 @@ export function ContractProviders({
                   type="button"
                   size="sm"
                   variant="outline"
-                  disabled={Boolean(draft)}
+                  disabled={Boolean(draft) || changingStatus}
                   onClick={() => {
                     mutation.reset()
                     setTestingProvider(undefined)
@@ -273,6 +304,19 @@ export function ContractProviders({
                   }}
                 >
                   {t('Edit contract provider')}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={
+                    Boolean(draft) || Boolean(deleting) || status.isPending
+                  }
+                  onClick={() =>
+                    status.mutate({ id: provider.id, enabled: paused })
+                  }
+                >
+                  {paused ? t('Resume provider') : t('Pause provider')}
                 </Button>
                 <Button
                   type="button"
@@ -293,7 +337,7 @@ export function ContractProviders({
                   type="button"
                   size="sm"
                   variant="destructive"
-                  disabled={Boolean(draft)}
+                  disabled={Boolean(draft) || changingStatus}
                   onClick={() => {
                     deletion.reset()
                     setDeleting(provider)
@@ -303,6 +347,14 @@ export function ContractProviders({
                 </Button>
               </div>
             </div>
+            {status.isError && status.variables?.id === provider.id && (
+              <p role="alert" className="text-sm text-destructive">
+                {getErrorMessage(
+                  status.error,
+                  t('Could not update provider status.'),
+                )}
+              </p>
+            )}
             {analyzingProvider === provider.id && (
               <ContractProviderMetrics
                 operations={operations.filter(({ id }) =>
@@ -314,10 +366,12 @@ export function ContractProviders({
             )}
             {testingProvider === provider.id &&
               !incomplete &&
+              !paused &&
               operations.length > 0 && (
                 <ProviderTest
                   operations={operations}
                   environment={environment}
+                  disabled={changingStatus}
                   execute={(operationId, input) =>
                     execute(provider.id, operationId, input)
                   }
@@ -373,15 +427,21 @@ export function ContractProviders({
 function ProviderTest({
   operations,
   environment,
+  disabled,
   execute,
 }: {
   operations: Operation[]
   environment: 'test' | 'production'
+  disabled: boolean
   execute: (operationId: string, input: object) => Promise<TestResponse>
 }) {
   const t = useT()
   const [selected, setSelected] = useState('')
   const operation = operations.find(({ id }) => id === selected)
+  const airportLookup =
+    !disabled && environment === 'test' && operation?.name === 'search-flights'
+      ? findAirportLookupOperation(operations)
+      : undefined
   const test = useMutation({
     mutationFn: ({ id, input }: { id: string; input: object }) =>
       execute(id, input),
@@ -401,7 +461,7 @@ function ProviderTest({
         <select
           className="min-h-10 w-full min-w-0 rounded-md border border-border bg-background px-3"
           value={selected}
-          disabled={test.isPending}
+          disabled={disabled || test.isPending}
           onChange={(event) => {
             test.reset()
             setSelected(event.target.value)
@@ -420,12 +480,19 @@ function ProviderTest({
           key={operation.id}
           schema={operation.inputSchema}
           flightSearch={operation.name === 'search-flights'}
+          lookupAirport={
+            airportLookup
+              ? (query) => execute(airportLookup.id, { query })
+              : undefined
+          }
           resultSchema={operation.resultSchema}
-          disabled={test.isPending}
+          disabled={disabled || test.isPending}
           testing={test.isPending}
           error={test.error}
           result={test.data}
-          onTest={(input) => test.mutate({ id: operation.id, input })}
+          onTest={(input) => {
+            if (!disabled) test.mutate({ id: operation.id, input })
+          }}
         />
       )}
     </div>

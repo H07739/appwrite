@@ -679,7 +679,6 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'Mock phone numbers are available on Appwrite Cloud Pro and higher plans.':
     'أرقام الهاتف المكّنة متاحة على Appwrite Gloood Pro وخطط أعلى.',
   'Mock phone numbers have been updated': 'تم تحديث أرقام هواتف الموك',
-  More: 'المزيد من المال',
   'Multi-factor authentication enabled':
     'المصادقة متعددة العوامل مفعّلة',
   'Multi-factor authentication not enabled':
@@ -1310,7 +1309,6 @@ export const arAuthStorageDictionary: Record<string, string> = {
   'phone has been verified': 'تم التحقق من الهاتف',
   'privately.': 'على انفراد',
   'scopes total, each up to': 'مجموع النطاقات، كل منها يصل إلى حده',
-  seconds: 'ثوانٍ من الثواني',
   'session on': 'أجل، أجل',
   sessions: 'الجلسات',
   'sessions on': 'جلسات بشأن الجلسات',

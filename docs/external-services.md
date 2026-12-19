@@ -197,10 +197,18 @@ The [OurAirports provider](../examples/external-services/airport-search/README.m
 
 ### Flight search example
 
-The [flight search adapter](../examples/external-services/flight-search/README.md) supports one-way, round-trip, and multi-city searches with four cabin classes and separate counts for adults, children, and lap infants. In Playground, open `search-flights` under the flight contract and use the segment rows to select airports and dates. The example adapter can return labelled demo results in Test. Add a Duffel token as a secret Function variable to query the provider.
+The [flight search adapter](../examples/external-services/flight-search/README.md) supports one-way, round-trip, and multi-city searches with four cabin classes and separate counts for adults, children, and lap infants. In Playground, open `search-flights` under the flight contract and use the segment rows to select airports and dates. In Test, choose **Find departure airport** or **Find arrival airport** to look up a city or partial IATA code, then pick a result. This runs the selected provider’s compatible `search-airports` operation in the same contract only when you submit the lookup. Manual IATA entry remains available. The example adapter can return labelled demo results in Test. Add a Duffel token as a secret Function variable to query the provider.
+
+### Pause or resume a contract provider
+
+Under **Contract providers**, choose **Pause provider** to block new executions through that provider. Calls already running can finish. Its bindings, deployed Functions and metrics remain available. Editing a paused provider keeps it paused. **Resume provider** restores execution when all operations have mappings. New and existing providers default to enabled.
+
+Project owners and administrators can use `PATCH /v1/external-service-sections/{sectionId}/contracts/{contractId}/providers/{providerId}/status` in admin mode with a Console session. Send `{"enabled":false}` to pause or `{"enabled":true}` to resume. The response includes the provider ID, name, bindings and enabled flag. Repeating the same request is safe. Playground only suggests enabled providers with a complete mapping.
 
 ### Provider performance and removal
 
 Open a contract provider and choose **Provider performance**. Select an operation to review request counts, average and range of provider wait times, and the ten most recent runs. Each run includes total elapsed time, the Function response status when available, result count, a safe error category for failures, and a correlation ID. The history starts when performance tracking is deployed. Requests rejected before provider execution, such as invalid contract inputs, do not appear.
 
-Use **Delete provider** and confirm to remove the provider, its operation mappings, and its performance history. Linked Functions remain available. Both administration endpoints are documented in **Playground → External service providers → Sections**.
+The success rate uses all recorded requests for the selected operation and provider. Filter the ten recent entries by correlation ID or select **Show failures only**. The summary stays unchanged while filtering. Copy an ID to match it against server logs. **Refresh every 30 seconds** polls while the panel is open and the tab is visible.
+
+Use **Delete provider** and confirm to remove the provider, its operation mappings, and its performance history. Linked Functions remain available. The administration endpoints are documented in **Playground → External service providers → Sections**.

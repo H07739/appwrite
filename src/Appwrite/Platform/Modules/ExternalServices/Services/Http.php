@@ -24,6 +24,7 @@ class Http extends Service
         $this->addAction(Contracts\DeleteProvider::getName(), Contracts\DeleteProvider::class);
         $this->addAction(Contracts\GetProviderMetrics::getName(), Contracts\GetProviderMetrics::class);
         $this->addAction(Contracts\SaveProvider::getName(), Contracts\SaveProvider::class);
+        $this->addAction(Contracts\Providers\Status\Update::getName(), Contracts\Providers\Status\Update::class);
         $this->addAction(Contracts\Delete::getName(), Contracts\Delete::class);
         $this->addAction(Contracts\DeleteOperation::getName(), Contracts\DeleteOperation::class);
         $this->addAction(Sections\XList::getName(), Sections\XList::class);

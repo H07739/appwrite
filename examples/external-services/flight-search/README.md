@@ -2,7 +2,7 @@
 
 Deploy `index.js` as a Node.js 22 Appwrite Function with a 15-second timeout. Create the contract operation `search-flights` with the bundled schemas, then map it to the Function. Leave the airport lookup operation mapped to its own Function.
 
-In Playground, select **الطيران → الطيران → search-flights**. Pick the journey type, cabin, and passenger counts. Use the airport lookup operation to find each IATA code. Choose **Run test** after entering the route.
+In Playground, select **الطيران → الطيران → search-flights**. Pick the journey type, cabin, and passenger counts. In Test, select **Find departure airport** or **Find arrival airport** when the same contract also provides a compatible `search-airports` operation. Enter a city or airport code, run the lookup, and choose a result to fill the code. You can also enter each IATA code manually. Choose **Run test** after entering the route.
 
 | Journey type | Route fields |
 | --- | --- |
@@ -34,3 +34,5 @@ Add `DUFFEL_ACCESS_TOKEN` as a **secret Function variable** in the Appwrite Cons
 Run adapter tests with `node --test index.test.js`.
 
 The Console and Playground validate airport codes before sending the request. Use IATA codes with three English letters. The return date is shown only for a round trip, and additional segments are available only for multi-city travel.
+
+The adapter returns up to 20 usable offers in provider order. Incomplete offers are skipped. A non-empty list without any usable offer reports an upstream error, while an empty list is a successful search with no matches.

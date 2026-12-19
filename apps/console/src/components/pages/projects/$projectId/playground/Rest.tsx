@@ -15,6 +15,7 @@ import {
 import { EXTERNAL_SERVICES_API_ID } from '@/lib/api-explorer/external-services-spec'
 import type { ApiExplorerMethod } from '@/lib/api-explorer/types'
 import type { InputSchema } from '../external-services/ExternalServiceTestPanel'
+import { findAirportLookupOperation } from '../external-services/AirportTestPicker'
 import { SectionOperationTest } from './SectionOperationTest'
 import { useT } from '@/lib/i18n/translate'
 
@@ -105,6 +106,10 @@ export function Rest() {
             method.operationId,
         )
         if (!operation) continue
+        const airportLookup =
+          operation.name === 'search-flights'
+            ? findAirportLookupOperation(contract.operations)
+            : undefined
         return (
           <SectionOperationTest
             key={method.id}
@@ -113,6 +118,15 @@ export function Rest() {
             providers={completeContractProviders(contract)}
             inputSchema={operation.inputSchema as InputSchema}
             flightSearch={operation.name === 'search-flights'}
+            airportLookup={
+              airportLookup
+                ? {
+                    sectionId: section.id,
+                    contractId: contract.id,
+                    operationId: airportLookup.id,
+                  }
+                : undefined
+            }
             resultSchema={operation.resultSchema}
           />
         )

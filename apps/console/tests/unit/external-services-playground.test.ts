@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { buildCurlCommand } from '@/lib/api-explorer/build-curl-command'
+import { buildSampleValue } from '@/lib/api-explorer/parse-spec'
 import { loadParsedApiSpec } from '@/lib/api-explorer/load-spec'
 import {
   contractOverviewId,
@@ -27,6 +28,31 @@ test('Playground documents nested operations and their scoped variables', async 
   ])
   expect(operation?.scope).toBe('executions.write')
   expect(operation?.xAppwrite?.documentationOnly).toBeUndefined()
+
+  const status = service?.methods.find(
+    ({ id }) => id === 'updateExternalContractProviderStatus',
+  )
+  expect(status?.path).toBe(
+    '/external-service-sections/{sectionId}/contracts/{contractId}/providers/{providerId}/status',
+  )
+  expect(status?.xAppwrite?.documentationOnly).toBe(true)
+  expect(
+    status?.requestBody?.content?.['application/json']?.schema?.required,
+  ).toEqual(['enabled'])
+  if (!status) throw new Error('Missing provider status reference')
+  const toggle = buildCurlCommand({
+    config: { endpoint: 'https://example.com/v1', projectId: 'example' },
+    method: status,
+    pathParams: { sectionId: 's', contractId: 'c', providerId: 'p' },
+    queryParams: {},
+    body: '{"enabled":false}',
+  })
+  expect(toggle).toContain('PATCH')
+  expect(toggle).toContain(
+    '/external-service-sections/s/contracts/c/providers/p/status',
+  )
+  expect(toggle).toContain('X-Appwrite-Mode: admin')
+  expect(toggle).not.toContain('X-Appwrite-Key')
 
   const variable = service?.methods.find(({ id }) => id === 'saveVariable')
   expect(variable?.xAppwrite?.documentationOnly).toBe(true)
@@ -150,6 +176,12 @@ test('saved section operations generate environment-specific references', async 
               name: 'IP lookup',
               bindings: { country: 'internal-function' },
             },
+            {
+              id: 'paused',
+              name: 'Paused lookup',
+              bindings: { country: 'internal-function' },
+              enabled: false,
+            },
             { id: 'incomplete', name: 'Pending', bindings: {} },
           ],
         },
@@ -201,6 +233,12 @@ test('saved section operations generate environment-specific references', async 
   expect(testMethod?.description).toContain('"ip": "<ip>"')
   expect(testMethod?.description).toContain('"providerId": "ready"')
   expect(testMethod?.description).not.toContain('internal-function')
+  expect(testMethod?.description).not.toContain('Paused lookup')
+  const providers = section.contracts[0]!.providers!
+  providers[0]!.enabled = false
+  expect(find('test')?.description).toContain('Enable a provider')
+  providers[1]!.enabled = true
+  expect(find('test')?.description).toContain('"providerId": "paused"')
   expect(find('production')).toBeUndefined()
 
   section.environment = 'production'
@@ -256,4 +294,13 @@ test('project Playground leads with saved sections and omits legacy references a
   expect(
     emptyCatalog.some(({ id }) => id === projectExternalOperationId('hotels')),
   ).toBe(false)
+})
+
+test('generated numeric examples respect contract bounds and explicit defaults', () => {
+  expect(buildSampleValue({ type: 'integer', minimum: 1 })).toBe(1)
+  expect(buildSampleValue({ type: 'integer', minimum: 1.5 })).toBe(2)
+  expect(buildSampleValue({ type: 'integer', maximum: -1.5 })).toBe(-2)
+  expect(buildSampleValue({ type: 'number', minimum: 0.5 })).toBe(0.5)
+  expect(buildSampleValue({ type: 'integer', minimum: 0, default: 3 })).toBe(3)
+  expect(buildSampleValue({ type: 'number' })).toBe(0)
 })

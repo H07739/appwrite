@@ -552,8 +552,13 @@ export function buildSampleValue(schema: OpenApiSchema): unknown {
     case 'boolean':
       return false
     case 'integer':
-    case 'number':
-      return 0
+    case 'number': {
+      const min = schema.minimum ?? -Infinity
+      const max = schema.maximum ?? Infinity
+      const lower = schema.type === 'integer' ? Math.ceil(min) : min
+      const upper = schema.type === 'integer' ? Math.floor(max) : max
+      return Math.max(lower, Math.min(0, upper))
+    }
     case 'string': {
       switch (schema.format) {
         case 'email':

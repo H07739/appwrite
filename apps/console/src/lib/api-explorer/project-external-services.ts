@@ -42,6 +42,7 @@ export type SectionContractDocumentation = {
     providers?: {
       id: string
       name: string
+      enabled?: boolean
       bindings: Record<string, string>
     }[]
   }[]
@@ -50,8 +51,10 @@ export type SectionContractDocumentation = {
 export function completeContractProviders(
   contract: SectionContractDocumentation['contracts'][number],
 ) {
-  return (contract.providers ?? []).filter(({ bindings }) =>
-    contract.operations.every(({ id }) => Boolean(bindings[id])),
+  return (contract.providers ?? []).filter(
+    ({ bindings, enabled }) =>
+      enabled !== false &&
+      contract.operations.every(({ id }) => Boolean(bindings[id])),
   )
 }
 
@@ -439,10 +442,10 @@ export function withProjectExternalServices(
             }),
             providers.length
               ? jsonSection(
-                  'Configured providers',
+                  'Enabled providers',
                   providers.map(({ id, name }) => ({ id, name })),
                 )
-              : 'Add a provider that maps all contract operations before calling this endpoint.',
+              : 'Enable a provider and map all contract operations before calling this endpoint.',
             jsonSection('Request input schema', operation.inputSchema),
             jsonSection('Response data schema', result),
           ].join('\n\n'),

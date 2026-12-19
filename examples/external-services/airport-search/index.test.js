@@ -26,6 +26,13 @@ test('accepts Arabic and English country queries and returns unique IATA results
   }
 })
 
+test('ranks partial IATA codes before unrelated place-name matches', async () => {
+  const { body, status } = await search(' bg ', 10)
+  assert.equal(status, 200)
+  assert.ok(body.data[0].iataCode.startsWith('BG'))
+  assert.ok(body.data.some(({ iataCode }) => iataCode === 'BGW'))
+})
+
 test('handles an unfamiliar search and validates both arguments', async () => {
   assert.deepEqual((await search('zzzyyx')).body.data, [])
   assert.equal((await search('a')).status, 400)

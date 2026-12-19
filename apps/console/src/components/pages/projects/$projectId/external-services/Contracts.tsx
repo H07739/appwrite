@@ -314,6 +314,42 @@ export function Contracts({
           providers={contract.providers ?? []}
           environment={environment}
           metricsKey={providerMetricsKey}
+          setEnabled={async (providerId, enabled) => {
+            const provider: ContractProvider = await client.call(
+              'patch',
+              new URL(
+                providersPath +
+                  '/' +
+                  encodeURIComponent(providerId) +
+                  '/status',
+              ),
+              { 'content-type': 'application/json' },
+              { enabled },
+            )
+            await cache.cancelQueries({ queryKey, exact: true })
+            cache.setQueryData<{ contracts: Contract[] }>(
+              queryKey,
+              (current) =>
+                current && {
+                  contracts: current.contracts.map((item) =>
+                    item.id === contract.id && item.providers
+                      ? {
+                          ...item,
+                          providers: item.providers.map((saved) =>
+                            saved.id === provider.id
+                              ? { ...saved, enabled: provider.enabled }
+                              : saved,
+                          ),
+                        }
+                      : item,
+                  ),
+                },
+            )
+            await Promise.all([
+              cache.invalidateQueries({ queryKey }),
+              cache.invalidateQueries({ queryKey: docsKey }),
+            ])
+          }}
           readMetrics={(providerId, operationId): Promise<ProviderMetrics> => {
             const url = new URL(
               providersPath + '/' + encodeURIComponent(providerId) + '/metrics',

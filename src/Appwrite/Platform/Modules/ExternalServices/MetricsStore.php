@@ -16,7 +16,9 @@ final class MetricsStore
 {
     private const COLLECTION = 'externalServiceMetrics';
 
-    public function __construct(private Database $db, private string $project) {}
+    public function __construct(private Database $db, private string $project)
+    {
+    }
 
     public function record(EndpointStore $endpoints, string $endpointId, string $sequence, string $environment, array $run): void
     {
@@ -142,7 +144,8 @@ final class MetricsStore
     private function accumulate(string $sequence, string $environment, string $stage, string $functionId, array $sample, string $time, ?array $details = null): void
     {
         $id = $this->id($sequence, $environment, $stage, $functionId);
-        $document = $this->db->getDocument(self::COLLECTION, $id);
+        // Use a current read after locking the parent, even if the transaction already has a snapshot.
+        $document = $this->db->getDocument(self::COLLECTION, $id, forUpdate: true);
         $counters = $document->isEmpty()
             ? self::emptyCounters()
             : json_decode($document->getAttribute('counters'), true, flags: JSON_THROW_ON_ERROR);

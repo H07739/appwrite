@@ -66,15 +66,15 @@ class Create extends Action
             ->label('scope', ['executions.write', 'execution.write'])
             ->label('abuse.enforce', true)
             ->label('abuse', [Limit::attempts(['projectId', 'url', 'ip'], 60, seconds: 60, everyone: true)])
-            ->param('endpointId', '', new UID, 'Endpoint ID.')
+            ->param('endpointId', '', new UID(), 'Endpoint ID.')
             ->param('environment', '', new WhiteList(['test', 'production'], true), 'Endpoint environment.')
-            ->param('parentId', null, new Nullable(new UID), 'Main service ID for an operation.', true)
+            ->param('parentId', null, new Nullable(new UID()), 'Main service ID for an operation.', true)
             ->param('input', [], new ObjectValidator(65536), 'JSON object passed to each provider.', true)
-            ->param('stream', false, new Boolean, 'Deliver provider outcomes as newline-delimited JSON.', true)
-            ->param('providerId', null, new Nullable(new UID), 'Target provider ID for a direct contract operation.', true)
+            ->param('stream', false, new Boolean(), 'Deliver provider outcomes as newline-delimited JSON.', true)
+            ->param('providerId', null, new Nullable(new UID()), 'Target provider ID for a direct contract operation.', true)
             ->param('offerId', null, new Nullable(new Text(4096)), 'Provider-specific offer reference for a direct operation.', true)
-            ->param('sectionId', null, new Nullable(new UID), 'Section ID.', true)
-            ->param('contractId', null, new Nullable(new UID), 'Contract ID.', true)
+            ->param('sectionId', null, new Nullable(new UID()), 'Section ID.', true)
+            ->param('contractId', null, new Nullable(new UID()), 'Contract ID.', true)
             ->inject('response')
             ->inject('request')
             ->inject('project')
@@ -240,10 +240,33 @@ class Create extends Action
         $providerStatus = null;
         $providerOutcome = null;
         $execute = function (string $functionId, string $body, int $timeout, ?float $deadline = null) use (
-            $response, $request, $project, $dbForProject, $dbForPlatform, $user, $queueForEvents, $publisherForFunctions,
-            $geo, $store, $proofForToken, $executor, $platform, $authorization, $publisherForDeletes, $executionsRetentionCount, $bus,
-            $variables, $providerSettings, $providerSequences, $functionSequences, $gate, $remoteRunner, $unavailable, $requestCoroutine,
-            $sectionExecution, &$providerStatus
+            $response,
+            $request,
+            $project,
+            $dbForProject,
+            $dbForPlatform,
+            $user,
+            $queueForEvents,
+            $publisherForFunctions,
+            $geo,
+            $store,
+            $proofForToken,
+            $executor,
+            $platform,
+            $authorization,
+            $publisherForDeletes,
+            $executionsRetentionCount,
+            $bus,
+            $variables,
+            $providerSettings,
+            $providerSequences,
+            $functionSequences,
+            $gate,
+            $remoteRunner,
+            $unavailable,
+            $requestCoroutine,
+            $sectionExecution,
+            &$providerStatus
         ): ?Document {
             if (isset($unavailable[$functionId])) {
                 if ($deadline !== null) {
@@ -275,13 +298,32 @@ class Create extends Action
             }
             $gate?->pop();
             try {
-                (new CreateExecution)->action(
-                    functionId: $functionId, body: $body, async: false, path: '/', method: 'POST',
-                    headers: ['content-type' => 'application/json'], scheduledAt: null, response: $response, request: $request,
-                    project: $project, dbForProject: $dbForProject, dbForPlatform: $dbForPlatform, user: $user,
-                    queueForEvents: clone $queueForEvents, publisherForFunctions: $publisherForFunctions, geo: $geo, store: $store,
-                    proofForToken: $proofForToken, executor: $executor, platform: $platform, authorization: $authorization,
-                    publisherForDeletes: $publisherForDeletes, executionsRetentionCount: $executionsRetentionCount, bus: $bus, capture: $capture,
+                (new CreateExecution())->action(
+                    functionId: $functionId,
+                    body: $body,
+                    async: false,
+                    path: '/',
+                    method: 'POST',
+                    headers: ['content-type' => 'application/json'],
+                    scheduledAt: null,
+                    response: $response,
+                    request: $request,
+                    project: $project,
+                    dbForProject: $dbForProject,
+                    dbForPlatform: $dbForPlatform,
+                    user: $user,
+                    queueForEvents: clone $queueForEvents,
+                    publisherForFunctions: $publisherForFunctions,
+                    geo: $geo,
+                    store: $store,
+                    proofForToken: $proofForToken,
+                    executor: $executor,
+                    platform: $platform,
+                    authorization: $authorization,
+                    publisherForDeletes: $publisherForDeletes,
+                    executionsRetentionCount: $executionsRetentionCount,
+                    bus: $bus,
+                    capture: $capture,
                 );
             } catch (Exception $error) {
                 if ($error->getType() === Exception::USER_UNAUTHORIZED) {
@@ -317,18 +359,36 @@ class Create extends Action
         };
 
         $response->addHeader('Cache-Control', 'private, no-store');
-        $metrics = new RunMetrics;
-        $pipeline = new Pipeline;
+        $metrics = new RunMetrics();
+        $pipeline = new Pipeline();
         $record = function (array $run) use (
-            $dbForPlatform, $projectSequence, $endpoints, $endpointId, $endpoint, $environment, $sectionExecution,
-            $sectionId, $contractId, $providerId, &$providerOutcome, &$providerStatus,
+            $dbForPlatform,
+            $projectSequence,
+            $endpoints,
+            $endpointId,
+            $endpoint,
+            $environment,
+            $sectionExecution,
+            $sectionId,
+            $contractId,
+            $providerId,
+            &$providerOutcome,
+            &$providerStatus,
         ): void {
             try {
                 if ($sectionExecution) {
                     if ($providerOutcome !== null && isset($run['stages'][0]['functionId'])) {
                         (new ContractCatalog($dbForPlatform, $projectSequence))->recordProviderRun(
-                            $sectionId, $contractId, $providerId, $endpointId, $environment,
-                            $run, $providerOutcome, $providerStatus, $run['stages'][0]['functionId'],
+                            $sectionId,
+                            $contractId,
+                            $providerId,
+                            $endpointId,
+                            $endpoint['sequence'],
+                            $environment,
+                            $run,
+                            $providerOutcome,
+                            $providerStatus,
+                            $run['stages'][0]['functionId'],
                         );
                     }
 
@@ -365,7 +425,15 @@ class Create extends Action
 
             if ($contract !== null) {
                 $completed = $pipeline->runContract(
-                    $endpointId, $environment, $input, null, $configuration, $contract, $providers, $correlationId, $execute,
+                    $endpointId,
+                    $environment,
+                    $input,
+                    null,
+                    $configuration,
+                    $contract,
+                    $providers,
+                    $correlationId,
+                    $execute,
                     static function (array $event) use ($send, $log, $metrics, $environment): void {
                         $log($event);
                         $done = $event['type'] === 'done';

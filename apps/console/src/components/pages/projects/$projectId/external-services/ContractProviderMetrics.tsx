@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import { skipToken, useQuery } from '@tanstack/react-query'
+import { CodeSnippetCopyButton } from '@/components/global/shared/CodeSnippetCopyButton'
+import { Input } from '@/components/ui/input'
+import { useI18n } from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
 import { useT } from '@/lib/i18n/translate'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
@@ -44,14 +47,29 @@ export function ContractProviderMetrics({
   read: (operationId: string) => Promise<ProviderMetrics>
 }) {
   const t = useT()
+  const { language } = useI18n()
+  const [refresh, setRefresh] = useState(false)
+  const [failuresOnly, setFailuresOnly] = useState(false)
+  const [trace, setTrace] = useState('')
   const [selected, setSelected] = useState('')
   const operation =
     operations.find(({ id }) => id === selected) ?? operations[0]
   const metrics = useQuery({
     queryKey: [...queryKey, operation?.id],
+    refetchInterval: refresh && operation ? 30_000 : false,
     queryFn: operation ? () => read(operation.id) : skipToken,
   })
   const sample = metrics.data
+  const query = trace.trim().toLowerCase()
+  const runs = sample?.recent.filter(
+    (run) =>
+      (!failuresOnly || !run.success) &&
+      run.correlationId.toLowerCase().includes(query),
+  )
+  const rate = new Intl.NumberFormat(language, {
+    style: 'percent',
+    maximumFractionDigits: 1,
+  })
   const duration = (milliseconds: number | null) =>
     milliseconds === null ? '—' : `${milliseconds} ${t('ms')}`
 
@@ -71,7 +89,11 @@ export function ContractProviderMetrics({
           <select
             className="min-h-10 w-full min-w-0 rounded-md border border-border bg-background px-3"
             value={operation.id}
-            onChange={(event) => setSelected(event.target.value)}
+            onChange={(event) => {
+              setSelected(event.target.value)
+              setTrace('')
+              setFailuresOnly(false)
+            }}
           >
             {operations.map(({ id, name }) => (
               <option key={id} value={id}>
@@ -89,6 +111,14 @@ export function ContractProviderMetrics({
           {t('Refresh')}
         </Button>
       </div>
+      <label className="flex items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={refresh}
+          onChange={(event) => setRefresh(event.target.checked)}
+        />
+        {t('Refresh every 30 seconds')}
+      </label>
       {metrics.isPending && <p role="status">{t('Loading…')}</p>}
       {metrics.error && (
         <p role="alert" className="text-sm text-destructive">
@@ -102,6 +132,20 @@ export function ContractProviderMetrics({
       )}
       {sample && sample.requests > 0 && (
         <>
+          <div className="space-y-1">
+            <div className="flex justify-between gap-2 text-sm">
+              <span>{t('Success rate')}</span>
+              <bdi className="font-medium tabular-nums">
+                {rate.format(sample.succeeded / sample.requests)}
+              </bdi>
+            </div>
+            <progress
+              aria-label={t('Success rate')}
+              max={sample.requests}
+              value={sample.succeeded}
+              className="block h-2 w-full accent-emerald-600"
+            />
+          </div>
           <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {[
               [t('Total requests'), sample.requests],
@@ -123,8 +167,32 @@ export function ContractProviderMetrics({
             <h4 className="text-sm font-semibold">
               {t('Recent provider runs')}
             </h4>
+            <div className="flex flex-wrap items-center gap-3">
+              <Input
+                type="search"
+                className="min-w-0 grow basis-48"
+                dir="auto"
+                aria-label={t('Search by correlation ID')}
+                placeholder={t('Search by correlation ID')}
+                value={trace}
+                onInput={(event) => setTrace(event.currentTarget.value)}
+              />
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={failuresOnly}
+                  onChange={(event) => setFailuresOnly(event.target.checked)}
+                />
+                {t('Show failures only')}
+              </label>
+            </div>
+            {runs?.length === 0 && (
+              <p role="status" className="text-sm text-muted-foreground">
+                {t('No matching runs in the recent history.')}
+              </p>
+            )}
             <ul className="space-y-2">
-              {sample.recent.map((run) => (
+              {runs?.map((run) => (
                 <li
                   className="space-y-1 rounded-md border border-border p-3 text-sm"
                   key={run.correlationId}
@@ -148,7 +216,7 @@ export function ContractProviderMetrics({
                       dateTime={run.at}
                       className="text-xs text-muted-foreground"
                     >
-                      {new Date(run.at).toLocaleString()}
+                      {new Date(run.at).toLocaleString(language)}
                     </time>
                   </div>
                   <dl className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
@@ -176,10 +244,19 @@ export function ContractProviderMetrics({
                         <dd>{run.statusCode}</dd>
                       </div>
                     )}
+                    <div className="flex min-w-0 gap-1">
+                      <dt className="shrink-0">{t('Function ID')}</dt>
+                      <dd className="break-all" dir="ltr">
+                        {run.functionId}
+                      </dd>
+                    </div>
                   </dl>
-                  <div className="break-all text-xs text-muted-foreground">
-                    {t('Correlation ID')}{' '}
-                    <code dir="ltr">{run.correlationId}</code>
+                  <div className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
+                    {t('Correlation ID')}
+                    <code className="break-all" dir="ltr">
+                      {run.correlationId}
+                    </code>
+                    <CodeSnippetCopyButton content={run.correlationId} />
                   </div>
                 </li>
               ))}

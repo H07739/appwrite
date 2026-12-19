@@ -186,6 +186,12 @@ const sectionOperationId = {
   description: 'Contract operation ID.',
   schema: { type: 'string', example: 'operation-id' },
 }
+const contractProviderId = {
+  ...endpointId,
+  name: 'providerId',
+  description: 'Contract provider ID.',
+  schema: { type: 'string', example: 'provider-id' },
+}
 const contractPath = '/external-service-sections/{sectionId}/contracts'
 
 const paths: NonNullable<OpenApiSpec['paths']> = {
@@ -323,7 +329,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
       name: 'saveContractProvider',
       summary: 'Save a Node.js contract provider',
       description:
-        'Assign an enabled, deployed Node.js Function to every operation ID in this contract. Supply an existing provider ID to update its mappings.',
+        'Assign an enabled, deployed Node.js Function to every operation ID in this contract. New providers are enabled by default. Supply an existing provider ID to update its mappings while keeping its enabled status.',
       group: 'Sections',
       consoleOnly: true,
       parameters: [sectionId, contractId],
@@ -352,16 +358,21 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
       group: 'Sections',
       consoleOnly: true,
       noContent: true,
-      parameters: [
-        sectionId,
-        contractId,
-        {
-          ...endpointId,
-          name: 'providerId',
-          description: 'Contract provider ID.',
-          schema: { type: 'string', example: 'provider-id' },
-        },
-      ],
+      parameters: [sectionId, contractId, contractProviderId],
+    }),
+  },
+  [contractPath + '/{contractId}/providers/{providerId}/status']: {
+    patch: method({
+      name: 'updateExternalContractProviderStatus',
+      summary: 'Pause or resume a contract provider',
+      description:
+        'Send enabled=false to stop new operation calls through this provider, or true to resume. Existing calls may finish. Mappings, Functions and performance history are preserved. Returns the provider with its current enabled flag.',
+      group: 'Sections',
+      consoleOnly: true,
+      parameters: [sectionId, contractId, contractProviderId],
+      body: requestBody({ enabled: { type: 'boolean', example: false } }, [
+        'enabled',
+      ]),
     }),
   },
   [contractPath + '/{contractId}/providers/{providerId}/metrics']: {
@@ -375,12 +386,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
       parameters: [
         sectionId,
         contractId,
-        {
-          ...endpointId,
-          name: 'providerId',
-          description: 'Contract provider ID.',
-          schema: { type: 'string', example: 'provider-id' },
-        },
+        contractProviderId,
         { ...sectionOperationId, in: 'query' },
       ],
     }),

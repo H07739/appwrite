@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { useT } from '@/lib/i18n/translate'
 import { getErrorMessage } from '@/lib/utils/error-formatting'
+import { AirportTestPicker, type LookupAirport } from './AirportTestPicker'
 import { ExternalServiceTestResult } from './ExternalServiceTestResult'
 import type {
   ResultOperation,
@@ -14,7 +15,10 @@ import type {
 } from './ExternalServiceTestResult'
 import type { TestStreamProgress } from './external-service-stream'
 
-import { validateFlightTestInput } from './flight-test-input'
+import {
+  normalizeIataInput,
+  validateFlightTestInput,
+} from './flight-test-input'
 
 type FieldSchema = {
   type:
@@ -121,11 +125,13 @@ function TestObjectArray({
   required,
   onChange,
   routeLimit,
+  lookupAirport,
 }: {
   item: FieldSchema
   value: string
   required: boolean
   routeLimit?: number
+  lookupAirport?: LookupAirport
   onChange: (value: string) => void
 }) {
   const t = useT()
@@ -158,10 +164,13 @@ function TestObjectArray({
               <TestField
                 key={name}
                 name={name}
-                airportCode={
+                airportField={
                   routeLimit !== undefined &&
                   (name === 'origin' || name === 'destination')
+                    ? name
+                    : undefined
                 }
+                lookupAirport={lookupAirport}
                 field={field}
                 required={fieldRequired}
                 value={
@@ -224,19 +233,22 @@ function TestField({
   required,
   value,
   onChange,
-  airportCode = false,
+  airportField,
   routeLimit,
+  lookupAirport,
 }: {
   field: FieldSchema
   name: string
   required: boolean
-  airportCode?: boolean
+  airportField?: 'origin' | 'destination'
   routeLimit?: number
+  lookupAirport?: LookupAirport
   value: string
   onChange: (value: string) => void
 }) {
   const t = useT()
   const id = useId()
+  const airportCode = airportField !== undefined
   const descriptionId = field.description ? id + '-description' : undefined
   const props = {
     id,
@@ -307,6 +319,7 @@ function TestField({
           value={value}
           onChange={onChange}
           routeLimit={routeLimit}
+          lookupAirport={lookupAirport}
         />
       ) : field.type === 'object' || field.type === 'array' ? (
         <Textarea
@@ -336,17 +349,24 @@ function TestField({
           dir={field.format === 'date' || airportCode ? 'ltr' : 'auto'}
           type={field.format === 'date' ? 'date' : 'text'}
           minLength={field.minLength}
-          maxLength={field.maxLength}
+          maxLength={airportCode ? undefined : field.maxLength}
           value={value}
           autoCapitalize={airportCode ? 'characters' : undefined}
           spellCheck={airportCode ? false : undefined}
           onChange={(event) =>
             onChange(
               airportCode
-                ? event.target.value.toUpperCase()
+                ? normalizeIataInput(event.target.value)
                 : event.target.value,
             )
           }
+        />
+      )}
+      {airportField && lookupAirport && (
+        <AirportTestPicker
+          field={airportField}
+          lookup={lookupAirport}
+          onSelect={onChange}
         />
       )}
       {field.description && (
@@ -361,6 +381,7 @@ function TestField({
 export function ExternalServiceTestPanel({
   schema,
   flightSearch = false,
+  lookupAirport,
   resultSchema,
   disabled,
   testing,
@@ -373,6 +394,7 @@ export function ExternalServiceTestPanel({
 }: {
   schema?: InputSchema | null
   flightSearch?: boolean
+  lookupAirport?: LookupAirport
   resultSchema: ResultSchema
   disabled: boolean
   testing: boolean
@@ -447,7 +469,13 @@ export function ExternalServiceTestPanel({
     const input = Object.fromEntries(entries)
     const issue = tripTypes ? validateFlightTestInput(input) : undefined
     if (issue) {
-      setValidationError(t(issue))
+      const segmentTitle = schema.properties?.segments?.title
+      setValidationError(
+        t(issue).replace(
+          '{field}',
+          segmentTitle ? t(segmentTitle) : 'segments',
+        ),
+      )
       return
     }
     onTest(input)
@@ -484,6 +512,9 @@ export function ExternalServiceTestPanel({
                       (tripType === 'round_trip' && name === 'returnDate')
                     }
                     routeLimit={name === 'segments' ? routeLimit : undefined}
+                    lookupAirport={
+                      name === 'segments' ? lookupAirport : undefined
+                    }
                     value={values.get(name) ?? ''}
                     onChange={(value) => {
                       setValidationError('')

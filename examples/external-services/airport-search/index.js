@@ -103,6 +103,7 @@ function search(query, limit = 10) {
     const code = airport.result.iataCode.toLowerCase()
     let score
     if (code === normalized) score = 1000
+    else if (normalized.length === 2 && code.startsWith(normalized)) score = 175
     else if (airport.names.includes(normalized)) score = 140
     else if (airport.countries.includes(normalized)) score = 125
     else {

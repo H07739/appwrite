@@ -17,6 +17,7 @@ export function SectionOperationTest({
   providers,
   inputSchema,
   flightSearch,
+  airportLookup,
   resultSchema,
 }: {
   projectId: string
@@ -24,6 +25,7 @@ export function SectionOperationTest({
   providers: { id: string; name: string }[]
   inputSchema: InputSchema
   flightSearch: boolean
+  airportLookup?: { sectionId: string; contractId: string; operationId: string }
   resultSchema: ResultSchema
 }) {
   const t = useT()
@@ -31,24 +33,22 @@ export function SectionOperationTest({
   const providerId = providers.some(({ id }) => id === selection)
     ? selection
     : providers[0]?.id
+  function executeTest(
+    operationPath: string,
+    id: string,
+    input: object,
+  ): Promise<TestResponse> {
+    const client = sdk.forProject(projectId).project.client
+    return client.call(
+      'post',
+      new URL(client.config.endpoint + operationPath),
+      { 'content-type': 'application/json' },
+      { providerId: id, input },
+    )
+  }
   const test = useMutation({
-    mutationFn: ({
-      id,
-      input,
-    }: {
-      id: string
-      input: object
-    }): Promise<TestResponse> => {
-      const client = sdk.forProject(projectId).project.client
-      return client.call(
-        'post',
-        new URL(client.config.endpoint + path),
-        {
-          'content-type': 'application/json',
-        },
-        { providerId: id, input },
-      )
-    },
+    mutationFn: ({ id, input }: { id: string; input: object }) =>
+      executeTest(path, id, input),
   })
 
   if (!providerId) {
@@ -58,11 +58,21 @@ export function SectionOperationTest({
         className="rounded-lg border border-border p-3 text-sm text-muted-foreground"
       >
         {t(
-          'Add a provider that implements every contract operation before running a test.',
+          'Enable a provider and map every contract operation before running a test.',
         )}
       </p>
     )
   }
+
+  const airportPath =
+    airportLookup &&
+    '/external-service-sections/' +
+      encodeURIComponent(airportLookup.sectionId) +
+      '/contracts/' +
+      encodeURIComponent(airportLookup.contractId) +
+      '/operations/' +
+      encodeURIComponent(airportLookup.operationId) +
+      '/test'
 
   return (
     <div className="space-y-3">
@@ -88,6 +98,11 @@ export function SectionOperationTest({
         key={providerId}
         schema={inputSchema}
         flightSearch={flightSearch}
+        lookupAirport={
+          airportPath
+            ? (query) => executeTest(airportPath, providerId, { query })
+            : undefined
+        }
         resultSchema={resultSchema}
         disabled={test.isPending}
         testing={test.isPending}

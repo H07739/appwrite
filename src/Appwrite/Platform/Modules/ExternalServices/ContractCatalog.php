@@ -20,11 +20,13 @@ final class ContractCatalog
 {
     private const COLLECTION = 'externalSectionContracts';
 
-    public function __construct(private Database $db, private string $project) {}
-
-    public function list(string $sectionId): array
+    public function __construct(private Database $db, private string $project)
     {
-        return $this->db->getAuthorization()->skip(function () use ($sectionId) {
+    }
+
+    public function list(string $sectionId, bool $includeOperationSequence = false): array
+    {
+        return $this->db->getAuthorization()->skip(function () use ($sectionId, $includeOperationSequence) {
             $this->requireSection($sectionId);
             $queries = [Query::equal('project', [$this->project]), Query::equal('section', [$sectionId]), Query::orderAsc('$sequence'), Query::limit(50)];
             try {
@@ -42,6 +44,9 @@ final class ContractCatalog
                     if ($parent === '') {
                         $contracts[$entry['id']] = $entry;
                     } else {
+                        if ($includeOperationSequence) {
+                            $entry['sequence'] = (string) $row->getSequence();
+                        }
                         $operations[$parent][] = $entry;
                     }
                 }
@@ -61,7 +66,7 @@ final class ContractCatalog
     {
         return $this->db->getAuthorization()->skip(function () use ($sectionId, $name) {
             $this->requireSection($sectionId);
-            return $this->insert(Id::unique(), $sectionId, '', $name, new stdClass);
+            return $this->insert(Id::unique(), $sectionId, '', $name, new stdClass());
         });
     }
 
@@ -88,11 +93,9 @@ final class ContractCatalog
 
             $configuration = json_decode($row->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR);
             $providers = $configuration->providers ?? [];
-            if ($providerId !== null && ! in_array($providerId, array_column($providers, 'id'), true)) {
-                throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'Contract provider not found.');
-            }
+            $current = $providerId === null ? null : self::requireProvider($providers, $providerId);
             foreach ($mapped as $id) {
-                if (! is_string($id) || ! (new UID)->isValid($id)) {
+                if (! is_string($id) || ! (new UID())->isValid($id)) {
                     throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Select a valid Node.js function.');
                 }
                 $function = $projectDb->getAuthorization()->skip(fn () => $projectDb->getDocument('functions', $id));
@@ -101,16 +104,37 @@ final class ContractCatalog
                 }
             }
 
-            $entry = (object) ['id' => $providerId ?? Id::unique(), 'name' => $name, 'bindings' => $bindings];
+            $entry = (object) ['id' => $providerId ?? Id::unique(), 'name' => $name, 'bindings' => $bindings, 'enabled' => $current->enabled ?? true];
             $configuration->providers = array_values(array_filter($providers, fn ($provider) => $provider->id !== $providerId));
             $configuration->providers[] = $entry;
-            $json = json_encode($configuration, JSON_THROW_ON_ERROR);
-            if (strlen($json) > 32768) {
-                throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'This contract exceeds the saved configuration size.');
-            }
-            $this->db->updateDocument(self::COLLECTION, $contractId, new Document(['configuration' => $json]));
+            $this->saveConfiguration($contractId, $configuration);
+
             return (array) $entry;
         }));
+    }
+
+    public function updateProviderStatus(string $sectionId, string $contractId, string $providerId, bool $enabled): array
+    {
+        return $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($sectionId, $contractId, $providerId, $enabled) {
+            $row = $this->lockRow($sectionId, $contractId, '');
+            $configuration = json_decode($row->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR);
+            $provider = self::requireProvider($configuration->providers ?? [], $providerId);
+            if (($provider->enabled ?? true) !== $enabled) {
+                $provider->enabled = $enabled;
+                $this->saveConfiguration($contractId, $configuration);
+            }
+
+            return [...(array) $provider, 'enabled' => $enabled];
+        }));
+    }
+
+    private function saveConfiguration(string $contractId, stdClass $configuration): void
+    {
+        $json = json_encode($configuration, JSON_THROW_ON_ERROR);
+        if (strlen($json) > 32768) {
+            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'This contract exceeds the saved configuration size.');
+        }
+        $this->db->updateDocument(self::COLLECTION, $contractId, new Document(['configuration' => $json]));
     }
 
     public function deleteProvider(string $sectionId, string $contractId, string $providerId): void
@@ -139,17 +163,20 @@ final class ContractCatalog
         });
     }
 
-    public function recordProviderRun(string $sectionId, string $contractId, string $providerId, string $operationId, string $environment, array $run, array $outcome, ?int $statusCode, string $functionId): void
+    public function recordProviderRun(string $sectionId, string $contractId, string $providerId, string $operationId, string $sequence, string $environment, array $run, array $outcome, ?int $statusCode, string $functionId): void
     {
-        $this->db->getAuthorization()->skip(function () use ($sectionId, $contractId, $providerId, $operationId, $environment, $run, $outcome, $statusCode, $functionId) {
+        $this->db->getAuthorization()->skip(function () use ($sectionId, $contractId, $providerId, $operationId, $sequence, $environment, $run, $outcome, $statusCode, $functionId) {
             $metrics = new MetricsStore($this->db, $this->project);
             $metrics->prepare();
-            $this->db->withTransaction(function () use ($sectionId, $contractId, $providerId, $operationId, $environment, $run, $outcome, $statusCode, $functionId, $metrics) {
+            $this->db->withTransaction(function () use ($sectionId, $contractId, $providerId, $operationId, $sequence, $environment, $run, $outcome, $statusCode, $functionId, $metrics) {
                 $row = $this->lockRow($sectionId, $contractId, '');
                 $configuration = json_decode($row->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR);
                 foreach ($configuration->providers ?? [] as $provider) {
                     if ($provider->id === $providerId && isset($provider->bindings->{$operationId})) {
-                        $metrics->recordContractProvider($operationId, $environment, $providerId, $run, $outcome, $statusCode, $functionId);
+                        $operation = $this->lockRow($sectionId, $operationId, $contractId);
+                        if ((string) $operation->getSequence() === $sequence) {
+                            $metrics->recordContractProvider($operationId, $environment, $providerId, $run, $outcome, $statusCode, $functionId);
+                        }
 
                         return;
                     }
@@ -189,29 +216,33 @@ final class ContractCatalog
         if ($section['environment'] !== $environment) {
             throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'This operation does not belong to the requested environment.');
         }
-        $contract = $this->contract($sectionId, $contractId);
+        $contract = $this->contract($sectionId, $contractId, includeOperationSequence: true);
         $operations = array_column($contract['operations'], null, 'id');
         $operation = $operations[$operationId] ?? throw new Exception(Exception::DOCUMENT_NOT_FOUND, 'Contract operation not found.');
-        $profile = (object) ['providers' => [], 'filter' => '', 'providerOptions' => new stdClass];
+        $profile = (object) ['providers' => [], 'filter' => '', 'providerOptions' => new stdClass()];
         foreach ($contract['providers'] ?? [] as $provider) {
-            if ($provider->id !== $providerId || array_diff_key($operations, (array) $provider->bindings) !== []) {
+            if ($provider->id !== $providerId || ! $provider->enabled || array_diff_key($operations, (array) $provider->bindings) !== []) {
                 continue;
             }
             $id = $provider->bindings->{$operationId};
             $profile->providers[] = $id;
             $profile->providerOptions->{$id} = (object) ['id' => $provider->id];
         }
-        return ['configuration' => (object) [
-            'contract' => (object) ['mode' => 'direct'],
-            'inputSchema' => $operation['inputSchema'],
-            'resultSchema' => $operation['resultSchema'],
-            $environment => $profile,
-        ]];
+
+        return [
+            'sequence' => $operation['sequence'],
+            'configuration' => (object) [
+                'contract' => (object) ['mode' => 'direct'],
+                'inputSchema' => $operation['inputSchema'],
+                'resultSchema' => $operation['resultSchema'],
+                $environment => $profile,
+            ],
+        ];
     }
 
-    private function contract(string $sectionId, string $contractId): array
+    private function contract(string $sectionId, string $contractId, bool $includeOperationSequence = false): array
     {
-        foreach ($this->list($sectionId) as $contract) {
+        foreach ($this->list($sectionId, $includeOperationSequence) as $contract) {
             if ($contract['id'] === $contractId) {
                 return $contract;
             }
@@ -287,7 +318,7 @@ final class ContractCatalog
         try {
             $row = $this->db->getDocument(self::COLLECTION, $id, forUpdate: true);
         } catch (NotFound) {
-            $row = new Document;
+            $row = new Document();
         }
         if ($row->isEmpty() || (string) $row->getAttribute('project') !== $this->project
             || $row->getAttribute('section') !== $sectionId || $row->getAttribute('parent', '') !== $parent) {
@@ -350,10 +381,15 @@ final class ContractCatalog
 
     private function present(Document $row): array
     {
+        $configuration = json_decode($row->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR);
+        foreach ($configuration->providers ?? [] as $provider) {
+            $provider->enabled ??= true;
+        }
+
         return [
             'id' => $row->getId(),
             'name' => $row->getAttribute('name'),
-            ...(array) json_decode($row->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR),
+            ...(array) $configuration,
         ];
     }
 }

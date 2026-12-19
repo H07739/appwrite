@@ -4,6 +4,6 @@ Deploy the directory as a Node.js 22 Appwrite Function with `index.js` as the en
 
 Create the contract operation `search-airports` with the bundled input and result schemas. Add an OurAirports provider, then assign the published Function to the operation. In Playground, select the flight section and open the contract operation. Pick OurAirports and choose **Run test** if the section is in Test.
 
-Send a body such as `{"providerId":"<provider-id>","input":{"query":"بغدا","limit":5}}`. Search accepts a partial airport or city name, a country name in Arabic or English, or an IATA code. It handles common spelling errors and swapped letters. Airport names come from the source. Arabic country names and selected common Arabic airport and city aliases are indexed separately. The response contains a ranked `data` array with airport, city, country and IATA fields. The default limit is 10 and the maximum is 30.
+Send a body such as `{"providerId":"<provider-id>","input":{"query":"بغدا","limit":5}}`. Search accepts a partial airport or city name, a country name in Arabic or English, or an IATA code. A two-letter IATA prefix such as `BG` can suggest airports including `BGW`. It handles common spelling errors and swapped letters. Airport names come from the source. Arabic country names and selected common Arabic airport and city aliases are indexed separately. The response contains a ranked `data` array with airport, city, country and IATA fields. The default limit is 10 and the maximum is 30.
 
 Run the provider tests with `node --test index.test.js`.

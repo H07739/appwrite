@@ -1,7 +1,7 @@
 const { randomUUID } = require('node:crypto')
 
 const cabins = new Set(['economy', 'premium_economy', 'business', 'first'])
-const airportCode = /^[A-Z]{3}$/
+const airportCode = /^[A-Za-z]{3}$/
 
 function validDate(value) {
   return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
@@ -22,16 +22,17 @@ function createOfferRequest(input, today = new Date().toISOString().slice(0, 10)
     throw new Error('Use one outbound segment for one-way and return, or two to six for multi-city.')
   }
 
-  const slices = segments.map(({ origin, destination, date } = {}, index) => {
-    const from = typeof origin === 'string' ? origin.trim().toUpperCase() : ''
-    const to = typeof destination === 'string' ? destination.trim().toUpperCase() : ''
-    if (!airportCode.test(from) || !airportCode.test(to) || from === to) {
+  const slices = segments.map((segment, index) => {
+    const { origin, destination, date } = segment ?? {}
+    const from = typeof origin === 'string' ? origin.trim() : ''
+    const to = typeof destination === 'string' ? destination.trim() : ''
+    if (!airportCode.test(from) || !airportCode.test(to) || from.toUpperCase() === to.toUpperCase()) {
       throw new Error('Each segment needs two different three-letter IATA airport codes.')
     }
     if (!validDate(date) || date < today || (index > 0 && date < segments[index - 1].date)) {
       throw new Error('Use valid departure dates in chronological order, starting today or later.')
     }
-    return { origin: from, destination: to, departure_date: date }
+    return { origin: from.toUpperCase(), destination: to.toUpperCase(), departure_date: date }
   })
 
   switch (tripType) {
@@ -63,22 +64,34 @@ function createOfferRequest(input, today = new Date().toISOString().slice(0, 10)
 }
 
 function normalizeOffer(offer, cabin, source) {
-  return {
+  if (!Array.isArray(offer?.slices) || offer.slices.length === 0) return null
+  const segments = []
+  for (const slice of offer.slices) {
+    if (!Array.isArray(slice?.segments) || slice.segments.length === 0) return null
+    for (const segment of slice.segments) {
+      const normalized = {
+        origin: segment?.origin?.iata_code,
+        destination: segment?.destination?.iata_code,
+        departingAt: segment?.departing_at,
+        arrivingAt: segment?.arriving_at,
+        carrier: segment?.marketing_carrier?.iata_code,
+        flightNumber: segment?.marketing_carrier_flight_number,
+      }
+      if (!Object.values(normalized).every((value) => typeof value === 'string' && value.length > 0)) return null
+      segments.push(normalized)
+    }
+  }
+  const normalized = {
     offerId: offer.id,
     source,
-    airline: offer.owner.name,
+    airline: offer.owner?.name,
     cabin,
     amount: offer.total_amount,
     currency: offer.total_currency,
-    segments: offer.slices.flatMap(({ segments }) => segments.map((segment) => ({
-      origin: segment.origin.iata_code,
-      destination: segment.destination.iata_code,
-      departingAt: segment.departing_at,
-      arrivingAt: segment.arriving_at,
-      carrier: segment.marketing_carrier.iata_code,
-      flightNumber: segment.marketing_carrier_flight_number,
-    }))),
+    segments,
   }
+  return [normalized.offerId, normalized.airline, normalized.amount, normalized.currency]
+    .every((value) => typeof value === 'string' && value.length > 0) ? normalized : null
 }
 
 module.exports = async ({ req, res, error }) => {
@@ -134,7 +147,14 @@ module.exports = async ({ req, res, error }) => {
       throw new Error('Production flight searches require a live Duffel token')
     }
     const source = data.live_mode ? 'duffel-live' : 'duffel-test'
-    return res.json({ data: data.offers.slice(0, 20).map((offer) => normalizeOffer(offer, request.cabin_class, source)) })
+    const offers = []
+    for (const offer of data.offers) {
+      const normalized = normalizeOffer(offer, request.cabin_class, source)
+      if (normalized) offers.push(normalized)
+      if (offers.length === 20) break
+    }
+    if (data.offers.length && !offers.length) throw new Error('No valid Duffel offers')
+    return res.json({ data: offers })
   } catch {
     error('Flight offer search failed')
     return res.json({ error: 'Flight offer search failed.' }, 502)
