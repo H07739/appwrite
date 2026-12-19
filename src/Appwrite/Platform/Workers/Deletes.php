@@ -6,6 +6,8 @@ use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\Platform\Modules\ExternalServices\ContractCatalog;
 use Appwrite\Platform\Modules\ExternalServices\EndpointStore;
 use Appwrite\Platform\Modules\ExternalServices\SectionStore;
+use Appwrite\Platform\Modules\ProjectTasks\TaskStore;
+use Appwrite\Platform\Modules\RemoteConfig\EntryStore as RemoteConfigStore;
 use Appwrite\Platform\Modules\Support\SupportStore;
 use Appwrite\Alert\Monitors;
 use Appwrite\Bus\Events\RuleDeleted;
@@ -1372,6 +1374,8 @@ class Deletes extends Action
         EndpointStore::deleteProject($dbForPlatform, (string) $document->getSequence());
         ContractCatalog::deleteProject($dbForPlatform, (string) $document->getSequence());
         SectionStore::deleteProject($dbForPlatform, (string) $document->getSequence());
+        TaskStore::deleteProject($dbForPlatform, (string) $projectInternalId);
+        RemoteConfigStore::deleteProject($dbForPlatform, (string) $projectInternalId);
         $executionStore?->deleteProject($projectId);
         try {
             $logs?->delete($projectId);

@@ -80,9 +80,13 @@ final class ContractCatalog
         }));
     }
 
-    public function saveProvider(Database $projectDb, string $sectionId, string $contractId, ?string $providerId, string $name, stdClass $bindings): array
+    public function saveProvider(Database $projectDb, string $sectionId, string $contractId, ?string $providerId, string $name, stdClass $bindings, ?int $timeoutSeconds = null): array
     {
-        return $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($projectDb, $sectionId, $contractId, $providerId, $name, $bindings) {
+        if ($timeoutSeconds !== null && ($timeoutSeconds < 0 || $timeoutSeconds > ContractOperation::MAX_TIMEOUT)) {
+            throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Provider timeout must be from 0 to '.ContractOperation::MAX_TIMEOUT.' seconds.');
+        }
+
+        return $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($projectDb, $sectionId, $contractId, $providerId, $name, $bindings, $timeoutSeconds) {
             $row = $this->lockRow($sectionId, $contractId, '');
             $contract = $this->contract($sectionId, $contractId);
             $operations = array_column($contract['operations'], 'id');
@@ -104,7 +108,13 @@ final class ContractCatalog
                 }
             }
 
-            $entry = (object) ['id' => $providerId ?? Id::unique(), 'name' => $name, 'bindings' => $bindings, 'enabled' => $current->enabled ?? true];
+            $entry = (object) [
+                'id' => $providerId ?? Id::unique(),
+                'name' => $name,
+                'bindings' => $bindings,
+                'enabled' => $current->enabled ?? true,
+                'timeoutSeconds' => $timeoutSeconds ?? $current->timeoutSeconds ?? 0,
+            ];
             $configuration->providers = array_values(array_filter($providers, fn ($provider) => $provider->id !== $providerId));
             $configuration->providers[] = $entry;
             $this->saveConfiguration($contractId, $configuration);
@@ -124,7 +134,7 @@ final class ContractCatalog
                 $this->saveConfiguration($contractId, $configuration);
             }
 
-            return [...(array) $provider, 'enabled' => $enabled];
+            return [...(array) $provider, 'enabled' => $enabled, 'timeoutSeconds' => $provider->timeoutSeconds ?? 0];
         }));
     }
 
@@ -226,7 +236,10 @@ final class ContractCatalog
             }
             $id = $provider->bindings->{$operationId};
             $profile->providers[] = $id;
-            $profile->providerOptions->{$id} = (object) ['id' => $provider->id];
+            $profile->providerOptions->{$id} = (object) [
+                'id' => $provider->id,
+                ...($provider->timeoutSeconds > 0 ? ['timeoutSeconds' => $provider->timeoutSeconds] : []),
+            ];
         }
 
         return [
@@ -384,6 +397,7 @@ final class ContractCatalog
         $configuration = json_decode($row->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR);
         foreach ($configuration->providers ?? [] as $provider) {
             $provider->enabled ??= true;
+            $provider->timeoutSeconds ??= 0;
         }
 
         return [

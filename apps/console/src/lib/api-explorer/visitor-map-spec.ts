@@ -44,7 +44,7 @@ const list: OpenApiOperation = {
   operationId: 'listWebsiteVisits',
   summary: 'List recent website visits',
   description:
-    'Returns the most recent 2,000 visits from the last 24 hours, with IP address, approximate country, website host, last activity and seconds on visible pages. Requires a project owner or administrator’s Console session.',
+    'Returns the most recent 2,000 visits from the last 24 hours, with IP address, approximate country, website host, last activity and seconds on visible pages. Requires a project owner or administrator’s Console session. The Visitor map filters this list by host, country and activity. IP masking is a display and CSV export option in the Console. The authorized API response still contains IP addresses.',
   tags: [VISITOR_MAP_API_ID],
   parameters: [
     {

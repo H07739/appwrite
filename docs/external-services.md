@@ -205,6 +205,10 @@ Under **Contract providers**, choose **Pause provider** to block new executions 
 
 Project owners and administrators can use `PATCH /v1/external-service-sections/{sectionId}/contracts/{contractId}/providers/{providerId}/status` in admin mode with a Console session. Send `{"enabled":false}` to pause or `{"enabled":true}` to resume. The response includes the provider ID, name, bindings and enabled flag. Repeating the same request is safe. Playground only suggests enabled providers with a complete mapping.
 
+### Set a contract provider timeout
+
+Choose **Add provider** or **Edit provider** to set the wait limit for its operations. Send an integer `timeoutSeconds` from 1 to 24, or 0 to inherit the default. Omitting the field on update preserves the saved limit. A shorter Function timeout still applies. Timing out the caller does not undo side effects of an already running Function.
+
 ### Provider performance and removal
 
 Open a contract provider and choose **Provider performance**. Select an operation to review request counts, average and range of provider wait times, and the ten most recent runs. Each run includes total elapsed time, the Function response status when available, result count, a safe error category for failures, and a correlation ID. The history starts when performance tracking is deployed. Requests rejected before provider execution, such as invalid contract inputs, do not appear.

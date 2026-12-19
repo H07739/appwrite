@@ -149,3 +149,96 @@ test('metrics filters keep lifetime totals and reset when changing operation', a
   expect(view.getByText('details-timeout')).toBeTruthy()
   expect(view.queryByText('lookup-timeout')).toBeNull()
 })
+
+test('provider timeout can be edited and reset to its default', async () => {
+  const operation: Operation = {
+    id: 'list',
+    name: 'List',
+    inputSchema: { type: 'object' },
+    resultSchema: {},
+  }
+  const requests: Array<{ id?: string; timeoutSeconds: number }> = []
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { staleTime: Infinity } },
+  })
+  queryClient.setQueryData(
+    ['functions', 'project', 'project1', 'contract-provider-choices'],
+    [{ $id: 'fn1', name: 'Tour function' }],
+  )
+
+  function ProviderPanel() {
+    const [provider, setProvider] = useState<ContractProvider>({
+      id: 'provider1',
+      name: 'Tour provider',
+      bindings: { list: 'fn1' },
+      enabled: false,
+    })
+    return (
+      <ContractProviders
+        projectId="project1"
+        operations={[operation]}
+        providers={[provider]}
+        environment="test"
+        execute={async () => ({ data: [] })}
+        save={async (payload, id) => {
+          requests.push({ id, timeoutSeconds: payload.timeoutSeconds })
+          setProvider((previous) => ({ ...previous, ...payload }))
+        }}
+        setEnabled={async () => {}}
+        remove={async () => {}}
+        readMetrics={async () => ({
+          requests: 0,
+          succeeded: 0,
+          failed: 0,
+          averageMs: null,
+          minMs: null,
+          maxMs: null,
+          recent: [],
+        })}
+        metricsKey={['contract-provider-metrics']}
+      />
+    )
+  }
+
+  const view = render(
+    <QueryClientProvider client={queryClient}>
+      <ProviderPanel />
+    </QueryClientProvider>,
+  )
+  const edit = () =>
+    fireEvent.click(
+      view.getByRole('button', { name: 'Edit contract provider' }),
+    )
+  const timeout = () =>
+    view.getByRole('spinbutton', {
+      name: 'Provider timeout in seconds',
+    }) as HTMLInputElement
+  const save = () =>
+    view.getByRole('button', {
+      name: 'Save contract provider',
+    }) as HTMLButtonElement
+
+  expect(view.getByText('Default timeout')).toBeTruthy()
+  edit()
+  expect(timeout().value).toBe('0')
+  for (const value of ['', '-1', '2.5', '25']) {
+    fireEvent.input(timeout(), { target: { value } })
+    expect(save().disabled).toBe(true)
+  }
+  fireEvent.input(timeout(), { target: { value: '12' } })
+  fireEvent.click(save())
+  await view.findByText('12 s timeout')
+  await waitFor(() => expect(view.queryByRole('spinbutton')).toBeNull())
+  expect(view.getByText('Paused')).toBeTruthy()
+
+  edit()
+  expect(timeout().value).toBe('12')
+  expect((view.getByLabelText('List') as HTMLSelectElement).value).toBe('fn1')
+  fireEvent.input(timeout(), { target: { value: '0' } })
+  fireEvent.click(save())
+  await view.findByText('Default timeout')
+  expect(requests).toEqual([
+    { id: 'provider1', timeoutSeconds: 12 },
+    { id: 'provider1', timeoutSeconds: 0 },
+  ])
+})

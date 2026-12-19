@@ -12,6 +12,7 @@ import {
   type SupportMessage,
   type SupportRoom,
 } from './api'
+import { QuickReplies } from './QuickReplies'
 import { useSupportCall } from './useSupportCall'
 
 export function ConversationPane({
@@ -19,6 +20,7 @@ export function ConversationPane({
   room,
   operator,
   identity,
+  agentName,
   iceServers,
   onUpdate,
 }: {
@@ -26,6 +28,7 @@ export function ConversationPane({
   room: SupportRoom
   operator: boolean
   identity: string
+  agentName: string
   iceServers: RTCIceServer[]
   onUpdate: () => void
 }) {
@@ -273,8 +276,21 @@ export function ConversationPane({
           </article>
         ))}
       </div>
+      {operator && canRespond && (
+        <div className="border-t border-border px-4 pt-3">
+          <QuickReplies
+            projectId={client.config.project}
+            identity={identity}
+            agent={agentName}
+            customer={room.customer}
+            text={text}
+            disabled={busy}
+            onInsert={setText}
+          />
+        </div>
+      )}
       <form
-        className="space-y-2 border-t border-border p-4"
+        className="space-y-2 p-4"
         onSubmit={(event) => {
           event.preventDefault()
           if (canRespond && text.trim() && !busy) {

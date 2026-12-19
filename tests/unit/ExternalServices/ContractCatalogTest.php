@@ -6,6 +6,7 @@ namespace Tests\Unit\ExternalServices;
 
 use Appwrite\Extend\Exception;
 use Appwrite\Platform\Modules\ExternalServices\ContractCatalog;
+use Appwrite\Platform\Modules\ExternalServices\ContractOperation;
 use PHPUnit\Framework\TestCase;
 use Utopia\Database\Database;
 use Utopia\Database\Document;
@@ -17,14 +18,7 @@ final class ContractCatalogTest extends TestCase
     {
         $contract = $this->contract();
         $catalog = $this->catalog($contract);
-        $projectDb = $this->createStub(Database::class);
-        $projectDb->method('getAuthorization')->willReturn(new Authorization());
-        $projectDb->method('getDocument')->willReturn(new Document([
-            '$id' => 'new-function',
-            'enabled' => true,
-            'deploymentId' => 'deployment',
-            'runtime' => 'node-22',
-        ]));
+        $projectDb = $this->projectDatabase();
 
         $provider = $catalog->list('section')[0]['providers'][0];
         $this->assertTrue($provider->enabled);
@@ -54,6 +48,59 @@ final class ContractCatalogTest extends TestCase
         $this->expectExceptionMessage('Contract provider not found.');
 
         $catalog->updateProviderStatus('section', 'contract', 'missing', false);
+    }
+
+    public function test_provider_timeout_can_be_overridden_preserved_or_reset_to_inherit(): void
+    {
+        $catalog = $this->catalog($this->contract());
+        $projectDb = $this->projectDatabase();
+        $bindings = (object) ['operation' => 'new-function'];
+        $readTimeout = static function () use ($catalog): int {
+            $execution = $catalog->execution('section', 'contract', 'operation', 'test', 'provider')['configuration'];
+
+            return ContractOperation::fromConfiguration($execution)->providers($execution->test)[0]['timeout'];
+        };
+
+        $this->assertSame(0, $catalog->list('section')[0]['providers'][0]->timeoutSeconds);
+        $this->assertSame(ContractOperation::MAX_TIMEOUT, $readTimeout());
+        $configured = $catalog->saveProvider($projectDb, 'section', 'contract', 'provider', 'Provider', $bindings, 5);
+        $this->assertSame(5, $configured['timeoutSeconds']);
+        $this->assertSame(5, $readTimeout());
+
+        $disabled = $catalog->updateProviderStatus('section', 'contract', 'provider', false);
+        $this->assertSame(5, $disabled['timeoutSeconds']);
+        $edited = $catalog->saveProvider($projectDb, 'section', 'contract', 'provider', 'Changed', $bindings);
+        $this->assertSame(5, $edited['timeoutSeconds']);
+        $catalog->updateProviderStatus('section', 'contract', 'provider', true);
+        $this->assertSame(5, $readTimeout());
+
+        $reset = $catalog->saveProvider($projectDb, 'section', 'contract', 'provider', 'Changed', $bindings, 0);
+        $this->assertSame(0, $reset['timeoutSeconds']);
+        $this->assertSame(ContractOperation::MAX_TIMEOUT, $readTimeout());
+    }
+
+    public function test_provider_timeout_rejects_values_above_the_pipeline_limit(): void
+    {
+        $catalog = $this->catalog($this->contract());
+        $projectDb = $this->projectDatabase();
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage('Provider timeout must be from 0 to '.ContractOperation::MAX_TIMEOUT.' seconds.');
+
+        $catalog->saveProvider($projectDb, 'section', 'contract', 'provider', 'Provider', new \stdClass(), ContractOperation::MAX_TIMEOUT + 1);
+    }
+
+    private function projectDatabase(): Database
+    {
+        $projectDb = $this->createStub(Database::class);
+        $projectDb->method('getAuthorization')->willReturn(new Authorization());
+        $projectDb->method('getDocument')->willReturn(new Document([
+            '$id' => 'new-function',
+            'enabled' => true,
+            'deploymentId' => 'deployment',
+            'runtime' => 'node-22',
+        ]));
+
+        return $projectDb;
     }
 
     private function contract(): Document

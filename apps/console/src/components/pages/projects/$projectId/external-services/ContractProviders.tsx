@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import {
   AlertDialog,
@@ -30,7 +30,14 @@ export type ContractProvider = {
   name: string
   bindings: Record<string, string>
   enabled?: boolean
+  timeoutSeconds?: number
 }
+
+type ProviderDraft = Omit<ContractProvider, 'timeoutSeconds'> & {
+  timeoutSeconds: string
+}
+
+const maxTimeoutSeconds = 24
 
 export function ContractProviders({
   projectId,
@@ -54,7 +61,9 @@ export function ContractProviders({
     input: object,
   ) => Promise<TestResponse>
   save: (
-    provider: Pick<ContractProvider, 'name' | 'bindings'>,
+    provider: Pick<ContractProvider, 'name' | 'bindings'> & {
+      timeoutSeconds: number
+    },
     id?: string,
   ) => Promise<void>
   setEnabled: (id: string, enabled: boolean) => Promise<void>
@@ -66,6 +75,7 @@ export function ContractProviders({
   metricsKey: readonly string[]
 }) {
   const t = useT()
+  const timeoutHelpId = useId()
   const [testingProvider, setTestingProvider] = useState<string>()
   const [analyzingProvider, setAnalyzingProvider] = useState<string>()
   const [deleting, setDeleting] = useState<ContractProvider>()
@@ -86,7 +96,7 @@ export function ContractProviders({
       setDeleting(undefined)
     },
   })
-  const [draft, setDraft] = useState<ContractProvider>()
+  const [draft, setDraft] = useState<ProviderDraft>()
   const functions = useQuery({
     queryKey: ['functions', 'project', projectId, 'contract-provider-choices'],
     enabled: Boolean(draft),
@@ -105,10 +115,11 @@ export function ContractProviders({
   })
   const choices = functions.data ?? []
   const mutation = useMutation({
-    mutationFn: ({ id, name, bindings }: ContractProvider) =>
+    mutationFn: ({ id, name, bindings, timeoutSeconds }: ProviderDraft) =>
       save(
         {
           name: name.trim(),
+          timeoutSeconds: Number(timeoutSeconds),
           bindings: Object.fromEntries(
             operations.map(({ id }) => [id, bindings[id]]),
           ),
@@ -117,8 +128,13 @@ export function ContractProviders({
       ),
     onSuccess: () => setDraft(undefined),
   })
+  const timeoutSeconds = Number(draft?.timeoutSeconds)
   const complete =
     Boolean(draft?.name.trim()) &&
+    Boolean(draft?.timeoutSeconds) &&
+    Number.isInteger(timeoutSeconds) &&
+    timeoutSeconds >= 0 &&
+    timeoutSeconds <= maxTimeoutSeconds &&
     operations.length > 0 &&
     operations.every(({ id }) =>
       choices.some((fn) => fn.$id === draft?.bindings[id]),
@@ -138,7 +154,12 @@ export function ContractProviders({
             disabled={!operations.length}
             onClick={() => {
               mutation.reset()
-              setDraft({ id: '', name: '', bindings: {} })
+              setDraft({
+                id: '',
+                name: '',
+                bindings: {},
+                timeoutSeconds: '0',
+              })
             }}
           >
             {t('Add contract provider')}
@@ -176,6 +197,29 @@ export function ContractProviders({
                 }
               />
             </label>
+            <label className="grid gap-2">
+              {t('Provider timeout in seconds')}
+              <Input
+                type="number"
+                required
+                min={0}
+                max={maxTimeoutSeconds}
+                step={1}
+                aria-describedby={timeoutHelpId}
+                value={draft.timeoutSeconds}
+                onInput={(event) =>
+                  setDraft({
+                    ...draft,
+                    timeoutSeconds: event.currentTarget.value,
+                  })
+                }
+              />
+            </label>
+            <p id={timeoutHelpId} className="text-sm text-muted-foreground">
+              {t(
+                'Use 0 to inherit the default timeout. Enter 1–24 to set a timeout for this provider.',
+              )}
+            </p>
             {functions.isSuccess && !choices.length && (
               <p role="status" className="text-sm text-muted-foreground">
                 {t(
@@ -258,6 +302,14 @@ export function ContractProviders({
                   <Badge variant={paused ? 'inactive' : 'active'} role="status">
                     {paused ? t('Paused') : t('Active')}
                   </Badge>
+                  <Badge variant="outline">
+                    {provider.timeoutSeconds
+                      ? t('{seconds} s timeout').replace(
+                          '{seconds}',
+                          String(provider.timeoutSeconds),
+                        )
+                      : t('Default timeout')}
+                  </Badge>
                 </div>
                 <code
                   dir="ltr"
@@ -300,7 +352,10 @@ export function ContractProviders({
                   onClick={() => {
                     mutation.reset()
                     setTestingProvider(undefined)
-                    setDraft(provider)
+                    setDraft({
+                      ...provider,
+                      timeoutSeconds: String(provider.timeoutSeconds ?? 0),
+                    })
                   }}
                 >
                   {t('Edit contract provider')}

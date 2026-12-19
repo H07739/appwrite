@@ -336,6 +336,14 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
       body: requestBody(
         {
           name: { type: 'string', example: 'IP lookup' },
+          timeoutSeconds: {
+            type: 'integer',
+            minimum: 0,
+            maximum: 24,
+            example: 0,
+            description:
+              'Use 1–24 seconds to shorten the wait, or 0 to inherit the Function and request limits. Omit on edit to retain the current value.',
+          },
           bindings: {
             type: 'object',
             example: { 'operation-id': 'node-function-id' },

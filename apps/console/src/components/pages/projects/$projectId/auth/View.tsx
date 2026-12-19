@@ -52,6 +52,7 @@ import {
   canCreateTeam,
 } from '@/lib/console-access-checks'
 import { useConsoleProfile } from '@/hooks/use-console-profile'
+import { useAuth } from '@/components/global/auth/RequireAuth'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   deleteProjectUser,
@@ -67,6 +68,7 @@ import { DateTooltip } from '@/components/global/shared/DateTooltip'
 import { EmptyState } from '@/components/global/shared/EmptyState'
 import { TeamsEmptyState } from './_components/TeamsEmptyState'
 import { UsersEmptyState } from './_components/UsersEmptyState'
+import { SavedUserViews, userViewStorageKey } from './_components/SavedUserViews'
 import { Pagination } from '@/components/global/shared/Pagination'
 import { CopyableId } from '@/components/global/shared/CopyableId'
 import { PhotoAvatar, TeamAvatar } from '@/components/global/shared/Avatar'
@@ -142,6 +144,7 @@ export function View({
   })
   const location = useLocation()
   const navigate = useNavigate()
+  const { account } = useAuth()
   const search = useSearch({ strict: false }) as {
     create?: string
     search?: string
@@ -1304,6 +1307,10 @@ export function View({
     />
   )
 
+  const savedUserViewsKey =
+    projectId && account?.$id
+      ? userViewStorageKey(account.$id, projectId)
+      : undefined
   const viewToggle =
     activeTab === 'users' ? (
       <ServiceListViewToggle
@@ -1458,6 +1465,32 @@ export function View({
       >
         {activeTab === 'users' && (
           <>
+            {isAuthUsersIndex && projectId && savedUserViewsKey && (
+              <div className="flex justify-end pb-3 pt-2">
+                <SavedUserViews
+                  key={savedUserViewsKey}
+                  storageKey={savedUserViewsKey}
+                  criteria={{
+                    search: usersSearchInput,
+                    query: usersFilterQueryString,
+                    sort: usersSortParam,
+                  }}
+                  onApply={(criteria) => {
+                    if (usersSearchDebounceRef.current) {
+                      clearTimeout(usersSearchDebounceRef.current)
+                    }
+                    void navigate({
+                      to: '/projects/$projectId/auth/users',
+                      params: { projectId },
+                      search: buildListSearchParams({
+                        ...criteria,
+                        limit: urlLimit,
+                      }),
+                    }).then(() => setUsersSearchInput(criteria.search ?? ''))
+                  }}
+                />
+              </div>
+            )}
             {showUsersLoading ? (
               <div className="rounded-lg border border-border bg-card py-12 text-center">
                 <div className="text-muted-foreground">

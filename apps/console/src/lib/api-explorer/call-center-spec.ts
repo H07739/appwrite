@@ -14,6 +14,7 @@ type Auth = 'admin' | 'session' | 'project'
 const otpGuide = [
   'Open Build → Customer support to manage accounts. Use `/support-agent/{projectId}` for employees and `/support/{projectId}` for customers on your Console host.',
   'An owner or administrator creates the agent with their name and email, phone number, or both. Employees sign in with a one-time code sent to a registered contact.',
+  'In the agent workspace, search loaded conversations by subject, customer or agent and filter unassigned or claimed conversations. Quick replies are local to this browser, project and employee. Insert a template with `{{customer}}` or `{{agent}}`, review it, then select Send to post a normal message.',
   'Send `X-Appwrite-Project: <PROJECT_ID>` on each API request. For examples below, paths are relative to `/v1`.',
   'To request an email OTP, send `POST /account/tokens/email` with `{"userId":"unique()","email":"agent@example.com","supportAgent":true}`.',
   'To request a phone OTP, send `POST /account/tokens/phone` with `{"userId":"unique()","phone":"+12025550123","supportAgent":true}`. Use an international number and configure the project’s phone OTP provider.',

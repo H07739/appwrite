@@ -74,6 +74,7 @@ import { getErrorMessage } from '@/lib/utils/error-formatting'
 import { UploadFile } from '../_components/UploadFile'
 import { BucketSettings } from '../_components/BucketSettings'
 import { BucketSecurity } from '../_components/BucketSecurity'
+import { FileManifestExport } from '../_components/FileManifestExport'
 import { useUploadQueue } from '@/lib/upload-queue/use-upload-queue'
 import type { Models } from '@appwrite.io/console'
 import {
@@ -477,6 +478,8 @@ export function View() {
     isLoading: filesLoading,
     isFetching: filesFetching,
     isFetched: filesFetched,
+    isError: requestedFilesError,
+    isPlaceholderData: requestedFilesPlaceholder,
   } = useBucketFiles(
     projectId,
     bucketId,
@@ -489,18 +492,23 @@ export function View() {
     urlSortOrder,
   )
 
-  const { data: displayedFilesData, isLoading: displayedFilesLoading } =
-    useBucketFiles(
-      projectId,
-      bucketId,
-      displayedPage - 1,
-      urlLimit,
-      displayedSearch ?? undefined,
-      undefined,
-      displayedFilterQueries,
-      displayedSortBy,
-      displayedSortOrder,
-    )
+  const {
+    data: displayedFilesData,
+    isLoading: displayedFilesLoading,
+    isFetching: displayedFilesFetching,
+    isError: displayedFilesError,
+    isPlaceholderData: displayedFilesPlaceholder,
+  } = useBucketFiles(
+    projectId,
+    bucketId,
+    displayedPage - 1,
+    urlLimit,
+    displayedSearch ?? undefined,
+    undefined,
+    displayedFilterQueries,
+    displayedSortBy,
+    displayedSortOrder,
+  )
 
   useEffect(() => {
     if (!isFilesIndex || filesFetching || filesLoading || !filesFetched) return
@@ -1398,6 +1406,24 @@ export function View() {
         }
         tabs={tabs}
         activeTab={activeTab}
+        afterRefreshButtons={
+          isFilesIndex && bucketId ? (
+            <FileManifestExport
+              key={bucketId}
+              bucketId={bucketId}
+              files={files}
+              selectedIds={selectedFiles}
+              disabled={
+                filesFetching ||
+                displayedFilesFetching ||
+                requestedFilesPlaceholder ||
+                displayedFilesPlaceholder ||
+                requestedFilesError ||
+                displayedFilesError
+              }
+            />
+          ) : undefined
+        }
         searchPlaceholder={
           activeTab === 'files' ? t('Search files...') : undefined
         }

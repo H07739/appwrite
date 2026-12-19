@@ -13,6 +13,7 @@ import {
   CALL_CENTER_OVERVIEW_OPERATION_ID,
 } from '@/lib/api-explorer/call-center-spec'
 import { supportApi, type SupportOverview, type SupportRoom } from './api'
+import { filterRooms } from './quick-replies'
 import { ConversationPane } from './ConversationPane'
 import { SupportAgents } from './SupportAgents'
 import { SupportCallSettings } from './SupportCallSettings'
@@ -29,6 +30,8 @@ export function SupportDesk({
   identity: string
 }) {
   const t = useT()
+  const [roomQuery, setRoomQuery] = useState('')
+  const [queue, setQueue] = useState('all')
   const [history, setHistory] = useState<SupportRoom[]>([])
   const [olderCursor, setOlderCursor] = useState<string | null | undefined>()
   const [selected, setSelected] = useState<SupportRoom | null>(null)
@@ -53,6 +56,8 @@ export function SupportDesk({
   for (const room of history) {
     if (!rooms.has(room.id)) rooms.set(room.id, room)
   }
+  const loaded = [...rooms.values()]
+  const visible = staff ? filterRooms(loaded, roomQuery, queue) : loaded
   const active = (selected && rooms.get(selected.id)) ?? selected
   const incoming = staff
     ? undefined
@@ -140,7 +145,11 @@ export function SupportDesk({
         </div>
         {staff && canManage && (
           <div className="flex flex-wrap gap-2">
-            <SupportCallSettings client={client} projectId={projectId} identity={identity} />
+            <SupportCallSettings
+              client={client}
+              projectId={projectId}
+              identity={identity}
+            />
             <Button asChild variant="outline">
               <Link
                 to="/projects/$projectId/playground"
@@ -238,7 +247,46 @@ export function SupportDesk({
                 {t('Conversations')}
               </h2>
               <div className="max-h-[31rem] overflow-y-auto">
-                {[...rooms.values()].map((item) => (
+                {staff && (
+                  <div className="space-y-2 border-b p-3">
+                    <Input
+                      type="search"
+                      placeholder={t('Search conversations')}
+                      aria-label={t('Search conversations')}
+                      value={roomQuery}
+                      onInput={(event) =>
+                        setRoomQuery(event.currentTarget.value)
+                      }
+                    />
+                    <select
+                      aria-label={t('Conversation queue')}
+                      className="h-10 w-full rounded-md border bg-background px-2 text-sm"
+                      value={queue}
+                      onChange={(event) => setQueue(event.target.value)}
+                    >
+                      <option value="all">
+                        {t('All conversations')} ({loaded.length})
+                      </option>
+                      <option value="waiting">
+                        {t('Unassigned')} (
+                        {loaded.filter((room) => !room.assigned).length})
+                      </option>
+                      <option value="mine">
+                        {t('Assigned to me')} (
+                        {loaded.filter((room) => room.agentIsMe).length})
+                      </option>
+                    </select>
+                    {loaded.length > 0 && !visible.length && (
+                      <p
+                        role="status"
+                        className="text-sm text-muted-foreground"
+                      >
+                        {t('No matches in loaded conversations.')}
+                      </p>
+                    )}
+                  </div>
+                )}
+                {visible.map((item) => (
                   <button
                     key={item.id}
                     type="button"
@@ -344,6 +392,7 @@ export function SupportDesk({
               client={client}
               room={active}
               operator={staff}
+              agentName={data.name}
               identity={identity}
               iceServers={data.iceServers}
               onUpdate={() => void desk.refetch()}

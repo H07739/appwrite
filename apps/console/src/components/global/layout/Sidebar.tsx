@@ -14,6 +14,11 @@ import {
   SECONDARY_SIDEBAR_NAV_LINK_LABEL_CLASS,
   secondarySidebarNavLinkClassName,
 } from '@/lib/layout/secondary-sidebar-nav'
+import { Input } from '@/components/ui/input'
+import {
+  projectSectionGroups,
+  readPinnedSections,
+} from '@/lib/layout/project-sections'
 import { useAuth } from '@/components/global/auth/RequireAuth'
 import { useAccountConsents } from '@/lib/react-query/hooks/account-applications'
 import { useSidebarCollapsed } from '@/lib/react-query/hooks/auth'
@@ -41,6 +46,10 @@ import { ANALYTICS_PRODUCT_ICON } from '@/lib/analytics/product-icon'
 import { SANDBOXES_PRODUCT_ICON } from '@/lib/sandboxes/product-icon'
 import {
   LayoutDashboard,
+  ListChecks,
+  SlidersHorizontal,
+  Pin,
+  PinOff,
   Database,
   Users,
   Folder,
@@ -174,7 +183,15 @@ interface SidebarCopy {
   }
 }
 
-const getNavItems = (projectId: string, sidebarCopy: SidebarCopy, supportLabel: string, externalServicesLabel: string, visitorMapLabel: string) => {
+const getNavItems = (
+  projectId: string,
+  sidebarCopy: SidebarCopy,
+  supportLabel: string,
+  externalServicesLabel: string,
+  visitorMapLabel: string,
+  tasksLabel: string,
+  configLabel: string,
+) => {
   const overviewItem: NavItem = {
     id: 'overview',
     label: sidebarCopy.items.overview,
@@ -262,6 +279,18 @@ const getNavItems = (projectId: string, sidebarCopy: SidebarCopy, supportLabel: 
           label: supportLabel,
           icon: Headset,
           path: `/projects/${projectId}/support`,
+        },
+        {
+          id: 'project-tasks',
+          label: tasksLabel,
+          icon: ListChecks,
+          path: `/projects/${projectId}/project-tasks`,
+        },
+        {
+          id: 'remote-config',
+          label: configLabel,
+          icon: SlidersHorizontal,
+          path: `/projects/${projectId}/remote-config`,
         },
         {
           id: 'visitor-map',
@@ -400,6 +429,8 @@ export function ConsoleSidebar({
   const supportLabel = t('Customer support')
   const externalServicesLabel = t('External service providers')
   const visitorMapLabel = t('Visitor map')
+  const tasksLabel = t('Project tasks')
+  const configLabel = t('Remote config')
   const accountWithPrefs = account as
     | { prefs?: Record<string, unknown> }
     | undefined
@@ -413,10 +444,26 @@ export function ConsoleSidebar({
     project?.teamId,
   )
 
-  const { overviewItem, settingsItem } = getNavItems(projectId, sidebarCopy, supportLabel, externalServicesLabel, visitorMapLabel)
+  const { overviewItem, settingsItem } = getNavItems(
+    projectId,
+    sidebarCopy,
+    supportLabel,
+    externalServicesLabel,
+    visitorMapLabel,
+    tasksLabel,
+    configLabel,
+  )
 
   const visibleCategories = useMemo(() => {
-    const { navCategories: categories } = getNavItems(projectId, sidebarCopy, supportLabel, externalServicesLabel, visitorMapLabel)
+    const { navCategories: categories } = getNavItems(
+      projectId,
+      sidebarCopy,
+      supportLabel,
+      externalServicesLabel,
+      visitorMapLabel,
+      tasksLabel,
+      configLabel,
+    )
     // Logs leaves "Soon" once runtime logs are on. Cloud only: self-hosted
     // doesn't serve `/v1/logs`.
     const logsReady = isCloudProfile() && features.runtimeLogs
@@ -475,10 +522,44 @@ export function ConsoleSidebar({
     supportLabel,
     externalServicesLabel,
     visitorMapLabel,
+    tasksLabel,
+    configLabel,
     reviewsEnabled,
     projectData?.parentId,
   ])
 
+  const pinKey = account?.$id
+    ? JSON.stringify(['project-section-pins', account.$id, projectId])
+    : ''
+  const [preference, setPreference] = useState<{
+    key: string
+    pins: string[]
+  }>()
+  const [search, setSearch] = useState('')
+  useEffect(() => {
+    setSearch('')
+    if (!pinKey) return
+    try {
+      setPreference({
+        key: pinKey,
+        pins: readPinnedSections(localStorage.getItem(pinKey)),
+      })
+    } catch {
+      setPreference({ key: pinKey, pins: [] })
+    }
+  }, [pinKey])
+  const pins = preference?.key === pinKey ? preference.pins : []
+  const togglePin = (id: string) => {
+    const next = pins.includes(id)
+      ? pins.filter((key) => key !== id)
+      : [...pins, id]
+    setPreference({ key: pinKey, pins: next })
+    try {
+      localStorage.setItem(pinKey, JSON.stringify(next))
+    } catch {
+      // Keep the current view usable when storage is blocked.
+    }
+  }
   const showOverview = canSeeProjects(access, features)
   // Hide project Settings from left nav when user lacks write access (e.g. analyst).
   // When org roles are on, only show after scopes have loaded so we don't flash Settings.
@@ -519,7 +600,7 @@ export function ConsoleSidebar({
 
   // Handle keyboard navigation within sidebar within sidebar
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if (!navRef.current) return
+    if (!navRef.current || e.target instanceof HTMLInputElement) return
 
     const items = Array.from(
       navRef.current.querySelectorAll('[data-nav-item]'),
@@ -547,6 +628,7 @@ export function ConsoleSidebar({
 
   const handleNavClick = useCallback(
     (_item: NavItem, isMobile: boolean) => {
+      setSearch('')
       if (isMobile) onMobileClose?.()
     },
     [onMobileClose],
@@ -707,7 +789,36 @@ export function ConsoleSidebar({
       )
     }
 
-    return linkContent
+    if (!pinKey || item.id === 'settings' || item.id === 'overview')
+      return linkContent
+    const pinned = pins.includes(item.id)
+    const pinAction = t(pinned ? 'Unpin {section}' : 'Pin {section}').replace(
+      '{section}',
+      item.label,
+    )
+    const Icon = pinned ? PinOff : Pin
+    return (
+      <div
+        key={item.id}
+        className="group/nav flex min-w-0 items-center gap-0.5"
+      >
+        <div className="min-w-0 flex-1">{linkContent}</div>
+        <button
+          type="button"
+          title={pinAction}
+          aria-label={pinAction}
+          className={cn(
+            'rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring',
+            isMobile
+              ? 'p-2.5'
+              : 'p-1.5 opacity-0 focus-visible:opacity-100 group-hover/nav:opacity-100 [@media(hover:none)]:opacity-100',
+          )}
+          onClick={() => togglePin(item.id)}
+        >
+          <Icon aria-hidden className="size-3.5" />
+        </button>
+      </div>
+    )
   }
 
   const renderCategory = (category: NavCategory, isMobile = false) => (
@@ -725,6 +836,41 @@ export function ConsoleSidebar({
       {category.items.map((item) => renderNavItem(item, isMobile))}
     </div>
   )
+
+  const renderSections = (mobile = false) => {
+    const expanded = mobile || !collapsed
+    const groups = projectSectionGroups(
+      visibleCategories,
+      pins,
+      expanded ? search : '',
+      t('Pinned sections'),
+    )
+    return (
+      <>
+        {expanded && (
+          <Input
+            type="search"
+            placeholder={t('Search project sections')}
+            aria-label={t('Search project sections')}
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape' && search) {
+                event.stopPropagation()
+                setSearch('')
+              }
+            }}
+          />
+        )}
+        {expanded && search && !groups.length && (
+          <p role="status" className="text-sm text-muted-foreground">
+            {t('No matching sections')}
+          </p>
+        )}
+        {groups.map((category) => renderCategory(category, mobile))}
+      </>
+    )
+  }
 
   return (
     <TooltipProvider>
@@ -759,8 +905,7 @@ export function ConsoleSidebar({
             ref={navRef}
             className={cn(
               'overlay-scrollbar min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-3 py-4',
-              showHolidayScene &&
-                'relative z-10 flex flex-col [&>*]:shrink-0',
+              showHolidayScene && 'relative z-10 flex flex-col [&>*]:shrink-0',
             )}
             onKeyDown={handleKeyDown}
             role="navigation"
@@ -783,7 +928,7 @@ export function ConsoleSidebar({
               <div className="space-y-0.5">{renderNavItem(overviewItem)}</div>
             )}
 
-            {visibleCategories.map((category) => renderCategory(category))}
+            {renderSections()}
 
             {showHalloweenScene && <HalloweenScene compact={collapsed} />}
             {showChristmasScene && <ChristmasScene compact={collapsed} />}
@@ -881,7 +1026,7 @@ export function ConsoleSidebar({
             </div>
           )}
 
-          {visibleCategories.map((category) => renderCategory(category, true))}
+          {renderSections(true)}
         </nav>
 
         {/* Settings */}
