@@ -199,6 +199,9 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const jaProjectMiscDictionary: Record<string, string> = {
+  "Assign a deployed Node.js, Python, or Go function to each operation.": "各操作にデプロイ済みの Node.js、Python、Go 関数のいずれかを割り当てます。",
+  "Deploy a Node.js, Python, or Go function to make it available here.": "Node.js、Python、Go の関数をデプロイすると、ここで選択できます。",
+  "Choose a provider function": "プロバイダーの関数を選択",
   "Users receiving this setting": "この設定を受け取るユーザー",
   "Choose a project user": "プロジェクトのユーザーを選択",
   "Choose up to 50 users by name or email.": "名前またはメールアドレスで最大50人を選択できます。",

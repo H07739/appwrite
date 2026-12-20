@@ -204,7 +204,7 @@ class Create extends Action
         $unavailable = [];
         foreach ($functionIds as $id) {
             $function = $authorization->skip(fn () => $dbForProject->getDocument('functions', $id));
-            if ($function->isEmpty() || ! $function->getAttribute('enabled') || ($sectionExecution && ! ContractCatalog::isNodeFunction($function))) {
+            if ($function->isEmpty() || ! $function->getAttribute('enabled') || ($sectionExecution && ! ContractCatalog::isSupportedFunction($function))) {
                 if ($stream || $contract !== null) {
                     $unavailable[$id] = true;
 

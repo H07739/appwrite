@@ -28,11 +28,11 @@ class SaveProvider extends Admin
     {
         $this->setHttpMethod(self::HTTP_REQUEST_METHOD_POST)
             ->setHttpPath('/v1/external-service-sections/:sectionId/contracts/:contractId/providers')
-            ->desc('Save a provider implementing every contract operation in Node.js')
+            ->desc('Save a provider implementing every contract operation')
             ->param('sectionId', '', new UID, 'Section ID.')
             ->param('contractId', '', new UID, 'Contract ID.')
             ->param('name', '', new Text(128), 'Provider name.')
-            ->param('bindings', null, new ObjectValidator(12288), 'Node.js function IDs keyed by operation ID.')
+            ->param('bindings', null, new ObjectValidator(12288), 'Node.js, Python, or Go function IDs keyed by operation ID.')
             ->param('providerId', null, new Nullable(new UID), 'Existing provider ID for updates.', true)
             ->param('timeoutSeconds', null, new Nullable(new Range(0, ContractOperation::MAX_TIMEOUT, Range::TYPE_INTEGER)), 'Provider timeout in seconds. Use 0 to inherit the default. Omit to keep an existing value.', true)
             ->inject('project')

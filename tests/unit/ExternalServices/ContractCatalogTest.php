@@ -7,6 +7,7 @@ namespace Tests\Unit\ExternalServices;
 use Appwrite\Extend\Exception;
 use Appwrite\Platform\Modules\ExternalServices\ContractCatalog;
 use Appwrite\Platform\Modules\ExternalServices\ContractOperation;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Utopia\Database\Database;
 use Utopia\Database\Document;
@@ -89,7 +90,36 @@ final class ContractCatalogTest extends TestCase
         $catalog->saveProvider($projectDb, 'section', 'contract', 'provider', 'Provider', new \stdClass(), ContractOperation::MAX_TIMEOUT + 1);
     }
 
-    private function projectDatabase(): Database
+    #[DataProvider('supportedRuntimes')]
+    public function test_provider_bindings_accept_enabled_deployments_for_supported_languages(string $runtime): void
+    {
+        $catalog = $this->catalog($this->contract());
+        $saved = $catalog->saveProvider(
+            $this->projectDatabase($runtime), 'section', 'contract', 'provider', 'Adapter',
+            (object) ['operation' => 'new-function'],
+        );
+        $this->assertSame('new-function', $saved['bindings']->operation);
+    }
+
+    public static function supportedRuntimes(): array
+    {
+        return [['node-22'], ['python-3.12'], ['go-1.24']];
+    }
+
+    public function test_provider_rejects_an_unsupported_or_inactive_function(): void
+    {
+        $this->assertFalse(ContractCatalog::isSupportedFunction(new Document([
+            'runtime' => 'ruby-3.3', 'enabled' => true, 'deploymentId' => 'deployed',
+        ])));
+        $this->assertFalse(ContractCatalog::isSupportedFunction(new Document([
+            'runtime' => 'python-3.12', 'enabled' => true, 'deploymentId' => '',
+        ])));
+        $this->assertFalse(ContractCatalog::isSupportedFunction(new Document([
+            'runtime' => 'go-1.24', 'enabled' => false, 'deploymentId' => 'deployed',
+        ])));
+    }
+
+    private function projectDatabase(string $runtime = 'node-22'): Database
     {
         $projectDb = $this->createStub(Database::class);
         $projectDb->method('getAuthorization')->willReturn(new Authorization());
@@ -97,7 +127,7 @@ final class ContractCatalogTest extends TestCase
             '$id' => 'new-function',
             'enabled' => true,
             'deploymentId' => 'deployment',
-            'runtime' => 'node-22',
+            'runtime' => $runtime,
         ]));
 
         return $projectDb;

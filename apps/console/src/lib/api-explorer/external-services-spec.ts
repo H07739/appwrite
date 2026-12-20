@@ -327,9 +327,9 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
   [contractPath + '/{contractId}/providers']: {
     post: method({
       name: 'saveContractProvider',
-      summary: 'Save a Node.js contract provider',
+      summary: 'Save a contract provider',
       description:
-        'Assign an enabled, deployed Node.js Function to every operation ID in this contract. New providers are enabled by default. Supply an existing provider ID to update its mappings while keeping its enabled status.',
+        'Assign an enabled, deployed Node.js, Python, or Go Function to every operation ID in this contract. New providers are enabled by default. Supply an existing provider ID to update its mappings while keeping its enabled status.',
       group: 'Sections',
       consoleOnly: true,
       parameters: [sectionId, contractId],
@@ -402,7 +402,7 @@ const paths: NonNullable<OpenApiSpec['paths']> = {
   [contractPath + '/{contractId}/operations/{operationId}/{environment}']: {
     post: method({
       name: 'executeSectionContractOperation',
-      summary: 'Execute a Node.js contract operation',
+      summary: 'Execute a contract operation',
       description:
         'Runs the selected provider and validates the input and each item in the returned data array. Use the environment of the section. Test requires a project owner or administrator in admin mode. The caller needs execute access to the mapped function. For an IP contract using IPWhois Free, use an empty input object for get-ip and pass a public IPv4 or IPv6 address in input.ip for get-ip-country and get-ip-isp.',
       group: 'Sections',

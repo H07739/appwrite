@@ -92,7 +92,7 @@ final class ContractCatalog
             $operations = array_column($contract['operations'], 'id');
             $mapped = (array) $bindings;
             if ($operations === [] || array_diff($operations, array_keys($mapped)) || array_diff(array_keys($mapped), $operations)) {
-                throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Select one Node.js function for every contract operation.');
+                throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Select one function for every contract operation.');
             }
 
             $configuration = json_decode($row->getAttribute('configuration'), flags: JSON_THROW_ON_ERROR);
@@ -100,11 +100,11 @@ final class ContractCatalog
             $current = $providerId === null ? null : self::requireProvider($providers, $providerId);
             foreach ($mapped as $id) {
                 if (! is_string($id) || ! (new UID())->isValid($id)) {
-                    throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Select a valid Node.js function.');
+                    throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Select a valid function.');
                 }
                 $function = $projectDb->getAuthorization()->skip(fn () => $projectDb->getDocument('functions', $id));
-                if ($function->isEmpty() || ! self::isNodeFunction($function)) {
-                    throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Every operation needs an enabled Node.js function with an active deployment.');
+                if ($function->isEmpty() || ! self::isSupportedFunction($function)) {
+                    throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Every operation needs an enabled Node.js, Python, or Go function with an active deployment.');
                 }
             }
 
@@ -214,10 +214,10 @@ final class ContractCatalog
         }
     }
 
-    public static function isNodeFunction(Document $function): bool
+    public static function isSupportedFunction(Document $function): bool
     {
         return $function->getAttribute('enabled') && $function->getAttribute('deploymentId')
-            && str_starts_with((string) $function->getAttribute('runtime'), 'node-');
+            && preg_match('/^(?:node|python|go)-/', (string) $function->getAttribute('runtime')) === 1;
     }
 
     public function execution(string $sectionId, string $contractId, string $operationId, string $environment, ?string $providerId): array

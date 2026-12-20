@@ -109,7 +109,10 @@ export function ContractProviders({
         all.push(...next.functions)
       }
       return all.filter(
-        (fn) => fn.enabled && fn.deploymentId && fn.runtime.startsWith('node-'),
+        (fn) =>
+          fn.enabled &&
+          fn.deploymentId &&
+          /^(node|python|go)-/.test(fn.runtime),
       )
     },
   })
@@ -169,7 +172,7 @@ export function ContractProviders({
       <p className="text-sm text-muted-foreground">
         {t(
           operations.length
-            ? 'Assign an active Node.js function to every operation.'
+            ? 'Assign a deployed Node.js, Python, or Go function to each operation.'
             : 'Add an operation before adding a provider.',
         )}
       </p>
@@ -223,7 +226,7 @@ export function ContractProviders({
             {functions.isSuccess && !choices.length && (
               <p role="status" className="text-sm text-muted-foreground">
                 {t(
-                  'Deploy a Node.js function in Functions to make it available here.',
+                  'Deploy a Node.js, Python, or Go function to make it available here.',
                 )}
               </p>
             )}
@@ -250,10 +253,10 @@ export function ContractProviders({
                     })
                   }
                 >
-                  <option value="">{t('Choose a Node.js function')}</option>
+                  <option value="">{t('Choose a provider function')}</option>
                   {choices.map((fn) => (
                     <option key={fn.$id} value={fn.$id}>
-                      {fn.name} ({fn.$id})
+                      {fn.name} · {fn.runtime}
                     </option>
                   ))}
                 </select>

@@ -200,6 +200,9 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const heProjectMiscDictionary: Record<string, string> = {
+  "Assign a deployed Node.js, Python, or Go function to each operation.": "פעולה דורשת פונקציית Node.js, Python או Go שפורסמה.",
+  "Deploy a Node.js, Python, or Go function to make it available here.": "פרסו פונקציית Node.js, Python או Go כדי שתופיע כאן.",
+  "Choose a provider function": "בחירת פונקציית ספק",
   "Users receiving this setting": "משתמשים שיקבלו את ההגדרה הזו",
   "Choose a project user": "בחירת משתמש בפרויקט",
   "Choose up to 50 users by name or email.": "בחרו עד 50 משתמשים לפי שם או דוא״ל.",

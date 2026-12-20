@@ -26,6 +26,7 @@ if [[ "${1:-}" == init ]]; then
         -e 's/^_APP_DNS=.*/_APP_DNS=1.1.1.1,8.8.8.8/' \
         -e 's/^_APP_DNS_EXTERNAL=.*/_APP_DNS_EXTERNAL=1.1.1.1,8.8.8.8/' \
         -e 's/^_APP_SMTP_HOST=.*/_APP_SMTP_HOST=/' \
+        -e 's/^_APP_FUNCTIONS_RUNTIMES=node-22$/_APP_FUNCTIONS_RUNTIMES=node-22,python-3.12,go-1.24/' \
         -e '/^_APP_CONNECTIONS_DB_USAGE=/d' \
         -e '/^_APP_CONNECTIONS_DB_EXECUTIONS=/d' \
         -e '/^_APP_DOCUMENTSDB=/d' \
@@ -56,12 +57,16 @@ fi
 
 compose=(docker compose --project-name appwrite --env-file "$config"
     -f "$root/docker-compose.yml" -f "$root/docker/fork/compose.yml")
-proxy_settings="$("${compose[@]}" config --environment |
-    awk -F= '$1 == "APPWRITE_FORK_TLS" || $1 == "APPWRITE_FORK_PROXY"')"
-if grep -Fx 'APPWRITE_FORK_TLS=enabled' <<< "$proxy_settings" >/dev/null; then
+deployment_settings="$("${compose[@]}" config --environment |
+    awk -F= '$1 == "APPWRITE_FORK_TLS" || $1 == "APPWRITE_FORK_PROXY" || $1 == "_APP_FUNCTIONS_RUNTIMES"')"
+# Expand the previous fork default while respecting custom runtime lists.
+if [[ ! -v _APP_FUNCTIONS_RUNTIMES ]] && grep -Fx '_APP_FUNCTIONS_RUNTIMES=node-22' <<< "$deployment_settings" >/dev/null; then
+    export _APP_FUNCTIONS_RUNTIMES=node-22,python-3.12,go-1.24
+fi
+if grep -Fx 'APPWRITE_FORK_TLS=enabled' <<< "$deployment_settings" >/dev/null; then
     compose+=(-f "$root/docker/fork/compose.tls.yml")
 fi
-if grep -Fx 'APPWRITE_FORK_PROXY=nginx' <<< "$proxy_settings" >/dev/null; then
+if grep -Fx 'APPWRITE_FORK_PROXY=nginx' <<< "$deployment_settings" >/dev/null; then
     compose+=(-f "$root/docker/fork/compose.nginx.yml")
 fi
 

@@ -1,4 +1,7 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  "Assign a deployed Node.js, Python, or Go function to each operation.": "اربط كل عملية بدالة منشورة بلغة Node.js أو Python أو Go.",
+  "Deploy a Node.js, Python, or Go function to make it available here.": "انشر دالة Node.js أو Python أو Go حتى تظهر هنا.",
+  "Choose a provider function": "اختر دالة المزوّد",
   "Users receiving this setting": "المستخدمون الذين يستلمون هذا الإعداد",
   "Choose a project user": "اختر مستخدمًا من المشروع",
   "Choose up to 50 users by name or email.": "اختر حتى ٥٠ مستخدمًا بالاسم أو البريد الإلكتروني.",

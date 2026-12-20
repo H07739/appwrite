@@ -4,22 +4,24 @@
 
 1. Open **Build → External service providers**. Add a section with a name and an environment. Start in **Test** to try an integration with your Console session.
 2. Open the section, add a named contract and define its operations. Each operation has an input schema and a schema for each returned item. Use the field editor or JSON, then save.
-3. Deploy the Node.js Functions for that contract. Choose **Add contract provider** and select a Function for each operation.
+3. Deploy the Node.js, Python, or Go Functions for that contract. Choose **Add contract provider** and select a Function for each operation.
 4. Open the provider test panel or [use the generated Playground documentation](#generated-contract-documentation). Review the operation, provider and environment before running a request.
 
 For a working example, see [airport search](#airport-search-example). New installations contain no example sections or Functions. To maintain an existing integration using `/v1/external-services/`, see the [legacy endpoint reference](#legacy-endpoint-reference) below.
 
-## Add a Node.js provider to a contract
+## Add a function provider to a contract
 
-In **External service providers → Section → Contracts**, select the contract and choose **Add contract provider**. Enter a name and select an enabled Node.js Function with an active deployment for every operation. You can reuse one Function for several operations. If you add a new operation, edit each provider to map that operation before calling the provider again. Configure credentials as secret Function environment variables.
+In **External service providers → Section → Contracts**, select the contract and choose **Add contract provider**. Enter a name and select an enabled Node.js, Python, or Go Function with an active deployment for every operation. You can reuse one Function for several operations. If you add a new operation, edit each provider to map that operation before calling the provider again. Configure credentials as secret Function environment variables.
 
-Call the selected provider with `POST /v1/external-service-sections/{sectionId}/contracts/{contractId}/operations/{operationId}/{environment}`. Pass `providerId` and your schema fields in `input`. The environment must match the section. The Function receives `input`, `endpointId` (the operation ID), `providerId`, `environment` and `correlationId`, plus `offerId` when provided. Return `res.json({ data: [...] })` with each item matching the saved result schema. The Playground lists both provider management and execution under **External services → Sections**.
+Call the selected provider with `POST /v1/external-service-sections/{sectionId}/contracts/{contractId}/operations/{operationId}/{environment}`. Pass `providerId` and your schema fields in `input`. The environment must match the section. The Function receives `input`, `endpointId` (the operation ID), `providerId`, `environment` and `correlationId`, plus `offerId` when provided. Return a JSON object with a `data` array whose items match the saved result schema. Each operation can use a different runtime. The Playground lists both provider management and execution under **External services → Sections**.
+
+In **Functions**, create a function from the Python or Go starter and deploy it. Open the contract provider editor to choose the deployed function. The default fork install enables Node.js 22, Python 3.12 and Go 1.24. On an existing install with a custom runtime allowlist, include the Python and Go runtime IDs you plan to deploy.
 
 ### IPWhois Free example
 
 Deploy [the IPWhois adapter](../examples/external-services/ipwhois/index.js) as a Node.js Function with `index.js` as the entrypoint. Add a Function variable named `IP_CONTRACT_ID` with the ID of your IP contract. In the contract, save a provider that maps `get-ip`, `get-ip-country`, and `get-ip-isp` to that Function.
 
-In Playground, open **External services → Sections → Execute a Node.js contract operation**. Select the corresponding operation ID and send `{"providerId":"<provider-id>","input":{}}` for `get-ip`. The adapter returns the caller address observed by Appwrite. For the other two operations, put a public IPv4 or IPv6 address in `input.ip`. The adapter sends that address to the [IPWhois Free endpoint](https://ipwhois.io/documentation), which has a shared limit of 1,000 requests per day per outbound IP. The `get-ip` operation uses no lookup quota.
+In Playground, open **External services → Sections → Execute a contract operation**. Select the corresponding operation ID and send `{"providerId":"<provider-id>","input":{}}` for `get-ip`. The adapter returns the caller address observed by Appwrite. For the other two operations, put a public IPv4 or IPv6 address in `input.ip`. The adapter sends that address to the [IPWhois Free endpoint](https://ipwhois.io/documentation), which has a shared limit of 1,000 requests per day per outbound IP. The `get-ip` operation uses no lookup quota.
 
 ### Test or delete contract operations
 
