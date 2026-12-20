@@ -4,14 +4,18 @@ namespace Appwrite\Platform\Modules\RemoteConfig\Http\Entries;
 
 use Appwrite\Auth\Key;
 use Appwrite\Extend\Exception;
+use Appwrite\Platform\Modules\RemoteConfig\Audience;
 use Appwrite\Platform\Modules\RemoteConfig\EntryStore;
 use Appwrite\Utopia\Database\Documents\User;
 use Appwrite\Utopia\Request;
 use Utopia\Database\Database;
 use Utopia\Database\Document;
+use Utopia\Database\Validator\UID;
 use Utopia\Platform\Action;
 use Utopia\Platform\Scope\HTTP;
+use Utopia\Validator\ArrayList;
 use Utopia\Validator\Boolean;
+use Utopia\Validator\Nullable;
 use Utopia\Validator\Text;
 use Utopia\Validator\WhiteList;
 
@@ -37,7 +41,9 @@ abstract class Admin extends Action
     {
         $this->param('type', '', new WhiteList(EntryStore::TYPES, true), 'Entry value type.')
             ->param('value', '', new Text(EntryStore::MAX_BYTES, 0), 'Entry value, supplied as a string.')
-            ->param('enabled', false, new Boolean(), 'Whether signed-in project users can read this entry.', $enabledOptional);
+            ->param('enabled', false, new Boolean(), 'Whether this entry is published.', $enabledOptional)
+            ->param('audience', null, new Nullable(new WhiteList(Audience::MODES, true)), 'Published audience. Omit to keep the current audience on update.', true)
+            ->param('audienceIds', [], new ArrayList(new UID(), Audience::MAX_IDS), 'User or team IDs for targeted audiences.', true);
     }
 
     protected function store(Document $project, User $user, string $mode, ?Key $apiKey, ?Document $session, Request $request, Database $db): EntryStore

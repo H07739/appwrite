@@ -13,6 +13,21 @@ const revision: OpenApiSchema = {
   example: 1,
   description: 'Use the latest revision returned by the server.',
 }
+const audienceFields: Record<string, OpenApiSchema> = {
+  audience: {
+    type: 'string',
+    enum: ['signed-in', 'guests', 'everyone', 'users', 'teams'],
+    description:
+      'Defaults to signed-in for new keys. Omit when updating to retain the current audience.',
+  },
+  audienceIds: {
+    type: 'array',
+    items: { type: 'string' },
+    description:
+      'Provide from 1 to 50 user IDs or team IDs for users or teams. A team member must have accepted the invitation.',
+  },
+}
+
 const fields: Record<string, OpenApiSchema> = {
   type: { type: 'string', enum: ['string', 'number', 'boolean', 'json'] },
   value: {
@@ -24,7 +39,7 @@ const fields: Record<string, OpenApiSchema> = {
   enabled: {
     type: 'boolean',
     default: false,
-    description: 'Enable to expose to signed-in users of the project.',
+    description: 'Enable to publish to the selected audience.',
   },
 }
 
@@ -87,7 +102,9 @@ function admin(
           schema: {
             type: 'object',
             properties,
-            required: Object.keys(properties),
+            required: Object.keys(properties).filter(
+              (name) => !(name in audienceFields),
+            ),
           },
         },
       },
@@ -103,7 +120,7 @@ export function addRemoteConfigToSpec(spec: OpenApiSpec): OpenApiSpec {
       {
         name: REMOTE_CONFIG_API_ID,
         description:
-          'Publish app settings and feature flags for signed-in users.',
+          'Publish app settings to signed-in users, guests, specific users, or confirmed team members.',
       },
     ],
     paths: {
@@ -114,7 +131,7 @@ export function addRemoteConfigToSpec(spec: OpenApiSpec): OpenApiSpec {
           summary: 'Get enabled app settings',
           tags: [REMOTE_CONFIG_API_ID],
           description:
-            'Fetch enabled keys using the project user session. Apply values and schedule the next request using refreshIntervalSeconds from this response. Start with a request after sign-in and cancel pending refreshes on sign-out. Keep local defaults for missing keys.',
+            'Fetch enabled keys that match the viewer. Guests can fetch guest-only and public keys. Include the project user session to resolve the user and confirmed teams. Apply values and schedule the next request using refreshIntervalSeconds from this response. Start with a request after sign-in and cancel pending refreshes on sign-out. Keep local defaults for missing keys.',
           responses: {
             200: {
               description: 'Enabled values and the server-configured interval.',
@@ -167,7 +184,7 @@ export function addRemoteConfigToSpec(spec: OpenApiSpec): OpenApiSpec {
           'createRemoteConfigEntry',
           'Create a setting',
           false,
-          { key, ...fields },
+          { key, ...fields, ...audienceFields },
           201,
         ),
       },
@@ -176,7 +193,7 @@ export function addRemoteConfigToSpec(spec: OpenApiSpec): OpenApiSpec {
           'updateRemoteConfigEntry',
           'Update or toggle a setting',
           true,
-          { ...fields, revision },
+          { ...fields, ...audienceFields, revision },
         ),
         delete: admin(
           'deleteRemoteConfigEntry',

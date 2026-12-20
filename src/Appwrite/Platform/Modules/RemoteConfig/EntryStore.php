@@ -39,11 +39,14 @@ final class EntryStore
         });
     }
 
-    public function values(): stdClass
+    public function values(array $roles = ['users']): stdClass
     {
-        return $this->db->getAuthorization()->skip(function (): stdClass {
+        return $this->db->getAuthorization()->skip(function () use ($roles): stdClass {
             $values = new stdClass();
             foreach ($this->entries(enabledOnly: true) as $document) {
+                if (!Audience::allows($document, $roles)) {
+                    continue;
+                }
                 $values->{$document->getAttribute('key')} = self::decode(
                     $document->getAttribute('type'),
                     $document->getAttribute('value', ''),
@@ -80,16 +83,18 @@ final class EntryStore
         }
     }
 
-    public function create(string $key, string $type, string $value, bool $enabled): array
+    public function create(string $key, string $type, string $value, bool $enabled, ?string $audience = null, array $audienceIds = []): array
     {
         $id = $this->id($key);
         self::decode($type, $value);
+        $permissions = Audience::permissions($audience ?? 'signed-in', $audienceIds);
 
-        return $this->db->getAuthorization()->skip(function () use ($id, $key, $type, $value, $enabled): array {
+        return $this->db->getAuthorization()->skip(function () use ($id, $key, $type, $value, $enabled, $permissions): array {
             $fields = [
                 'type' => $type,
                 'value' => $value,
                 'enabled' => $enabled,
+                '$permissions' => $permissions,
                 'deleted' => false,
             ];
             $save = fn (): Document => $this->db->withTransaction(function () use ($id, $key, $fields): Document {
@@ -124,17 +129,21 @@ final class EntryStore
         });
     }
 
-    public function update(string $key, int $revision, string $type, string $value, bool $enabled): array
+    public function update(string $key, int $revision, string $type, string $value, bool $enabled, ?string $audience = null, array $audienceIds = []): array
     {
         $id = $this->id($key);
         self::decode($type, $value);
+        $permissions = $audience === null && $audienceIds === []
+            ? []
+            : ['$permissions' => Audience::permissions($audience ?? 'signed-in', $audienceIds)];
 
-        return $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($id, $key, $revision, $type, $value, $enabled): array {
+        return $this->db->getAuthorization()->skip(fn () => $this->db->withTransaction(function () use ($id, $key, $revision, $type, $value, $enabled, $permissions): array {
             $this->requireRevision($id, $key, $revision);
             $saved = $this->db->updateDocument(self::COLLECTION, $id, new Document([
                 'type' => $type,
                 'value' => $value,
                 'enabled' => $enabled,
+                ...$permissions,
                 'revision' => $revision + 1,
             ]));
 
@@ -251,6 +260,7 @@ final class EntryStore
             'enabled' => $row->getAttribute('enabled'),
             'revision' => (int) $row->getAttribute('revision'),
             'updatedAt' => $row->getUpdatedAt(),
+            ...Audience::present($row),
         ];
     }
 }

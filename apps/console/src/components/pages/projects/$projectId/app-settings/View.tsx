@@ -42,11 +42,27 @@ import {
   type ConfigType,
 } from './values'
 
+const audiences = {
+  'signed-in': 'All signed-in users',
+  guests: 'Visitors who are not signed in',
+  everyone: 'Everyone',
+  users: 'Specific users',
+  teams: 'Specific teams',
+} as const
+
+type Audience = keyof typeof audiences
+
+function isTargeted(audience: Audience) {
+  return audience === 'users' || audience === 'teams'
+}
+
 type EntryFields = {
   key: string
   type: ConfigType
   value: string
   enabled: boolean
+  audience: Audience
+  audienceIds: string[]
 }
 type Entry = EntryFields & { revision: number; updatedAt: string }
 type Entries = { entries: Entry[]; settings: RefreshSettings }
@@ -69,6 +85,8 @@ const newFields: EntryFields = {
   type: 'string',
   value: '',
   enabled: false,
+  audience: 'signed-in',
+  audienceIds: [],
 }
 const selectClass =
   'min-h-9 w-full rounded-md border border-input bg-background px-2 text-sm focus-visible:outline-ring'
@@ -98,25 +116,33 @@ export function View({ projectId }: { projectId: string }) {
   }
 
   const headers = { 'content-type': 'application/json' }
-  function createDisabled({ key, type, value }: EntryFields): Promise<Entry> {
+  function createDisabled(
+    { key, type, value }: Pick<EntryFields, 'key' | 'type' | 'value'>,
+    audience: Audience = 'signed-in',
+    audienceIds: string[] = [],
+  ): Promise<Entry> {
     return client.call('post', new URL(entriesPath), headers, {
       key,
       type,
       value,
       enabled: false,
+      audience,
+      audienceIds,
     })
   }
   const save = useMutation({
     mutationFn: ({ fields, existing }: Draft): Promise<Entry> => {
-      const { type, value, enabled } = fields
+      const { type, value, enabled, audience, audienceIds } = fields
       return existing
         ? client.call('put', entryUrl(existing.key), headers, {
             revision: existing.revision,
             type,
             value,
             enabled,
+            audience,
+            audienceIds,
           })
-        : createDisabled(fields)
+        : createDisabled(fields, audience, audienceIds)
     },
     onSuccess: async (entry, { existing }) => {
       await cache.cancelQueries({ queryKey })
@@ -186,6 +212,14 @@ export function View({ projectId }: { projectId: string }) {
   )
   const errorKey =
     draft && draft.fields.key !== '' && !validConfigKey(draft.fields.key)
+  const invalidAudience =
+    draft &&
+    isTargeted(draft.fields.audience) &&
+    (draft.fields.audienceIds.length === 0 ||
+      draft.fields.audienceIds.length > 50 ||
+      draft.fields.audienceIds.some(
+        (id) => !/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,35}$/.test(id),
+      ))
   const valueError =
     draft && validateConfigValue(draft.fields.type, draft.fields.value)
   const busy = save.isPending || remove.isPending
@@ -261,6 +295,8 @@ export function View({ projectId }: { projectId: string }) {
         type: 'json',
         value: JSON.stringify(defaultBanner),
         enabled: false,
+        audience: 'signed-in',
+        audienceIds: [],
       },
     })
   }
@@ -273,6 +309,8 @@ export function View({ projectId }: { projectId: string }) {
           type: entry.type,
           value: entry.value,
           enabled: entry.enabled,
+          audience: entry.audience,
+          audienceIds: entry.audienceIds,
         }
       : { ...newFields }
     setDraft({
@@ -326,7 +364,7 @@ export function View({ projectId }: { projectId: string }) {
       </header>
       <p className="text-sm text-muted-foreground">
         {t(
-          'Enabled entries are visible to signed-in app users. Keep secrets and credentials out of Remote config.',
+          'Published settings are visible to the selected audience. Keep secrets out of app settings.',
         )}
       </p>
       {list.data?.settings && (
@@ -382,6 +420,9 @@ export function View({ projectId }: { projectId: string }) {
                   <Badge variant={entry.enabled ? 'active' : 'inactive'}>
                     {entry.enabled ? t('Enabled') : t('Disabled')}
                   </Badge>
+                  <Badge variant="outline">
+                    {t(audiences[entry.audience])}
+                  </Badge>
                 </div>
                 <p className="truncate text-muted-foreground" dir="auto">
                   {entry.value || '—'}
@@ -421,9 +462,7 @@ export function View({ projectId }: { projectId: string }) {
           {t('Read app settings in your app')}
         </summary>
         <p className="text-sm text-muted-foreground">
-          {t(
-            'Run this browser request after the user signs in to your project.',
-          )}
+          {t('Use this request to load settings for the current audience.')}
         </p>
         {supportsBanner && (
           <p className="text-sm">
@@ -489,6 +528,7 @@ export function View({ projectId }: { projectId: string }) {
                 if (
                   validConfigKey(draft.fields.key) &&
                   !valueError &&
+                  !invalidAudience &&
                   !bannerInvalid &&
                   !draftStale &&
                   !saveConflict &&
@@ -625,6 +665,60 @@ export function View({ projectId }: { projectId: string }) {
                     {t(valueErrorLabels[valueError])}
                   </p>
                 )}
+                <label className="grid gap-1 text-sm">
+                  {t('Who receives this setting?')}
+                  <select
+                    className={selectClass}
+                    value={draft.fields.audience}
+                    onChange={(event) => {
+                      const audience = event.target.value as Audience
+                      setDraft({
+                        ...draft,
+                        fields: { ...draft.fields, audience, audienceIds: [] },
+                      })
+                    }}
+                  >
+                    {(Object.keys(audiences) as Audience[]).map((audience) => (
+                      <option key={audience} value={audience}>
+                        {t(audiences[audience])}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {isTargeted(draft.fields.audience) && (
+                  <label className="grid gap-1 text-sm">
+                    {draft.fields.audience === 'teams'
+                      ? t('Team IDs')
+                      : t('User IDs')}
+                    <Textarea
+                      key={draft.fields.audience}
+                      dir="ltr"
+                      required
+                      defaultValue={draft.fields.audienceIds.join('\n')}
+                      aria-invalid={Boolean(invalidAudience)}
+                      onChange={(event) =>
+                        setDraft({
+                          ...draft,
+                          fields: {
+                            ...draft.fields,
+                            audienceIds: [
+                              ...new Set(
+                                event.target.value
+                                  .split(/[\s,]+/)
+                                  .filter(Boolean),
+                              ),
+                            ],
+                          },
+                        })
+                      }
+                    />
+                    <span className="text-muted-foreground">
+                      {t(
+                        'Enter up to 50 IDs, separated by commas or new lines.',
+                      )}
+                    </span>
+                  </label>
+                )}
                 {draft.existing && (
                   <label className="flex items-center gap-2 text-sm">
                     <input
@@ -640,7 +734,7 @@ export function View({ projectId }: { projectId: string }) {
                         })
                       }
                     />
-                    {t('Share with signed-in app users')}
+                    {t('Publish to selected audience')}
                   </label>
                 )}
               </fieldset>
@@ -664,6 +758,7 @@ export function View({ projectId }: { projectId: string }) {
                   type="submit"
                   disabled={
                     !validConfigKey(draft.fields.key) ||
+                    Boolean(invalidAudience) ||
                     Boolean(valueError) ||
                     Boolean(bannerInvalid) ||
                     draftStale ||

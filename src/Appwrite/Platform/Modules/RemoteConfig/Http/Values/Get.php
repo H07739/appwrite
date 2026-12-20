@@ -29,7 +29,7 @@ class Get extends Action
             ->setHttpPath('/v1/remote-config')
             ->desc('Read enabled Remote Config values')
             ->groups(['api', 'remote-config'])
-            ->label('scope', 'account')
+            ->label('scope', 'public')
             ->inject('project')
             ->inject('user')
             ->inject('mode')
@@ -43,14 +43,16 @@ class Get extends Action
     public function action(Document $project, User $user, string $mode, ?Key $apiKey, ?Document $session, Database $db, Response $response): void
     {
         $roles = $db->getAuthorization()->getRoles();
-        if ($project->isEmpty() || $project->getId() === 'console' || $user->isEmpty() || $mode !== APP_MODE_DEFAULT
-            || $apiKey !== null || ! in_array(User::ROLE_USERS, $roles, true) || $session === null || $session->isEmpty()
-            || $session->getAttribute('provider') === SESSION_PROVIDER_ANONYMOUS
-            || SupportRoster::isAgentAccount($user->getId())) {
+        if ($project->isEmpty() || $project->getId() === 'console' || $mode !== APP_MODE_DEFAULT
+            || $apiKey !== null || SupportRoster::isAgentAccount($user->getId())) {
             throw new Exception(Exception::USER_UNAUTHORIZED);
         }
 
-        $values = (new EntryStore($db, (string) $project->getSequence()))->values();
+        $registered = !$user->isEmpty() && in_array(User::ROLE_USERS, $roles, true)
+            && $session !== null && !$session->isEmpty()
+            && $session->getAttribute('provider') !== SESSION_PROVIDER_ANONYMOUS;
+        $viewer = $registered ? $user->getRoles($db->getAuthorization()) : [User::ROLE_GUESTS];
+        $values = (new EntryStore($db, (string) $project->getSequence()))->values($viewer);
         $settings = (new Settings($db, (string) $project->getSequence()))->get();
         $response->addHeader('Cache-Control', 'private, no-store')->json([
             'values' => $values,

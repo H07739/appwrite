@@ -28,9 +28,9 @@ class Create extends Admin
         $this->callback($this->action(...));
     }
 
-    public function action(string $key, string $type, string $value, bool $enabled, Document $project, User $user, string $mode, ?Key $apiKey, ?Document $session, Request $request, Database $db, Response $response): void
+    public function action(string $key, string $type, string $value, bool $enabled, ?string $audience, array $audienceIds, Document $project, User $user, string $mode, ?Key $apiKey, ?Document $session, Request $request, Database $db, Response $response): void
     {
         $store = $this->store($project, $user, $mode, $apiKey, $session, $request, $db);
-        $response->addHeader('Cache-Control', 'private, no-store')->setStatusCode(201)->json($store->create($key, $type, $value, $enabled));
+        $response->addHeader('Cache-Control', 'private, no-store')->setStatusCode(201)->json($store->create($key, $type, $value, $enabled, $audience, $audienceIds));
     }
 }

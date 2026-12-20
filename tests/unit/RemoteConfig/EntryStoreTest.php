@@ -67,6 +67,29 @@ final class EntryStoreTest extends TestCase
         $this->assertSame('{"Region":"EU"}', json_encode($store->values(), JSON_THROW_ON_ERROR));
     }
 
+    public function test_published_audiences_and_recreated_keys(): void
+    {
+        $store = new EntryStore($this->database(), '1');
+        $store->create('publicKey', 'string', 'public', true, 'everyone');
+        $store->create('visitor', 'string', 'guest', true, 'guests');
+        $store->create('account', 'string', 'member', true);
+        $store->create('privateKey', 'string', 'private', true, 'users', ['alice']);
+        $store->create('groupKey', 'string', 'group', true, 'teams', ['support']);
+        $store->create('draft', 'string', 'draft', false, 'everyone');
+
+        $this->assertSame(['publicKey', 'visitor'], array_keys((array) $store->values(['guests'])));
+        $this->assertSame(['publicKey', 'account', 'privateKey'], array_keys((array) $store->values(['users', 'user:alice'])));
+        $this->assertSame(['publicKey', 'account', 'groupKey'], array_keys((array) $store->values(['users', 'user:bob', 'team:support'])));
+        $store->update('privateKey', 1, 'string', 'edited', true);
+        $this->assertSame('edited', $store->values(['users', 'user:alice'])->privateKey);
+        $this->assertObjectNotHasProperty('privateKey', $store->values(['users', 'user:bob']));
+
+        $store->delete('publicKey', 1);
+        $recreated = $store->create('publicKey', 'string', 'members', true);
+        $this->assertSame('signed-in', $recreated['audience']);
+        $this->assertObjectNotHasProperty('publicKey', $store->values(['guests']));
+    }
+
     public function test_project_cleanup_does_not_remove_other_projects_entries(): void
     {
         $db = $this->database();
