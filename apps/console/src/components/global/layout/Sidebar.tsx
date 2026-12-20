@@ -46,10 +46,6 @@ import { ANALYTICS_PRODUCT_ICON } from '@/lib/analytics/product-icon'
 import { SANDBOXES_PRODUCT_ICON } from '@/lib/sandboxes/product-icon'
 import {
   LayoutDashboard,
-  ListChecks,
-  SlidersHorizontal,
-  MessageSquareHeart,
-  MessagesSquare,
   Pin,
   PinOff,
   Database,
@@ -191,10 +187,6 @@ const getNavItems = (
   supportLabel: string,
   externalServicesLabel: string,
   visitorMapLabel: string,
-  tasksLabel: string,
-  configLabel: string,
-  feedbackLabel: string,
-  chatsLabel: string,
 ) => {
   const overviewItem: NavItem = {
     id: 'overview',
@@ -279,34 +271,10 @@ const getNavItems = (
           path: `/projects/${projectId}/external-services`,
         },
         {
-          id: 'chats',
-          label: chatsLabel,
-          icon: MessagesSquare,
-          path: `/projects/${projectId}/chats`,
-        },
-        {
           id: 'support',
           label: supportLabel,
           icon: Headset,
           path: `/projects/${projectId}/support`,
-        },
-        {
-          id: 'project-tasks',
-          label: tasksLabel,
-          icon: ListChecks,
-          path: `/projects/${projectId}/project-tasks`,
-        },
-        {
-          id: 'remote-config',
-          label: configLabel,
-          icon: SlidersHorizontal,
-          path: `/projects/${projectId}/remote-config`,
-        },
-        {
-          id: 'project-feedback',
-          label: feedbackLabel,
-          icon: MessageSquareHeart,
-          path: `/projects/${projectId}/project-feedback`,
         },
         {
           id: 'visitor-map',
@@ -445,10 +413,6 @@ export function ConsoleSidebar({
   const supportLabel = t('Customer support')
   const externalServicesLabel = t('External service providers')
   const visitorMapLabel = t('Visitor map')
-  const tasksLabel = t('Project tasks')
-  const configLabel = t('Remote config')
-  const chatsLabel = t('Chat API')
-  const feedbackLabel = t('Feedback inbox')
   const accountWithPrefs = account as
     | { prefs?: Record<string, unknown> }
     | undefined
@@ -468,10 +432,6 @@ export function ConsoleSidebar({
     supportLabel,
     externalServicesLabel,
     visitorMapLabel,
-    tasksLabel,
-    configLabel,
-    feedbackLabel,
-    chatsLabel,
   )
 
   const visibleCategories = useMemo(() => {
@@ -481,10 +441,6 @@ export function ConsoleSidebar({
       supportLabel,
       externalServicesLabel,
       visitorMapLabel,
-      tasksLabel,
-      configLabel,
-      feedbackLabel,
-      chatsLabel,
     )
     // Logs leaves "Soon" once runtime logs are on. Cloud only: self-hosted
     // doesn't serve `/v1/logs`.
@@ -544,10 +500,6 @@ export function ConsoleSidebar({
     supportLabel,
     externalServicesLabel,
     visitorMapLabel,
-    tasksLabel,
-    configLabel,
-    feedbackLabel,
-    chatsLabel,
     reviewsEnabled,
     projectData?.parentId,
   ])

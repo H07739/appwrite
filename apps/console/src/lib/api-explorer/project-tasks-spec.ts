@@ -73,7 +73,7 @@ function taskMethod(
     summary,
     description:
       description +
-      ' Use Build → Project tasks with a project owner or administrator Console session and X-Appwrite-Mode: admin.',
+      ' Use a project owner or administrator Console session with X-Appwrite-Mode: admin.',
     parameters: [
       ...parameters,
       {

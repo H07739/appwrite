@@ -40,7 +40,7 @@ function admin(
     summary,
     tags: [REMOTE_CONFIG_API_ID],
     description:
-      'Requires an owner or administrator Console session. Use Build → Remote config. The Console can transfer matching keys as JSON, creating only missing settings in a disabled state. Changes apply on the next fetch. Never store API keys, passwords or private data.',
+      'Requires an owner or administrator Console session. Use the management operations in this service to list and update settings. Changes apply on the next fetch. Never store API keys, passwords or private data.',
     parameters: [
       {
         name: 'X-Appwrite-Mode',

@@ -138,7 +138,7 @@ export function addChatsToSpec(spec: OpenApiSpec): OpenApiSpec {
       {
         name: CHATS_API_ID,
         description:
-          'Direct and group conversations for signed-in application users. Manage access from Build → Chat API.',
+          'Direct and group conversations for signed-in application users. Manage access with PUT /chats/settings as a project administrator.',
       },
     ],
     paths: {

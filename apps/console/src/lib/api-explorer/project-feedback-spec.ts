@@ -101,7 +101,7 @@ export function addProjectFeedbackToSpec(spec: OpenApiSpec): OpenApiSpec {
           tags: [PROJECT_FEEDBACK_API_ID],
           summary: 'Submit a rating and optional comment',
           description:
-            'Enable the inbox in Build → Feedback inbox. Use the HTML form from the inbox or submit from a signed-in project user session. Anonymous sessions are excluded. Where abuse protection is enabled, the hourly limits are 5 attempts per project user and 50 per project IP. Avoid private information.',
+            'Enable the inbox with PUT /project-feedback/settings as a project administrator. Submit from a signed-in project user session. Anonymous sessions are excluded. Where abuse protection is enabled, the hourly limits are 5 attempts per project user and 50 per project IP. Avoid private information.',
           requestBody: body(
             {
               rating: { type: 'integer', minimum: 1, maximum: 5, example: 5 },
