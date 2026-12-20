@@ -1,3 +1,4 @@
+import { AudienceUsers } from './AudienceUsers'
 import { RefreshInterval, type RefreshSettings } from './RefreshInterval'
 import { ConfigTransfer } from './ConfigTransfer'
 import { BannerFields } from './BannerFields'
@@ -685,11 +686,21 @@ export function View({ projectId }: { projectId: string }) {
                     ))}
                   </select>
                 </label>
-                {isTargeted(draft.fields.audience) && (
+                {draft.fields.audience === 'users' && (
+                  <AudienceUsers
+                    projectId={projectId}
+                    userIds={draft.fields.audienceIds}
+                    onChange={(audienceIds) =>
+                      setDraft({
+                        ...draft,
+                        fields: { ...draft.fields, audienceIds },
+                      })
+                    }
+                  />
+                )}
+                {draft.fields.audience === 'teams' && (
                   <label className="grid gap-1 text-sm">
-                    {draft.fields.audience === 'teams'
-                      ? t('Team IDs')
-                      : t('User IDs')}
+                    {t('Team IDs')}
                     <Textarea
                       key={draft.fields.audience}
                       dir="ltr"

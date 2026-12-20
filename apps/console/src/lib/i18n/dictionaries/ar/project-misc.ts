@@ -1,4 +1,8 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  "Users receiving this setting": "المستخدمون الذين يستلمون هذا الإعداد",
+  "Choose a project user": "اختر مستخدمًا من المشروع",
+  "Choose up to 50 users by name or email.": "اختر حتى ٥٠ مستخدمًا بالاسم أو البريد الإلكتروني.",
+  "Remove selected user {name}": "إزالة المستخدم {name}",
   "All signed-in users": "كل المستخدمين المسجّلين دخول",
   "Visitors who are not signed in": "الزوار غير المسجّلين دخول",
   "Everyone": "الجميع",

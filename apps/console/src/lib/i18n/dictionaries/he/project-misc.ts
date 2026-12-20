@@ -200,6 +200,10 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const heProjectMiscDictionary: Record<string, string> = {
+  "Users receiving this setting": "משתמשים שיקבלו את ההגדרה הזו",
+  "Choose a project user": "בחירת משתמש בפרויקט",
+  "Choose up to 50 users by name or email.": "בחרו עד 50 משתמשים לפי שם או דוא״ל.",
+  "Remove selected user {name}": "הסרת המשתמש {name}",
   "Read app settings in your app": "קריאת ההגדרות באפליקציה",
   "Automatic refresh": "רענון אוטומטי",
   "Connected apps use this delay after each fetch. The new interval applies the next time an app fetches settings.": "אפליקציות מחוברות ממתינות את הזמן הזה אחרי כל בקשה. המרווח החדש יחול בבקשה הבאה.",

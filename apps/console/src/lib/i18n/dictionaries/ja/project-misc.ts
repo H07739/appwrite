@@ -199,6 +199,10 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const jaProjectMiscDictionary: Record<string, string> = {
+  "Users receiving this setting": "この設定を受け取るユーザー",
+  "Choose a project user": "プロジェクトのユーザーを選択",
+  "Choose up to 50 users by name or email.": "名前またはメールアドレスで最大50人を選択できます。",
+  "Remove selected user {name}": "ユーザー {name} を削除",
   "Read app settings in your app": "アプリで設定を読み取る",
   "Automatic refresh": "自動更新",
   "Connected apps use this delay after each fetch. The new interval applies the next time an app fetches settings.": "接続されたアプリは取得のたびにこの間隔を空けます。新しい間隔は次回の取得時に適用されます。",
