@@ -199,6 +199,12 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const jaProjectMiscDictionary: Record<string, string> = {
+  "Read app settings in your app": "アプリで設定を読み取る",
+  "Automatic refresh": "自動更新",
+  "Connected apps use this delay after each fetch. The new interval applies the next time an app fetches settings.": "接続されたアプリは取得のたびにこの間隔を空けます。新しい間隔は次回の取得時に適用されます。",
+  "Refresh interval in seconds": "更新間隔（秒）",
+  "Save refresh interval": "更新間隔を保存",
+  "Refresh interval saved.": "更新間隔を保存しました。",
   'WebSocket endpoint': 'WebSocket エンドポイント',
   'Use WebSocket for live events and REST to send messages and fetch history. Omit roomId to follow all your conversations. Call stop() on sign-out.':
     'リアルタイムのイベントは WebSocket で受信し、メッセージの送信や履歴の取得には REST を使用します。すべての会話を購読するには roomId を省略してください。サインアウト時に stop() を呼び出してください。',

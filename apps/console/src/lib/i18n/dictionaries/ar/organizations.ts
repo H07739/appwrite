@@ -117,7 +117,7 @@ export const arOrganizationsDictionary: Record<string, string> = {
   'App created': 'أنشئ التطبيق',
   'App logo preview': 'معاينة شعار التطبيق',
   'App status': 'حالة الطلب',
-  'App settings': '(أ) إعدادات التطبيق',
+  'App settings': 'إعدادات التطبيق',
   'App settings sections': 'أضفْ أنّهُ يُمكنُكَ أنْ تُعَدّلَ',
   'Apply Appwrite credits to your organization. Credits expire after a set period and do not roll over.':
     'تطبيق Appwrite ائتمانات إلى مؤسستك. تنتهي مدة الأرصدة بعد فترة محددة ولا تتدحرج.',

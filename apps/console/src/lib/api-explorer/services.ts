@@ -245,7 +245,7 @@ export const API_SERVICE_LABELS: Record<string, string> = {
   [CALL_CENTER_API_ID]: 'Customer support',
   [VISITOR_MAP_API_ID]: 'Visitor map',
   [PROJECT_TASKS_API_ID]: 'Project tasks',
-  [REMOTE_CONFIG_API_ID]: 'Remote config',
+  [REMOTE_CONFIG_API_ID]: 'App settings',
   [CHATS_API_ID]: 'Chats',
   [PROJECT_FEEDBACK_API_ID]: 'Feedback inbox',
   [GITHUB_SETUP_API_ID]: 'GitHub setup',

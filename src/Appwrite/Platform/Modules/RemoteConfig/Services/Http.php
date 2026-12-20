@@ -14,6 +14,7 @@ class Http extends Service
         $this->addAction(Entries\XList::getName(), Entries\XList::class);
         $this->addAction(Entries\Create::getName(), Entries\Create::class);
         $this->addAction(Entries\Update::getName(), Entries\Update::class);
+        $this->addAction(Entries\UpdateSettings::getName(), Entries\UpdateSettings::class);
         $this->addAction(Entries\Delete::getName(), Entries\Delete::class);
         $this->addAction(Values\Get::getName(), Values\Get::class);
     }

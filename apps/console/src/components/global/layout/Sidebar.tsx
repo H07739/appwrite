@@ -63,6 +63,7 @@ import {
   X,
   Globe,
   MapPin,
+  SlidersHorizontal,
   Plug,
   Activity,
   Shield,
@@ -187,6 +188,7 @@ const getNavItems = (
   supportLabel: string,
   externalServicesLabel: string,
   visitorMapLabel: string,
+  appSettingsLabel: string,
 ) => {
   const overviewItem: NavItem = {
     id: 'overview',
@@ -275,6 +277,12 @@ const getNavItems = (
           label: supportLabel,
           icon: Headset,
           path: `/projects/${projectId}/support`,
+        },
+        {
+          id: 'app-settings',
+          label: appSettingsLabel,
+          icon: SlidersHorizontal,
+          path: `/projects/${projectId}/app-settings`,
         },
         {
           id: 'visitor-map',
@@ -413,6 +421,7 @@ export function ConsoleSidebar({
   const supportLabel = t('Customer support')
   const externalServicesLabel = t('External service providers')
   const visitorMapLabel = t('Visitor map')
+  const appSettingsLabel = t('App settings')
   const accountWithPrefs = account as
     | { prefs?: Record<string, unknown> }
     | undefined
@@ -432,6 +441,7 @@ export function ConsoleSidebar({
     supportLabel,
     externalServicesLabel,
     visitorMapLabel,
+    appSettingsLabel,
   )
 
   const visibleCategories = useMemo(() => {
@@ -441,6 +451,7 @@ export function ConsoleSidebar({
       supportLabel,
       externalServicesLabel,
       visitorMapLabel,
+      appSettingsLabel,
     )
     // Logs leaves "Soon" once runtime logs are on. Cloud only: self-hosted
     // doesn't serve `/v1/logs`.
@@ -500,6 +511,7 @@ export function ConsoleSidebar({
     supportLabel,
     externalServicesLabel,
     visitorMapLabel,
+    appSettingsLabel,
     reviewsEnabled,
     projectData?.parentId,
   ])

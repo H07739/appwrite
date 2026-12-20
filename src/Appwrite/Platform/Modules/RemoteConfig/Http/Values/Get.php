@@ -5,6 +5,7 @@ namespace Appwrite\Platform\Modules\RemoteConfig\Http\Values;
 use Appwrite\Auth\Key;
 use Appwrite\Extend\Exception;
 use Appwrite\Platform\Modules\RemoteConfig\EntryStore;
+use Appwrite\Platform\Modules\RemoteConfig\Settings;
 use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\Utopia\Database\Documents\User;
 use Appwrite\Utopia\Response;
@@ -50,6 +51,10 @@ class Get extends Action
         }
 
         $values = (new EntryStore($db, (string) $project->getSequence()))->values();
-        $response->addHeader('Cache-Control', 'private, no-store')->json(['values' => $values]);
+        $settings = (new Settings($db, (string) $project->getSequence()))->get();
+        $response->addHeader('Cache-Control', 'private, no-store')->json([
+            'values' => $values,
+            'refreshIntervalSeconds' => $settings['refreshIntervalSeconds'],
+        ]);
     }
 }

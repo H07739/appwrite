@@ -200,6 +200,12 @@
  * Keys are the exact English source strings (English is the source of truth).
  */
 export const heProjectMiscDictionary: Record<string, string> = {
+  "Read app settings in your app": "קריאת ההגדרות באפליקציה",
+  "Automatic refresh": "רענון אוטומטי",
+  "Connected apps use this delay after each fetch. The new interval applies the next time an app fetches settings.": "אפליקציות מחוברות ממתינות את הזמן הזה אחרי כל בקשה. המרווח החדש יחול בבקשה הבאה.",
+  "Refresh interval in seconds": "מרווח רענון בשניות",
+  "Save refresh interval": "שמירת מרווח הרענון",
+  "Refresh interval saved.": "מרווח הרענון נשמר.",
   'WebSocket endpoint': 'נקודת קצה של WebSocket',
   'Use WebSocket for live events and REST to send messages and fetch history. Omit roomId to follow all your conversations. Call stop() on sign-out.':
     'השתמשו ב-WebSocket לקבלת אירועים בזמן אמת וב-REST לשליחת הודעות ולטעינת ההיסטוריה. כדי לעקוב אחרי כל השיחות שלכם, השמיטו את roomId. ביציאה מהחשבון קראו לפונקציה stop().',

@@ -42,6 +42,13 @@ abstract class Admin extends Action
 
     protected function store(Document $project, User $user, string $mode, ?Key $apiKey, ?Document $session, Request $request, Database $db): EntryStore
     {
+        $this->authorize($project, $user, $mode, $apiKey, $session, $request, $db);
+
+        return new EntryStore($db, (string) $project->getSequence());
+    }
+
+    protected function authorize(Document $project, User $user, string $mode, ?Key $apiKey, ?Document $session, Request $request, Database $db): void
+    {
         $roles = $db->getAuthorization()->getRoles();
         if ($project->isEmpty() || $project->getId() === 'console' || $user->isEmpty()
             || $mode !== APP_MODE_ADMIN || $apiKey !== null || $session === null
@@ -49,7 +56,5 @@ abstract class Admin extends Action
             || ! (in_array(User::ROLE_OWNER, $roles, true) || in_array(User::ROLE_ADMIN, $roles, true))) {
             throw new Exception(Exception::USER_UNAUTHORIZED);
         }
-
-        return new EntryStore($db, (string) $project->getSequence());
     }
 }

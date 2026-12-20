@@ -101,12 +101,12 @@ test('Remote config separates project sessions from Console management methods',
   const service = filterAllowedServices(services).find(
     ({ id }) => id === 'remote-config',
   )
-  expect(service?.methods).toHaveLength(5)
+  expect(service?.methods).toHaveLength(6)
   const read = service?.methods.find(({ id }) => id === 'getRemoteConfig')
   expect(read?.xAppwrite?.auth).toEqual({ ProjectSession: [] })
   expect(
     service?.methods.filter(({ xAppwrite }) => xAppwrite?.auth?.Admin),
-  ).toHaveLength(4)
+  ).toHaveLength(5)
   const client = (await loadParsedApiSpec('client')).services.find(
     ({ id }) => id === 'remote-config',
   )

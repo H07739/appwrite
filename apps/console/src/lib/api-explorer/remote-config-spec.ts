@@ -28,6 +28,15 @@ const fields: Record<string, OpenApiSchema> = {
   },
 }
 
+const refreshIntervalSeconds: OpenApiSchema = {
+  type: 'integer',
+  minimum: 30,
+  maximum: 86400,
+  default: 300,
+  description:
+    'Wait this many seconds after the request finishes before fetching again.',
+}
+
 function admin(
   operationId: string,
   summary: string,
@@ -105,10 +114,22 @@ export function addRemoteConfigToSpec(spec: OpenApiSpec): OpenApiSpec {
           summary: 'Get enabled app settings',
           tags: [REMOTE_CONFIG_API_ID],
           description:
-            'Use a signed-in project user session to fetch enabled keys. Read the typed values from the values object, for example {"values":{"welcome_banner":"Welcome!","new_checkout":true}}. Keep a local default for missing keys. The optional App announcement editor writes app_announcement as JSON. Its UTC dates control display in the browser example. Once enabled, its data is readable even outside that window. Do not use feature flags to enforce access permissions.',
+            'Fetch enabled keys using the project user session. Apply values and schedule the next request using refreshIntervalSeconds from this response. Start with a request after sign-in and cancel pending refreshes on sign-out. Keep local defaults for missing keys.',
           responses: {
             200: {
-              description: 'Enabled values with their original data types.',
+              description: 'Enabled values and the server-configured interval.',
+              content: {
+                'application/json': {
+                  schema: {
+                    type: 'object',
+                    properties: {
+                      values: { type: 'object', additionalProperties: true },
+                      refreshIntervalSeconds,
+                    },
+                    required: ['values', 'refreshIntervalSeconds'],
+                  },
+                },
+              },
             },
             401: { description: 'Sign in to this project first.' },
           },
@@ -120,6 +141,22 @@ export function addRemoteConfigToSpec(spec: OpenApiSpec): OpenApiSpec {
             platforms: ['client', 'server'],
           },
         },
+      },
+      '/remote-config/settings': {
+        put: admin(
+          'updateAppSettingsRefreshInterval',
+          'Set app settings refresh interval',
+          false,
+          {
+            refreshIntervalSeconds,
+            revision: {
+              type: 'integer',
+              minimum: 0,
+              example: 0,
+              description: 'Read settings.revision from the entries list.',
+            },
+          },
+        ),
       },
       '/remote-config/entries': {
         get: admin(

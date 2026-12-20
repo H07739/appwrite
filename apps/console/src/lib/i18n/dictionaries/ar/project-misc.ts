@@ -1,4 +1,10 @@
 export const arProjectMiscDictionary: Record<string, string> = {
+  "Read app settings in your app": "قراءة إعدادات التطبيق من تطبيقك",
+  "Automatic refresh": "التحديث التلقائي",
+  "Connected apps use this delay after each fetch. The new interval applies the next time an app fetches settings.": "تنتظر التطبيقات المتصلة هذه المدة بعد كل جلب. تتغيّر مدة الانتظار في الطلب التالي.",
+  "Refresh interval in seconds": "مدة التحديث بالثواني",
+  "Save refresh interval": "حفظ مدة التحديث",
+  "Refresh interval saved.": "تم حفظ مدة التحديث.",
   'Export section OpenAPI': 'تصدير توثيق القسم بصيغة OpenAPI',
   'Announcement title': 'عنوان الإعلان',
   'Announcement text': 'نص الإعلان',

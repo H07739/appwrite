@@ -216,6 +216,7 @@ import { Route as PublicProjectsProjectIdAdvisorRouteImport } from './routes/_pu
 import { Route as PublicProjectsProjectIdAgentsRouteImport } from './routes/_public/projects.$projectId.agents'
 import { Route as PublicProjectsProjectIdAnalyticsRouteImport } from './routes/_public/projects.$projectId.analytics'
 import { Route as PublicProjectsProjectIdApiKeysRouteImport } from './routes/_public/projects.$projectId.api-keys'
+import { Route as PublicProjectsProjectIdAppSettingsRouteImport } from './routes/_public/projects.$projectId.app-settings'
 import { Route as PublicProjectsProjectIdAppsRouteImport } from './routes/_public/projects.$projectId.apps'
 import { Route as PublicProjectsProjectIdAuthRouteImport } from './routes/_public/projects.$projectId.auth'
 import { Route as PublicProjectsProjectIdDatabasesRouteImport } from './routes/_public/projects.$projectId.databases'
@@ -1653,6 +1654,12 @@ const PublicProjectsProjectIdApiKeysRoute =
   PublicProjectsProjectIdApiKeysRouteImport.update({
     id: '/api-keys',
     path: '/api-keys',
+    getParentRoute: () => PublicProjectsProjectIdRoute,
+  } as any)
+const PublicProjectsProjectIdAppSettingsRoute =
+  PublicProjectsProjectIdAppSettingsRouteImport.update({
+    id: '/app-settings',
+    path: '/app-settings',
     getParentRoute: () => PublicProjectsProjectIdRoute,
   } as any)
 const PublicProjectsProjectIdAppsRoute =
@@ -4154,6 +4161,7 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/agents': typeof PublicProjectsProjectIdAgentsRoute
   '/projects/$projectId/analytics': typeof PublicProjectsProjectIdAnalyticsRouteWithChildren
   '/projects/$projectId/api-keys': typeof PublicProjectsProjectIdApiKeysRoute
+  '/projects/$projectId/app-settings': typeof PublicProjectsProjectIdAppSettingsRoute
   '/projects/$projectId/apps': typeof PublicProjectsProjectIdAppsRouteWithChildren
   '/projects/$projectId/auth': typeof PublicProjectsProjectIdAuthRouteWithChildren
   '/projects/$projectId/databases': typeof PublicProjectsProjectIdDatabasesRouteWithChildren
@@ -4691,6 +4699,7 @@ export interface FileRoutesByTo {
   '/projects/$projectId/agents': typeof PublicProjectsProjectIdAgentsRoute
   '/projects/$projectId/analytics': typeof PublicProjectsProjectIdAnalyticsRouteWithChildren
   '/projects/$projectId/api-keys': typeof PublicProjectsProjectIdApiKeysRoute
+  '/projects/$projectId/app-settings': typeof PublicProjectsProjectIdAppSettingsRoute
   '/projects/$projectId/apps': typeof PublicProjectsProjectIdAppsRouteWithChildren
   '/projects/$projectId/explorer': typeof PublicProjectsProjectIdExplorerRoute
   '/projects/$projectId/external-services': typeof PublicProjectsProjectIdExternalServicesRoute
@@ -5198,6 +5207,7 @@ export interface FileRoutesById {
   '/_public/projects/$projectId/agents': typeof PublicProjectsProjectIdAgentsRoute
   '/_public/projects/$projectId/analytics': typeof PublicProjectsProjectIdAnalyticsRouteWithChildren
   '/_public/projects/$projectId/api-keys': typeof PublicProjectsProjectIdApiKeysRoute
+  '/_public/projects/$projectId/app-settings': typeof PublicProjectsProjectIdAppSettingsRoute
   '/_public/projects/$projectId/apps': typeof PublicProjectsProjectIdAppsRouteWithChildren
   '/_public/projects/$projectId/auth': typeof PublicProjectsProjectIdAuthRouteWithChildren
   '/_public/projects/$projectId/databases': typeof PublicProjectsProjectIdDatabasesRouteWithChildren
@@ -5749,6 +5759,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/agents'
     | '/projects/$projectId/analytics'
     | '/projects/$projectId/api-keys'
+    | '/projects/$projectId/app-settings'
     | '/projects/$projectId/apps'
     | '/projects/$projectId/auth'
     | '/projects/$projectId/databases'
@@ -6286,6 +6297,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/agents'
     | '/projects/$projectId/analytics'
     | '/projects/$projectId/api-keys'
+    | '/projects/$projectId/app-settings'
     | '/projects/$projectId/apps'
     | '/projects/$projectId/explorer'
     | '/projects/$projectId/external-services'
@@ -6792,6 +6804,7 @@ export interface FileRouteTypes {
     | '/_public/projects/$projectId/agents'
     | '/_public/projects/$projectId/analytics'
     | '/_public/projects/$projectId/api-keys'
+    | '/_public/projects/$projectId/app-settings'
     | '/_public/projects/$projectId/apps'
     | '/_public/projects/$projectId/auth'
     | '/_public/projects/$projectId/databases'
@@ -8653,6 +8666,13 @@ declare module '@tanstack/react-router' {
       path: '/api-keys'
       fullPath: '/projects/$projectId/api-keys'
       preLoaderRoute: typeof PublicProjectsProjectIdApiKeysRouteImport
+      parentRoute: typeof PublicProjectsProjectIdRoute
+    }
+    '/_public/projects/$projectId/app-settings': {
+      id: '/_public/projects/$projectId/app-settings'
+      path: '/app-settings'
+      fullPath: '/projects/$projectId/app-settings'
+      preLoaderRoute: typeof PublicProjectsProjectIdAppSettingsRouteImport
       parentRoute: typeof PublicProjectsProjectIdRoute
     }
     '/_public/projects/$projectId/apps': {
@@ -13108,6 +13128,7 @@ interface PublicProjectsProjectIdRouteChildren {
   PublicProjectsProjectIdAgentsRoute: typeof PublicProjectsProjectIdAgentsRoute
   PublicProjectsProjectIdAnalyticsRoute: typeof PublicProjectsProjectIdAnalyticsRouteWithChildren
   PublicProjectsProjectIdApiKeysRoute: typeof PublicProjectsProjectIdApiKeysRoute
+  PublicProjectsProjectIdAppSettingsRoute: typeof PublicProjectsProjectIdAppSettingsRoute
   PublicProjectsProjectIdAppsRoute: typeof PublicProjectsProjectIdAppsRouteWithChildren
   PublicProjectsProjectIdAuthRoute: typeof PublicProjectsProjectIdAuthRouteWithChildren
   PublicProjectsProjectIdDatabasesRoute: typeof PublicProjectsProjectIdDatabasesRouteWithChildren
@@ -13148,6 +13169,8 @@ const PublicProjectsProjectIdRouteChildren: PublicProjectsProjectIdRouteChildren
     PublicProjectsProjectIdAnalyticsRoute:
       PublicProjectsProjectIdAnalyticsRouteWithChildren,
     PublicProjectsProjectIdApiKeysRoute: PublicProjectsProjectIdApiKeysRoute,
+    PublicProjectsProjectIdAppSettingsRoute:
+      PublicProjectsProjectIdAppSettingsRoute,
     PublicProjectsProjectIdAppsRoute:
       PublicProjectsProjectIdAppsRouteWithChildren,
     PublicProjectsProjectIdAuthRoute:

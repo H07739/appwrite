@@ -3,6 +3,7 @@
 namespace Appwrite\Platform\Modules\RemoteConfig\Http\Entries;
 
 use Appwrite\Auth\Key;
+use Appwrite\Platform\Modules\RemoteConfig\Settings;
 use Appwrite\Utopia\Database\Documents\User;
 use Appwrite\Utopia\Request;
 use Appwrite\Utopia\Response;
@@ -28,6 +29,6 @@ class XList extends Admin
     public function action(Document $project, User $user, string $mode, ?Key $apiKey, ?Document $session, Request $request, Database $db, Response $response): void
     {
         $store = $this->store($project, $user, $mode, $apiKey, $session, $request, $db);
-        $response->addHeader('Cache-Control', 'private, no-store')->json(['entries' => $store->list()]);
+        $response->addHeader('Cache-Control', 'private, no-store')->json(['entries' => $store->list(), 'settings' => (new Settings($db, (string) $project->getSequence()))->get()]);
     }
 }

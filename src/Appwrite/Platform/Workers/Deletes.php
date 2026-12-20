@@ -27,6 +27,7 @@ use Appwrite\Platform\Modules\ExternalServices\SectionStore;
 use Appwrite\Platform\Modules\ProjectFeedback\Inbox as FeedbackInbox;
 use Appwrite\Platform\Modules\ProjectTasks\TaskStore;
 use Appwrite\Platform\Modules\RemoteConfig\EntryStore as RemoteConfigStore;
+use Appwrite\Platform\Modules\RemoteConfig\Settings as RemoteConfigSettings;
 use Appwrite\Platform\Modules\Support\SupportRoster;
 use Appwrite\Platform\Modules\Support\SupportStore;
 use Appwrite\Platform\Modules\Videos\Base as VideosBase;
@@ -1382,6 +1383,7 @@ class Deletes extends Action
         FeedbackInbox::deleteProject($dbForPlatform, (string) $projectInternalId);
         TaskStore::deleteProject($dbForPlatform, (string) $projectInternalId);
         RemoteConfigStore::deleteProject($dbForPlatform, (string) $projectInternalId);
+        RemoteConfigSettings::deleteProject($dbForPlatform, (string) $projectInternalId);
         $executionStore?->deleteProject($projectId);
         try {
             $logs?->delete($projectId);
